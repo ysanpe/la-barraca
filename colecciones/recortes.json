@@ -518,5 +518,167 @@
   ],
   "78160": [
     { "hasta": "_Don Franciscus de Erill, Cancell._" }
+  ],
+  "62627": [
+    {"hasta": "EL CASO EXTRAÑO DEL DOCTOR JEKYLL."},
+    {"desde": "\nSUMARIO\n"},
+    {"titulo": "HISTORIA DE LA PUERTA.", "como": "Historia de la puerta"},
+    {"titulo": "EN BUSCA DEL SR. HYDE.", "como": "En busca del Sr. Hyde"},
+    {"titulo": "EL DR. JEKYLL ESTABA TRANQUILO.", "como": "El Dr. Jekyll estaba tranquilo"},
+    {"titulo": "EL CASO DEL ASESINO DE CAREW.", "como": "El caso del asesino de Carew"},
+    {"titulo": "INCIDENTE DE LA CARTA.", "como": "Incidente de la carta"},
+    {"titulo": "NOTABLE INCIDENTE DEL DR. LANYÓN.", "como": "Notable incidente del Dr. Lanyón"},
+    {"titulo": "INCIDENTE DE LA VENTANA.", "como": "Incidente de la ventana"},
+    {"titulo": "LA ÚLTIMA NOCHE.", "como": "La última noche"},
+    {"titulo": "RELACIÓN DEL DOCTOR LANYÓN.", "como": "Relación del doctor Lanyón"},
+    {"titulo": "EXPLICACIÓN COMPLETA DEL CASO EXTRAÑO DEL DR. ENRIQUE JEKYLL.", "como": "Explicación completa del caso extraño del Dr. Enrique Jekyll"}
+  ],
+  "36990": [
+    {"hasta": "SALEM, _Marzo 30, 1850_."},
+    {"desde": "\"=La Isla del Tesoro.=", "hasta": "\nNOTAS:\n"},
+    {"desde": "End of Project Gutenberg's"},
+    {"patron": "^LA LETRA ESCARLATA\\n+LA ADUANA\\n+INTRODUCCIÓN Á LA LETRA ESCARLATA$", "por": "#: | La Aduana"},
+    {"patron": "^XIII\\n\\nOTRO MODO DE JUZGAR Á ESTER$", "por": "#: XIII | Otro modo de juzgar á Ester"},
+    {"patron": "^XV\\n\\nESTER Y PERLA$", "por": "#: XV | Ester y Perla"},
+    {"patron": "^XXI\\n\\nEL DÍA DE FIESTA EN LA NUEVA INGLATERRA$", "por": "#: XXI | El día de fiesta en la Nueva Inglaterra"},
+    {"titulosBajoNumero": true}
+  ],
+  "76412": [
+    {"hasta": "\nDOCTEUR JEKYLL\n"},
+    {"desde": "\nUN\n"},
+    {"errata": "\nA LA RECHERCHE DE M. HYDE", "correcta": "\nÀ LA RECHERCHE DE M. HYDE"},
+    {"errata": "FORT A L'AISE", "correcta": "FORT À L'AISE"},
+    {"errata": "INCIDENT A LA FENÊTRE", "correcta": "INCIDENT À LA FENÊTRE"},
+    {"patron": "^I\\n\\nL'HISTOIRE DE LA PORTE$", "por": "#: I | L'histoire de la porte"},
+    {"patron": "^II\\n\\nÀ LA RECHERCHE DE M. HYDE$", "por": "#: II | À la recherche de M. Hyde"},
+    {"patron": "^III\\n\\nLE DOCTEUR JEKYLL FORT À L'AISE$", "por": "#: III | Le docteur Jekyll fort à l'aise"},
+    {"patron": "^IV\\n\\nLE MEURTRE CAREW$", "por": "#: IV | Le meurtre Carew"},
+    {"patron": "^VI\\n\\nREMARQUABLE INCIDENT DU DOCTEUR LANYON$", "por": "#: VI | Remarquable incident du docteur Lanyon"},
+    {"patron": "^IX\\n\\nNARRATION DU DOCTEUR LANYON$", "por": "#: IX | Narration du docteur Lanyon"},
+    {"patron": "^X\\n\\nEXPLICATION DU MYSTÈRE PAR HENRY JEKYLL$", "por": "#: X | Explication du mystère par Henry Jekyll"},
+    {"titulosBajoNumero": true}
+  ],
+  "16235": [
+    {"hasta": "n'eût pas lieu de le regretter."},
+    {"desde": "    [1] À quatre reprises"},
+    {"patron": "^CHAPITRE XXXVIII\\n+CONCLUSION\\.?$", "por": "#: XXXVIII | Conclusion"},
+    {"patron": "^CHAPITRE PREMIER$", "por": "#: I |"},
+    {"patron": "^CHAPITRE ([IVXL]+)$", "por": "#: $1 |"}
+  ],
+  "62404": [
+    {"hasta": "MILTON, _Paradis perdu._"},
+    {"desde": "PARIS,\n\nCHEZ CORRÉARD", "hasta": "CHAPITRE VII\n"},
+    {"patron": "^TOME PREMIER$", "por": "#: | Tome premier"},
+    {"patron": "^PRÉFACE$", "por": "#: | Préface"},
+    {"patron": "^LETTRE I(?:ère)?$", "por": "#: | Lettre I"},
+    {"patron": "^LETTRE ([IV]+)$", "por": "#: | Lettre $1"},
+    {"patron": "^CHAPITRE Ier$", "por": "#: I |"},
+    {"patron": "^CHAPITRE ([IVXL]+)$", "por": "#: $1 |"},
+    {"desde": "\nFIN DU TOME PREMIER"},
+    {"patron": "^FRANKENSTEIN,?\\n+ou\\n+LE PROMÉTHÉE MODERNE\\.$", "por": ""},
+    {"patron": "^À MADAME SAVIL[LI]E, EN ANGLETERRE\\.$", "por": "_À madame Saville, en Angleterre._"}
+  ],
+  "62405": [
+    {"hasta": "Milton, _Paradis perdu._"},
+    {"desde": "PARIS,\n\nCHEZ CORRÉARD", "hasta": "\nFRANKENSTEIN,\n\nOU\n\nLE PROMÉTHÉE MODERNE\n"},
+    {"patron": "^TOME DEUXIÈME$", "por": "#: | Tome deuxième"},
+    {"patron": "^CHAPITRE ([IVXL]+)$", "por": "#: $1 |"},
+    {"desde": "\nFIN DU TOME DEUXIÈME"}
+  ],
+  "62406": [
+    {"hasta": "_Paradis perdu._"},
+    {"desde": "PARIS,\n\nCHEZ CORRÉARD", "hasta": "\nFRANKENSTEIN,\n\nOU\n\nLE PROMÉTHÉE MODERNE.\n"},
+    {"patron": "^TOME TROISIÈME$", "por": "#: | Tome troisième"},
+    {"patron": "^SUITE, PAR WALTON\\.?$", "por": "#: | Suite, par Walton"},
+    {"patron": "^CHAPITRE ([IVXL]+)$", "por": "#: $1 |"},
+    {"patron": "^FIN DU TOME TROISIEME ET DERNIER\\.$", "por": "FIN"}
+  ],
+  "12888": [
+    {"hasta": "TRANSLATED BY MRS. A.L.W. WISTER"},
+    {"desde": "ADALBERT VON CHAMISSO"}
+  ],
+  "2413": [
+    {"hasta": "Translated from the French by Eleanor Marx-Aveling"},
+    {"patron": "^MADAME BOVARY$", "por": ""},
+    {"patron": "^Part (I+)$", "por": "#: | Part $1"},
+    {"patron": "^Chapter One$", "por": "#: I |"},
+    {"patron": "^Chapter Two$", "por": "#: II |"},
+    {"patron": "^Chapter Three$", "por": "#: III |"},
+    {"patron": "^Chapter Four$", "por": "#: IV |"},
+    {"patron": "^Chapter Five$", "por": "#: V |"},
+    {"patron": "^Chapter Six$", "por": "#: VI |"},
+    {"patron": "^Chapter Seven$", "por": "#: VII |"},
+    {"patron": "^Chapter Eight$", "por": "#: VIII |"},
+    {"patron": "^Chapter Nine$", "por": "#: IX |"},
+    {"patron": "^Chapter Ten$", "por": "#: X |"},
+    {"patron": "^Chapter Eleven$", "por": "#: XI |"},
+    {"patron": "^Chapter Twelve$", "por": "#: XII |"},
+    {"patron": "^Chapter Thirteen$", "por": "#: XIII |"},
+    {"patron": "^Chapter Fourteen$", "por": "#: XIV |"},
+    {"patron": "^Chapter Fifteen$", "por": "#: XV |"}
+  ],
+  "15711": [
+    {"hasta": "Gustave Flaubert"},
+    {"desde": "       *       *       *       *       *\n\nDie Übertragung"},
+    {"patron": "^(Erstes|Zweites|Drittes) Buch$", "por": "#: | $1 Buch"},
+    {"patron": "^Letztes Kapitel$", "por": "#: | Letztes Kapitel"}
+  ],
+  "50010": [
+    {"hasta": "                        UNDER SENTENCE OF DEATH.\n\n                 *        *        *        *        *"},
+    {"desde": "                          _TOLD UNDER CANVAS._"},
+    {"patron": "^ +CHAPTER XXI\\.\\n +FROM THE CONCIERGERIE\\.\\n", "por": "#: XXI | From the Conciergerie\n"},
+    {"patron": "^ +CHAPTER XLV\\.\\n +MY HISTORY\\.\\n", "por": "#: XLV | My History\n"},
+    {"patron": "^ +CHAPTER XLVI\\.\\n +FROM A ROOM IN THE HOTEL DE VILLE\\.\\n", "por": "#: XLVI | From a Room in the Hotel de Ville\n"},
+    {"patron": "^ +\\*( +\\*)+\\n +FOUR O’CLOCK STRIKES\\.$", "por": "FOUR O’CLOCK STRIKES."}
+  ],
+  "1237": [
+    {"hasta": "Translated by Ellen Marriage"},
+    {"desde": "\nADDENDUM\n"},
+    {"patron": "^FATHER GORIOT$", "por": ""}
+  ],
+  "7178": [
+    {"hasta": "PLACE-NAMES: THE NAME"},
+    {"hasta": "\nSWANN IN LOVE\n"},
+    {"desde": "\nPLACE-NAMES: THE NAME\n"}
+  ],
+  "3804": [
+    {"hasta": " CHAPTER IX\n"}
+  ],
+  "48818": [
+    {"hasta": "XXII.--Farewell.                            260"},
+    {"patron": "^MARIANELA\\.$", "por": ""},
+    {"desde": "ADVERTISEMENTS."},
+    {"patron": "^Footnotes:$", "por": ""}
+  ],
+  "47980": [
+    {"hasta": "\nTRAFALGAR.\n"},
+    {"desde": "      *      *      *      *      *      *\n\n\n\n\nTranscriber's note:"},
+    {"patron": "^ {6}Royal$", "por": "      Royal                                                }"},
+    {"patron": "_(Nelson|Collingwood)_\\. ", "por": "$1.   "},
+    {"patron": "(?<=(?:Asís|Le Pluton|Pluton), (?:Sp|Fr)\\. +\\})\\n\\n(?= {12,}(?:San Augustin|Bahama))", "por": "\n                                                           }\n"}
+  ],
+  "6363": [
+    {"hasta": "OF\nTHE AUTHOR."},
+    {"desde": "End of Project Gutenberg's"},
+    {"patron": "^ +\\*( +\\*)+$", "por": ""},
+    {"patron": "^\\*{0,2}\\[footnote\\].*(\\n.+)*", "por": ""},
+    {"patron": "(?<=[^\\s*])\\*{1,2}(?=\\s)", "por": ""},
+    {"errata": "[She attempts to snatch it.[", "correcta": "[She attempts to snatch it.]"},
+    {"errata": "SIGISMUND      No pretence", "correcta": "SIGISMUND.      No pretence"},
+    {"errata": "SIGISMUND  Why he dared", "correcta": "SIGISMUND.  Why he dared"},
+    {"errata": "ASTOLFO [aside] Heavens!", "correcta": "ASTOLFO [aside].  Heavens!"},
+    {"errata": "SIGISMUND.  [returning].  From", "correcta": "SIGISMUND [returning].  From"},
+    {"errata": "ROSAURA  [aside].  I have", "correcta": "ROSAURA [aside].  I have"},
+    {"errata": "aside to the' Second", "correcta": "aside to the Second"},
+    {"patron": "^PERSONS\\.$", "por": "## Dramatis personæ"},
+    {"patron": "^LIFE IS A DREAM\\.$", "por": ""},
+    {"patron": "^(\\p{Lu}{5,}, .*(?:Poland|Son|Muscovy|Nobleman|Princess|Lady|Servant)\\.|(?:Soldiers|Guards|Musicians|Attendants|Ladies|Servants)\\.)$", "por": "    $1"},
+    {"patron": "^ACT THE FIRST\\.$", "por": "## Act the First"},
+    {"patron": "^ACT THE SECOND\\.$", "por": "## Act the Second"},
+    {"patron": "^ACT THE THIRD\\.$", "por": "## Act the Third"},
+    {"patron": "^SCENE ([IVX]+)\\.$", "por": "### Scene $1"},
+    {"patron": "^(ROSAURA|CLOTALDO)\\. (?=\\S)", "por": "$1.  "},
+    {"patron": "^CLARIN: ", "por": "CLARIN. "},
+    {"teatroSeguido": true}
   ]
 }

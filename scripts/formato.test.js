@@ -9,13 +9,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { crearLibro, leerLibro } = require('./libros.js');
+const { crearLibro, edicionesDe, leerLibro } = require('./libros.js');
 
 const DATOS = path.join(__dirname, '..', 'datos');
 
 /** Avisos revisados a mano: principio del párrafo que está bien aunque lo parezca. */
 const EXCEPCIONES = {
-  48359: ["Le curé s'émerveillait"], // los asteriscos de "M. de ***" ocultan un nombre
+  1260: ['Désordonnée'], // el cartel que le ponen a Hélène
+  48359: ['»Von nem Hausierer'], // la carta del padre de Emma, con sus faltas
 };
 
 /** Frase cortada: el párrafo acaba sin puntuación y el siguiente sigue en minúscula. */
@@ -42,8 +43,8 @@ function buscarTitulosPerdidos(parrafos) {
 /** Letras rotas por leer el archivo con otra codificación: "Ã¤" en vez de "ä". */
 const LETRAS_ROTAS = /\uFFFD|[ÃÂ][\u0080-\u00BF]|â€/;
 
-/** Restos del archivo original que no son parte de la obra. */
-const RESTOS = /\[(Illustration|Ilustración|Footnote|Sidenote|Transcriber)|\*{3}|={3}|^#{2,3} |^\| |Project Gutenberg/im;
+/** Restos del archivo original que no son parte de la obra. Tres asteriscos suelen ocultar un nombre: "M. de ***". */
+const RESTOS = /\[(Illustration|Ilustración|Footnote|Sidenote|Transcriber)|\*{4}|={3}|^#{2,3} |^#: |^\| |Project Gutenberg/im;
 
 /** Revisa un libro y devuelve la lista de avisos. */
 function revisar({ capitulos, formato }) {
@@ -71,8 +72,8 @@ test('Los controles detectan cada tipo de fallo', () => {
 });
 
 const { obras } = JSON.parse(fs.readFileSync(path.join(DATOS, 'catalogo.json'), 'utf-8'));
-for (const { id, titulo, idiomas } of obras) {
-  test(`Formato correcto: ${titulo} (${id})`, () => {
+for (const { id, titulo, idiomas } of obras.flatMap(edicionesDe)) {
+  test(`Formato correcto: ${titulo} (${id}, ${idiomas[0]})`, () => {
     const permitidos = EXCEPCIONES[id] ?? [];
     const avisos = revisar(leerLibro(id, idiomas[0])).filter((aviso) => !permitidos.some((principio) => aviso.includes(`: ${principio}`)));
     assert.deepEqual(avisos, []);

@@ -162,11 +162,12 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
   .cartel > div > div { padding-bottom: 3.5rem; }
 }
 
-/* Inicio: buscador y filtro, en una sola línea como la cabecera de una tabla */
+/* Inicio: buscador y filtros, en una sola línea como la cabecera de una tabla */
 .catalogo { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
-.filtros { display: grid; border: solid var(--texto); border-width: 3px 0 1px; }
+.filtros { display: grid; grid-template-columns: 1fr 1fr; border: solid var(--texto); border-width: 3px 0 1px; }
 .filtros label { display: block; padding: 0.6rem 0 0; font-size: 0.9rem; color: var(--suave); }
-.filtros label:first-child { border-bottom: 1px solid var(--texto); }
+.filtros label:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--texto); }
+.filtros label:last-child { border-left: 1px solid var(--texto); padding-left: 1rem; }
 .filtros input, .filtros select {
   display: block; width: 100%; min-height: 2.75rem; padding: 0; border: 0; border-radius: 0;
   background: transparent; color: var(--texto); font: inherit; font-size: 1.15rem;
@@ -179,8 +180,8 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .filtros option { background: var(--fondo); }
 .filtros :focus-visible { outline-offset: 0; }
 @media (min-width: 48rem) {
-  .filtros { grid-template-columns: 2fr 1fr; }
-  .filtros label:first-child { border-bottom: 0; }
+  .filtros { grid-template-columns: 2fr 1fr 1fr; }
+  .filtros label:first-child { grid-column: auto; border-bottom: 0; }
   .filtros label + label { border-left: 1px solid var(--texto); padding-left: 1rem; }
 }
 .idiomas { margin: 1rem 0 1.5rem; font-size: 1.1rem; }
@@ -206,6 +207,8 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .resumen { font-size: 1.2rem; line-height: 1.6; margin: 0; max-width: 36rem; }
 .prejuicios { max-width: 36rem; margin: 1.5rem 0 0; font-style: italic; }
 .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0; }
+.elegir-idioma { min-height: 3.25rem; padding: 0.5rem 1rem; border: 1px solid var(--texto); border-radius: 0; background: transparent; color: var(--texto); font: inherit; cursor: pointer; }
+.elegir-idioma option { background: var(--fondo); }
 .detalles { font-size: 0.98rem; }
 .detalles h2:not(:first-child) { margin-top: 2rem; }
 .nota { color: var(--suave); font-size: 0.92rem; }
@@ -293,6 +296,7 @@ th { font-weight: 700; }
 .lectura h1 { font-size: clamp(2.1rem, 6.5vw, 3.5rem); }
 .lectura header { padding: 1rem 0 1.25rem; margin-bottom: 2rem; border-bottom: 3px solid var(--texto); }
 .lectura header p { font-size: 1.15rem; margin: 0.75rem 0 0; }
+.lectura header .traductor { margin-top: 0.25rem; color: var(--suave); font-size: 1rem; }
 article {
   font-family: var(--lectura);
   font-size: calc(1.15rem * var(--escala, 1));

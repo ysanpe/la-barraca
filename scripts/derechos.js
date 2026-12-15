@@ -12,8 +12,8 @@
 // Conviene ejecutarlo después de cada importación y al empezar cada año, porque
 // el 1 de enero pasan obras nuevas al dominio público.
 //
-// Limitación: solo tiene en cuenta a los autores. Las traducciones tienen
-// derechos propios, y por eso importar.js no las importa.
+// Las traducciones tienen derechos propios: se calculan con los autores y con quien
+// traduce, y quedan guardados en cada una.
 // =============================================================================
 
 const fs = require('node:fs');
@@ -94,6 +94,14 @@ function calcularDerechos(obra, anioActual = new Date().getFullYear()) {
   };
 }
 
+/** Derechos de una traducción: no es libre hasta que lo son la obra y el trabajo de quien traduce. */
+function calcularDerechosTraduccion(obra, { traductor, copyright }, anioActual) {
+  // En EE. UU. hace falta que lo sean las dos
+  const protegida = obra.copyright === true || copyright === true;
+  const conocido = typeof obra.copyright === 'boolean' && typeof copyright === 'boolean';
+  return calcularDerechos({ autores: [...obra.autores, traductor], copyright: protegida || (conocido ? false : null) }, anioActual);
+}
+
 // -----------------------------------------------------------------------------
 // Programa principal
 // -----------------------------------------------------------------------------
@@ -114,10 +122,15 @@ function main() {
   console.log('⚖  La Barraca — derechos de autor por país\n');
   for (const obra of catalogo.obras) {
     obra.derechos = calcularDerechos(obra);
+    for (const traduccion of obra.traducciones ?? []) traduccion.derechos = calcularDerechosTraduccion(obra, traduccion);
     const { ue, espana, eeuu, revisarAMano } = obra.derechos;
     console.log(`${obra.titulo} (id ${obra.id})`);
     console.log(`   UE: ${describir(ue)} · España: ${describir(espana)} · EE. UU.: ${describir(eeuu)}`);
     if (revisarAMano) console.warn('   ⚠ Revisar a mano');
+    for (const { titulo, idioma, derechos } of obra.traducciones ?? []) {
+      console.log(`   ↳ ${titulo} (${idioma}) — UE: ${describir(derechos.ue)} · España: ${describir(derechos.espana)} · EE. UU.: ${describir(derechos.eeuu)}`);
+      if (derechos.revisarAMano) console.warn('     ⚠ Revisar a mano');
+    }
   }
 
   fs.writeFileSync(RUTA_CATALOGO, JSON.stringify(catalogo, null, 2) + '\n', 'utf-8');
@@ -137,4 +150,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { calcularDerechos };
+module.exports = { calcularDerechos, calcularDerechosTraduccion };

@@ -1,0 +1,43 @@
+{
+  "25344": [
+    {"idioma": "es", "titulo": "La letra escarlata", "traductor": {"nombre": "Sellén, Francisco", "nacimiento": 1838, "muerte": 1907}, "textos": [36990]}
+  ],
+  "43": [
+    {"idioma": "es", "titulo": "El caso extraño del Doctor Jekyll", "traductor": {"nombre": "Soulère, Emilio", "nacimiento": 1840, "muerte": 1915}, "textos": [62627]},
+    {"idioma": "fr", "titulo": "Le Cas étrange du docteur Jekyll", "traductor": {"nombre": "Lowe, Berthe Julienne", "nacimiento": 1853, "muerte": 1909}, "textos": [76412]}
+  ],
+  "1260": [
+    {"idioma": "fr", "titulo": "Jane Eyre, ou les Mémoires d'une institutrice", "traductor": {"nombre": "Lesbazeilles-Souvestre, Noémi", "nacimiento": null, "muerte": 1902}, "textos": [16235]}
+  ],
+  "41445": [
+    {"idioma": "fr", "titulo": "Frankenstein, ou le Prométhée moderne", "traductor": {"nombre": "Saladin, Jules", "nacimiento": 1799, "muerte": 1899}, "textos": [62404, 62405, 62406]}
+  ],
+  "48359": [
+    {"idioma": "en", "titulo": "Madame Bovary", "traductor": {"nombre": "Marx Aveling, Eleanor", "nacimiento": 1855, "muerte": 1898}, "textos": [2413]},
+    {"idioma": "de", "titulo": "Frau Bovary", "traductor": {"nombre": "Schurig, Arthur", "nacimiento": 1870, "muerte": 1929}, "textos": [15711]}
+  ],
+  "55860": [
+    {"idioma": "en", "titulo": "Father Goriot", "traductor": {"nombre": "Marriage, Ellen", "nacimiento": 1865, "muerte": 1946}, "textos": [1237]}
+  ],
+  "11131": [
+    {"idioma": "en", "titulo": "Pierre and Jean", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927}, "textos": [3804]}
+  ],
+  "62100": [
+    {"idioma": "en", "titulo": "Swann in Love", "traductor": {"nombre": "Scott Moncrieff, C. K.", "nacimiento": 1889, "muerte": 1930}, "textos": [7178]}
+  ],
+  "6838": [
+    {"idioma": "en", "titulo": "Under Sentence of Death", "traductor": {"nombre": "Campbell, Gilbert", "nacimiento": 1838, "muerte": 1899}, "textos": [50010], "incompleta": true}
+  ],
+  "35312": [
+    {"idioma": "en", "titulo": "From the Life of a Good-for-Nothing", "traductor": {"nombre": "Wister, A. L.", "nacimiento": 1830, "muerte": 1908}, "textos": [12888], "incompleta": true}
+  ],
+  "17340": [
+    {"idioma": "en", "titulo": "Marianela", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927}, "textos": [48818]}
+  ],
+  "16961": [
+    {"idioma": "en", "titulo": "Trafalgar", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927}, "textos": [47980]}
+  ],
+  "54436": [
+    {"idioma": "en", "titulo": "Life Is a Dream", "traductor": {"nombre": "MacCarthy, Denis Florence", "nacimiento": 1817, "muerte": 1882}, "textos": [6363]}
+  ]
+}

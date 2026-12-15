@@ -12,10 +12,11 @@
 //
 // Importar solo añade: si una obra que ya tenemos desaparece de la fuente, se queda.
 //
-// Solo se importan obras originales: las traducciones se omiten, porque el
-// traductor tiene sus propios derechos de autor.
+// Aquí solo se importan obras originales. Las traducciones se eligen una a una, porque
+// quien traduce tiene sus propios derechos: están en colecciones/traducciones.json y
+// las importa traducciones.js.
 //
-// Después de importar, ejecuta "node scripts/derechos.js" para calcular los derechos
+// Después de importar, ejecuta "node scripts/traducciones.js", "node scripts/derechos.js" para calcular los derechos
 // y "node scripts/portadas.js" para crear las portadas.
 //
 // Uso:  node scripts/importar.js
@@ -127,7 +128,7 @@ async function pedirConReintentos(url, descripcion, tiempoMaximo = TIEMPO_MAXIMO
 function leerColecciones() {
   return fs
     .readdirSync(CARPETA_COLECCIONES)
-    .filter((archivo) => archivo.endsWith('.json') && archivo !== 'recortes.json')
+    .filter((archivo) => archivo.endsWith('.json') && !['recortes.json', 'traducciones.json'].includes(archivo))
     .sort()
     .map((archivo) => {
       const coleccion = JSON.parse(fs.readFileSync(path.join(CARPETA_COLECCIONES, archivo), 'utf-8'));
@@ -525,6 +526,8 @@ function crearEntradaCatalogo(libro, anterior, ajustes = {}) {
     fechaImportacion: anterior?.fechaImportacion ?? new Date().toISOString(),
     // Lo calcula derechos.js. Si aún no existe (undefined), no se escribe en el JSON
     derechos: anterior?.derechos,
+    // Las añade traducciones.js
+    traducciones: anterior?.traducciones,
   };
 }
 
@@ -612,6 +615,7 @@ async function main() {
   }
   console.log(`Catálogo guardado en datos/catalogo.json`);
   console.log('Siguientes pasos:');
+  console.log('  node scripts/traducciones.js (importa las traducciones)');
   console.log('  node scripts/derechos.js (calcula los derechos por país)');
   console.log('  node scripts/portadas.js (crea las portadas)');
 }
@@ -628,6 +632,8 @@ if (require.main === module) {
 }
 
 module.exports = {
+  esperar,
+  pedirConReintentos,
   leerCsv,
   leerAutores,
   libroDesdeCsv,

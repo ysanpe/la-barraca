@@ -11,6 +11,9 @@ ni ninguna otra web.
 | `portadas/` | Las portadas |
 | `catalogo.json` | Los datos de cada obra: autores, resumen, derechos… |
 
+Las traducciones están junto a las demás: `43.es.json` es la obra 43 en español. Sus originales
+llevan el número que tienen en Project Gutenberg, que se indica en `colecciones/traducciones.json`.
+
 Los originales incluyen la licencia de Project Gutenberg y no se modifican nunca.
 
 ## El formato (versión 1)
@@ -59,6 +62,13 @@ Es JSON en UTF-8, igual para novela, teatro y poesía:
 | `separador` | Separación entre escenas. Sin `id` |
 | `reparto` | Lista de `personas`. Sin `id` |
 | `esquema` | Dibujo hecho con letras: se conservan todos sus espacios. Sin `id` |
+
+## Añadir una traducción
+
+1. Comprueba cuándo murió quien tradujo: sus derechos cuentan igual que los del autor.
+2. Añádela a `colecciones/traducciones.json` y ejecuta `node scripts/traducciones.js`, que la descarga.
+3. Ejecuta `node scripts/derechos.js`. Si no es libre en los tres territorios, no se publicará.
+4. Corrige lo que haga falta, como se explica a continuación.
 
 ## Corregir un libro
 

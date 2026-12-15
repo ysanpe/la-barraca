@@ -136,7 +136,69 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "El caso extraño del Doctor Jekyll",
+          "traductor": {
+            "nombre": "Soulère, Emilio",
+            "nacimiento": 1840,
+            "muerte": 1915
+          },
+          "textos": [
+            62627
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/62627",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1986
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1996
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "fr",
+          "titulo": "Le Cas étrange du docteur Jekyll",
+          "traductor": {
+            "nombre": "Lowe, Berthe Julienne",
+            "nacimiento": 1853,
+            "muerte": 1909
+          },
+          "textos": [
+            76412
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/76412",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1980
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1990
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 71865,
@@ -247,7 +309,41 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "fr",
+          "titulo": "Frankenstein, ou le Prométhée moderne",
+          "traductor": {
+            "nombre": "Saladin, Jules",
+            "nacimiento": 1799,
+            "muerte": 1899
+          },
+          "textos": [
+            62404,
+            62405,
+            62406
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/62404",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1970
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1980
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 1260,
@@ -306,7 +402,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "fr",
+          "titulo": "Jane Eyre, ou les Mémoires d'une institutrice",
+          "traductor": {
+            "nombre": "Lesbazeilles-Souvestre, Noémi",
+            "nacimiento": null,
+            "muerte": 1902
+          },
+          "textos": [
+            16235
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/16235",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1973
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1983
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 768,
@@ -821,7 +949,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "From the Life of a Good-for-Nothing",
+          "traductor": {
+            "nombre": "Wister, A. L.",
+            "nacimiento": 1830,
+            "muerte": 1908
+          },
+          "textos": [
+            12888
+          ],
+          "incompleta": true,
+          "fuente": "https://www.gutenberg.org/ebooks/12888",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1979
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1989
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 17362,
@@ -928,7 +1088,69 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Madame Bovary",
+          "traductor": {
+            "nombre": "Marx Aveling, Eleanor",
+            "nacimiento": 1855,
+            "muerte": 1898
+          },
+          "textos": [
+            2413
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/2413",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1969
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1979
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "de",
+          "titulo": "Frau Bovary",
+          "traductor": {
+            "nombre": "Schurig, Arthur",
+            "nacimiento": 1870,
+            "muerte": 1929
+          },
+          "textos": [
+            15711
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/15711",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 2000
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2010
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 6838,
@@ -979,7 +1201,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Under Sentence of Death",
+          "traductor": {
+            "nombre": "Campbell, Gilbert",
+            "nacimiento": 1838,
+            "muerte": 1899
+          },
+          "textos": [
+            50010
+          ],
+          "incompleta": true,
+          "fuente": "https://www.gutenberg.org/ebooks/50010",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1970
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1980
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 55860,
@@ -1028,7 +1282,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Father Goriot",
+          "traductor": {
+            "nombre": "Marriage, Ellen",
+            "nacimiento": 1865,
+            "muerte": 1946
+          },
+          "textos": [
+            1237
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/1237",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 2017
+            },
+            "espana": {
+              "libre": false,
+              "desde": 2027
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 54873,
@@ -1195,7 +1481,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Swann in Love",
+          "traductor": {
+            "nombre": "Scott Moncrieff, C. K.",
+            "nacimiento": 1889,
+            "muerte": 1930
+          },
+          "textos": [
+            7178
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/7178",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 2001
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2011
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 11131,
@@ -1248,7 +1566,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Pierre and Jean",
+          "traductor": {
+            "nombre": "Bell, Clara",
+            "nacimiento": 1834,
+            "muerte": 1927
+          },
+          "textos": [
+            3804
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/3804",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1998
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2008
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 34204,
@@ -1629,7 +1979,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "La letra escarlata",
+          "traductor": {
+            "nombre": "Sellén, Francisco",
+            "nacimiento": 1838,
+            "muerte": 1907
+          },
+          "textos": [
+            36990
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/36990",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1978
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1988
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 1952,
@@ -2227,7 +2609,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Marianela",
+          "traductor": {
+            "nombre": "Bell, Clara",
+            "nacimiento": 1834,
+            "muerte": 1927
+          },
+          "textos": [
+            48818
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/48818",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1998
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2008
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 16961,
@@ -2273,7 +2687,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Trafalgar",
+          "traductor": {
+            "nombre": "Bell, Clara",
+            "nacimiento": 1834,
+            "muerte": 1927
+          },
+          "textos": [
+            47980
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/47980",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1998
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2008
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 52597,
@@ -2606,7 +3052,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Life Is a Dream",
+          "traductor": {
+            "nombre": "MacCarthy, Denis Florence",
+            "nacimiento": 1817,
+            "muerte": 1882
+          },
+          "textos": [
+            6363
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/6363",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1953
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1963
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 78160,

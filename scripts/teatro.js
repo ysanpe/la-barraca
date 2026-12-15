@@ -61,6 +61,9 @@ function leerTeatro(texto) {
 
     if (/^[\s*]+$/.test(bloque)) {
       partes.push({ tipo: 'separador' });
+    } else if (bloque.startsWith('### ')) {
+      trasEscena = 'señalada';
+      partes.push({ tipo: 'subtitulo', html: formatear(bloque.slice(4)) });
     } else if (bloque.startsWith('## ')) {
       // Título señalado a mano en recortes.json: en "Luces de bohemia" no hay actos, solo escenas
       empezada = !bloque.includes('personæ');
@@ -84,7 +87,7 @@ function leerTeatro(texto) {
       partes.push({ tipo: 'subtitulo', html: formatear(aMinusculas(bloque.replace('ESCENA.', 'ESCENA').slice(0, -1)).replace(/ ([ivx]+)$/, (numero) => numero.toUpperCase())) });
     } else if (conSangria) {
       partes.push({ tipo: 'verso', html: formatearVersos(bloque, base) });
-    } else if (eraEscena && esMayusculas(bloque)) {
+    } else if (eraEscena && (eraEscena === 'señalada' || esMayusculas(bloque))) {
       partes.push({ tipo: 'presentes', html: formatear(seguido) });
     } else if (/^FIN\.?$/.test(bloque)) {
       partes.push({ tipo: 'centrado', html: bloque });

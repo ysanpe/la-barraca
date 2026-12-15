@@ -66,11 +66,13 @@ function quitarEncabezado(bloques) {
  * Formas que aparecen: "2", "XII.", "-I-", "_1. The Horror in Clay._",
  * "Erstes Kapitel", "ERSTE VIGILIE.", "PREMIÈRE PARTIE", "CHAPITRE PREMIER",
  * "CHAPTER II.", "LETTER I.", "VOLUME I", "PART FIRST", "CAPITULO II" y "SEGUNDA PARTE".
- * También "## El fardo": los títulos que se señalan a mano en colecciones/recortes.json.
+ * También "## El fardo" y "#: II | La puerta": los que se señalan en colecciones/recortes.json.
  */
 function leerCapitulo(bloque) {
   const linea = bloque.trim();
   if (/^## [^\n]+$/.test(linea)) return { numero: null, nombre: linea.slice(3) };
+  const senalado = linea.match(/^#: ?([^|\n]*)\|([^|\n]*)$/);
+  if (senalado) return { numero: senalado[1].trim() || null, nombre: senalado[2].trim() || null };
   const conNombre = linea.match(/^_(\d+)\. (.+?)\.?_$/);
   if (conNombre) return { numero: conNombre[1], nombre: conNombre[2] };
   const aleman = linea.match(/^(\p{Lu}\p{L}+) (Kapitel|KAPITEL|VIGILIE)\.?$/u);
@@ -136,7 +138,7 @@ function leerBloque(bloque) {
   if (/^FIN\.?$/.test(bloque.trim())) return { tipo: 'centrado', html: 'FIN' };
   if (/^FIN DE LA \p{Lu}+ PARTIE\.?$/u.test(bloque.trim())) return { tipo: 'centrado', html: tituloFrances(bloque.trim()) };
   // Esquema dibujado con letras (el orden de batalla de Trafalgar): se deja tal cual
-  if (lineas.length > 3 && lineas.every((linea) => /[+|]\s*$/.test(linea))) return { tipo: 'html', html: `<pre tabindex="0">${escaparHtml(sinMargen(lineas))}</pre>` };
+  if (lineas.length > 3 && lineas.every((linea) => /([+|]|\}( \w+\.)?)\s*$/.test(linea))) return { tipo: 'html', html: `<pre tabindex="0">${escaparHtml(sinMargen(lineas))}</pre>` };
 
   // Estrofa señalada a mano en recortes.json, porque sus versos son largos como la prosa
   if (lineas.every((linea) => linea.startsWith('| '))) return { tipo: 'verso', html: formatear(lineas.map((linea) => linea.slice(2)).join('\n')) };

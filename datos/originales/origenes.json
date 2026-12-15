@@ -24,6 +24,11 @@
     "descargado": "2026-12-15",
     "sha256": "e533fe750589f0421d5d744576315f5c2b9b0d69e981179ea0551bbf134c5e02"
   },
+  "1237": {
+    "enlace": "https://www.gutenberg.org/ebooks/1237",
+    "descargado": "2026-12-15",
+    "sha256": "c4c1001259654f71aaa23585b04dbb8ca9a1b0c1ad87a49520bbc465fab3ae42"
+  },
   "1260": {
     "enlace": "https://www.gutenberg.org/ebooks/1260",
     "descargado": "2026-12-15",
@@ -39,6 +44,16 @@
     "descargado": "2026-12-15",
     "sha256": "20c7788eeae2fe3a0efd51a1f08b6723366a4be0778d65db219149a3522651d4"
   },
+  "2413": {
+    "enlace": "https://www.gutenberg.org/ebooks/2413",
+    "descargado": "2026-12-15",
+    "sha256": "9692881a32f5e37772d373770c4eeda121e9018a4a09fd228839b0179754ac47"
+  },
+  "3804": {
+    "enlace": "https://www.gutenberg.org/ebooks/3804",
+    "descargado": "2026-12-15",
+    "sha256": "669a4370e5e389c1eab9a56a21c8309e61293cae8c69dbb7ad309cdfa2609b5e"
+  },
   "4517": {
     "enlace": "https://www.gutenberg.org/ebooks/4517",
     "descargado": "2026-12-15",
@@ -49,10 +64,20 @@
     "descargado": "2026-12-15",
     "sha256": "c859ab86025d92dcf6b1e10795a009a2fe86d4fd9ee821fa144af67554027125"
   },
+  "6363": {
+    "enlace": "https://www.gutenberg.org/ebooks/6363",
+    "descargado": "2026-12-15",
+    "sha256": "9b5662c88dfe974b7ebf392729e8f4eec51e336e24940f242ae6e710dc0b225d"
+  },
   "6838": {
     "enlace": "https://www.gutenberg.org/ebooks/6838",
     "descargado": "2026-12-15",
     "sha256": "c5c049d44e8b44ca64c388396fb0ef270c14f7865554c6fb2cb2102c35f7e77b"
+  },
+  "7178": {
+    "enlace": "https://www.gutenberg.org/ebooks/7178",
+    "descargado": "2026-12-15",
+    "sha256": "4a153b759c2b5af3b32d06408596309284435958597e02a483fc71d80f90835e"
   },
   "10052": {
     "enlace": "https://www.gutenberg.org/ebooks/10052",
@@ -74,6 +99,11 @@
     "descargado": "2026-12-15",
     "sha256": "dea1f82d1c6b9b978a5d3f0d7afdef9759e7dc477fdbc4fc94158b3ee4392cff"
   },
+  "12888": {
+    "enlace": "https://www.gutenberg.org/ebooks/12888",
+    "descargado": "2026-12-15",
+    "sha256": "b485b7e01e239a4f181b6738824afcce6d2d1de8ec64ae4e46a6cff44e306806"
+  },
   "13507": {
     "enlace": "https://www.gutenberg.org/ebooks/13507",
     "descargado": "2026-12-15",
@@ -84,10 +114,20 @@
     "descargado": "2026-12-15",
     "sha256": "5c5e06392f16923b673787c9d2befec093daadf7d0c1e72329543af54d24df26"
   },
+  "15711": {
+    "enlace": "https://www.gutenberg.org/ebooks/15711",
+    "descargado": "2026-12-15",
+    "sha256": "58477bb238834048a14537ca0445430a5f6e5161583ec34ce01014982545f1cf"
+  },
   "16082": {
     "enlace": "https://www.gutenberg.org/ebooks/16082",
     "descargado": "2026-12-15",
     "sha256": "8ad29636bc1c57087a9e3eee7b6af42e10e1c34f3e3ac04a27142fb308afe913"
+  },
+  "16235": {
+    "enlace": "https://www.gutenberg.org/ebooks/16235",
+    "descargado": "2026-12-15",
+    "sha256": "358c15319df5775b5e62b26da76b806ec886f0f95874be67703632b77e373332"
   },
   "16961": {
     "enlace": "https://www.gutenberg.org/ebooks/16961",
@@ -144,6 +184,11 @@
     "descargado": "2026-12-15",
     "sha256": "de657654648ca6f8dcda1ce2a289b5f9376e7f67c3f6a30eb241c2fcd51fbd25"
   },
+  "36990": {
+    "enlace": "https://www.gutenberg.org/ebooks/36990",
+    "descargado": "2026-12-15",
+    "sha256": "ab1df2f5330ec4aac5196d010848706c4c4e7e459ab34f7b8db23b30a3a6e4e9"
+  },
   "37106": {
     "enlace": "https://www.gutenberg.org/ebooks/37106",
     "descargado": "2026-12-15",
@@ -169,15 +214,30 @@
     "descargado": "2026-12-15",
     "sha256": "db31e96fe927a24744501b9f8d210de06faf1196b29626492e38e1e1a53f40d9"
   },
+  "47980": {
+    "enlace": "https://www.gutenberg.org/ebooks/47980",
+    "descargado": "2026-12-15",
+    "sha256": "1886ee56ddb3d3eea59c9e345502f9dd1988c2749d8abfaba5dd692e49fac824"
+  },
   "48359": {
     "enlace": "https://www.gutenberg.org/ebooks/48359",
     "descargado": "2026-12-15",
     "sha256": "dd8c146b943bd1564ef8d08ca538888c86092cd4372f7c66d3eae916bf40d609"
   },
+  "48818": {
+    "enlace": "https://www.gutenberg.org/ebooks/48818",
+    "descargado": "2026-12-15",
+    "sha256": "d72d8159a0837e767530ed48d7c2397eee6a2eea26e57c0e31b4168c50aab870"
+  },
   "49836": {
     "enlace": "https://www.gutenberg.org/ebooks/49836",
     "descargado": "2026-12-15",
     "sha256": "cfae229b1cee53a1cb667d06c52761fa8b06cd214becb4db8f25a04d1fd8c8cd"
+  },
+  "50010": {
+    "enlace": "https://www.gutenberg.org/ebooks/50010",
+    "descargado": "2026-12-15",
+    "sha256": "c55bc5febcbe9db61b3f227f0bfe8988a8e845b5225cb34d7e86fa54eed49d25"
   },
   "50027": {
     "enlace": "https://www.gutenberg.org/ebooks/50027",
@@ -224,10 +284,30 @@
     "descargado": "2026-12-15",
     "sha256": "b90eaa4c8477e220559c1af5dbebbb007fffdab3b46057db717b47553d7b0764"
   },
+  "62404": {
+    "enlace": "https://www.gutenberg.org/ebooks/62404",
+    "descargado": "2026-12-15",
+    "sha256": "fba5da64c3196880f95f251373a715549349a4f3c760cceaea5177843b8e5dec"
+  },
+  "62405": {
+    "enlace": "https://www.gutenberg.org/ebooks/62405",
+    "descargado": "2026-12-15",
+    "sha256": "d4cfcbf4312839cb088cc8c45d59a9a5450ce1ed3214de0467ffaa21f314536c"
+  },
+  "62406": {
+    "enlace": "https://www.gutenberg.org/ebooks/62406",
+    "descargado": "2026-12-15",
+    "sha256": "73362726d49130846a9eda9cfb9ee83383e2612bfaefe7cfba504f83192f9341"
+  },
   "62564": {
     "enlace": "https://www.gutenberg.org/ebooks/62564",
     "descargado": "2026-12-15",
     "sha256": "6d578641bf832605bb757862a32d8c7295939a8ddbc2bd46f9e70166f4241c3d"
+  },
+  "62627": {
+    "enlace": "https://www.gutenberg.org/ebooks/62627",
+    "descargado": "2026-12-15",
+    "sha256": "034f20f36cf4fe215e4f320c54341d8ce8483f4dd5ed046f5f51fc404337f9dc"
   },
   "62952": {
     "enlace": "https://www.gutenberg.org/ebooks/62952",
@@ -303,6 +383,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/75703",
     "descargado": "2026-12-15",
     "sha256": "0e5a83c8031416b1d61984d5626511f5febbd768bc71cd5e21c855ff1eb66348"
+  },
+  "76412": {
+    "enlace": "https://www.gutenberg.org/ebooks/76412",
+    "descargado": "2026-12-15",
+    "sha256": "f885e00a355b94c60aeaa8353cb9d3da5300feec78aad0565499590958a5ed63"
   },
   "78160": {
     "enlace": "https://www.gutenberg.org/ebooks/78160",
