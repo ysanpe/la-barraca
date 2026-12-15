@@ -67,6 +67,11 @@ test('Las notas ajenas se quitan con su llamada, y las del autor se vuelven a nu
   assert.equal(aplicarRecortes('  Verso[1]\n\n  [1] Nota\n  larga.\n\nFin\n', [{ nota: 1 }]), '  Verso\n\nFin\n');
 });
 
+test('Las ilustraciones se quitan enteras, aunque el pie lleve corchetes', () => {
+  const texto = 'Uno.\n\n[Illustration:\n\n“Pie”\n\n[_Copyright 1894._]]\n\nDos.\n';
+  assert.equal(aplicarRecortes(texto, [{ ilustraciones: true }]).replace(/\n+/g, ' '), 'Uno. Dos. ');
+});
+
 test('Reconoce los textos de Projekt Gutenberg-DE', () => {
   assert.ok(vieneDeGutenbergDE('derived from HTML files at "Projekt Gutenberg DE"'));
   assert.ok(vieneDeGutenbergDE('a source file at Project Gutenberg of DE'));

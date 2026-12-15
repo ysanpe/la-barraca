@@ -1,0 +1,35 @@
+{
+  "nombre": "Literatura británica",
+  "descripcion": "Novelas y relatos de Inglaterra y Escocia, de Jane Austen a Virginia Woolf.",
+  "ids": [
+    1342,
+    43,
+    71865,
+    41445,
+    1260,
+    768,
+    421,
+    550,
+    10052
+  ],
+  "ajustes": {
+    "43": {
+      "titulo": "Strange Case of Dr Jekyll and Mr Hyde"
+    },
+    "1260": {
+      "titulo": "Jane Eyre"
+    },
+    "1342": {
+      "titulo": "Pride and Prejudice"
+    },
+    "10052": {
+      "titulo": "The Open Door, and the Portrait"
+    },
+    "41445": {
+      "titulo": "Frankenstein"
+    },
+    "71865": {
+      "titulo": "Mrs. Dalloway"
+    }
+  }
+}

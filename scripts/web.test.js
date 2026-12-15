@@ -12,7 +12,7 @@ const BISHOP = { nombre: 'Bishop, Zealia', nacimiento: 1897, muerte: 1968 };
 const crearObra = (cambios = {}) => ({
   id: 1,
   titulo: 'Prueba',
-  tematicas: ['Horror cósmico'],
+  tematicas: ['Literatura estadounidense'],
   autores: [LOVECRAFT],
   idiomas: ['en'],
   temas: ['Horror tales -- Fiction'],
@@ -90,7 +90,7 @@ test('El inicio presenta el proyecto y ofrece cada temática una sola vez y dice
   const html = paginaInicio(obras);
   assert.match(html, /La Barraca reúne clásicos originales de dominio público/);
   const opciones = [...html.matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
-  assert.deepEqual(opciones, ['Horror cósmico:Horror cósmico', 'Teatro:Teatro']);
+  assert.deepEqual(opciones, ['Literatura estadounidense:Literatura estadounidense', 'Teatro:Teatro']);
   assert.match(html, />Idiomas: español e inglés</);
   assert.match(paginaInicio(obras, 'en'), />Languages: English and Spanish</);
   assert.match(paginaInicio([crearObra()]), />Idioma: inglés</);

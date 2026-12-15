@@ -1,0 +1,16 @@
+{
+  "nombre": "Literatura estadounidense",
+  "descripcion": "Novelas y relatos de Estados Unidos, de Hawthorne y Louisa May Alcott a Lovecraft.",
+  "ids": [37106, 160, 11231, 4517, 25344, 1952, 70652, 50133, 68236, 73233, 31469, 68553, 70478],
+  "ajustes": {
+    "160": { "titulo": "The Awakening" },
+    "11231": { "titulo": "Bartleby, the Scrivener" },
+    "37106": { "titulo": "Little Women" },
+    "50133": { "titulo": "The Dunwich Horror" },
+    "68236": { "titulo": "The Colour Out of Space" },
+    "68553": { "titulo": "The Festival" },
+    "70478": { "titulo": "The Silver Key" },
+    "70652": { "titulo": "At the Mountains of Madness" },
+    "73233": { "titulo": "The Haunter of the Dark" }
+  }
+}

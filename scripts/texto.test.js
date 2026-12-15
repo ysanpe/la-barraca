@@ -129,6 +129,11 @@ test('Francés: partes, capítulos con nombre y notas al pie', () => {
   assert.match(html, /class="centrado">Fin de la première partie</);
 });
 
+test('Inglés: partes, cartas y capítulos con nombre', () => {
+  const { titulos } = convertir('PART FIRST\n\n                    I.\n\n            THE P. C. AND P. O.\n\nUno.\n\nCHAPTER II\n\nTHE ROAD: THE INN\n\nDos.\n\nLETTER I.\n\nTres.\n\nCHAPTER III—CONCLUSION\n\nFin.');
+  assert.deepEqual(titulos, [[null, 'Part First'], ['I', 'The P. C. and P. O.'], ['II', 'The Road: The Inn'], [null, 'Letter I'], ['III', 'Conclusion']]);
+});
+
 test('Poesía: cantos con estrofas numeradas', () => {
   const { titulos, html } = convertir('I - Cantor y Gaucho.\n\n1\nAquí me pongo\na cantar', 'poesia');
   assert.deepEqual(titulos, [['I', 'Cantor y Gaucho']]);
@@ -156,7 +161,7 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
     // Sin distinguir mayúsculas: los títulos del teatro y la poesía pasan a minúsculas.
     // En los franceses, además, añadimos las tildes que faltan y quitamos "CHAPITRE"
     const frances = obra.idiomas[0] === 'fr';
-    const sinTildes = (texto) => (frances ? texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/^CHAPITRE (?=[IVXL]+$)/gm, '').replace(/^CHAPITRE PREMIER$/gm, 'I') : texto);
+    const sinTildes = (texto) => (frances ? texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/^CHAPITRE (?=[IVXL]+$)/gm, '').replace(/^CHAPITRE PREMIER$/gm, 'I') : texto.replace(/^CHAPTER (?=[IVXL]+(\.?|—\p{Lu}+)$)/gmu, ''));
     const palabras = (texto) => sinTildes(texto).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 
     const convertido = capitulos
@@ -175,7 +180,7 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
     // Solo puede faltar el título, el autor y los pies de ilustración
     const esperado = new Map();
     const pies = (original.match(/\[Illustration(?!:[ ]*\n\s*\n)[^\]]*\](\[\d+\])?|\[Illustration:/g) ?? []).join(' ');
-    const encabezado = obra.idiomas[0] !== 'en' ? titulosRepetidos(original, obra) : original.replace(/^\[[^\]]*\]/, '').split(/\n\s*\n/).filter((b) => b.trim()).slice(0, 2).join(' ');
+    const encabezado = !/^Author of|^\s*by /im.test(original.slice(0, 400)) ? titulosRepetidos(original, obra) : original.replace(/^\[[^\]]*\]/, '').split(/\n\s*\n/).filter((b) => b.trim()).slice(0, 2).join(' ');
     const autorDe = original.match(/^Author of .*$/m)?.[0] ?? '';
     for (const palabra of palabras(`${pies} ${encabezado} ${autorDe}`.replace(/_/g, ''))) {
       esperado.set(palabra, (esperado.get(palabra) ?? 0) + 1);

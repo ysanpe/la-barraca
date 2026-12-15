@@ -1,8 +1,8 @@
 {
   "colecciones": [
     {
-      "nombre": "Horror cósmico",
-      "descripcion": "Relatos de H. P. Lovecraft sobre fuerzas antiguas e incomprensibles ante las que la humanidad es insignificante."
+      "nombre": "Literatura británica",
+      "descripcion": "Novelas y relatos de Inglaterra y Escocia, de Jane Austen a Virginia Woolf."
     },
     {
       "nombre": "Literatura en alemán",
@@ -13,109 +13,66 @@
       "descripcion": "Novelas francesas fundamentales, de «La Princesse de Clèves» a Proust."
     },
     {
+      "nombre": "Literatura estadounidense",
+      "descripcion": "Novelas y relatos de Estados Unidos, de Hawthorne y Louisa May Alcott a Lovecraft."
+    },
+    {
       "nombre": "Literatura hispánica",
       "descripcion": "Novela, teatro y poesía en español, de los Siglos de Oro a la Generación del 27."
     }
   ],
-  "actualizado": "2026-12-15T15:23:55.403Z",
+  "actualizado": "2026-12-15T16:12:40.511Z",
   "obras": [
     {
-      "id": 68283,
-      "titulo": "The call of Cthulhu",
+      "id": 1342,
+      "titulo": "Pride and Prejudice",
       "tematicas": [
-        "Horror cósmico"
+        "Literatura británica"
       ],
       "formato": "prosa",
       "autores": [
         {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
+          "nombre": "Austen, Jane",
+          "nacimiento": 1775,
+          "muerte": 1817
         }
       ],
       "idiomas": [
         "en"
       ],
       "temas": [
-        "Horror tales",
-        "Cthulhu (Fictitious character) -- Fiction"
+        "England -- Fiction",
+        "Young women -- Fiction",
+        "Love stories",
+        "Sisters -- Fiction",
+        "Domestic fiction",
+        "Courtship -- Fiction",
+        "Social classes -- Fiction"
       ],
       "estanterias": [
-        "Category: Short Stories",
-        "Category: Science-Fiction & Fantasy",
-        "Category: Crime, Thrillers and Mystery",
-        "Category: American Literature"
-      ],
-      "resumen": "\"The Call of Cthulhu\" by H. P. Lovecraft is a cosmic horror short story written in 1926 and published in 1928. While sorting the papers of his late grand-uncle, a Providence professor, Francis Wayland Thurston comes across a strange clay bas-relief and a bundle of notes. A sculptor's fevered dreams, a police raid on a cult in the Louisiana swamps and a sailor's account of an island that should not exist slowly fit together, and Thurston begins to wish he had never connected them.",
-      "portada": "datos/portadas/68283.svg",
-      "audio": null,
-      "notaPrejuicios": true,
-      "fuente": "https://www.gutenberg.org/ebooks/68283",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:23.495Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 70652,
-      "titulo": "At the mountains of madness",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Fantasy fiction",
-        "Horror tales",
-        "Antarctica -- Fiction",
-        "Fossils -- Collection and preservation -- Fiction",
-        "Scientific expeditions -- Fiction",
-        "Stone carving -- Fiction"
-      ],
-      "estanterias": [
-        "Category: Science-Fiction & Fantasy",
-        "Category: Crime, Thrillers and Mystery",
+        "Best Books Ever Listings",
+        "Harvard Classics",
+        "Category: Romance",
         "Category: Novels",
-        "Category: American Literature"
+        "Category: Classics of Literature",
+        "Category: British Literature"
       ],
-      "resumen": "\"At the Mountains of Madness\" by H. P. Lovecraft is a cosmic horror and science fiction novella written in 1931 and published in 1936. Geologist William Dyer breaks his silence about a disastrous Antarctic expedition in the hope of stopping another from setting out. He tells of unclassifiable fossils, a camp found in ruins and a range of impossibly high peaks. Beyond them lies a vast, deserted city, whose carved walls tell a history of the Earth far older than humankind.",
-      "portada": "datos/portadas/70652.svg",
+      "resumen": "Mrs. Bennet has five unmarried daughters and one ambition: to find them husbands. When the rich Mr. Bingley rents a house nearby, he brings along his friend Mr. Darcy, who manages to offend everyone in a single evening, and Elizabeth Bennet most of all. Jane Austen published the novel in 1813, signed only \"By the author of Sense and Sensibility\". It is a love story between two people who are too sure of their first impressions, and a very funny portrait of a world in which a woman's future depended on whom she married.",
+      "portada": "datos/portadas/1342.svg",
       "audio": null,
       "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/70652",
+      "fuente": "https://www.gutenberg.org/ebooks/1342",
       "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:26.754Z",
+      "fechaImportacion": "2026-12-15T15:53:34.172Z",
       "derechos": {
         "revisarAMano": false,
         "ue": {
           "libre": true,
-          "desde": 2008
+          "desde": 1888
         },
         "espana": {
           "libre": true,
-          "desde": 2018
+          "desde": 1898
         },
         "eeuu": {
           "libre": true,
@@ -124,121 +81,17 @@
       }
     },
     {
-      "id": 73181,
-      "titulo": "The shadow over Innsmouth",
+      "id": 43,
+      "titulo": "Strange Case of Dr Jekyll and Mr Hyde",
       "tematicas": [
-        "Horror cósmico"
+        "Literatura británica"
       ],
       "formato": "prosa",
       "autores": [
         {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Fantasy fiction",
-        "Horror tales",
-        "Paranormal fiction",
-        "Massachusetts -- Fiction",
-        "Harbors -- Fiction"
-      ],
-      "estanterias": [
-        "Category: Science-Fiction & Fantasy",
-        "Category: Novels",
-        "Category: American Literature"
-      ],
-      "resumen": "\"The Shadow over Innsmouth\" by H. P. Lovecraft is a horror novella written in 1931. On a sightseeing tour of New England, a young man takes a cheap bus through Innsmouth, a half-ruined seaport that its neighbours avoid and prefer not to discuss. The odd look of its people, the strange jewellery linked to the town and the ramblings of an old drunkard hint at a bargain struck long ago with something from the sea. When the bus back fails to leave, he has to spend the night there.",
-      "portada": "datos/portadas/73181.svg",
-      "audio": null,
-      "notaPrejuicios": true,
-      "fuente": "https://www.gutenberg.org/ebooks/73181",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:30.019Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 50133,
-      "titulo": "The Dunwich horror",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Fantasy fiction",
-        "Horror tales",
-        "American fiction -- 20th century"
-      ],
-      "estanterias": [
-        "Science Fiction",
-        "Category: Short Stories",
-        "Category: Science-Fiction & Fantasy",
-        "Category: Crime, Thrillers and Mystery",
-        "Category: American Literature"
-      ],
-      "resumen": "\"The Dunwich Horror\" by H. P. Lovecraft is a cosmic horror novella written in 1928 and published in 1929. In a decaying corner of rural Massachusetts, Wilbur Whateley grows up far too fast under the eye of a grandfather with a reputation for sorcery, while the family keeps rebuilding its farmhouse to make room for something nobody sees. When that something gets loose, the librarian Henry Armitage and two colleagues from Miskatonic University must find a way to stop it.",
-      "portada": "datos/portadas/50133.svg",
-      "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/50133",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:33.233Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 68236,
-      "titulo": "The colour out of space",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
+          "nombre": "Stevenson, Robert Louis",
+          "nacimiento": 1850,
+          "muerte": 1894
         }
       ],
       "idiomas": [
@@ -247,32 +100,37 @@
       "temas": [
         "Science fiction",
         "Horror tales",
-        "Extraterrestrial beings -- Fiction",
-        "Human-alien encounters -- Fiction",
-        "Farmers -- Fiction",
-        "Families -- Fiction",
-        "Meteorites -- Fiction"
+        "London (England) -- Fiction",
+        "Physicians -- Fiction",
+        "Psychological fiction",
+        "Self-experimentation in medicine -- Fiction",
+        "Multiple personality -- Fiction"
       ],
       "estanterias": [
-        "Category: Short Stories",
-        "Category: Science-Fiction & Fantasy"
+        "Precursors of Science Fiction",
+        "Horror",
+        "Movie Books",
+        "Category: Crime, Thrillers and Mystery",
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: British Literature"
       ],
-      "resumen": "\"The Colour Out of Space\" by H. P. Lovecraft is a science fiction and horror short story written and published in 1927. A surveyor planning a reservoir west of Arkham asks about a patch of grey, lifeless ground that the locals call the blasted heath. Only old Ammi Pierce will talk. He remembers the meteorite that fell beside Nahum Gardner's well, the unnatural hue that crept into crops and animals, and what became of the family who went on living there.",
-      "portada": "datos/portadas/68236.svg",
+      "resumen": "Mr. Utterson, a London lawyer, is worried about an old friend. The respectable Dr. Jekyll has left everything in his will to a certain Edward Hyde, a man nobody can describe without a shudder. Robert Louis Stevenson, born in Edinburgh, published this short novel in 1886. It is told as a mystery, piece by piece, and its subject is the part of ourselves that we hide from others.",
+      "portada": "datos/portadas/43.svg",
       "audio": null,
       "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/68236",
+      "fuente": "https://www.gutenberg.org/ebooks/43",
       "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:36.227Z",
+      "fechaImportacion": "2026-12-15T15:53:39.242Z",
       "derechos": {
         "revisarAMano": false,
         "ue": {
           "libre": true,
-          "desde": 2008
+          "desde": 1965
         },
         "espana": {
           "libre": true,
-          "desde": 2018
+          "desde": 1975
         },
         "eeuu": {
           "libre": true,
@@ -281,351 +139,385 @@
       }
     },
     {
-      "id": 73547,
-      "titulo": "The case of Charles Dexter Ward",
+      "id": 71865,
+      "titulo": "Mrs. Dalloway",
       "tematicas": [
-        "Horror cósmico"
+        "Literatura británica"
       ],
       "formato": "prosa",
       "autores": [
         {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
+          "nombre": "Woolf, Virginia",
+          "nacimiento": 1882,
+          "muerte": 1941
         }
       ],
       "idiomas": [
         "en"
       ],
       "temas": [
+        "London (England) -- Fiction",
+        "Psychological fiction",
+        "Domestic fiction",
+        "Married women -- Fiction",
+        "Triangles (Interpersonal relations) -- Fiction",
+        "Suicide victims -- Fiction",
+        "Middle-aged women -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: British Literature"
+      ],
+      "resumen": "On a June morning in London, Clarissa Dalloway goes out to buy the flowers for the party she is giving that night. In another part of the city, Septimus Warren Smith, a veteran of the First World War, is losing his hold on reality. Virginia Woolf published the novel in 1925. Everything happens in a single day, while Big Ben strikes the hours and the story slips from one mind to another through memories, regrets and passing thoughts.",
+      "portada": "datos/portadas/71865.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/71865",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:44.702Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2012
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2022
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 41445,
+      "titulo": "Frankenstein",
+      "tematicas": [
+        "Literatura británica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Shelley, Mary Wollstonecraft",
+          "nacimiento": 1797,
+          "muerte": 1851
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Science fiction",
         "Horror tales",
-        "Physicians -- Fiction",
-        "Mentally ill -- Fiction",
-        "Magic -- Fiction",
-        "Alchemists -- Fiction",
-        "Providence (R.I.) -- Fiction",
-        "Mass murder -- Fiction"
+        "Gothic fiction",
+        "Scientists -- Fiction",
+        "Monsters -- Fiction",
+        "Frankenstein, Victor (Fictitious character) -- Fiction",
+        "Frankenstein's monster (Fictitious character) -- Fiction"
+      ],
+      "estanterias": [
+        "Precursors of Science Fiction",
+        "Science Fiction by Women",
+        "Category: Science-Fiction & Fantasy",
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: British Literature"
+      ],
+      "resumen": "In the Arctic ice, an explorer rescues an exhausted man who is pursuing someone across the frozen sea. He is Victor Frankenstein, and he has a story to tell about the creature he brought to life and then abandoned. Mary Shelley began the novel when she was eighteen and published it, unsigned, in 1818. This is that first version, earlier than the one she revised in 1831. It is often read as the beginning of science fiction, and it asks what we owe to those we create.",
+      "portada": "datos/portadas/41445.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/41445",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:50.232Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1922
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1932
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 1260,
+      "titulo": "Jane Eyre",
+      "tematicas": [
+        "Literatura británica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Brontë, Charlotte",
+          "nacimiento": 1816,
+          "muerte": 1855
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Orphans -- Fiction",
+        "England -- Fiction",
+        "Young women -- Fiction",
+        "Love stories",
+        "Governesses -- Fiction",
+        "Fathers and daughters -- Fiction",
+        "Mentally ill women -- Fiction",
+        "Charity-schools -- Fiction",
+        "Married people -- Fiction",
+        "Country homes -- Fiction",
+        "Bildungsromans"
+      ],
+      "estanterias": [
+        "Category: Romance",
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: British Literature"
+      ],
+      "resumen": "Jane Eyre is an orphan, poor and plain, and from childhood she refuses to accept injustice in silence. After years in a harsh charity school, she becomes a governess at Thornfield Hall, where she meets its owner, the abrupt Mr. Rochester, and hears a strange laugh in the corridors at night. Charlotte Brontë published the novel in 1847 under the name Currer Bell. Jane tells her own story, and she wants love without giving up her freedom or her self-respect.",
+      "portada": "datos/portadas/1260.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/1260",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:56.393Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1926
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1936
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 768,
+      "titulo": "Wuthering Heights",
+      "tematicas": [
+        "Literatura británica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Brontë, Emily",
+          "nacimiento": 1818,
+          "muerte": 1848
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Revenge -- Fiction",
+        "Psychological fiction",
+        "Rejection (Psychology) -- Fiction",
+        "Love stories",
+        "Domestic fiction",
+        "Yorkshire (England) -- Fiction",
+        "Foundlings -- Fiction",
+        "Rural families -- Fiction",
+        "Heathcliff (Fictitious character : Brontë) -- Fiction",
+        "Triangles (Interpersonal relations) -- Fiction"
+      ],
+      "estanterias": [
+        "Best Books Ever Listings",
+        "Gothic Fiction",
+        "Movie Books",
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: British Literature"
+      ],
+      "resumen": "Mr. Earnshaw returns from Liverpool with a homeless boy, Heathcliff, and brings him up with his own children in a farmhouse on the Yorkshire moors. The bond between the boy and Catherine Earnshaw, and the humiliations he suffers, will mark two families for two generations. Emily Brontë published the book in 1847 under the name Ellis Bell. It was her only novel: she died the following year, at thirty. It is a fierce story of passion and revenge, and nobody in it is easy to like.",
+      "portada": "datos/portadas/768.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/768",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:54:01.713Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1919
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1929
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 421,
+      "titulo": "Kidnapped",
+      "tematicas": [
+        "Literatura británica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Stevenson, Robert Louis",
+          "nacimiento": 1850,
+          "muerte": 1894
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Historical fiction",
+        "Scotland -- History -- 18th century -- Fiction",
+        "Adventure and adventurers -- Fiction",
+        "Kidnapping -- Fiction"
+      ],
+      "estanterias": [
+        "Children's Literature",
+        "Adventure",
+        "Historical Fiction",
+        "Best Books Ever Listings",
+        "Movie Books",
+        "Category: Historical Novels",
+        "Category: Adventure",
+        "Category: Novels",
+        "Category: British Literature"
+      ],
+      "resumen": "Scotland, 1751. David Balfour, seventeen and newly orphaned, goes to claim his inheritance from an uncle he has never met, and ends up a prisoner on a ship bound for the Carolinas. On board he meets Alan Breck Stewart, a proud Jacobite with a price on his head, and before long the two are fleeing across the Highlands together. Robert Louis Stevenson published the novel in 1886 and took its central crime from a real case, the Appin murder. It is an adventure, and also the story of a friendship between two Scotlands that distrust each other.",
+      "portada": "datos/portadas/421.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/421",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:54:07.219Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1965
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1975
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 550,
+      "titulo": "Silas Marner",
+      "tematicas": [
+        "Literatura británica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Eliot, George",
+          "nacimiento": 1819,
+          "muerte": 1880
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "England -- Fiction",
+        "Domestic fiction",
+        "Fathers and daughters -- Fiction",
+        "Adopted children -- Fiction",
+        "Foundlings -- Fiction",
+        "Weavers -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Novels",
+        "Category: British Literature"
+      ],
+      "resumen": "Silas Marner, a weaver, was accused of a theft he did not commit. He has lived alone for fifteen years on the edge of the village of Raveloe, with no company but his loom and the gold coins he counts every night. Then, one winter, he loses the gold, and something very different comes through his door. George Eliot, the pen name of Mary Ann Evans, published this short novel in 1861. It is about how a person cut off from everyone can find a way back to other people.",
+      "portada": "datos/portadas/550.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/550",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:54:12.622Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1951
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1961
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 10052,
+      "titulo": "The Open Door, and the Portrait",
+      "tematicas": [
+        "Literatura británica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Oliphant, Mrs. (Margaret)",
+          "nacimiento": 1828,
+          "muerte": 1897
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Manners and customs -- Fiction"
       ],
       "estanterias": [
         "Category: Science-Fiction & Fantasy",
         "Category: Novels",
-        "Category: American Literature"
+        "Category: British Literature"
       ],
-      "resumen": "\"The Case of Charles Dexter Ward\" by H. P. Lovecraft is a horror novel written in 1927 and published in 1941, after the author's death. A young antiquarian from Providence discovers that he descends from Joseph Curwen, a feared eighteenth-century merchant whose name had been struck from the records. As Ward tries to repeat his ancestor's experiments, his voice, memory and manners begin to change. Dr. Willett, the family physician, sets out to learn what has happened to him.",
-      "portada": "datos/portadas/73547.svg",
-      "audio": null,
-      "notaPrejuicios": true,
-      "fuente": "https://www.gutenberg.org/ebooks/73547",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:39.508Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 73233,
-      "titulo": "The haunter of the dark",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Horror tales",
-        "Monsters -- Fiction",
-        "Paranormal fiction",
-        "Curiosities and wonders -- Fiction",
-        "Providence (R.I.) -- Fiction"
-      ],
-      "estanterias": [
-        "Category: Short Stories",
-        "Category: Science-Fiction & Fantasy",
-        "Category: American Literature"
-      ],
-      "resumen": "\"The Haunter of the Dark\" by H. P. Lovecraft is a horror short story written in 1935 and published in 1936. From his study window in Providence, the writer Robert Blake grows fascinated by a black, abandoned church on a distant hill. He breaks in and finds the remains of a forgotten sect and, up in the tower, a strange many-sided stone in a metal box. After he looks into it, something stirs in the windowless steeple, and only the city's lights seem to hold it back.",
-      "portada": "datos/portadas/73233.svg",
+      "resumen": "Two ghost stories by the Scottish writer Margaret Oliphant, both from the 1880s. In \"The Open Door\", a family moves to a house near Edinburgh, and the son falls ill after hearing a voice that begs to be let in, beside a ruined doorway that leads nowhere. In \"The Portrait\", a young man returns to his father's house, where a picture of the mother he never knew has just been hung. They are quiet stories, in which the dead inspire more pity than fear.",
+      "portada": "datos/portadas/10052.svg",
       "audio": null,
       "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/73233",
+      "fuente": "https://www.gutenberg.org/ebooks/10052",
       "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:42.649Z",
+      "fechaImportacion": "2026-12-15T15:54:17.971Z",
       "derechos": {
         "revisarAMano": false,
         "ue": {
           "libre": true,
-          "desde": 2008
+          "desde": 1968
         },
         "espana": {
           "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 73230,
-      "titulo": "The thing on the door-step",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Horror tales",
-        "Paranormal fiction"
-      ],
-      "estanterias": [
-        "Category: Short Stories",
-        "Category: Science-Fiction & Fantasy",
-        "Category: American Literature"
-      ],
-      "resumen": "\"The Thing on the Door-Step\" by H. P. Lovecraft is a horror short story written in 1933 and published in 1937. Daniel Upton admits that he has shot his best friend, Edward Derby, yet swears that he is not his murderer. To explain himself, he goes back to Derby's marriage to Asenath Waite, a woman with a hypnotic stare and a sinister family. From then on, Edward seems at times to be someone else entirely, and in his lucid moments he hints at why.",
-      "portada": "datos/portadas/73230.svg",
-      "audio": null,
-      "notaPrejuicios": true,
-      "fuente": "https://www.gutenberg.org/ebooks/73230",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:45.630Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 31469,
-      "titulo": "The Shunned House",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Horror tales, American",
-        "Haunted houses -- Fiction"
-      ],
-      "estanterias": [
-        "Science Fiction",
-        "Horror",
-        "Category: Short Stories",
-        "Category: Crime, Thrillers and Mystery",
-        "Category: American Literature"
-      ],
-      "resumen": "\"The Shunned House\" by H. P. Lovecraft is a horror novelette written in 1924 and published in 1937, after the author's death. For generations, the people who lived in an old house on Benefit Street, in Providence, sickened and died, until nobody would rent it. The narrator and his uncle, Dr. Elihu Whipple, piece together its history and trace the trouble to the damp cellar, with its pale fungi and foul smell. One night they go down to keep watch.",
-      "portada": "datos/portadas/31469.svg",
-      "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/31469",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:48.628Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 79401,
-      "titulo": "Pickman's model",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Short stories, American",
-        "Horror tales, American",
-        "Boston (Mass.) -- Fiction",
-        "Painters -- Fiction"
-      ],
-      "estanterias": [],
-      "resumen": "\"Pickman's Model\" by H. P. Lovecraft is a horror short story written in 1926 and published in October 1927. Thurber explains to his friend Eliot why he broke with Richard Upton Pickman, a brilliant Boston painter shunned by his colleagues for his ghoulish canvases and now missing. He recalls the night Pickman led him through the old North End to a secret studio, where each picture was more disturbingly lifelike than the last. What he found in his coat the next day explains why he can no longer bear subways or cellars.",
-      "portada": "datos/portadas/79401.svg",
-      "audio": null,
-      "notaPrejuicios": true,
-      "fuente": "https://www.gutenberg.org/ebooks/79401",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:51.402Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 68553,
-      "titulo": "The festival",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Short stories",
-        "Horror tales",
-        "New England -- Fiction"
-      ],
-      "estanterias": [
-        "Category: Short Stories",
-        "Category: Science-Fiction & Fantasy",
-        "Category: American Literature"
-      ],
-      "resumen": "\"The Festival\" by H. P. Lovecraft is a horror short story written in 1923 and published in 1925. At Yuletide, a traveller arrives for the first time in Kingsport, the snowy old seaport of his ancestors, to keep a festival that his family must attend once every century. He is received by a silent old man with a face like a mask, and joins a crowd that leaves no footprints on its way to the church on the hill. The ceremony itself takes place far below.",
-      "portada": "datos/portadas/68553.svg",
-      "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/68553",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:54.269Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 70478,
-      "titulo": "The silver key",
-      "tematicas": [
-        "Horror cósmico"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Lovecraft, H. P. (Howard Phillips)",
-          "nacimiento": 1890,
-          "muerte": 1937
-        }
-      ],
-      "idiomas": [
-        "en"
-      ],
-      "temas": [
-        "Short stories",
-        "Fantasy fiction",
-        "Dreams -- Fiction"
-      ],
-      "estanterias": [
-        "Category: Short Stories",
-        "Category: Science-Fiction & Fantasy",
-        "Category: American Literature"
-      ],
-      "resumen": "\"The Silver Key\" by H. P. Lovecraft is a fantasy short story written in 1926 and published in 1929. Randolph Carter, once a traveller in the lands of dream, loses the way to them at thirty and finds no comfort in science, religion or fashionable ideas. Years later, his dead grandfather speaks to him in his sleep of an ornate silver key, forgotten in the attic. Carter takes it and drives into the hills of his childhood, looking for the way back.",
-      "portada": "datos/portadas/70478.svg",
-      "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/70478",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T07:30:57.249Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2008
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2018
+          "desde": 1978
         },
         "eeuu": {
           "libre": true,
@@ -1459,6 +1351,693 @@
         "espana": {
           "libre": true,
           "desde": 1774
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 37106,
+      "titulo": "Little Women",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Alcott, Louisa May",
+          "nacimiento": 1832,
+          "muerte": 1888
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Autobiographical fiction",
+        "Young women -- Fiction",
+        "Sisters -- Fiction",
+        "Domestic fiction",
+        "Family life -- New England -- Fiction",
+        "New England -- Fiction",
+        "Bildungsromans",
+        "Mothers and daughters -- Fiction",
+        "March family (Fictitious characters) -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Children & Young Adult Reading",
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: American Literature"
+      ],
+      "resumen": "Meg, Jo, Beth and Amy March are growing up in Massachusetts during the Civil War, with their father away, little money and a great deal of imagination. Jo wants to be a writer and does not want to be told how a young lady should behave. Louisa May Alcott, who drew on her own sisters, published the novel in two parts, in 1868 and 1869. It follows the four of them from childhood into adult life, through quarrels, plays in the attic, losses and first loves.",
+      "portada": "datos/portadas/37106.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/37106",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:02.028Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1959
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1969
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 160,
+      "titulo": "The Awakening",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Chopin, Kate",
+          "nacimiento": 1850,
+          "muerte": 1904
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Adultery -- Fiction",
+        "Women -- Louisiana -- New Orleans -- Social conditions -- Fiction",
+        "Self-actualization (Psychology) -- Fiction",
+        "New Orleans (La.) -- Fiction",
+        "Louisiana -- Social life and customs -- Fiction"
+      ],
+      "estanterias": [
+        "Banned Books from Anne Haight's list",
+        "Banned Books List from the American Library Association",
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: American Literature"
+      ],
+      "resumen": "Edna Pontellier is spending the summer with her husband and children on Grand Isle, off the coast of Louisiana. She learns to swim, makes friends with young Robert Lebrun, and begins to wonder whether the life she leads is really hers. Kate Chopin published the novel in 1899. Critics were scandalised, and it was largely forgotten for decades, until it was rediscovered in the second half of the twentieth century as an early classic of feminist literature.",
+      "portada": "datos/portadas/160.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/160",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:07.552Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1975
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1985
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 11231,
+      "titulo": "Bartleby, the Scrivener",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Melville, Herman",
+          "nacimiento": 1819,
+          "muerte": 1891
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "New York (N.Y.) -- Fiction",
+        "Psychological fiction",
+        "Young men -- Fiction",
+        "Wall Street (New York, N.Y.) -- Fiction",
+        "Copyists -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Short Stories",
+        "Category: American Literature"
+      ],
+      "resumen": "A Wall Street lawyer hires a new copyist, a pale and silent man named Bartleby. He works well until, one day, he is asked to check a document and calmly answers: \"I would prefer not to.\" From then on he will prefer not to do more and more things. Herman Melville published this story in 1853, two years after \"Moby-Dick\". It is funny at first and then less and less so, and readers still disagree about what Bartleby means.",
+      "portada": "datos/portadas/11231.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/11231",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:12.545Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1962
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1972
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 4517,
+      "titulo": "Ethan Frome",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Wharton, Edith",
+          "nacimiento": 1862,
+          "muerte": 1937
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Domestic fiction",
+        "New England -- Fiction",
+        "Married people -- Fiction",
+        "Triangles (Interpersonal relations) -- Fiction",
+        "Accident victims -- Fiction",
+        "Rural poor -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Novels",
+        "Category: American Literature"
+      ],
+      "resumen": "In Starkfield, a Massachusetts village buried in snow for half the year, a visitor wonders what happened to Ethan Frome, a farmer who looks far older than he is. The answer goes back more than twenty years, to a failing farm, a sick wife, Zeena, and the arrival of her young cousin Mattie. Edith Wharton published this short novel in 1911. It is a spare, cold story about duty, poverty and the wish to escape.",
+      "portada": "datos/portadas/4517.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/4517",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:18.841Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 25344,
+      "titulo": "The Scarlet Letter",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Hawthorne, Nathaniel",
+          "nacimiento": 1804,
+          "muerte": 1864
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Adultery -- Fiction",
+        "Historical fiction",
+        "Revenge -- Fiction",
+        "Psychological fiction",
+        "Married women -- Fiction",
+        "Clergy -- Fiction",
+        "Triangles (Interpersonal relations) -- Fiction",
+        "Illegitimate children -- Fiction",
+        "Women immigrants -- Fiction",
+        "Puritans -- Fiction",
+        "Boston (Mass.) -- History -- Colonial period, ca. 1600-1775 -- Fiction"
+      ],
+      "estanterias": [
+        "Banned Books from Anne Haight's list",
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: American Literature"
+      ],
+      "resumen": "Boston, in the seventeenth century. Hester Prynne comes out of prison with a baby in her arms and a scarlet A sewn on her dress: she has been condemned for adultery and refuses to name the father. Among the crowd that watches her is the husband everyone believed lost. Nathaniel Hawthorne published the novel in 1850. It opens with \"The Custom-House\", a long and ironic introduction about his years as an official; readers who want to go straight to the story can begin with Chapter I.",
+      "portada": "datos/portadas/25344.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/25344",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:23.768Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1935
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1945
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 1952,
+      "titulo": "The Yellow Wallpaper",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Gilman, Charlotte Perkins",
+          "nacimiento": 1860,
+          "muerte": 1935
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Psychological fiction",
+        "Mentally ill women -- Fiction",
+        "Feminist fiction",
+        "Married women -- Psychology -- Fiction",
+        "Sex role -- Fiction"
+      ],
+      "estanterias": [
+        "Gothic Fiction",
+        "Category: Short Stories",
+        "Category: American Literature"
+      ],
+      "resumen": "A woman who has just had a baby is taken to a country house to rest. Her husband, a doctor, forbids her to work or write, so she keeps a secret diary and studies the hideous yellow wallpaper in her room, until she starts to see something moving behind the pattern. Charlotte Perkins Gilman published this story in 1892, after being prescribed a similar \"rest cure\" herself. It can be read in half an hour, as a horror story and as a protest.",
+      "portada": "datos/portadas/1952.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/1952",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:53:28.513Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2006
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2016
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 70652,
+      "titulo": "At the Mountains of Madness",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Lovecraft, H. P. (Howard Phillips)",
+          "nacimiento": 1890,
+          "muerte": 1937
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Fantasy fiction",
+        "Horror tales",
+        "Antarctica -- Fiction",
+        "Fossils -- Collection and preservation -- Fiction",
+        "Scientific expeditions -- Fiction",
+        "Stone carving -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Science-Fiction & Fantasy",
+        "Category: Crime, Thrillers and Mystery",
+        "Category: Novels",
+        "Category: American Literature"
+      ],
+      "resumen": "\"At the Mountains of Madness\" by H. P. Lovecraft is a cosmic horror and science fiction novella written in 1931 and published in 1936. Geologist William Dyer breaks his silence about a disastrous Antarctic expedition in the hope of stopping another from setting out. He tells of unclassifiable fossils, a camp found in ruins and a range of impossibly high peaks. Beyond them lies a vast, deserted city, whose carved walls tell a history of the Earth far older than humankind.",
+      "portada": "datos/portadas/70652.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/70652",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:26.754Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 50133,
+      "titulo": "The Dunwich Horror",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Lovecraft, H. P. (Howard Phillips)",
+          "nacimiento": 1890,
+          "muerte": 1937
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Fantasy fiction",
+        "Horror tales",
+        "American fiction -- 20th century"
+      ],
+      "estanterias": [
+        "Science Fiction",
+        "Category: Short Stories",
+        "Category: Science-Fiction & Fantasy",
+        "Category: Crime, Thrillers and Mystery",
+        "Category: American Literature"
+      ],
+      "resumen": "\"The Dunwich Horror\" by H. P. Lovecraft is a cosmic horror novella written in 1928 and published in 1929. In a decaying corner of rural Massachusetts, Wilbur Whateley grows up far too fast under the eye of a grandfather with a reputation for sorcery, while the family keeps rebuilding its farmhouse to make room for something nobody sees. When that something gets loose, the librarian Henry Armitage and two colleagues from Miskatonic University must find a way to stop it.",
+      "portada": "datos/portadas/50133.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/50133",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:33.233Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 68236,
+      "titulo": "The Colour Out of Space",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Lovecraft, H. P. (Howard Phillips)",
+          "nacimiento": 1890,
+          "muerte": 1937
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Science fiction",
+        "Horror tales",
+        "Extraterrestrial beings -- Fiction",
+        "Human-alien encounters -- Fiction",
+        "Farmers -- Fiction",
+        "Families -- Fiction",
+        "Meteorites -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Short Stories",
+        "Category: Science-Fiction & Fantasy"
+      ],
+      "resumen": "\"The Colour Out of Space\" by H. P. Lovecraft is a science fiction and horror short story written and published in 1927. A surveyor planning a reservoir west of Arkham asks about a patch of grey, lifeless ground that the locals call the blasted heath. Only old Ammi Pierce will talk. He remembers the meteorite that fell beside Nahum Gardner's well, the unnatural hue that crept into crops and animals, and what became of the family who went on living there.",
+      "portada": "datos/portadas/68236.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/68236",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:36.227Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 73233,
+      "titulo": "The Haunter of the Dark",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Lovecraft, H. P. (Howard Phillips)",
+          "nacimiento": 1890,
+          "muerte": 1937
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Horror tales",
+        "Monsters -- Fiction",
+        "Paranormal fiction",
+        "Curiosities and wonders -- Fiction",
+        "Providence (R.I.) -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Short Stories",
+        "Category: Science-Fiction & Fantasy",
+        "Category: American Literature"
+      ],
+      "resumen": "\"The Haunter of the Dark\" by H. P. Lovecraft is a horror short story written in 1935 and published in 1936. From his study window in Providence, the writer Robert Blake grows fascinated by a black, abandoned church on a distant hill. He breaks in and finds the remains of a forgotten sect and, up in the tower, a strange many-sided stone in a metal box. After he looks into it, something stirs in the windowless steeple, and only the city's lights seem to hold it back.",
+      "portada": "datos/portadas/73233.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/73233",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:42.649Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 31469,
+      "titulo": "The Shunned House",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Lovecraft, H. P. (Howard Phillips)",
+          "nacimiento": 1890,
+          "muerte": 1937
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Horror tales, American",
+        "Haunted houses -- Fiction"
+      ],
+      "estanterias": [
+        "Science Fiction",
+        "Horror",
+        "Category: Short Stories",
+        "Category: Crime, Thrillers and Mystery",
+        "Category: American Literature"
+      ],
+      "resumen": "\"The Shunned House\" by H. P. Lovecraft is a horror novelette written in 1924 and published in 1937, after the author's death. For generations, the people who lived in an old house on Benefit Street, in Providence, sickened and died, until nobody would rent it. The narrator and his uncle, Dr. Elihu Whipple, piece together its history and trace the trouble to the damp cellar, with its pale fungi and foul smell. One night they go down to keep watch.",
+      "portada": "datos/portadas/31469.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/31469",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:48.628Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 68553,
+      "titulo": "The Festival",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Lovecraft, H. P. (Howard Phillips)",
+          "nacimiento": 1890,
+          "muerte": 1937
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Short stories",
+        "Horror tales",
+        "New England -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Short Stories",
+        "Category: Science-Fiction & Fantasy",
+        "Category: American Literature"
+      ],
+      "resumen": "\"The Festival\" by H. P. Lovecraft is a horror short story written in 1923 and published in 1925. At Yuletide, a traveller arrives for the first time in Kingsport, the snowy old seaport of his ancestors, to keep a festival that his family must attend once every century. He is received by a silent old man with a face like a mask, and joins a crowd that leaves no footprints on its way to the church on the hill. The ceremony itself takes place far below.",
+      "portada": "datos/portadas/68553.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/68553",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:54.269Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 70478,
+      "titulo": "The Silver Key",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Lovecraft, H. P. (Howard Phillips)",
+          "nacimiento": 1890,
+          "muerte": 1937
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Short stories",
+        "Fantasy fiction",
+        "Dreams -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Short Stories",
+        "Category: Science-Fiction & Fantasy",
+        "Category: American Literature"
+      ],
+      "resumen": "\"The Silver Key\" by H. P. Lovecraft is a fantasy short story written in 1926 and published in 1929. Randolph Carter, once a traveller in the lands of dream, loses the way to them at thirty and finds no comfort in science, religion or fashionable ideas. Years later, his dead grandfather speaks to him in his sleep of an ornate silver key, forgotten in the attic. Carter takes it and drives into the hills of his childhood, looking for the way back.",
+      "portada": "datos/portadas/70478.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/70478",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:57.249Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
         },
         "eeuu": {
           "libre": true,

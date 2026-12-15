@@ -33,10 +33,12 @@ test('Los caracteres especiales no rompen el SVG', () => {
 });
 
 test('Cada colección tiene sus colores', () => {
-  const horror = crearPortada({ ...obra('Prueba'), tematicas: ['Horror cósmico'] }, '');
-  const hispanica = crearPortada({ ...obra('Prueba'), tematicas: ['Literatura hispánica'] }, '');
-  assert.notEqual(horror, hispanica);
-  assert.equal(crearPortada(obra('Prueba'), ''), horror); // sin temática, los colores normales
+  const autores = [{ nombre: 'Alcott, Louisa May' }];
+  const fondo = (datos) => crearPortada({ ...obra('Prueba'), ...datos }, '').match(/<rect[^>]*>/)[0] + crearPortada({ ...obra('Prueba'), ...datos }, '').match(/#[0-9a-f]{6}/)[0];
+  const estadounidense = fondo({ autores, tematicas: ['Literatura estadounidense'] });
+  assert.notEqual(estadounidense, fondo({ autores, tematicas: ['Literatura hispánica'] }));
+  // Lovecraft conserva los colores del horror dentro de la colección estadounidense
+  assert.notEqual(estadounidense, fondo({ tematicas: ['Literatura estadounidense'] }));
 });
 
 test('La misma obra da siempre la misma portada', () => {
