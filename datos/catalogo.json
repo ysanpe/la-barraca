@@ -1,7 +1,7 @@
 {
   "coleccion": "Horror cósmico",
   "descripcion": "Relatos de H. P. Lovecraft sobre fuerzas antiguas e incomprensibles ante las que la humanidad es insignificante.",
-  "actualizado": "2026-12-15T10:49:50.699Z",
+  "actualizado": "2026-12-15T12:15:10.836Z",
   "obras": [
     {
       "id": 68283,
@@ -17,17 +17,17 @@
         "en"
       ],
       "temas": [
-        "Cthulhu (Fictitious character) -- Fiction",
-        "Horror tales"
+        "Horror tales",
+        "Cthulhu (Fictitious character) -- Fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
-        "Category: Crime, Thrillers and Mystery",
+        "Category: Short Stories",
         "Category: Science-Fiction & Fantasy",
-        "Category: Short Stories"
+        "Category: Crime, Thrillers and Mystery",
+        "Category: American Literature"
       ],
-      "resumen": "\"The Call of Cthulhu\" by H. P. Lovecraft is a cosmic horror short story written in 1926 and published in 1928. After inheriting his grand-uncle's mysterious notes, Francis Wayland Thurston pieces together a terrifying puzzle involving disturbing dreams, ancient cults, and a monstrous entity called Cthulhu. His investigation leads him across continents, from New Orleans rituals to a nightmare city on an uncharted island, where something immense and ancient awaits. As Thurston uncovers the truth, he realizes he may become the next target. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Call of Cthulhu\" by H. P. Lovecraft is a cosmic horror short story written in 1926 and published in 1928. While sorting the papers of his late grand-uncle, a Providence professor, Francis Wayland Thurston comes across a strange clay bas-relief and a bundle of notes. A sculptor's fevered dreams, a police raid on a cult in the Louisiana swamps and a sailor's account of an island that should not exist slowly fit together, and Thurston begins to wish he had never connected them.",
+      "portada": "datos/portadas/68283.svg",
       "fuente": "https://www.gutenberg.org/ebooks/68283",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:23.495Z",
@@ -61,21 +61,21 @@
         "en"
       ],
       "temas": [
-        "Antarctica -- Fiction",
         "Fantasy fiction",
-        "Fossils -- Collection and preservation -- Fiction",
         "Horror tales",
+        "Antarctica -- Fiction",
+        "Fossils -- Collection and preservation -- Fiction",
         "Scientific expeditions -- Fiction",
         "Stone carving -- Fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
+        "Category: Science-Fiction & Fantasy",
         "Category: Crime, Thrillers and Mystery",
         "Category: Novels",
-        "Category: Science-Fiction & Fantasy"
+        "Category: American Literature"
       ],
-      "resumen": "\"At the mountains of madness\" by H. P. Lovecraft is a science-fiction and cosmic horror novella written in 1931 and published in 1936. The story follows Dr. William Dyer as he recounts a catastrophic Antarctic expedition in 1930, hoping to prevent future explorers from returning. His team discovers an ancient alien civilization predating humanity, preserved ruins beyond towering mountains, and prehistoric creatures that defy classification. As they uncover the terrifying history of Earth's original inhabitants through ancient murals, they encounter something far more dangerous lurking in the frozen wasteland. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"At the Mountains of Madness\" by H. P. Lovecraft is a cosmic horror and science fiction novella written in 1931 and published in 1936. Geologist William Dyer breaks his silence about a disastrous Antarctic expedition in the hope of stopping another from setting out. He tells of unclassifiable fossils, a camp found in ruins and a range of impossibly high peaks. Beyond them lies a vast, deserted city, whose carved walls tell a history of the Earth far older than humankind.",
+      "portada": "datos/portadas/70652.svg",
       "fuente": "https://www.gutenberg.org/ebooks/70652",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:26.754Z",
@@ -110,18 +110,18 @@
       ],
       "temas": [
         "Fantasy fiction",
-        "Harbors -- Fiction",
         "Horror tales",
+        "Paranormal fiction",
         "Massachusetts -- Fiction",
-        "Paranormal fiction"
+        "Harbors -- Fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
+        "Category: Science-Fiction & Fantasy",
         "Category: Novels",
-        "Category: Science-Fiction & Fantasy"
+        "Category: American Literature"
       ],
-      "resumen": "\"The Shadow over Innsmouth\" by H. P. Lovecraft is a horror novella written in November–December 1931. A young student's antiquarian tour through New England leads him to the decaying seaport of Innsmouth, where he encounters strange inhabitants with an unsettling appearance and discovers dark secrets about the town's history. His inquiries uncover a sinister conspiracy involving an ancient undersea civilization and a mysterious cult, leading to a nightmarish revelation that threatens his sanity and survival. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Shadow over Innsmouth\" by H. P. Lovecraft is a horror novella written in 1931. On a sightseeing tour of New England, a young man takes a cheap bus through Innsmouth, a half-ruined seaport that its neighbours avoid and prefer not to discuss. The odd look of its people, the strange jewellery linked to the town and the ramblings of an old drunkard hint at a bargain struck long ago with something from the sea. When the bus back fails to leave, he has to spend the night there.",
+      "portada": "datos/portadas/73181.svg",
       "fuente": "https://www.gutenberg.org/ebooks/73181",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:30.019Z",
@@ -155,19 +155,19 @@
         "en"
       ],
       "temas": [
-        "American fiction -- 20th century",
         "Fantasy fiction",
-        "Horror tales"
+        "Horror tales",
+        "American fiction -- 20th century"
       ],
       "estanterias": [
-        "Category: American Literature",
-        "Category: Crime, Thrillers and Mystery",
-        "Category: Science-Fiction & Fantasy",
+        "Science Fiction",
         "Category: Short Stories",
-        "Science Fiction"
+        "Category: Science-Fiction & Fantasy",
+        "Category: Crime, Thrillers and Mystery",
+        "Category: American Literature"
       ],
-      "resumen": "\"The Dunwich Horror\" by H. P. Lovecraft is a cosmic horror novella written in 1928. In the decaying Massachusetts village of Dunwich, Wilbur Whateley grows at an unnatural rate, aided by his sorcerer grandfather in dark rituals connected to the entity Yog-Sothoth. When a monstrous invisible presence escapes their farmhouse and terrorizes the countryside, three professors from Miskatonic University must confront an otherworldly horror that defies human comprehension. This tale of forbidden knowledge and cosmic terror is considered a core story of the Cthulhu Mythos. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Dunwich Horror\" by H. P. Lovecraft is a cosmic horror novella written in 1928 and published in 1929. In a decaying corner of rural Massachusetts, Wilbur Whateley grows up far too fast under the eye of a grandfather with a reputation for sorcery, while the family keeps rebuilding its farmhouse to make room for something nobody sees. When that something gets loose, the librarian Henry Armitage and two colleagues from Miskatonic University must find a way to stop it.",
+      "portada": "datos/portadas/50133.svg",
       "fuente": "https://www.gutenberg.org/ebooks/50133",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:33.233Z",
@@ -201,20 +201,20 @@
         "en"
       ],
       "temas": [
-        "Extraterrestrial beings -- Fiction",
-        "Families -- Fiction",
-        "Farmers -- Fiction",
+        "Science fiction",
         "Horror tales",
+        "Extraterrestrial beings -- Fiction",
         "Human-alien encounters -- Fiction",
-        "Meteorites -- Fiction",
-        "Science fiction"
+        "Farmers -- Fiction",
+        "Families -- Fiction",
+        "Meteorites -- Fiction"
       ],
       "estanterias": [
-        "Category: Science-Fiction & Fantasy",
-        "Category: Short Stories"
+        "Category: Short Stories",
+        "Category: Science-Fiction & Fantasy"
       ],
-      "resumen": "\"The colour out of space\" by H. P. Lovecraft is a science fiction/horror short story written in March 1927. A surveyor investigates a cursed area called the \"blasted heath\" near Arkham, Massachusetts, uncovering the tale of a mysterious meteorite that crashed decades earlier. The impact unleashed something alien and incomprehensible that poisoned the land, corrupted all living things, and drove a farming family to madness and death. Something unnatural still lingers in the contaminated soil. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Colour Out of Space\" by H. P. Lovecraft is a science fiction and horror short story written and published in 1927. A surveyor planning a reservoir west of Arkham asks about a patch of grey, lifeless ground that the locals call the blasted heath. Only old Ammi Pierce will talk. He remembers the meteorite that fell beside Nahum Gardner's well, the unnatural hue that crept into crops and animals, and what became of the family who went on living there.",
+      "portada": "datos/portadas/68236.svg",
       "fuente": "https://www.gutenberg.org/ebooks/68236",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:36.227Z",
@@ -248,21 +248,21 @@
         "en"
       ],
       "temas": [
-        "Alchemists -- Fiction",
         "Horror tales",
-        "Magic -- Fiction",
-        "Mass murder -- Fiction",
-        "Mentally ill -- Fiction",
         "Physicians -- Fiction",
-        "Providence (R.I.) -- Fiction"
+        "Mentally ill -- Fiction",
+        "Magic -- Fiction",
+        "Alchemists -- Fiction",
+        "Providence (R.I.) -- Fiction",
+        "Mass murder -- Fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
+        "Category: Science-Fiction & Fantasy",
         "Category: Novels",
-        "Category: Science-Fiction & Fantasy"
+        "Category: American Literature"
       ],
-      "resumen": "\"The Case of Charles Dexter Ward\" by H. P. Lovecraft is a horror novel written in early 1927. When young Charles Dexter Ward becomes obsessed with his ancestor Joseph Curwen, an alleged eighteenth-century wizard and necromancer, he uncovers dark secrets that lead to his institutionalization. Ward's doctor investigates disturbing physiological changes in his patient, discovering ancient documents, forbidden resurrection rituals, and a vast underground lair. As the investigation deepens, the line between past and present blurs, revealing a conspiracy that threatens mankind itself. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Case of Charles Dexter Ward\" by H. P. Lovecraft is a horror novel written in 1927 and published in 1941, after the author's death. A young antiquarian from Providence discovers that he descends from Joseph Curwen, a feared eighteenth-century merchant whose name had been struck from the records. As Ward tries to repeat his ancestor's experiments, his voice, memory and manners begin to change. Dr. Willett, the family physician, sets out to learn what has happened to him.",
+      "portada": "datos/portadas/73547.svg",
       "fuente": "https://www.gutenberg.org/ebooks/73547",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:39.508Z",
@@ -296,19 +296,19 @@
         "en"
       ],
       "temas": [
-        "Curiosities and wonders -- Fiction",
         "Horror tales",
         "Monsters -- Fiction",
         "Paranormal fiction",
+        "Curiosities and wonders -- Fiction",
         "Providence (R.I.) -- Fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
+        "Category: Short Stories",
         "Category: Science-Fiction & Fantasy",
-        "Category: Short Stories"
+        "Category: American Literature"
       ],
-      "resumen": "\"The Haunter of the Dark\" by H. P. Lovecraft is a horror short story written in November 1935 and published in December 1936. When young writer Robert Blake becomes obsessed with an abandoned church in Providence, his investigation uncovers a sinister cult and an ancient artifact with terrifying powers. Inside the church tower, Blake discovers a mysterious stone object that can summon an otherworldly entity—one that can only move in darkness. His curiosity unleashes something that should have remained hidden forever. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Haunter of the Dark\" by H. P. Lovecraft is a horror short story written in 1935 and published in 1936. From his study window in Providence, the writer Robert Blake grows fascinated by a black, abandoned church on a distant hill. He breaks in and finds the remains of a forgotten sect and, up in the tower, a strange many-sided stone in a metal box. After he looks into it, something stirs in the windowless steeple, and only the city's lights seem to hold it back.",
+      "portada": "datos/portadas/73233.svg",
       "fuente": "https://www.gutenberg.org/ebooks/73233",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:42.649Z",
@@ -346,12 +346,12 @@
         "Paranormal fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
+        "Category: Short Stories",
         "Category: Science-Fiction & Fantasy",
-        "Category: Short Stories"
+        "Category: American Literature"
       ],
-      "resumen": "\"The Thing on the Doorstep\" by H. P. Lovecraft is a horror short story written in August 1933 and published in January 1937. Daniel Upton confesses to killing his best friend Edward Derby, insisting he's not a murderer. Derby's marriage to the occult-obsessed Asenath Waite brings disturbing changes—he exhibits abilities he never learned, speaks of sinister body possession, and hints that Asenath's deceased father may still be alive. As Derby's behavior grows increasingly erratic, Upton confronts a terrifying truth about souls, bodies, and something waiting on his doorstep. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Thing on the Door-Step\" by H. P. Lovecraft is a horror short story written in 1933 and published in 1937. Daniel Upton admits that he has shot his best friend, Edward Derby, yet swears that he is not his murderer. To explain himself, he goes back to Derby's marriage to Asenath Waite, a woman with a hypnotic stare and a sinister family. From then on, Edward seems at times to be someone else entirely, and in his lucid moments he hints at why.",
+      "portada": "datos/portadas/73230.svg",
       "fuente": "https://www.gutenberg.org/ebooks/73230",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:45.630Z",
@@ -385,18 +385,18 @@
         "en"
       ],
       "temas": [
-        "Haunted houses -- Fiction",
-        "Horror tales, American"
+        "Horror tales, American",
+        "Haunted houses -- Fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
-        "Category: Crime, Thrillers and Mystery",
-        "Category: Short Stories",
+        "Science Fiction",
         "Horror",
-        "Science Fiction"
+        "Category: Short Stories",
+        "Category: Crime, Thrillers and Mystery",
+        "Category: American Literature"
       ],
-      "resumen": "\"The Shunned House\" by H. P. Lovecraft is a horror novelette written in October 1924. Based on a real house in Providence, Rhode Island, the story follows a narrator and his uncle as they investigate mysterious deaths and illnesses plaguing residents for over a century. Strange fungi, foul odors, and yellowish vapors in the cellar hint at something monstrous beneath. Armed with flamethrowers and scientific equipment, they spend a night confronting an ancient, supernatural evil lurking in the foundation. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Shunned House\" by H. P. Lovecraft is a horror novelette written in 1924 and published in 1937, after the author's death. For generations, the people who lived in an old house on Benefit Street, in Providence, sickened and died, until nobody would rent it. The narrator and his uncle, Dr. Elihu Whipple, piece together its history and trace the trouble to the damp cellar, with its pale fungi and foul smell. One night they go down to keep watch.",
+      "portada": "datos/portadas/31469.svg",
       "fuente": "https://www.gutenberg.org/ebooks/31469",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:48.628Z",
@@ -430,14 +430,14 @@
         "en"
       ],
       "temas": [
-        "Boston (Mass.) -- Fiction",
+        "Short stories, American",
         "Horror tales, American",
-        "Painters -- Fiction",
-        "Short stories, American"
+        "Boston (Mass.) -- Fiction",
+        "Painters -- Fiction"
       ],
       "estanterias": [],
-      "resumen": null,
-      "portada": null,
+      "resumen": "\"Pickman's Model\" by H. P. Lovecraft is a horror short story written in 1926 and published in October 1927. Thurber explains to his friend Eliot why he broke with Richard Upton Pickman, a brilliant Boston painter shunned by his colleagues for his ghoulish canvases and now missing. He recalls the night Pickman led him through the old North End to a secret studio, where each picture was more disturbingly lifelike than the last. What he found in his coat the next day explains why he can no longer bear subways or cellars.",
+      "portada": "datos/portadas/79401.svg",
       "fuente": "https://www.gutenberg.org/ebooks/79401",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:51.402Z",
@@ -471,17 +471,17 @@
         "en"
       ],
       "temas": [
+        "Short stories",
         "Horror tales",
-        "New England -- Fiction",
-        "Short stories"
+        "New England -- Fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
+        "Category: Short Stories",
         "Category: Science-Fiction & Fantasy",
-        "Category: Short Stories"
+        "Category: American Literature"
       ],
-      "resumen": "\"The Festival\" by H. P. Lovecraft is a short story written in October 1923. An unnamed narrator travels to the ancient Massachusetts town of Kingsport to honor a family tradition—attending a forbidden festival held once every century. He finds a decrepit town frozen in time, where silent, masked figures lead him through colonial streets to a church hiding dark secrets. Beneath the crypt lies a nightmare realm where ancestral horrors gather for rituals older than mankind itself. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Festival\" by H. P. Lovecraft is a horror short story written in 1923 and published in 1925. At Yuletide, a traveller arrives for the first time in Kingsport, the snowy old seaport of his ancestors, to keep a festival that his family must attend once every century. He is received by a silent old man with a face like a mask, and joins a crowd that leaves no footprints on its way to the church on the hill. The ceremony itself takes place far below.",
+      "portada": "datos/portadas/68553.svg",
       "fuente": "https://www.gutenberg.org/ebooks/68553",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:54.269Z",
@@ -515,17 +515,17 @@
         "en"
       ],
       "temas": [
-        "Dreams -- Fiction",
+        "Short stories",
         "Fantasy fiction",
-        "Short stories"
+        "Dreams -- Fiction"
       ],
       "estanterias": [
-        "Category: American Literature",
+        "Category: Short Stories",
         "Category: Science-Fiction & Fantasy",
-        "Category: Short Stories"
+        "Category: American Literature"
       ],
-      "resumen": "\"The Silver Key\" by H. P. Lovecraft is a fantasy short story written in 1926. At thirty, Randolph Carter realizes he has lost his ability to dream as he once did, finding that scientific thinking has eroded his access to the fantastic dream-cities of his youth. When his dead grandfather reveals the location of a mysterious silver key, Carter embarks on a journey to his childhood home, hoping to unlock the gates of dreams once more. (This is an automatically generated summary.)",
-      "portada": null,
+      "resumen": "\"The Silver Key\" by H. P. Lovecraft is a fantasy short story written in 1926 and published in 1929. Randolph Carter, once a traveller in the lands of dream, loses the way to them at thirty and finds no comfort in science, religion or fashionable ideas. Years later, his dead grandfather speaks to him in his sleep of an ornate silver key, forgotten in the attic. Carter takes it and drives into the hills of his childhood, looking for the way back.",
+      "portada": "datos/portadas/70478.svg",
       "fuente": "https://www.gutenberg.org/ebooks/70478",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:57.249Z",

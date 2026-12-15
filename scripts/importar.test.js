@@ -60,7 +60,16 @@ test('Si no se encuentra el fragmento, el texto no cambia', () => {
   assert.equal(aplicarRecortes('Hola\n'), 'Hola\n');
 });
 
+test('Un resumen propio no se pierde al reimportar', () => {
+  const libro = { ...libroCon('Lovecraft, H. P., 1890-1937'), summaries: ['De Gutenberg'] };
+  assert.equal(crearEntradaCatalogo(libro).resumen, 'De Gutenberg');
+  assert.equal(crearEntradaCatalogo(libro, { resumen: 'Propio' }).resumen, 'Propio');
+});
+
 test('No se usan las portadas de Gutenberg, aunque vengan en los datos', () => {
   const libro = { ...libroCon('Lovecraft, H. P., 1890-1937'), formats: { 'image/jpeg': 'https://ejemplo.test/x.jpg' } };
   assert.equal(crearEntradaCatalogo(libro).portada, null);
+  // En cambio, la portada propia se conserva al reimportar
+  const anterior = { portada: 'datos/portadas/1.svg' };
+  assert.equal(crearEntradaCatalogo(libro, anterior).portada, 'datos/portadas/1.svg');
 });
