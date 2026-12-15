@@ -1,7 +1,7 @@
 {
   "coleccion": "Horror cósmico",
   "descripcion": "Relatos de H. P. Lovecraft sobre fuerzas antiguas e incomprensibles ante las que la humanidad es insignificante.",
-  "actualizado": "2026-12-15T07:30:57.249Z",
+  "actualizado": "2026-12-15T09:56:24.197Z",
   "obras": [
     {
       "id": 68283,
@@ -29,7 +29,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/68283/pg68283.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/68283",
-      "fechaImportacion": "2026-12-15T07:30:23.495Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:23.495Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 70652,
@@ -61,7 +77,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/70652/pg70652.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/70652",
-      "fechaImportacion": "2026-12-15T07:30:26.754Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:26.754Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 73181,
@@ -91,7 +123,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/73181/pg73181.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/73181",
-      "fechaImportacion": "2026-12-15T07:30:30.019Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:30.019Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 50133,
@@ -121,7 +169,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/50133/pg50133.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/50133",
-      "fechaImportacion": "2026-12-15T07:30:33.233Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:33.233Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 68236,
@@ -152,7 +216,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/68236/pg68236.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/68236",
-      "fechaImportacion": "2026-12-15T07:30:36.227Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:36.227Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 73547,
@@ -184,7 +264,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/73547/pg73547.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/73547",
-      "fechaImportacion": "2026-12-15T07:30:39.508Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:39.508Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 73233,
@@ -214,7 +310,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/73233/pg73233.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/73233",
-      "fechaImportacion": "2026-12-15T07:30:42.649Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:42.649Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 73230,
@@ -241,7 +353,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/73230/pg73230.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/73230",
-      "fechaImportacion": "2026-12-15T07:30:45.630Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:45.630Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 31469,
@@ -270,7 +398,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/31469/pg31469.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/31469",
-      "fechaImportacion": "2026-12-15T07:30:48.628Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:48.628Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 79401,
@@ -295,7 +439,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/79401/pg79401.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/79401",
-      "fechaImportacion": "2026-12-15T07:30:51.402Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:51.402Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 68553,
@@ -323,7 +483,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/68553/pg68553.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/68553",
-      "fechaImportacion": "2026-12-15T07:30:54.269Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:54.269Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     },
     {
       "id": 70478,
@@ -351,7 +527,23 @@
       "resumen": null,
       "portada": "https://www.gutenberg.org/cache/epub/70478/pg70478.cover.medium.jpg",
       "fuente": "https://www.gutenberg.org/ebooks/70478",
-      "fechaImportacion": "2026-12-15T07:30:57.249Z"
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T07:30:57.249Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2008
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     }
   ]
 }
