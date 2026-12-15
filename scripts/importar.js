@@ -14,7 +14,8 @@
 // Solo se importan obras originales: las traducciones se omiten, porque el
 // traductor tiene sus propios derechos de autor.
 //
-// Después de importar, ejecuta "node scripts/derechos.js" para calcular los derechos.
+// Después de importar, ejecuta "node scripts/derechos.js" para calcular los derechos
+// y "node scripts/portadas.js" para crear las portadas.
 //
 // Uso:  node scripts/importar.js
 // Requisitos: Node.js 18 o superior (trae fetch integrado). Sin dependencias.
@@ -522,12 +523,13 @@ function crearEntradaCatalogo(libro, anterior) {
     idiomas: libro.languages,
     temas: libro.subjects,
     estanterias: libro.bookshelves,
-    // "summaries" puede no existir o estar vacío: en ese caso conservamos
-    // el resumen que ya tuviéramos, o null
-    resumen: libro.summaries?.[0] ?? anterior?.resumen ?? null,
+    // Manda el resumen que ya hubiera en el catálogo, porque los reescribimos a
+    // mano. Los de Gutenberg ("summaries") solo sirven para las obras nuevas
+    resumen: anterior?.resumen ?? libro.summaries?.[0] ?? null,
     // No usamos las portadas de Gutenberg: suelen ser cubiertas de revista con
-    // dibujos de otros artistas, que pueden seguir protegidos en la UE
-    portada: null,
+    // dibujos de otros artistas, que pueden seguir protegidos en la UE.
+    // Las nuestras las crea portadas.js; aquí solo conservamos la que ya hubiera
+    portada: anterior?.portada ?? null,
     fuente: `https://www.gutenberg.org/ebooks/${libro.id}`,
     // Derechos en EE. UU.: false = dominio público, true = protegida, null = no se sabe
     copyright: libro.copyright ?? anterior?.copyright ?? null,
@@ -618,7 +620,9 @@ async function main() {
     console.log(`Obras con errores: ${errores.join(', ')} (vuelve a ejecutar el script para reintentarlas)`);
   }
   console.log(`Catálogo guardado en datos/catalogo.json`);
-  console.log('Siguiente paso: node scripts/derechos.js (calcula los derechos por país)');
+  console.log('Siguientes pasos:');
+  console.log('  node scripts/derechos.js (calcula los derechos por país)');
+  console.log('  node scripts/portadas.js (crea las portadas)');
 }
 
 // Solo ejecutamos main() si lanzamos este archivo directamente con
