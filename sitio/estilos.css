@@ -364,7 +364,7 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
     margin: 0 var(--margen, 1.25rem);
     padding: 1.75rem 0 2.75rem;
     columns: auto calc(var(--ancho, 100vw) - 2 * var(--margen, 1.25rem));
-    column-gap: calc(2 * var(--margen, 1.25rem));
+    column-gap: calc(2 * var(--margen, 1.25rem) + var(--franja, 0px));
     column-fill: auto;
     orphans: 2;
     widows: 2;
@@ -375,10 +375,11 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
   [data-modo='paginas'] article section:has(> :is(h2, h3):only-child) + section { break-before: auto; }
   [data-modo='paginas'] :is(article h2, article h3) { break-after: avoid; margin-top: 2rem; }
 
-  /* Una marca por página, donde encaja el desplazamiento. Al pasar, dan sombra */
-  .marcas { position: absolute; top: 0; left: 0; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
-  .moviendo .marcas { opacity: 1; }
-  .marcas i { position: absolute; top: 0; width: var(--ancho); height: 100%; scroll-snap-align: start; scroll-snap-stop: always; box-shadow: inset 14px 0 14px -14px rgb(0 0 0 / 0.45); }
+  /* Una marca por página, donde encaja el desplazamiento. Delante lleva una franja
+     con sombra, que solo se ve al pasar de una a otra */
+  .marcas { position: absolute; top: 0; left: 0; height: 100%; pointer-events: none; }
+  .marcas i { position: absolute; top: 0; width: var(--ancho); height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .marcas i + i::before { content: ''; position: absolute; top: 0; right: 100%; width: var(--franja); height: 100%; background: linear-gradient(to right, transparent, rgb(0 0 0 / 0.28)); border-right: 1px solid var(--linea); box-sizing: border-box; }
 
   /* Las barras van por encima del texto y se esconden al leer */
   [data-modo='paginas'] .barra { position: fixed; top: 0; left: 0; right: 0; }
@@ -387,10 +388,10 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
   [data-modo='paginas'].sin-barras .barra:not(:focus-within) { transform: translateY(-100%); }
   [data-modo='paginas'].sin-barras .pie-lector:not(:focus-within) { transform: translateY(100%); }
   .numero { display: none; }
-  [data-modo='paginas'] .numero { display: block; position: fixed; bottom: 0.6rem; left: 0; right: 0; text-align: center; font-size: 0.85rem; color: var(--suave); font-variant-numeric: tabular-nums; pointer-events: none; }
+  [data-modo='paginas'] .numero { display: block; position: fixed; bottom: 0.6rem; left: 0; right: 0; text-align: center; font-size: 0.85rem; color: var(--suave); font-variant-numeric: tabular-nums; pointer-events: none; contain: layout paint; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marcas, [data-modo='paginas'] :is(.barra, .pie-lector) { transition: none; }
+  [data-modo='paginas'] :is(.barra, .pie-lector) { transition: none; }
 }
 
 @media print {

@@ -97,7 +97,7 @@ const es = {
 <h2>Portadas y resúmenes</h2>
 <p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y revisados por una persona. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto. Para leer también se pueden elegir <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> y <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, pensada para personas con dislexia.</p>
 <h2>Privacidad</h2>
-<p>La web no usa cookies, anuncios ni estadísticas. Los ajustes de lectura y el punto por el que vas se guardan solo en tu navegador: si borras sus datos, se pierden. Por eso cada obra muestra la página por la que vas. Es la misma en el móvil y en el ordenador, así que puedes apuntarla y volver a ella.</p>
+<p>La web no usa cookies, anuncios ni estadísticas. Los ajustes de lectura y el punto por el que vas se guardan solo en tu navegador: si borras sus datos, se pierden. Al leer por páginas, cada pantalla es una página, así que los números cambian según el aparato y el tamaño de letra. Al desplazarte, son los mismos en todos los aparatos.</p>
 <h2>¿Has visto un error?</h2>
 <p>Si encuentras un fallo o crees que una obra no debería estar aquí, <a href="${REPOSITORIO}/issues">avísanos en GitHub</a>.</p>`,
 };
@@ -186,7 +186,7 @@ const en = {
 <h2>Covers and summaries</h2>
 <p>The covers are our own and are drawn by code. The summaries were written with the help of artificial intelligence and reviewed by a person. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, designed for people with dyslexia.</p>
 <h2>Privacy</h2>
-<p>This site uses no cookies, ads or analytics. Your reading settings and your place in each book are stored only in your browser: if you clear its data, they are lost. That is why every work shows the page you are on. It is the same on your phone and your computer, so you can write it down and come back to it.</p>
+<p>This site uses no cookies, ads or analytics. Your reading settings and your place in each book are stored only in your browser: if you clear its data, they are lost. When you read in pages, each screen is one page, so the numbers depend on your device and text size. When you scroll, they are the same on every device.</p>
 <h2>Found a mistake?</h2>
 <p>If you spot an error or think a work should not be here, <a href="${REPOSITORIO}/issues">let us know on GitHub</a>.</p>`,
 };
