@@ -207,3 +207,14 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
     assert.doesNotMatch(convertido, /_|=\p{L}/u, 'queda alguna marca de cursiva sin convertir');
   });
 }
+
+test('En los poemas y el teatro, los títulos también se pueden señalar a mano', () => {
+  const poemas = convertirTexto('## Veleta\n\nJulio de 1920 (Granada)\n\nA María Luisa.\n\n    Viento del Sur.\n    Moreno, ardiente,\n\n          YO.\n\n    Una rosa.\n\n## Sueño\n\n1919\n\nMi corazón reposa.', 'poesia').capitulos;
+  assert.deepEqual(poemas.map(({ nombre }) => nombre), ['Veleta', 'Sueño']);
+  assert.match(poemas[0].html, /dedicatoria">Julio de 1920 \(Granada\)<[\s\S]*dedicatoria">A María Luisa\.<[\s\S]*verso">Viento[\s\S]*personaje">YO\./);
+  assert.match(poemas[1].html, /verso">Mi corazón reposa\./);
+
+  const escenas = convertirTexto('## Dramatis personæ\n\n  MAX ESTRELLA\n\n  UN PRESO\n\n## Escena primera\n\n_HORA CREPUSCULAR._\n\nMAX\n\nLee.', 'teatro').capitulos;
+  assert.equal(escenas[0].html, '<ul class="reparto"><li>MAX ESTRELLA</li><li>UN PRESO</li></ul>');
+  assert.match(escenas[1].html, /acotacion[\s\S]*personaje">MAX<\/p>\n<p id="p-3">Lee\./);
+});

@@ -6,6 +6,7 @@
 //   - "I - Cantor y Gaucho.": número y título de un canto
 //   - "Carta del Autor a...": texto en prosa antes del poema
 //   - "XIV" y "CANTE HONDO", centrados: número y título de un poema (Machado)
+//   - "## Veleta": título señalado a mano en colecciones/recortes.json (Libro de poemas)
 //   - Estrofas con un número en la primera línea (Martín Fierro)
 //   - "•" o una línea en blanco entre estrofas
 // =============================================================================
@@ -78,6 +79,7 @@ function leerPoesia(texto) {
   const base = sangriaHabitual(bloques);
   const capitulos = [{ numero: null, nombre: null, partes: [] }];
   let poemasCentrados = 0;
+  const conTitulosMarcados = bloques.some((bloque) => bloque.startsWith('## '));
 
   for (let i = 0; i < bloques.length; i++) {
     const bloque = bloques[i];
@@ -85,6 +87,19 @@ function leerPoesia(texto) {
     const seguido = unirLineas(bloque.split('\n'));
     const canto = bloque.match(CANTO);
     const estrofa = bloque.match(/^(\d+)\n([\s\S]+)$/);
+
+    if (bloque.startsWith('## ')) {
+      capitulos.push({ numero: null, nombre: bloque.slice(3), partes: [] });
+      continue;
+    }
+    if (conTitulosMarcados && !ROMANO.test(bloque)) {
+      // Tras el título van la fecha y la dedicatoria, sin sangría; lo demás son versos
+      const esCabecera = sangria(bloque) === 0 && partes.length < 2 && !partes.some(({ tipo }) => tipo === 'verso') && /^A .+\.$|\d{4}( \(.+\))?$/.test(bloque);
+      if (esCabecera) partes.push({ tipo: 'dedicatoria', html: formatear(seguido) });
+      else if (sangria(bloque) >= 8 && esMayusculas(bloque)) partes.push({ tipo: 'personaje', html: formatear(bloque.trim()) });
+      else partes.push({ tipo: 'verso', html: formatearVersos(bloque, base) });
+      continue;
+    }
 
     const trasTitulo = partes.length === 0 || partes.at(-1).tipo === 'subtitulo';
     if (esTituloCentrado(bloque)) {
