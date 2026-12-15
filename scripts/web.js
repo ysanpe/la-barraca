@@ -300,7 +300,9 @@ function paginaLector(obra, libro, idioma = 'es') {
     titulo: t.tituloLector(obra.titulo),
     descripcion: t.descripcionLector(obra.titulo, autores),
     // Aplicamos los ajustes antes de pintar la página, para que no parpadee
-    enHead: `<script>try{for(const a of ['tema','fuente','lineas','letras']){const v=localStorage.getItem('barraca-'+a);if(v)document.documentElement.dataset[a]=v}}catch{}</script>\n`,
+    // En el móvil, lo normal es pasar páginas; en el ordenador, desplazarse
+    enHead: "<script>try{for(const a of ['tema','fuente','lineas','letras','modo']){const v=localStorage.getItem('barraca-'+a);if(v)document.documentElement.dataset[a]=v}}catch{}" +
+      "document.documentElement.dataset.modo||=matchMedia('(pointer:coarse) and (max-width:56rem)').matches?'paginas':'desplazar'</script>\n",
     barra: (cambiarIdioma) => `<div class="barra">
 <div><a class="boton" href="${ficha}"><span class="largo">${t.volverALaFicha}</span><span class="corto">${t.volverCorto}</span></a><span class="obra" lang="${idiomaObra}">${titulo}</span><span class="derecha">${cambiarIdioma}<button class="boton relleno" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden><span class="largo">${t.ajustes}</span><span class="corto">${t.ajustesCorto}</span></button></span></div>
 <div class="ajustes" id="ajustes" hidden>
@@ -308,10 +310,12 @@ function paginaLector(obra, libro, idioma = 'es') {
 ${lista('fuente', t.fuenteLetra, t.nombresFuentes, 'atkinson')}
 ${lista('lineas', t.entreLineas, t.nombresEspacios, 'normal')}
 ${lista('letras', t.entreLetras, t.nombresEspacios, 'normal')}
+${lista('modo', t.modoLectura, t.nombresModos, 'desplazar')}
 <fieldset><legend>${t.tema}</legend><div class="temas">${temas.join('')}</div></fieldset>
 </div>
 </div>`,
     contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}">
+<div class="texto">
 <header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p></header>
 <p class="seguir" hidden><a class="boton" href="#">${t.seguirDondeLoDejaste}</a></p>
 ${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
@@ -321,6 +325,7 @@ ${secciones.join('\n')}
 <div class="final">
 ${notas.map((nota) => `<p lang="${idiomaObra}">${nota}</p>`).join('\n')}
 <p>${t.procedencia} <a href="${escaparHtml(obra.fuente)}">Project Gutenberg</a>. <a href="${ficha}">${t.volverALaFicha}</a></p>
+</div>
 </div>
 </main>
 <div class="pie-lector">
