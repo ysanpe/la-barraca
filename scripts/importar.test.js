@@ -1,8 +1,15 @@
-// Pruebas de importar.js (solo la parte de derechos). Uso: node --test
+// Pruebas de importar.js (derechos, resúmenes y recortes). Uso: node --test
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { libroDesdeCsv, esTraduccion, leerCopyrightRdf, crearEntradaCatalogo } = require('./importar.js');
+const {
+  libroDesdeCsv,
+  esTraduccion,
+  leerCopyrightRdf,
+  leerResumenRdf,
+  aplicarRecortes,
+  crearEntradaCatalogo,
+} = require('./importar.js');
 
 /** Crea un libro a partir de una fila del CSV con la columna "Authors" indicada. */
 function libroCon(autores) {
@@ -35,4 +42,25 @@ test('Al reimportar se conservan "copyright" y "derechos"', () => {
   const entrada = crearEntradaCatalogo(libroCon('Lovecraft, H. P., 1890-1937'), anterior);
   assert.equal(entrada.copyright, false);
   assert.deepEqual(entrada.derechos, anterior.derechos);
+});
+
+test('El resumen se lee de la ficha RDF y se decodifica', () => {
+  assert.equal(leerResumenRdf('<pgterms:marc520>Terror &amp; misterio</pgterms:marc520>'), 'Terror & misterio');
+  assert.equal(leerResumenRdf('<otra-cosa/>'), null);
+});
+
+test('Los recortes quitan la presentación y respetan el resto', () => {
+  const texto = 'Título\n\n   _Una gran\n  historia._\n\n\n  Sangrado\nFin\n';
+  const recortado = aplicarRecortes(texto, [{ desde: '_Una gran', hasta: 'historia._' }]);
+  assert.equal(recortado, 'Título\n\n  Sangrado\nFin\n');
+});
+
+test('Si no se encuentra el fragmento, el texto no cambia', () => {
+  assert.equal(aplicarRecortes('Hola\n', [{ desde: 'Hola', hasta: 'no está' }]), 'Hola\n');
+  assert.equal(aplicarRecortes('Hola\n'), 'Hola\n');
+});
+
+test('No se usan las portadas de Gutenberg, aunque vengan en los datos', () => {
+  const libro = { ...libroCon('Lovecraft, H. P., 1890-1937'), formats: { 'image/jpeg': 'https://ejemplo.test/x.jpg' } };
+  assert.equal(crearEntradaCatalogo(libro).portada, null);
 });
