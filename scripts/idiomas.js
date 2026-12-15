@@ -13,6 +13,7 @@ const es = {
   saltar: 'Saltar al contenido',
   acercaDe: 'Sobre el proyecto',
   pieDerechos: 'Procedencia y derechos',
+  modoNoche: 'Modo noche',
 
   // Inicio
   presentacion: 'La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres, para leerlos gratis y sin registrarse.',
@@ -24,6 +25,8 @@ const es = {
   // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
   unIdioma: 'Idioma: {idiomas}',
   variosIdiomas: 'Idiomas: {idiomas}',
+  // Encima del título del libro que se está leyendo
+  leyendo: 'Sigue leyendo · Página {pagina} de {total}',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
   // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
   tematicas: { 'Literatura hispanoamericana': 'Literatura hispanoamericana', 'Literatura en alemán': 'Literatura en alemán', 'Literatura en francés': 'Literatura en francés',
@@ -104,7 +107,7 @@ const es = {
 <h2>Portadas y resúmenes</h2>
 <p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y revisados por una persona. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto. Para leer también se pueden elegir <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> y <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, pensada para personas con dislexia.</p>
 <h2>Privacidad</h2>
-<p>La web no usa cookies, anuncios ni estadísticas. Los ajustes de lectura y el punto por el que vas se guardan solo en tu navegador: si borras sus datos, se pierden. Al leer por páginas, cada pantalla es una página, así que los números cambian según el aparato y el tamaño de letra. Al desplazarte, son los mismos en todos los aparatos.</p>
+<p>La web no usa cookies, anuncios ni estadísticas. El modo noche, el idioma, los ajustes de lectura y el libro y el punto por el que vas se guardan solo en tu navegador: si borras sus datos, se pierden. Al leer por páginas, cada pantalla es una página, así que los números cambian según el aparato y el tamaño de letra. Al desplazarte, son los mismos en todos los aparatos.</p>
 <h2>¿Has visto un error?</h2>
 <p>Si encuentras un fallo o crees que una obra no debería estar aquí, <a href="${REPOSITORIO}/issues">avísanos en GitHub</a>.</p>`,
 };
@@ -115,6 +118,7 @@ const en = {
   saltar: 'Skip to content',
   acercaDe: 'About the project',
   pieDerechos: 'Sources and rights',
+  modoNoche: 'Night mode',
 
   presentacion: 'La Barraca brings together public domain classics, in their original language and in free translations, to read for free and without signing up.',
   buscar: 'Search by title or author',
@@ -124,6 +128,7 @@ const en = {
   todosIdiomas: 'All',
   unIdioma: 'Language: {idiomas}',
   variosIdiomas: 'Languages: {idiomas}',
+  leyendo: 'Continue reading · Page {pagina} of {total}',
   ningunaObra: 'No works match. Try another search or change the filters.',
   tematicas: { 'Literatura hispanoamericana': 'Hispanic literature', 'Literatura en alemán': 'German-language literature', 'Literatura en francés': 'French-language literature',
     'Literatura estadounidense': 'American literature', 'Literatura británica': 'British literature' },
@@ -200,7 +205,7 @@ const en = {
 <h2>Covers and summaries</h2>
 <p>The covers are our own and are drawn by code. The summaries were written with the help of artificial intelligence and reviewed by a person. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, designed for people with dyslexia.</p>
 <h2>Privacy</h2>
-<p>This site uses no cookies, ads or analytics. Your reading settings and your place in each book are stored only in your browser: if you clear its data, they are lost. When you read in pages, each screen is one page, so the numbers depend on your device and text size. When you scroll, they are the same on every device.</p>
+<p>This site uses no cookies, ads or analytics. Night mode, your language, your reading settings, and the book you are reading and your place in it are stored only in your browser: if you clear its data, they are lost. When you read in pages, each screen is one page, so the numbers depend on your device and text size. When you scroll, they are the same on every device.</p>
 <h2>Found a mistake?</h2>
 <p>If you spot an error or think a work should not be here, <a href="${REPOSITORIO}/issues">let us know on GitHub</a>.</p>`,
 };

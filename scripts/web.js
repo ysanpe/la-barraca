@@ -44,6 +44,11 @@ const ESCENARIO = fs.readFileSync(path.join(RAIZ, 'sitio', 'escenario.svg'), 'ut
 const GLOBO =
   '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg>';
 
+/** Luna y sol: botón del modo noche */
+const LUNA_Y_SOL =
+  '<svg class="luna" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/></svg>' +
+  '<svg class="sol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>';
+
 // -----------------------------------------------------------------------------
 // Datos
 // -----------------------------------------------------------------------------
@@ -127,6 +132,8 @@ function caminos(ruta, idioma) {
  * Todos los enlaces son relativos: así la web funciona también sin servidor.
  */
 function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca = true, enHead = '' }) {
+  // Antes de pintar la página, para que no parpadee. El lector tiene su propia lista de temas
+  const noche = "<script>try{if(/oscuro|negro/.test(localStorage.getItem('barraca-tema')))document.documentElement.dataset.tema='oscuro'}catch{}</script>\n";
   const t = IDIOMAS[idioma];
   const { base, raiz } = caminos(ruta, idioma);
 
@@ -135,7 +142,7 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
   const otro = idioma === 'es' ? 'en' : 'es';
   const rutaOtro = idioma === 'es' ? `${base}en/${ruta}` : `${raiz}${ruta}`;
   const cambiarIdioma = `<a href="${rutaOtro}" lang="${otro}" hreflang="${otro}" class="idioma" title="${IDIOMAS[otro].nombreIdioma}" aria-label="${IDIOMAS[otro].nombreIdioma} (${otro.toUpperCase()})">${GLOBO}${otro.toUpperCase()}</a>`;
-  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html">${t.acercaDe}</a>${cambiarIdioma}</nav></div></header>`;
+  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html">${t.acercaDe}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
 
   return `<!DOCTYPE html>
 <html lang="${idioma}">
@@ -148,7 +155,7 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
 <link rel="icon" href="${raiz}${conVersion('icono.svg')}" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="${raiz}${conVersion('icono.png')}">
 <link rel="stylesheet" href="${raiz}${conVersion('estilos.css')}">
-${enHead}</head>
+${barra ? '' : noche}${enHead}</head>
 <body>
 <a class="saltar" href="#contenido">${t.saltar}</a>
 ${barra ? barra(cambiarIdioma) : cabecera}
@@ -180,7 +187,8 @@ function paginaInicio(obras, idioma = 'es') {
     const imagen = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900" loading="lazy">` : '';
     // También se encuentra por el título de sus traducciones
     const titulos = escaparHtml([...new Set(edicionesDe(obra).map((edicion) => edicion.titulo))].join(' '));
-    return `<li data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
+    const traducciones = edicionesDe(obra).slice(1).map(({ idiomas: [codigo] }) => codigo).join(' ');
+    return `<li data-obra="${obra.id}" data-traducciones="${escaparHtml(traducciones)}" data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
 <a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(obra.idiomas[0])}">${titulo}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
@@ -191,6 +199,8 @@ function paginaInicio(obras, idioma = 'es') {
     titulo: `La Barraca — ${t.lema}`,
     descripcion: t.presentacion,
     conMarca: false, // el nombre ya está en grande en el cartel
+    // Al llegar de fuera, abrimos la web en el último idioma elegido. Al moverse por ella, no
+    enHead: `<script>try{const i=localStorage.getItem('barraca-web'),[v]=performance.getEntriesByType('navigation');if(i==='${idioma === 'es' ? 'en' : 'es'}'&&v?.type==='navigate'&&!(document.referrer&&new URL(document.referrer).origin===location.origin))location.replace('${idioma === 'es' ? 'en/' : '../'}index.html')}catch{}</script>\n`,
     contenido: `<main id="contenido" class="inicio">
 <div class="cartel"><div>
 <div><h1>La <span>Barraca</span></h1>
@@ -204,7 +214,7 @@ ${ESCENARIO}
 <label>${t.idioma}<select id="idioma"><option value="">${t.todosIdiomas}</option>${opcionesIdioma}</select></label>
 </form>
 <p class="idiomas" role="status">${escaparHtml(textoIdiomas)}</p>
-<ul class="obras">
+<ul class="obras" data-leyendo="${t.leyendo}">
 ${tarjetas.join('\n')}
 </ul>
 </div>
