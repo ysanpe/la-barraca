@@ -41,6 +41,16 @@ const COLORES = {
     texto: '#f6ecd2', // crema
     adorno: '#d8b25c', // dorado
   },
+  'Literatura en alemán': {
+    fondo: '#dd9458', // naranja apagado, más suave que el de la barraca del inicio
+    texto: '#12352b', // verde muy oscuro
+    adorno: '#1f4a3d', // verde botella
+  },
+  'Literatura en francés': {
+    fondo: '#b3c3c6', // azul grisáceo claro
+    texto: '#33141c', // granate casi negro
+    adorno: '#74283a', // granate
+  },
 };
 const COLORES_NORMALES = COLORES['Horror cósmico'];
 
@@ -67,6 +77,22 @@ const ADORNO_POR_OBRA = {
   78160: 'espada', // El castigo sin venganza
   50027: 'jaula', // El sí de las niñas
   68525: 'camino', // Poesías completas, de Machado
+  22367: 'puerta', // Die Verwandlung
+  69327: 'balanza', // Der Prozess
+  24173: 'cerradura', // Brennendes Geheimnis
+  46184: 'rosa', // Frau Jenny Treibel
+  45798: 'haya', // Die Judenbuche
+  35312: 'violin', // Aus dem Leben eines Taugenichts
+  17362: 'olla', // Der Goldene Topf
+  48359: 'ventana', // Madame Bovary
+  6838: 'reja', // Le Dernier Jour d'un condamné
+  55860: 'tejados', // Le Père Goriot
+  54873: 'nautilo', // Vingt mille lieues sous les mers
+  5781: 'alameda', // Le Grand Meaulnes
+  62100: 'pentagrama', // Un amour de Swann
+  11131: 'faro', // Pierre et Jean
+  34204: 'fuego', // La Petite Fadette
+  18797: 'medallon', // La Princesse de Clèves
 };
 
 // Las obras que no estén en la lista reciben uno de estos, según su id
@@ -88,9 +114,10 @@ function escaparXml(texto) {
 /**
  * "Lovecraft, H. P. (Howard Phillips)" → "H. P. Lovecraft"
  * Los títulos nobiliarios se quitan: "Pardo Bazán, Emilia, condesa de" → "Emilia Pardo Bazán"
+ * y "Eichendorff, Joseph, Freiherr von" → "Joseph von Eichendorff"
  */
 function nombreParaPortada(nombre) {
-  const [apellidos, ...resto] = nombre.replace(/\s*\([^)]*\)/g, '').replace(/, \p{Ll}[^,]* de$/u, '').split(', ');
+  const [apellidos, ...resto] = nombre.replace(/\s*\([^)]*\)/g, '').replace(', Freiherr von', ', von').replace(/, \p{Ll}[^,]* de$/u, '').split(', ');
   return [...resto, apellidos].join(' ');
 }
 
@@ -596,6 +623,366 @@ const ADORNOS = {
       partes.push(`<path d="M${x + dx} ${y + dy}q-6 -9 0 -18q6 9 0 18Z" transform="rotate(${giro} ${x + dx} ${y + dy})" class="lleno"/>`);
     }
     partes.push(`<path d="M${x - 180} ${y + 150}H${x + 180}"/>`);
+    return partes;
+  },
+
+  /** Puerta entreabierta que deja salir la luz (Die Verwandlung). Kafka pidió que no se dibujara el insecto. */
+  puerta() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 84;
+    const partes = [`<path d="M${x - 180} ${suelo}H${x - 74}M${x + 74} ${suelo}H${x + 180}"/>`];
+    // Luz que cae en el suelo
+    partes.push(`<path d="M${x + 14} ${suelo}H${x + 62}L${x + 128} ${y + 160}H${x - 6}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 74} ${suelo}V${y - 165}H${x + 74}V${suelo}M${x - 62} ${suelo}V${y - 153}H${x + 62}V${suelo}"/>`);
+    // Hoja de la puerta, girada hacia fuera
+    partes.push(`<path d="M${x - 62} ${y - 153}L${x + 14} ${y - 134}V${suelo + 20}L${x - 62} ${suelo}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 50} ${y - 132}L${x + 3} ${y - 119}V${y - 34}L${x - 50} ${y - 40}ZM${x - 50} ${y - 20}L${x + 3} ${y - 14}V${suelo + 2}L${x - 50} ${suelo - 12}Z"/>`);
+    partes.push(`<circle cx="${x + 6}" cy="${y - 24}" r="4" class="lleno"/>`);
+    for (let i = 0; i < 4; i++) partes.push(`<path d="M${x + 26 + i * 10} ${y - 140 + i * 2}V${suelo}"/>`);
+    return partes;
+  },
+
+  /** Balanza desequilibrada en lo alto de una escalera sin final (Der Prozess). */
+  balanza() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    for (let i = 0; i < 5; i++) partes.push(`<path d="M${x - 44 - i * 30} ${y + 62 + i * 20}H${x + 44 + i * 30}V${y + 82 + i * 20}H${x - 44 - i * 30}Z"/>`);
+    partes.push(`<path d="M${x - 5} ${y + 62}V${y - 112}H${x + 5}V${y + 62}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 22} ${y + 62}Q${x} ${y + 34} ${x + 22} ${y + 62}Z" class="lleno"/>`);
+    // Brazo inclinado, con un plato mucho más bajo que el otro
+    partes.push(`<path d="M${x - 124} ${y - 76}L${x + 124} ${y - 132}" stroke-width="5"/>`);
+    partes.push(`<circle cx="${x}" cy="${y - 104}" r="12" class="tapa"/><circle cx="${x}" cy="${y - 104}" r="5" class="lleno"/>`);
+    for (const [dx, arriba] of [[-124, -76], [124, -132]]) {
+      const plato = y + arriba + 88;
+      partes.push(`<path d="M${x + dx} ${y + arriba}L${x + dx - 40} ${plato}M${x + dx} ${y + arriba}L${x + dx + 40} ${plato}"/>`);
+      partes.push(`<path d="M${x + dx - 46} ${plato}H${x + dx + 46}Q${x + dx} ${plato + 38} ${x + dx - 46} ${plato}Z"${dx < 0 ? ' class="lleno"' : ''}/>`);
+    }
+    return partes;
+  },
+
+  /** Cerradura con una llama dentro: lo que el niño quiere averiguar (Brennendes Geheimnis). */
+  cerradura() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    for (let i = 0; i < 40; i++) {
+      const giro = (i / 40) * Math.PI * 2;
+      const dentro = punto(138, giro);
+      const fuera = punto(i % 2 ? 150 : 166, giro);
+      partes.push(`<path d="M${dentro.x} ${dentro.y}L${fuera.x} ${fuera.y}"/>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${y}" r="126"/><circle cx="${x}" cy="${y}" r="116"/>`);
+    partes.push(`<path d="M${x - 24} ${y + 8}A50 50 0 1 1 ${x + 24} ${y + 8}L${x + 42} ${y + 90}H${x - 42}Z"/>`);
+    partes.push(`<path d="M${x} ${y - 70}C${x + 8} ${y - 44} ${x + 32} ${y - 34} ${x + 22} ${y - 8}C${x + 16} ${y + 8} ${x - 16} ${y + 8} ${x - 22} ${y - 8}C${x - 28} ${y - 26} ${x - 10} ${y - 34} ${x} ${y - 70}Z" class="lleno"/>`);
+    for (const [dx, dy] of [[-84, 0], [84, 0]]) partes.push(`<circle cx="${x + dx}" cy="${y + dy}" r="7"/>`);
+    return partes;
+  },
+
+  /** Rosa con su tallo: la canción que canta Jenny Treibel. */
+  rosa() {
+    const { x, y } = CENTRO_ADORNO;
+    const cy = y - 62;
+    const partes = [];
+    // Tallo y hojas
+    partes.push(`<path d="M${x} ${cy + 60}Q${x + 14} ${y + 70} ${x - 4} ${y + 162}"/>`);
+    for (const [lado, dy] of [[1, 62], [-1, 96]]) {
+      partes.push(`<path d="M${x + 5} ${y + dy + 18}Q${x + lado * 40} ${y + dy - 40} ${x + lado * 104} ${y + dy - 34}Q${x + lado * 76} ${y + dy + 22} ${x + 5} ${y + dy + 18}ZM${x + 5} ${y + dy + 18}Q${x + lado * 50} ${y + dy} ${x + lado * 104} ${y + dy - 34}"/>`);
+    }
+    // Pétalos: tres coronas, de fuera adentro
+    for (const [cuantos, radio, ancho, giroInicial] of [[7, 98, 50, 0], [6, 72, 42, 25], [5, 48, 32, 10]]) {
+      for (let i = 0; i < cuantos; i++) {
+        partes.push(`<path d="M${x} ${cy}C${x - ancho} ${cy - radio * 0.45} ${x - ancho} ${cy - radio} ${x} ${cy - radio}C${x + ancho} ${cy - radio} ${x + ancho} ${cy - radio * 0.45} ${x} ${cy}Z" transform="rotate(${n(giroInicial + (i * 360) / cuantos)} ${x} ${cy})" class="tapa"/>`);
+      }
+    }
+    partes.push(`<circle cx="${x}" cy="${cy}" r="21" class="lleno"/>`);
+    return partes;
+  },
+
+  /** Haya solitaria con la marca en el tronco (Die Judenbuche). */
+  haya() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 130;
+    const partes = [];
+    // Copa: hojas repartidas en espiral, sin dibujar las que taparían el tronco
+    for (let i = 4; i < 150; i++) {
+      const giro = i * 2.39996;
+      const radio = 10.2 * Math.sqrt(i);
+      const px = n(x + radio * Math.cos(giro) * 1.15);
+      const py = n(y - 52 + radio * Math.sin(giro) * 0.86);
+      partes.push(`<path d="M${px} ${py + 9}q-7 -9 0 -18q7 9 0 18Z" transform="rotate(${Math.round((giro * 180) / Math.PI) % 360} ${px} ${py})"${i % 5 === 0 ? ' class="lleno"' : ''}/>`);
+    }
+    partes.push(`<path d="M${x - 40} ${suelo}Q${x - 16} ${suelo - 18} ${x - 15} ${y + 40}L${x - 13} ${y - 10}L${x - 58} ${y - 66}L${x - 4} ${y - 26}L${x + 2} ${y - 92}L${x + 8} ${y - 24}L${x + 60} ${y - 58}L${x + 15} ${y - 4}L${x + 17} ${y + 40}Q${x + 18} ${suelo - 18} ${x + 42} ${suelo}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 7} ${y + 56}L${x + 8} ${y + 72}M${x + 8} ${y + 56}L${x - 7} ${y + 72}M${x - 7} ${y + 82}H${x + 8}M${x - 7} ${y + 91}H${x + 8}"/>`);
+    partes.push(`<path d="M${x - 180} ${suelo}H${x + 180}M${x - 130} ${suelo + 12}H${x + 130}M${x - 80} ${suelo + 24}H${x + 80}"/>`);
+    return partes;
+  },
+
+  /** Violín delante del sol y unos pájaros: el viaje del Taugenichts. */
+  violin() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [`<circle cx="${x}" cy="${y - 10}" r="118"/><circle cx="${x}" cy="${y - 10}" r="108"/>`];
+    for (const [dx, dy, t] of [[-150, -110, 1], [-118, -138, 0.7], [142, -120, 0.9]]) {
+      partes.push(`<path d="M${x + dx - 18 * t} ${n(y + dy - 8 * t)}q${9 * t} ${-8 * t} ${18 * t} ${8 * t}q${9 * t} ${-16 * t} ${18 * t} ${-8 * t}"/>`);
+    }
+    // Arco, cruzado por detrás
+    partes.push(`<path d="M${x - 120} ${y + 122}L${x + 112} ${y - 112}M${x - 112} ${y + 130}L${x + 118} ${y - 102}M${x - 124} ${y + 118}L${x - 106} ${y + 136}"/>`);
+    // Caja: dos lóbulos unidos por una cintura
+    partes.push(`<path d="M${x} ${y - 34}C${x + 40} ${y - 36} ${x + 54} ${y - 4} ${x + 36} ${y + 22}C${x + 24} ${y + 38} ${x + 28} ${y + 52} ${x + 44} ${y + 66}C${x + 76} ${y + 98} ${x + 50} ${y + 158} ${x} ${y + 158}C${x - 50} ${y + 158} ${x - 76} ${y + 98} ${x - 44} ${y + 66}C${x - 28} ${y + 52} ${x - 24} ${y + 38} ${x - 36} ${y + 22}C${x - 54} ${y - 4} ${x - 40} ${y - 36} ${x} ${y - 34}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 8} ${y + 30}V${y - 134}H${x + 8}V${y + 30}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 7} ${y - 134}Q${x - 8} ${y - 166} ${x + 8} ${y - 164}Q${x + 18} ${y - 158} ${x + 7} ${y - 150}V${y - 134}M${x - 20} ${y - 144}H${x + 20}"/>`);
+    for (const lado of [-1, 1]) partes.push(`<path d="M${x + lado * 20} ${y + 46}q${lado * 9} 8 ${lado * 3} 20q${lado * -6} 12 ${lado * 4} 18"/>`);
+    partes.push(`<path d="M${x - 17} ${y + 78}H${x + 17}M${x - 3} ${y + 30}V${y + 108}M${x + 3} ${y + 30}V${y + 108}"/><path d="M${x - 7} ${y + 104}H${x + 7}L${x + 4} ${y + 146}H${x - 4}Z" class="lleno"/>`);
+    return partes;
+  },
+
+  /** Olla de oro de la que sale un lirio, con la serpiente Serpentina (Der Goldene Topf). */
+  olla() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    // Destellos
+    for (let i = 0; i < 13; i++) {
+      const giro = Math.PI + (i / 12) * Math.PI;
+      const dentro = { x: n(x + 112 * Math.cos(giro)), y: n(y - 18 + 112 * Math.sin(giro)) };
+      const fuera = { x: n(x + (i % 2 ? 130 : 146) * Math.cos(giro)), y: n(y - 18 + (i % 2 ? 130 : 146) * Math.sin(giro)) };
+      partes.push(`<path d="M${dentro.x} ${dentro.y}L${fuera.x} ${fuera.y}"/>`);
+    }
+    // Lirio: tallo, hojas y seis pétalos
+    partes.push(`<path d="M${x} ${y + 30}V${y - 62}M${x} ${y + 20}Q${x - 14} ${y - 22} ${x - 52} ${y - 32}Q${x - 40} ${y + 6} ${x} ${y + 24}M${x} ${y + 20}Q${x + 14} ${y - 22} ${x + 52} ${y - 32}Q${x + 40} ${y + 6} ${x} ${y + 24}"/>`);
+    for (const giro of [-62, 62, -32, 32, 0]) partes.push(`<path d="M${x} ${y - 56}Q${x - 19} ${y - 92} ${x} ${y - 122}Q${x + 19} ${y - 92} ${x} ${y - 56}Z" transform="rotate(${giro} ${x} ${y - 56})" class="tapa"/>`);
+    partes.push(`<circle cx="${x}" cy="${y - 62}" r="6" class="lleno"/>`);
+    // Olla
+    partes.push(`<path d="M${x - 64} ${y + 38}C${x - 112} ${y + 70} ${x - 92} ${y + 140} ${x - 46} ${y + 146}H${x + 46}C${x + 92} ${y + 140} ${x + 112} ${y + 70} ${x + 64} ${y + 38}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 78} ${y + 24}H${x + 78}V${y + 38}H${x - 78}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 48} ${y + 146}L${x - 58} ${y + 164}M${x + 48} ${y + 146}L${x + 58} ${y + 164}"/>`);
+    // Serpiente que rodea la olla
+    partes.push(`<path d="M${x - 92} ${y + 92}Q${x - 46} ${y + 66} ${x} ${y + 92}T${x + 93} ${y + 88}M${x - 90} ${y + 104}Q${x - 46} ${y + 78} ${x} ${y + 104}T${x + 91} ${y + 100}"/>`);
+    partes.push(`<path d="M${x + 92} ${y + 94}Q${x + 136} ${y + 84} ${x + 126} ${y + 42}Q${x + 122} ${y + 22} ${x + 134} ${y + 8}" stroke-width="7"/>`);
+    partes.push(`<ellipse cx="${x + 138}" cy="${y}" rx="8" ry="13" transform="rotate(28 ${x + 138} ${y})" class="lleno"/>`);
+    return partes;
+  },
+
+  /** Ventana con cortinas y un camino al fondo: la espera de Emma (Madame Bovary). */
+  ventana() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [`<path d="M${x - 92} ${y + 120}V${y - 60}Q${x - 92} ${y - 150} ${x} ${y - 150}Q${x + 92} ${y - 150} ${x + 92} ${y - 60}V${y + 120}Z"/>`];
+    // Paisaje: sol, colinas y camino
+    partes.push(`<circle cx="${x + 22}" cy="${y - 34}" r="20" class="lleno"/>`);
+    partes.push(`<path d="M${x - 84} ${y + 32}Q${x - 40} ${y - 4} ${x} ${y + 22}T${x + 84} ${y + 12}M${x - 10} ${y + 120}Q${x + 34} ${y + 80} ${x + 4} ${y + 56}Q${x - 14} ${y + 40} ${x + 8} ${y + 22}M${x + 34} ${y + 120}Q${x + 56} ${y + 78} ${x + 16} ${y + 54}Q${x + 2} ${y + 40} ${x + 14} ${y + 20}"/>`);
+    partes.push(`<path d="M${x - 84} ${y + 120}V${y - 60}Q${x - 84} ${y - 142} ${x} ${y - 142}Q${x + 84} ${y - 142} ${x + 84} ${y - 60}V${y + 120}M${x} ${y - 142}V${y + 120}M${x - 84} ${y - 62}H${x + 84}"/>`);
+    // Cortinas recogidas a los lados
+    for (const lado of [-1, 1]) {
+      const px = (distancia) => x + lado * distancia;
+      partes.push(`<path d="M${px(8)} ${y - 160}Q${px(20)} ${y - 20} ${px(98)} ${y + 24}Q${px(70)} ${y + 80} ${px(76)} ${y + 134}H${px(130)}V${y - 160}Z" class="tapa"/>`);
+      for (const pliegue of [34, 60, 86, 110]) partes.push(`<path d="M${px(pliegue)} ${y - 160}Q${px(pliegue + 8)} ${y - 40} ${px(100 + pliegue / 6)} ${y + 22}Q${px(76 + pliegue / 3)} ${y + 80} ${px(78 + pliegue / 2.6)} ${y + 134}"/>`);
+      partes.push(`<path d="M${px(92)} ${y + 16}L${px(130)} ${y + 26}V${y + 38}L${px(90)} ${y + 28}Z" class="lleno"/>`);
+    }
+    partes.push(`<path d="M${x - 146} ${y - 160}H${x + 146}M${x - 110} ${y + 134}H${x + 110}" stroke-width="4"/>`);
+    return partes;
+  },
+
+  /** Ventanuco con barrotes por el que entra la luz (Le Dernier Jour d'un condamné). */
+  reja() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    // Muro de sillares
+    for (let fila = 0; fila < 9; fila++) {
+      const alto = y - 162 + fila * 36;
+      partes.push(`<path d="M${x - 150} ${alto}H${x + 150}"/>`);
+      if (fila < 8) for (let i = 0; i <= 5; i++) {
+        const px = x - 150 + i * 60 + (fila % 2) * 30;
+        if (px <= x + 150) partes.push(`<path d="M${px} ${alto}v36"/>`);
+      }
+    }
+    // Hueco, con el sol detrás
+    partes.push(`<path d="M${x - 78} ${y + 72}V${y - 40}A78 78 0 0 1 ${x + 78} ${y - 40}V${y + 72}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 64} ${y + 60}V${y - 38}A64 64 0 0 1 ${x + 64} ${y - 38}V${y + 60}Z"/>`);
+    partes.push(`<circle cx="${x}" cy="${y - 4}" r="26" class="lleno"/>`);
+    for (let i = 0; i < 16; i++) {
+      const giro = (i * Math.PI) / 8;
+      partes.push(`<path d="M${n(x + 33 * Math.cos(giro))} ${n(y - 4 + 33 * Math.sin(giro))}L${n(x + 44 * Math.cos(giro))} ${n(y - 4 + 44 * Math.sin(giro))}"/>`);
+    }
+    for (const [dx, arriba] of [[-40, 88], [-14, 101], [12, 101], [38, 90]]) partes.push(`<path d="M${x + dx - 3} ${y + 60}V${y - arriba}H${x + dx + 3}V${y + 60}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 64} ${y + 22}H${x + 64}V${y + 28}H${x - 64}Z" class="tapa"/>`);
+    return partes;
+  },
+
+  /** Tejados de París con sus chimeneas y la cúpula del Panteón (Le Père Goriot). */
+  tejados() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 140;
+    const partes = [`<circle cx="${x + 92}" cy="${y - 104}" r="30" class="lleno"/>`];
+    // Panteón: linterna, cúpula y columnas
+    partes.push(`<path d="M${x - 20} ${y - 162}V${y - 138}M${x - 28} ${y - 150}H${x - 12}M${x - 32} ${y - 112}V${y - 130}Q${x - 20} ${y - 144} ${x - 8} ${y - 130}V${y - 112}"/>`);
+    partes.push(`<path d="M${x - 78} ${y - 44}Q${x - 76} ${y - 112} ${x - 20} ${y - 112}Q${x + 36} ${y - 112} ${x + 38} ${y - 44}Z" class="tapa"/><path d="M${x - 50} ${y - 44}Q${x - 48} ${y - 96} ${x - 20} ${y - 112}Q${x + 8} ${y - 96} ${x + 10} ${y - 44}M${x - 20} ${y - 112}V${y - 44}"/>`);
+    partes.push(`<path d="M${x - 88} ${y - 44}H${x + 48}V${y - 34}H${x - 88}ZM${x - 80} ${y - 34}V${y + 40}M${x + 40} ${y - 34}V${y + 40}"/>`);
+    for (let i = 1; i < 10; i++) partes.push(`<path d="M${x - 80 + i * 12} ${y - 34}V${y + 30}"/>`);
+    // Casas: [izquierda, ancho, altura del alero], de atrás adelante
+    for (const [dx, ancho, alto] of [[-170, 96, 10], [60, 110, 4], [-100, 104, 44], [-6, 92, 30], [-176, 88, 74], [70, 106, 66], [-92, 168, 88]]) {
+      const izquierda = x + dx;
+      const alero = y + alto;
+      partes.push(`<path d="M${izquierda + 14} ${alero - 34}V${alero - 62}H${izquierda + 34}V${alero - 34}M${izquierda + 10} ${alero - 62}H${izquierda + 38}M${izquierda + 18} ${alero - 62}v-9h4v9M${izquierda + 27} ${alero - 62}v-9h4v9" class="tapa"/>`);
+      partes.push(`<path d="M${izquierda} ${alero}L${izquierda + 12} ${alero - 36}H${izquierda + ancho - 12}L${izquierda + ancho} ${alero}V${suelo}H${izquierda}Z" class="tapa"/><path d="M${izquierda} ${alero}H${izquierda + ancho}"/>`);
+      for (let vx = 18; vx < ancho - 16; vx += 24) {
+        partes.push(`<path d="M${izquierda + vx} ${alero - 10}v-12q5 -6 10 0v12Z"${vx === 42 ? ' class="lleno"' : ''}/>`);
+        if (alero + 34 < suelo) partes.push(`<path d="M${izquierda + vx} ${alero + 12}h10v16h-10Z"/>`);
+      }
+    }
+    partes.push(`<path d="M${x - 184} ${suelo}H${x + 184}"/>`);
+    return partes;
+  },
+
+  /** Concha de nautilo: una espiral con cámaras (Vingt mille lieues sous les mers). */
+  nautilo() {
+    const { x, y } = CENTRO_ADORNO;
+    const VUELTAS = 2.6;
+    const total = VUELTAS * Math.PI * 2;
+    // Espiral logarítmica: en cada vuelta, el radio se multiplica por 3
+    const radio = (giro) => 148 * 3 ** ((giro - total) / (Math.PI * 2));
+    const en = (giro, r = radio(giro)) => `${n(x + 18 + r * Math.cos(giro + 0.5))} ${n(y + 6 + r * Math.sin(giro + 0.5))}`;
+    const linea = (desde, hasta) => {
+      const puntos = [];
+      for (let giro = desde; giro <= hasta + 0.001; giro += 0.06) puntos.push(en(giro));
+      return `M${puntos.join('L')}`;
+    };
+    const partes = [`<path d="${linea(0, total)}" stroke-width="3"/>`];
+    // Tabiques curvos entre una vuelta y la anterior
+    for (let giro = Math.PI * 2; giro < total - 1.1; giro += 0.27) {
+      const dentro = radio(giro - Math.PI * 2);
+      partes.push(`<path d="M${en(giro)}Q${en(giro + 0.2, (radio(giro) + dentro) / 2)} ${en(giro - 0.02, dentro)}"/>`);
+    }
+    // Boca de la concha
+    partes.push(`<path d="M${en(total)}Q${en(total + 0.16, radio(total) * 0.66)} ${en(total, radio(total - Math.PI * 2))}" stroke-width="3"/>`);
+    partes.push(`<circle cx="${x + 18}" cy="${y + 6}" r="5" class="lleno"/>`);
+    for (const [dx, dy, r] of [[-150, -118, 8], [-128, -146, 5], [-164, -146, 3.5], [150, 112, 7], [166, 84, 4]]) partes.push(`<circle cx="${x + dx}" cy="${y + dy}" r="${r}"/>`);
+    return partes;
+  },
+
+  /** Camino entre árboles hacia una casa iluminada: el dominio misterioso (Le Grand Meaulnes). */
+  alameda() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 20;
+    const partes = [`<circle cx="${x}" cy="${y - 62}" r="84"/><circle cx="${x}" cy="${y - 62}" r="76"/>`];
+    // Casa con dos torres
+    partes.push(`<path d="M${x - 30} ${suelo}V${y - 26}H${x + 30}V${suelo}Z" class="tapa"/><path d="M${x - 30} ${y - 26}L${x - 20} ${y - 46}H${x + 20}L${x + 30} ${y - 26}Z" class="tapa"/>`);
+    for (const lado of [-1, 1]) partes.push(`<path d="M${x + lado * 30 - 9} ${suelo}V${y - 40}h18V${suelo}Z" class="tapa"/><path d="M${x + lado * 30 - 12} ${y - 40}L${x + lado * 30} ${y - 76}L${x + lado * 30 + 12} ${y - 40}Z" class="lleno"/>`);
+    for (const dx of [-15, 9]) partes.push(`<path d="M${x + dx} ${y - 8}h6v-10h-6Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 5} ${suelo}v-13q5 -6 10 0v13Z" class="lleno"/>`);
+    // Camino
+    partes.push(`<path d="M${x - 5} ${suelo}L${x - 74} ${y + 150}M${x + 5} ${suelo}L${x + 74} ${y + 150}M${x - 180} ${y + 150}H${x + 180}M${x - 110} ${suelo}H${x - 8}M${x + 8} ${suelo}H${x + 110}"/>`);
+    // Árboles, más grandes cuanto más cerca
+    for (const [distancia, t] of [[56, 0.42], [80, 0.6], [110, 0.82], [148, 1.12]]) {
+      const pie = n(suelo + (distancia - 40) * 1.1);
+      for (const lado of [-1, 1]) {
+        const px = x + lado * distancia;
+        partes.push(`<path d="M${px} ${n(pie - 60 * t)}C${n(px - 34 * t)} ${n(pie - 66 * t)} ${n(px - 30 * t)} ${n(pie - 150 * t)} ${px} ${n(pie - 196 * t)}C${n(px + 30 * t)} ${n(pie - 150 * t)} ${n(px + 34 * t)} ${n(pie - 66 * t)} ${px} ${n(pie - 60 * t)}Z" class="tapa"/>`);
+        partes.push(`<path d="M${px} ${pie}V${n(pie - 170 * t)}"/>`);
+        for (const rama of [84, 108, 132]) partes.push(`<path d="M${n(px - 14 * t)} ${n(pie - (rama + 16) * t)}L${px} ${n(pie - rama * t)}L${n(px + 14 * t)} ${n(pie - (rama + 16) * t)}"/>`);
+      }
+    }
+    return partes;
+  },
+
+  /** Pentagrama ondulado: la "petite phrase" de la sonata (Un amour de Swann). */
+  pentagrama() {
+    const { x, y } = CENTRO_ADORNO;
+    const altura = (px) => 46 * Math.sin((px - x) / 58);
+    const partes = [];
+    for (let linea = -2; linea <= 2; linea++) {
+      const puntos = [];
+      for (let px = x - 180; px <= x + 180; px += 6) puntos.push(`${px} ${n(y + altura(px) + linea * 20)}`);
+      partes.push(`<path d="M${puntos.join('L')}"/>`);
+    }
+    // Notas: [distancia al centro, línea o espacio]; las que van de dos en dos se unen arriba
+    const nota = (dx, lugar) => ({ px: x + dx, py: n(y + altura(x + dx) + lugar * 10) });
+    const dibujar = ({ px, py }) => partes.push(`<ellipse cx="${px}" cy="${py}" rx="12" ry="8.5" transform="rotate(-22 ${px} ${py})" class="lleno"/>`);
+    for (const [a, b] of [[nota(-140, 1), nota(-100, -1)], [nota(-20, 2), nota(20, 0)], [nota(98, 3), nota(138, 1)]]) {
+      dibujar(a);
+      dibujar(b);
+      const alto = Math.min(a.py, b.py) - 74;
+      const otro = alto + (a.py < b.py ? 12 : -12);
+      partes.push(`<path d="M${a.px + 11} ${a.py - 4}V${n(alto)}M${b.px + 11} ${b.py - 4}V${n(otro)}" stroke-width="2.4"/>`);
+      partes.push(`<path d="M${a.px + 10} ${n(alto)}L${b.px + 12} ${n(otro)}v11L${a.px + 10} ${n(alto + 11)}Z" class="lleno"/>`);
+    }
+    for (const [dx, lugar] of [[-60, 0], [60, -1]]) {
+      const suelta = nota(dx, lugar);
+      dibujar(suelta);
+      partes.push(`<path d="M${suelta.px + 11} ${suelta.py - 4}v-66" stroke-width="2.4"/>`);
+    }
+    return partes;
+  },
+
+  /** Faro y un velero: el puerto de El Havre (Pierre et Jean). */
+  faro() {
+    const { x, y } = CENTRO_ADORNO;
+    const mar = y + 92;
+    const faro = x - 58;
+    const partes = [];
+    // Haces de luz
+    for (const [dx, dy] of [[230, -62], [236, -30], [232, 4], [-92, -46], [-96, -18], [-92, 8]]) partes.push(`<path d="M${faro + Math.sign(dx) * 26} ${n(y - 118 + dy * 0.1)}L${faro + dx} ${y - 118 + dy}"/>`);
+    // Torre con franjas
+    partes.push(`<path d="M${faro - 20} ${y - 92}L${faro - 34} ${mar}H${faro + 34}L${faro + 20} ${y - 92}Z" class="tapa"/>`);
+    for (const [arriba, abajo] of [[-56, -18], [22, 58]]) {
+      const ancho = (dy) => n(20 + ((dy + 92) * 14) / 184);
+      partes.push(`<path d="M${n(faro - ancho(arriba))} ${y + arriba}H${n(faro + ancho(arriba))}L${n(faro + ancho(abajo))} ${y + abajo}H${n(faro - ancho(abajo))}Z" class="lleno"/>`);
+    }
+    partes.push(`<path d="M${faro - 28} ${y - 100}H${faro + 28}V${y - 92}H${faro - 28}ZM${faro - 15} ${y - 100}V${y - 132}H${faro + 15}V${y - 100}M${faro} ${y - 148}V${y - 164}"/><path d="M${faro - 20} ${y - 132}Q${faro} ${y - 160} ${faro + 20} ${y - 132}Z" class="lleno"/><circle cx="${faro}" cy="${y - 116}" r="7" class="lleno"/>`);
+    partes.push(`<path d="M${faro - 88} ${mar}Q${faro - 70} ${mar - 30} ${faro - 36} ${mar - 22}L${faro + 40} ${mar - 18}Q${faro + 66} ${mar - 20} ${faro + 78} ${mar}Z" class="tapa"/>`);
+    // Velero
+    const barco = x + 98;
+    partes.push(`<path d="M${barco - 44} ${mar - 20}H${barco + 48}L${barco + 30} ${mar + 2}H${barco - 32}Z" class="lleno"/><path d="M${barco} ${mar - 20}V${mar - 116}M${barco + 5} ${mar - 108}Q${barco + 44} ${mar - 66} ${barco + 42} ${mar - 28}H${barco + 5}ZM${barco - 5} ${mar - 98}Q${barco - 18} ${mar - 56} ${barco - 38} ${mar - 28}H${barco - 5}Z"/>`);
+    // Mar
+    for (let fila = 0; fila < 4; fila++) {
+      const ancho = 180 - fila * 30;
+      partes.push(`<path d="M${x - ancho} ${mar + 8 + fila * 15}${`q15 -9 30 0t30 0`.repeat(ancho / 30)}"/>`);
+    }
+    return partes;
+  },
+
+  /** Fuego fatuo sobre el agua, entre juncos (La Petite Fadette). */
+  fuego() {
+    const { x, y } = CENTRO_ADORNO;
+    const agua = y + 84;
+    const partes = [];
+    for (let i = 0; i < 18; i++) {
+      const giro = (i * Math.PI) / 9;
+      const largo = i % 2 ? 104 : 118;
+      partes.push(`<path d="M${n(x + 88 * Math.cos(giro))} ${n(y - 40 + 88 * Math.sin(giro))}L${n(x + largo * Math.cos(giro))} ${n(y - 40 + largo * Math.sin(giro))}"/>`);
+    }
+    partes.push(`<path d="M${x + 6} ${y - 122}C${x + 14} ${y - 78} ${x + 58} ${y - 58} ${x + 50} ${y - 8}C${x + 46} ${y + 24} ${x + 20} ${y + 36} ${x} ${y + 36}C${x - 26} ${y + 36} ${x - 50} ${y + 16} ${x - 50} ${y - 14}C${x - 50} ${y - 44} ${x - 28} ${y - 54} ${x - 24} ${y - 84}C${x - 10} ${y - 78} ${x - 4} ${y - 66} ${x - 4} ${y - 54}C${x + 8} ${y - 70} ${x + 12} ${y - 98} ${x + 6} ${y - 122}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x + 2} ${y - 36}C${x + 8} ${y - 16} ${x + 28} ${y - 6} ${x + 24} ${y + 12}C${x + 20} ${y + 28} ${x - 20} ${y + 28} ${x - 24} ${y + 10}C${x - 26} ${y - 8} ${x - 4} ${y - 14} ${x + 2} ${y - 36}Z" class="lleno"/>`);
+    // Juncos a los lados: [distancia, altura, inclinación]
+    for (const lado of [-1, 1]) {
+      for (const [dx, alto, giro] of [[84, 120, 6], [108, 176, 10], [130, 136, 16], [150, 96, 20]]) {
+        const px = x + lado * dx;
+        const punta = px + lado * giro;
+        partes.push(`<path d="M${px} ${agua + 4}Q${px} ${agua - alto / 2} ${punta} ${agua - alto}"/><ellipse cx="${punta}" cy="${agua - alto}" rx="5" ry="18" transform="rotate(${lado * 8} ${punta} ${agua - alto})" class="lleno"/>`);
+      }
+      partes.push(`<path d="M${x + lado * 96} ${agua + 4}Q${x + lado * 92} ${agua - 60} ${x + lado * 66} ${agua - 84}M${x + lado * 140} ${agua + 4}Q${x + lado * 150} ${agua - 40} ${x + lado * 174} ${agua - 52}"/>`);
+    }
+    for (const [dy, ancho] of [[4, 176], [20, 130], [36, 88], [52, 44]]) partes.push(`<path d="M${x - ancho} ${agua + dy}H${x - ancho * 0.28}M${n(x - ancho * 0.16)} ${agua + dy}H${x + ancho}"/>`);
+    return partes;
+  },
+
+  /** Retrato en miniatura, con lazo: el que roba el duque de Nemours (La Princesse de Clèves). */
+  medallon() {
+    const { x, y } = CENTRO_ADORNO;
+    const centro = y + 34;
+    const partes = [];
+    // Marco ovalado, con perlas
+    partes.push(`<ellipse cx="${x}" cy="${centro}" rx="92" ry="116"/><ellipse cx="${x}" cy="${centro}" rx="72" ry="96"/><ellipse cx="${x}" cy="${centro}" rx="67" ry="91"/>`);
+    for (let i = 0; i < 36; i++) {
+      const giro = (i * Math.PI) / 18;
+      partes.push(`<circle cx="${n(x + 82 * Math.cos(giro))}" cy="${n(centro + 106 * Math.sin(giro))}" r="4.5"${i % 3 === 0 ? ' class="lleno"' : ''}/>`);
+    }
+    // Silueta de perfil, con moño y gorguera
+    partes.push(`<path d="M${x - 14} ${centro - 56}C${x + 12} ${centro - 64} ${x + 30} ${centro - 46} ${x + 28} ${centro - 28}L${x + 38} ${centro - 10}L${x + 30} ${centro - 6}L${x + 31} ${centro + 4}L${x + 26} ${centro + 7}Q${x + 28} ${centro + 20} ${x + 8} ${centro + 18}L${x + 8} ${centro + 30}H${x - 24}L${x - 22} ${centro + 8}C${x - 32} ${centro} ${x - 36} ${centro - 14} ${x - 34} ${centro - 26}C${x - 58} ${centro - 30} ${x - 50} ${centro - 62} ${x - 30} ${centro - 52}Q${x - 24} ${centro - 56} ${x - 14} ${centro - 56}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 44} ${centro + 30}q9 -10 18 0t18 0t18 0t18 0q-2 14 -10 16H${x - 34}q-8 -2 -10 -16Z" class="tapa"/><path d="M${x - 34} ${centro + 48}Q${x - 52} ${centro + 56} ${x - 54} ${centro + 60}Q${x - 34} ${centro + 88} ${x} ${centro + 90}Q${x + 34} ${centro + 88} ${x + 54} ${centro + 60}Q${x + 40} ${centro + 50} ${x + 20} ${centro + 48}Z" class="lleno"/>`);
+    // Lazo
+    const lazo = y - 106;
+    for (const lado of [-1, 1]) {
+      partes.push(`<path d="M${x} ${lazo}C${x + lado * 30} ${lazo - 44} ${x + lado * 84} ${lazo - 42} ${x + lado * 80} ${lazo - 8}C${x + lado * 76} ${lazo + 22} ${x + lado * 30} ${lazo + 18} ${x} ${lazo}Z"/><path d="M${x + lado * 8} ${lazo}Q${x + lado * 42} ${lazo - 22} ${x + lado * 66} ${lazo - 14}"/>`);
+      partes.push(`<path d="M${x + lado * 6} ${lazo + 6}Q${x + lado * 70} ${lazo + 30} ${x + lado * 104} ${lazo + 92}L${x + lado * 112} ${lazo + 70}L${x + lado * 130} ${lazo + 76}Q${x + lado * 92} ${lazo + 14} ${x + lado * 14} ${lazo + 2}"/>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${lazo}" r="10" class="lleno"/><path d="M${x} ${lazo + 10}V${centro - 116}"/>`);
     return partes;
   },
 };

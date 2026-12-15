@@ -461,6 +461,14 @@ function limpiarTexto(texto) {
   return limpio.trim() + '\n';
 }
 
+/**
+ * Projekt Gutenberg-DE es otra organización, sin relación con Project Gutenberg,
+ * y limita el uso de sus textos. Algunos libros en alemán salieron de allí.
+ */
+function vieneDeGutenbergDE(texto) {
+  return /Proje[ck]t Gutenberg[- ](of )?DE\b/.test(texto);
+}
+
 /** Lee los recortes: para cada id, los fragmentos que no escribió el autor. */
 function leerRecortes() {
   if (!fs.existsSync(RUTA_RECORTES)) return {};
@@ -476,7 +484,8 @@ function leerRecortes() {
  *
  * También puede ser { "nota": 3 }: quita esa nota al pie, si no es del autor.
  * O { "errata": "variolaban", "correcta": "bariolaban" }: corrige una errata de
- * imprenta, siempre que el propio libro la reconozca o sea evidente.
+ * imprenta, siempre que el propio libro la reconozca o sea evidente. También sirve
+ * para pasar a minúsculas los títulos en alemán, que un programa no sabe escribir.
  */
 function aplicarRecortes(texto, recortes = []) {
   for (const { errata, correcta } of recortes.filter((recorte) => recorte.errata)) {
@@ -536,6 +545,9 @@ async function importarTexto(libro, recortes) {
   console.log(`   ↓ Descargando ${url}`);
   const respuesta = await pedirConReintentos(url, `el texto del libro ${libro.id}`);
   const textoOriginal = await respuesta.text();
+  if (vieneDeGutenbergDE(textoOriginal)) {
+    console.warn('   ⚠ El texto procede de Projekt Gutenberg-DE, que tiene sus propias condiciones de uso. Busca otra edición.');
+  }
   const textoLimpio = aplicarRecortes(limpiarTexto(textoOriginal), recortes);
 
   fs.writeFileSync(rutaLibro, textoLimpio, 'utf-8');
@@ -582,6 +594,8 @@ function crearEntradaCatalogo(libro, anterior, ajustes = {}) {
     // Manda el resumen que ya hubiera en el catálogo, porque los reescribimos a
     // mano. Los de Gutenberg ("summaries") solo sirven para las obras nuevas
     resumen: anterior?.resumen ?? libro.summaries?.[0] ?? null,
+    // Solo si el resumen no está en el idioma de la obra. Se escribe a mano
+    idiomaResumen: anterior?.idiomaResumen,
     // No usamos las portadas de Gutenberg: suelen ser cubiertas de revista con
     // dibujos de otros artistas, que pueden seguir protegidos en la UE.
     // Las nuestras las crea portadas.js; aquí solo conservamos la que ya hubiera
@@ -709,5 +723,6 @@ module.exports = {
   leerResumenRdf,
   reunirObras,
   aplicarRecortes,
+  vieneDeGutenbergDE,
   crearEntradaCatalogo,
 };

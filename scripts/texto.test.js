@@ -113,6 +113,22 @@ test('Poesía: títulos centrados, partes numeradas y primer verso para el índi
   assert.match(capitulos[2].html, /class="firma"><em>Soria, 1912\.<\/em>/);
 });
 
+test('Alemán: capítulos con nombre, títulos sueltos y otra marca de énfasis', () => {
+  assert.deepEqual(convertir('Erstes Kapitel\n\nEins.\n\nZWEITE VIGILIE.\n\nZwei.').titulos, [[null, 'Erstes Kapitel'], [null, 'Zweite Vigilie']]);
+  assert.deepEqual(convertir('ERSTES KAPITEL\n\nVerhaftung\n\nJemand.').titulos, [['Erstes Kapitel', 'Verhaftung']]);
+  const suelto = (titulo) => `\n\n\n\n\n${titulo}\n\n\nUn párrafo.`;
+  assert.deepEqual(convertir(['Der Partner', 'Terzett', 'Angriff'].map(suelto).join('')).titulos, [[null, 'Der Partner'], [null, 'Terzett'], [null, 'Angriff']]);
+  assert.match(convertir('Hast =du= sie bezahlt?').html, /Hast <em>du<\/em> sie/);
+});
+
+test('Francés: partes, capítulos con nombre y notas al pie', () => {
+  const texto = "PREMIERE PARTIE\n\nCHAPITRE PREMIER\n\nLE BOHÉMIEN A L'ÉCOLE.\n\nUn pied[1].\n\n  [1] Environ 30\n  centimètres.\n\nCHAPITRE II\n\nNED LAND\n\nDeux.\n\nFIN DE LA PREMIÈRE PARTIE.";
+  const { titulos, html } = convertir(texto);
+  assert.deepEqual(titulos, [[null, 'Première partie'], ['I', "Le bohémien à l'école"], ['II', 'Ned Land']]);
+  assert.deepEqual(convertirTexto(texto).notas, ['[1] Environ 30 centimètres.']);
+  assert.match(html, /class="centrado">Fin de la première partie</);
+});
+
 test('Poesía: cantos con estrofas numeradas', () => {
   const { titulos, html } = convertir('I - Cantor y Gaucho.\n\n1\nAquí me pongo\na cantar', 'poesia');
   assert.deepEqual(titulos, [['I', 'Cantor y Gaucho']]);
@@ -137,11 +153,14 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
   test(`No se pierde ninguna palabra: ${archivo}`, () => {
     const original = fs.readFileSync(path.join(CARPETA_LIBROS, archivo), 'utf-8').replace(/\r\n/g, '\n');
     const { capitulos, notas } = convertirTexto(original, obra.formato);
-    // Sin distinguir mayúsculas: los títulos del teatro y la poesía pasan a minúsculas
-    const palabras = (texto) => texto.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    // Sin distinguir mayúsculas: los títulos del teatro y la poesía pasan a minúsculas.
+    // En los franceses, además, añadimos las tildes que faltan y quitamos "CHAPITRE"
+    const frances = obra.idiomas[0] === 'fr';
+    const sinTildes = (texto) => (frances ? texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/^CHAPITRE (?=[IVXL]+$)/gm, '').replace(/^CHAPITRE PREMIER$/gm, 'I') : texto);
+    const palabras = (texto) => sinTildes(texto).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 
     const convertido = capitulos
-      .map((c) => `${c.numero ?? ''} ${c.nombre ?? ''} ${c.html.replace(/ (id|class|style|tabindex)="[^"]*"/g, '')}`)
+      .map((c) => `${c.numero ?? ''} ${c.nombre ?? ''} ${c.html.replace(/ (id|class|style|tabindex|lang|dir)="[^"]*"/g, '')}`)
       .concat(notas)
       .join(' ')
       .replace(/<br>|<\/?(span|li|p|h3)>/g, ' ')
@@ -150,13 +169,13 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
 
     // Contamos cuántas veces aparece cada palabra en uno y otro
     const cuenta = new Map();
-    for (const palabra of palabras(original.replace(/_/g, ''))) cuenta.set(palabra, (cuenta.get(palabra) ?? 0) + 1);
+    for (const palabra of palabras(original.replace(/[_=]/g, ''))) cuenta.set(palabra, (cuenta.get(palabra) ?? 0) + 1);
     for (const palabra of palabras(convertido)) cuenta.set(palabra, (cuenta.get(palabra) ?? 0) - 1);
 
     // Solo puede faltar el título, el autor y los pies de ilustración
     const esperado = new Map();
     const pies = (original.match(/\[Illustration(?!:[ ]*\n\s*\n)[^\]]*\](\[\d+\])?|\[Illustration:/g) ?? []).join(' ');
-    const encabezado = obra.idiomas[0] === 'es' ? titulosRepetidos(original, obra) : original.replace(/^\[[^\]]*\]/, '').split(/\n\s*\n/).filter((b) => b.trim()).slice(0, 2).join(' ');
+    const encabezado = obra.idiomas[0] !== 'en' ? titulosRepetidos(original, obra) : original.replace(/^\[[^\]]*\]/, '').split(/\n\s*\n/).filter((b) => b.trim()).slice(0, 2).join(' ');
     const autorDe = original.match(/^Author of .*$/m)?.[0] ?? '';
     for (const palabra of palabras(`${pies} ${encabezado} ${autorDe}`.replace(/_/g, ''))) {
       esperado.set(palabra, (esperado.get(palabra) ?? 0) + 1);
@@ -166,6 +185,6 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
       // Cuando el primer capítulo no lleva número en el original, lo añadimos
       .filter(([palabra, n]) => n !== 0 && !(n === -1 && ['1', 'i'].includes(palabra)));
     assert.deepEqual(diferencias, []);
-    assert.doesNotMatch(convertido, /_/, 'queda alguna marca de cursiva sin convertir');
+    assert.doesNotMatch(convertido, /_|=\p{L}/u, 'queda alguna marca de cursiva sin convertir');
   });
 }

@@ -1,0 +1,35 @@
+{
+  "nombre": "Literatura en francés",
+  "descripcion": "Novelas francesas fundamentales, de «La Princesse de Clèves» a Proust.",
+  "ids": [
+    48359,
+    6838,
+    55860,
+    54873,
+    5781,
+    62100,
+    11131,
+    34204,
+    18797
+  ],
+  "ajustes": {
+    "48359": {
+      "titulo": "Madame Bovary"
+    },
+    "6838": {
+      "titulo": "Le Dernier Jour d'un condamné"
+    },
+    "55860": {
+      "titulo": "Le Père Goriot"
+    },
+    "5781": {
+      "titulo": "Le Grand Meaulnes"
+    },
+    "34204": {
+      "titulo": "La Petite Fadette"
+    },
+    "18797": {
+      "titulo": "La Princesse de Clèves"
+    }
+  }
+}

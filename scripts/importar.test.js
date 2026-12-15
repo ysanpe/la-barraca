@@ -8,7 +8,7 @@ const {
   leerCopyrightRdf,
   leerResumenRdf,
   reunirObras,
-  aplicarRecortes,
+  aplicarRecortes, vieneDeGutenbergDE,
   crearEntradaCatalogo,
 } = require('./importar.js');
 
@@ -65,6 +65,12 @@ test('Las notas ajenas se quitan con su llamada, y las del autor se vuelven a nu
   const texto = 'Uno[1] y dos[2].\n\n[Nota 1: Del editor.]\n\n[Nota 2: Del autor.]\n';
   assert.equal(aplicarRecortes(texto, [{ nota: 1 }]), 'Uno y dos[1].\n\n[Nota 1: Del autor.]\n');
   assert.equal(aplicarRecortes('  Verso[1]\n\n  [1] Nota\n  larga.\n\nFin\n', [{ nota: 1 }]), '  Verso\n\nFin\n');
+});
+
+test('Reconoce los textos de Projekt Gutenberg-DE', () => {
+  assert.ok(vieneDeGutenbergDE('derived from HTML files at "Projekt Gutenberg DE"'));
+  assert.ok(vieneDeGutenbergDE('a source file at Project Gutenberg of DE'));
+  assert.ok(!vieneDeGutenbergDE('The Project Gutenberg eBook of Der Prozess'));
 });
 
 test('Las erratas se corrigen solo si aparecen una vez', () => {

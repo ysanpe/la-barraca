@@ -1,4 +1,17 @@
 {
+  "5781": [
+    { "hasta": "spécialement pour l'Auteur." },
+    { "desde": "LE GRAND MEAULNES\n", "hasta": "LE GRAND MEAULNES\n" },
+    { "desde": "TABLE DES MATIÈRES\n" }
+  ],
+  "6838": [
+    { "hasta": "Préface de 1829\n" },
+    { "desde": "Avant-propos de la première édition", "hasta": "LE DERNIER JOUR D'UN CONDAMNÉ\n" },
+    { "desde": "NOTES\n\nDERNIER JOUR" }
+  ],
+  "11131": [
+    { "hasta": "PIERRE ET JEAN\n" }
+  ],
   "14765": [
     { "hasta": "1872.\n" },
     { "desde": "El Gaucho Martín Fierro", "hasta": "El Gaucho Martín Fierro" },
@@ -15,8 +28,51 @@
   "17340": [
     { "hasta": "1878\n" }
   ],
+  "17362": [
+    { "hasta": "Weimar 1913" },
+    { "errata": "etwanigen [etwaigen]", "correcta": "etwaigen" },
+    { "errata": "Heren [Herren]", "correcta": "Herren" },
+    { "errata": "daß [das]", "correcta": "das" },
+    { "errata": "alte [Alte]", "correcta": "Alte" },
+    { "errata": "dem [den]", "correcta": "den" },
+    { "errata": "lächeld [lächelnd]", "correcta": "lächelnd" },
+    { "errata": "Ensetzlichen\n[Entsetzlichen]", "correcta": "Entsetzlichen\n" },
+    { "errata": "den [dem]", "correcta": "dem" },
+    { "errata": "Alten[,]«", "correcta": "Alten,«" }
+  ],
+  "18797": [
+    { "hasta": "agréable au Public que je\nl'espère." }
+  ],
+  "22367": [
+    { "hasta": "LEIPZIG. 1917" }
+  ],
+  "24173": [
+    { "hasta": "16.-25. Tausend" },
+    { "desde": "Druck von M. Lindenbaum" }
+  ],
   "31469": [
     { "desde": "_A posthumous story of immense power", "hasta": "tale presented here: \"The Shunned House.\"" }
+  ],
+  "34204": [
+    { "hasta": "LA PETITE FADETTE\n" },
+    { "desde": "       *       *       *       *       *\n\n\n  Liste des modifications" }
+  ],
+  "35312": [
+    { "hasta": "  LEIPZIG\n" },
+    { "desde": "Druck von Breitkopf und Härtel" }
+  ],
+  "45798": [
+    { "hasta": "Druck der Spamerschen Buchdruckerei in Leipzig" },
+    { "desde": "End of Project Gutenberg's" }
+  ],
+  "46184": [
+    { "hasta": "Alle Rechte vorbehalten" },
+    { "desde": "Liste korrigierter Druckfehler:" }
+  ],
+  "48359": [
+    { "hasta": "Avril 1885." },
+    { "desde": "MADAME BOVARY\n\n", "hasta": "MADAME BOVARY\n\n" },
+    { "desde": "  RÉQUISITOIRE, PLAIDOIRIE" }
   ],
   "50027": [
     { "hasta": "1875.\n" },
@@ -37,6 +93,21 @@
     { "nota": 3 },
     { "nota": 4 }
   ],
+  "54873": [
+    { "hasta": "TOUR DU MONDE SOUS MARIN]" },
+    { "desde": "TABLE DES MATIÈRES.\n" },
+    { "errata": "CHAPITRE PREMIER\n\nUN ÉCUEIL", "correcta": "PREMIÈRE PARTIE\n\nCHAPITRE PREMIER\n\nUN ÉCUEIL" },
+    { "errata": "LE POLE SUD.", "correcta": "LE PÔLE SUD." },
+    { "errata": "capitaine Nemo?\n\n                                                       J. V.\n", "correcta": "capitaine Nemo? (J. V.)\n" }
+  ],
+  "55860": [
+    { "hasta": "LE PÈRE GORIOT.]" },
+    { "desde": "LE PÈRE GORIOT.\n\n", "hasta": "LE PÈRE GORIOT.\n\n" },
+    { "desde": "FIN DU NEUVIÈME VOLUME." }
+  ],
+  "62100": [
+    { "hasta": "GALIMARD\n" }
+  ],
   "68236": [
     { "desde": "_Here is a totally different story", "hasta": "read this marvellous tale._" }
   ],
@@ -47,6 +118,20 @@
     { "errata": "mi habitual hipocondría", "correcta": "mi usual hipocondría" },
     { "errata": "y al segundo, los inquietos", "correcta": "y al segundón, los inquietos" },
     { "errata": "CXL\n                              MIS POETAS", "correcta": "CL\n                              MIS POETAS" }
+  ],
+  "69327": [
+    { "hasta": "1925\n" },
+    { "desde": "NACHWORT\n" },
+    { "errata": "VERHAFTUNG · GESPRÄCH MIT FRAU GRUBACH · DANN FRÄULEIN BÜRSTNER", "correcta": "Verhaftung · Gespräch mit Frau Grubach · Dann Fräulein Bürstner" },
+    { "errata": "ERSTE UNTERSUCHUNG", "correcta": "Erste Untersuchung" },
+    { "errata": "IM LEEREN SITZUNGSSAAL · DER STUDENT · DIE KANZLEIEN", "correcta": "Im leeren Sitzungssaal · Der Student · Die Kanzleien" },
+    { "errata": "DIE FREUNDIN DES FRÄULEIN BÜRSTNER", "correcta": "Die Freundin des Fräulein Bürstner" },
+    { "errata": "DER PRÜGLER", "correcta": "Der Prügler" },
+    { "errata": "DER ONKEL · LENI", "correcta": "Der Onkel · Leni" },
+    { "errata": "ADVOKAT · FABRIKANT · MALER", "correcta": "Advokat · Fabrikant · Maler" },
+    { "errata": "KAUFMANN BLOCK · KÜNDIGUNG DES ADVOKATEN", "correcta": "Kaufmann Block · Kündigung des Advokaten" },
+    { "errata": "IM DOM", "correcta": "Im Dom" },
+    { "errata": "ENDE\n", "correcta": "Ende\n" }
   ],
   "72665": [
     { "hasta": "San Marcos, 4, Madrid." },

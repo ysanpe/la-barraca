@@ -11,6 +11,7 @@ test('El nombre del autor se escribe en orden natural', () => {
   assert.equal(nombreParaPortada('García Lorca, Federico'), 'Federico García Lorca');
   assert.equal(nombreParaPortada('Virgil'), 'Virgil');
   assert.equal(nombreParaPortada('Pardo Bazán, Emilia, condesa de'), 'Emilia Pardo Bazán');
+  assert.equal(nombreParaPortada('Eichendorff, Joseph, Freiherr von'), 'Joseph von Eichendorff');
 });
 
 test('El título conserva todas sus palabras y un título largo usa letra más pequeña', () => {

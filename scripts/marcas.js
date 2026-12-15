@@ -12,7 +12,10 @@ function escaparHtml(texto) {
 /** Formato dentro de un bloque: cursivas y rayas. */
 function formatear(texto) {
   return escaparHtml(texto)
+    .replace(/=([^=\s][^=]*)=/g, '<em>$1</em>') // otra marca de énfasis, en libros alemanes
     .replace(/_([^_]+)_/g, '<em>$1</em>')
+    // El hebreo se escribe de derecha a izquierda
+    .replace(/[\u0590-\u05FF]+(\s+[\u0590-\u05FF]+)*/g, '<span lang="he" dir="rtl">$&</span>')
     .replace(/--/g, '—');
 }
 
@@ -70,6 +73,9 @@ const PROPIOS = [
   'Darío', 'Dios', 'Don', 'Duero', 'España', 'Francisco', 'Gabriel', 'Gasset', 'Giner', 'Granada', 'Guardia', 'Guido',
   'Jiménez', 'José', 'Juan', 'María', 'Mérida', 'Miguel', 'Narciso', 'Olalla', 'Ortega', 'Palacio', 'Pedro', 'Rafael',
   'Ramón', 'Ríos', 'Rubén', 'San', 'Santa', 'Sessa', 'Sevilla', 'Soria', 'Thamár', 'Unamuno', 'Valcarce', 'Xavier',
+  // De los libros franceses
+  'Amazone', 'Florentin', 'Frantz', 'Galais', 'Gulf', 'Horn', 'Indien', 'Land', 'Meaulnes', 'Méditerranée', 'Nautilus',
+  'Ned', 'Nemo', 'Pacifique', 'Rouge', 'Sargasses', 'Stream', 'Sud', 'Torrès', 'Vanikoro', 'Vigo', 'Wellington',
 ];
 
 /** "ROMANCE DE LA LUNA, LUNA" → "Romance de la luna, luna" */

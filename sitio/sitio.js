@@ -23,12 +23,11 @@
 
   const $ = (selector) => document.querySelector(selector);
 
-  // --- Inicio: buscador y filtros por temática e idioma ---
+  // --- Inicio: buscador y filtro por temática ---
   const filtros = $('.filtros');
   if (filtros) {
     const buscador = $('#buscar');
     const tematica = $('#tematica');
-    const idioma = $('#idioma');
     const obras = [...document.querySelectorAll('.obras > li')];
     // "Pickman's" y "pickmans" deben encontrar lo mismo: sin tildes ni signos
     const simplificar = (texto) =>
@@ -37,23 +36,26 @@
     const filtrar = () => {
       const palabras = simplificar(buscador.value).split(/\s+/);
       let visibles = 0;
+      const idiomas = new Set(); // los de las obras que se ven
       for (const obra of obras) {
         const texto = simplificar(obra.dataset.texto);
         const coincide =
           palabras.every((palabra) => texto.includes(palabra)) &&
-          (!tematica.value || obra.dataset.tematicas.split('|').includes(tematica.value)) &&
-          (!idioma.value || obra.dataset.idiomas.split(' ').includes(idioma.value));
+          (!tematica.value || obra.dataset.tematicas.split('|').includes(tematica.value));
         obra.hidden = !coincide;
-        if (coincide) visibles++;
+        if (!coincide) continue;
+        visibles++;
+        obra.dataset.idiomas.split('|').forEach((idioma) => idiomas.add(idioma));
       }
       // Con todas a la vista, la primera sale en grande; al filtrar, todas iguales
       $('.obras').classList.toggle('filtradas', visibles < obras.length);
       // Los mensajes vienen en la página, cada una en su idioma
-      const { ninguna, una, varias } = filtros.dataset;
-      let mensaje = varias.replace('{n}', visibles);
+      const { ninguna, unIdioma, variosIdiomas } = filtros.dataset;
+      let mensaje = idiomas.size === 1 ? unIdioma : variosIdiomas;
       if (visibles === 0) mensaje = ninguna;
-      if (visibles === 1) mensaje = una;
-      $('.recuento').textContent = mensaje;
+      const { lang } = document.documentElement;
+      const lista = [...idiomas].sort((a, b) => a.localeCompare(b, lang));
+      $('.idiomas').textContent = mensaje.replace('{idiomas}', new Intl.ListFormat(lang).format(lista));
     };
     filtros.hidden = false;
     filtros.addEventListener('input', filtrar);

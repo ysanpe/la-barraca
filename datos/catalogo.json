@@ -5,11 +5,19 @@
       "descripcion": "Relatos de H. P. Lovecraft sobre fuerzas antiguas e incomprensibles ante las que la humanidad es insignificante."
     },
     {
+      "nombre": "Literatura en alemán",
+      "descripcion": "Novelas y relatos en alemán, del Romanticismo a la Viena y la Praga de principios del siglo XX."
+    },
+    {
+      "nombre": "Literatura en francés",
+      "descripcion": "Novelas francesas fundamentales, de «La Princesse de Clèves» a Proust."
+    },
+    {
       "nombre": "Literatura hispánica",
       "descripcion": "Novela, teatro y poesía en español, de los Siglos de Oro a la Generación del 27."
     }
   ],
-  "actualizado": "2026-12-15T14:30:56.312Z",
+  "actualizado": "2026-12-15T15:23:55.403Z",
   "obras": [
     {
       "id": 68283,
@@ -618,6 +626,839 @@
         "espana": {
           "libre": true,
           "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 22367,
+      "titulo": "Die Verwandlung",
+      "tematicas": [
+        "Literatura en alemán"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Kafka, Franz",
+          "nacimiento": 1883,
+          "muerte": 1924
+        }
+      ],
+      "idiomas": [
+        "de"
+      ],
+      "temas": [
+        "Psychological fiction",
+        "Metamorphosis -- Fiction"
+      ],
+      "estanterias": [
+        "DE Prosa",
+        "Category: Novels",
+        "Category: German Literature"
+      ],
+      "resumen": "Als Gregor Samsa eines Morgens erwacht, ist er in ein ungeheures Ungeziefer verwandelt. Seine erste Sorge gilt dem verpassten Zug zur Arbeit. Die Familie, die bisher von seinem Lohn gelebt hat, schwankt zwischen Mitleid, Ekel und Scham, und das Zimmer wird zum Gefängnis. Franz Kafka erzählt das Unmögliche so nüchtern, als wäre es alltäglich. Die Erzählung erschien 1915 und handelt davon, was ein Mensch noch gilt, wenn er nicht mehr nützlich ist.",
+      "portada": "datos/portadas/22367.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/22367",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:53:19.299Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1995
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2005
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 69327,
+      "titulo": "Der Prozess",
+      "tematicas": [
+        "Literatura en alemán"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Kafka, Franz",
+          "nacimiento": 1883,
+          "muerte": 1924
+        }
+      ],
+      "idiomas": [
+        "de"
+      ],
+      "temas": [
+        "Allegories",
+        "Trials -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Novels",
+        "Category: German Literature"
+      ],
+      "resumen": "Am Morgen seines dreißigsten Geburtstags wird der Bankbeamte Josef K. verhaftet, ohne zu erfahren, warum. Er darf weiter arbeiten und frei umhergehen, doch der Prozess dringt nach und nach in sein ganzes Leben ein. K. sucht Hilfe bei Advokaten, Frauen und einem Maler und findet nur Dachböden, Gerüchte und verschlossene Türen. Franz Kafka ließ den Roman unvollendet; er erschien 1925, ein Jahr nach seinem Tod. Er gehört zu den großen Büchern über Schuld, Macht und Ohnmacht.",
+      "portada": "datos/portadas/69327.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/69327",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:53:24.716Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1995
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2005
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 24173,
+      "titulo": "Brennendes Geheimnis",
+      "tematicas": [
+        "Literatura en alemán"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Zweig, Stefan",
+          "nacimiento": 1881,
+          "muerte": 1942
+        }
+      ],
+      "idiomas": [
+        "de"
+      ],
+      "temas": [
+        "Psychological fiction",
+        "Austria -- Fiction",
+        "Jealousy -- Fiction",
+        "Sanatoriums -- Fiction"
+      ],
+      "estanterias": [
+        "DE Prosa",
+        "Category: Novels",
+        "Category: German Literature"
+      ],
+      "resumen": "In einem Hotel am Semmering langweilt sich ein junger Baron und sucht ein Abenteuer. Um einer Mutter näherzukommen, freundet er sich mit ihrem zwölfjährigen Sohn Edgar an. Das einsame Kind ist selig, bis es merkt, dass man es nur benutzt hat und etwas vor ihm verbirgt. Stefan Zweig erzählt aus der Sicht des Jungen, wie Eifersucht und Neugier eine Kindheit beenden. Eine spannende Erzählung über die Geheimnisse der Erwachsenen.",
+      "portada": "datos/portadas/24173.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/24173",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:53:30.066Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2013
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2023
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 46184,
+      "titulo": "Frau Jenny Treibel",
+      "tematicas": [
+        "Literatura en alemán"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Fontane, Theodor",
+          "nacimiento": 1819,
+          "muerte": 1898
+        }
+      ],
+      "idiomas": [
+        "de"
+      ],
+      "temas": [
+        "Berlin (Germany) -- Social life and customs -- 19th century -- Fiction",
+        "German fiction -- 19th century"
+      ],
+      "estanterias": [
+        "Category: Novels",
+        "Category: German Literature"
+      ],
+      "resumen": "Jenny Treibel, Tochter eines Krämers und nun reiche Fabrikantengattin, schwärmt gern für Poesie und das Höhere. Als sich aber die kluge, mittellose Professorentochter Korinna mit ihrem Sohn Leopold verlobt, zählt plötzlich nur noch das Geld. Theodor Fontane erzählt diese Berliner Komödie fast ganz in Gesprächen, bei Tisch, im Garten und auf Landpartien. Der Roman erschien 1892 und verspottet mit leiser Ironie ein Bürgertum, das anders redet, als es handelt.",
+      "portada": "datos/portadas/46184.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/46184",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:53:46.282Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1969
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1979
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 45798,
+      "titulo": "Die Judenbuche",
+      "tematicas": [
+        "Literatura en alemán"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Droste-Hülshoff, Annette von",
+          "nacimiento": 1797,
+          "muerte": 1848
+        }
+      ],
+      "idiomas": [
+        "de"
+      ],
+      "temas": [
+        "Country life -- Fiction",
+        "Murder -- Fiction",
+        "Westphalia (Germany) -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Novels",
+        "Category: German Literature"
+      ],
+      "resumen": "In einem westfälischen Dorf des 18. Jahrhunderts wächst Friedrich Mergel zwischen Armut, Trunk und Holzdiebstahl auf. Als ein jüdischer Händler erschlagen wird, fällt der Verdacht auf ihn, und er flieht. Die jüdische Gemeinde ritzt eine hebräische Inschrift in die Buche am Tatort. Annette von Droste-Hülshoff erzählt den Fall, der auf einer wahren Begebenheit beruht, knapp und voller Lücken. Die Novelle von 1842 fragt, wie ein Mensch schuldig wird und wer über ihn richten darf.",
+      "portada": "datos/portadas/45798.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/45798",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:53:51.602Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1919
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1929
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 35312,
+      "titulo": "Aus dem Leben eines Taugenichts",
+      "tematicas": [
+        "Literatura en alemán"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Eichendorff, Joseph, Freiherr von",
+          "nacimiento": 1788,
+          "muerte": 1857
+        }
+      ],
+      "idiomas": [
+        "de"
+      ],
+      "temas": [
+        "Fathers and sons -- Fiction",
+        "Bildungsromans",
+        "Young men -- Fiction",
+        "German fiction"
+      ],
+      "estanterias": [
+        "DE Prosa",
+        "Category: Romance",
+        "Category: Adventure",
+        "Category: Novels",
+        "Category: German Literature"
+      ],
+      "resumen": "Ein Müllerssohn, den der Vater einen Taugenichts nennt, nimmt seine Geige und zieht in die Welt. Er wird Gärtner und Zolleinnehmer, verliebt sich in eine schöne Dame, reist nach Italien und versteht selten, was um ihn herum geschieht. Trotzdem geht alles gut aus. Joseph von Eichendorffs Novelle von 1826 ist eines der heitersten Bücher der Romantik, voller Lieder, Verwechslungen und Wanderlust.",
+      "portada": "datos/portadas/35312.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/35312",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:53:57.852Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1928
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1938
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 17362,
+      "titulo": "Der Goldene Topf",
+      "tematicas": [
+        "Literatura en alemán"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Hoffmann, E. T. A. (Ernst Theodor Amadeus)",
+          "nacimiento": 1776,
+          "muerte": 1822
+        }
+      ],
+      "idiomas": [
+        "de"
+      ],
+      "temas": [
+        "Fantasy literature",
+        "Fairy tales -- Germany"
+      ],
+      "estanterias": [
+        "Folklore",
+        "DE Prosa",
+        "DE Kinderbuch",
+        "Category: Science-Fiction & Fantasy",
+        "Category: Novels",
+        "Category: German Literature"
+      ],
+      "resumen": "Am Himmelfahrtstag rennt der Student Anselmus in Dresden in den Korb eines Apfelweibs. Kurz darauf hört er unter einem Holunderbaum drei goldgrüne Schlangen singen und verliebt sich in eine von ihnen. Von da an steht er zwischen der bürgerlichen Welt der Beamten und dem Wunderreich des Archivarius Lindhorst, der eigentlich ein Salamander ist. E. T. A. Hoffmann nannte seine Erzählung ein Märchen aus der neuen Zeit. Sie erschien 1814 und lässt offen, wo der Traum aufhört.",
+      "portada": "datos/portadas/17362.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/17362",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:54:04.202Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1893
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1903
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 48359,
+      "titulo": "Madame Bovary",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Flaubert, Gustave",
+          "nacimiento": 1821,
+          "muerte": 1880
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "Adultery -- Fiction",
+        "Domestic fiction",
+        "Married women -- Fiction",
+        "France -- Fiction",
+        "Middle class -- Fiction",
+        "Physicians' spouses -- Fiction",
+        "Suicide victims -- Fiction"
+      ],
+      "estanterias": [
+        "FR Littérature",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "Emma Bovary se ha casado con un médico de pueblo bueno y sin ambición, y la vida en provincias no se parece en nada a las novelas que leía de joven. Busca en los amantes, los vestidos y las deudas lo que el matrimonio no le da. Gustave Flaubert publicó esta novela en 1857, después de que lo juzgaran, y lo absolvieran, por ofender a la moral. Su retrato del aburrimiento y del deseo, escrito con una precisión obsesiva, cambió la forma de hacer novelas.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/48359.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/48359",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:07.883Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1951
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1961
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 6838,
+      "titulo": "Le Dernier Jour d'un condamné",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Hugo, Victor",
+          "nacimiento": 1802,
+          "muerte": 1885
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "France -- Fiction",
+        "Prisoners -- France -- Fiction",
+        "Capital punishment -- Fiction"
+      ],
+      "estanterias": [
+        "FR Littérature",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "Un hombre condenado a muerte escribe en su celda lo que piensa mientras espera la ejecución. No sabemos cómo se llama, y apenas qué delito cometió: solo que tiene miedo, que recuerda a su hija pequeña y que cuenta las horas. Victor Hugo publicó este relato en 1829, sin firmarlo y con veintiséis años, como un alegato contra la pena de muerte. Está contado en primera persona, casi como un diario, y se lee de una sentada.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/6838.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/6838",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:13.717Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1956
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1966
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 55860,
+      "titulo": "Le Père Goriot",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Balzac, Honoré de",
+          "nacimiento": 1799,
+          "muerte": 1850
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "France -- Social life and customs -- 19th century -- Fiction"
+      ],
+      "estanterias": [
+        "FR Littérature",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "En una pensión pobre de París viven, en 1819, Eugène de Rastignac, un estudiante que quiere abrirse camino en la alta sociedad; Vautrin, un huésped que le propone atajos peligrosos; y Goriot, un viejo fabricante de fideos que se ha arruinado por sus dos hijas. Honoré de Balzac publicó la novela entre 1834 y 1835. Es una de las puertas de entrada a «La comedia humana», el gran retrato de una sociedad donde todo, también el cariño, tiene un precio.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/55860.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/55860",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:20.599Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1921
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1931
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 54873,
+      "titulo": "Vingt mille lieues sous les mers",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Verne, Jules",
+          "nacimiento": 1828,
+          "muerte": 1905
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "Science fiction",
+        "Submarines (Ships) -- Fiction",
+        "Sea stories",
+        "Adventure stories",
+        "Underwater exploration -- Fiction"
+      ],
+      "estanterias": [
+        "FR Jeunesse",
+        "FR Littérature",
+        "FR Science fiction",
+        "Category: Science-Fiction & Fantasy",
+        "Category: Adventure",
+        "Category: Novels",
+        "Category: Classics of Literature",
+        "Category: French Literature"
+      ],
+      "resumen": "Varios barcos aseguran haber visto un monstruo marino enorme y veloz. El profesor Aronnax, su criado Conseil y el arponero Ned Land salen a cazarlo y descubren que es un submarino, el Nautilus. Su capitán, Nemo, ha roto con el mundo y no piensa dejarlos marchar. Jules Verne publicó esta novela entre 1869 y 1870, cuando nadie había viajado así bajo el agua. Es un viaje por los océanos junto a un hombre tan brillante como oscuro.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/54873.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/54873",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:27.189Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1976
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1986
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 5781,
+      "titulo": "Le Grand Meaulnes",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Alain-Fournier",
+          "nacimiento": 1886,
+          "muerte": 1914
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "First loves -- Fiction",
+        "Bildungsromans",
+        "France -- Fiction",
+        "Teenage boys -- Fiction",
+        "French fiction -- 20th century"
+      ],
+      "estanterias": [
+        "FR Littérature",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "Un domingo de noviembre llega a la escuela de un pueblo un alumno nuevo, Augustin Meaulnes, que pronto fascina a todos. Un día se pierde por el campo y va a dar a una casa donde se celebra una fiesta extraña. Allí conoce a una joven a la que después no sabe cómo volver a encontrar. Lo cuenta su amigo François. Es la única novela que terminó Alain-Fournier: la publicó en 1913, un año antes de morir en la guerra. Habla del final de la adolescencia y de lo que se pierde con ella.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/5781.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/5781",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:32.330Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1985
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1995
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 62100,
+      "titulo": "Un amour de Swann",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Proust, Marcel",
+          "nacimiento": 1871,
+          "muerte": 1922
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "Autobiographical fiction",
+        "Man-woman relationships -- Fiction",
+        "Prostitutes -- Fiction",
+        "France -- Social life and customs -- Fiction",
+        "Paris (France) -- Social life and customs -- Fiction",
+        "French fiction -- 20th century"
+      ],
+      "estanterias": [
+        "FR Nouveautés",
+        "FR Littérature",
+        "Category: Romance",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "Charles Swann, un hombre elegante y culto, conoce a Odette de Crécy en el París de finales del siglo XIX. Al principio ni siquiera le gusta. Después, una frase musical y unos celos cada vez más absurdos lo atan a ella. Este relato es la segunda parte de «Du côté de chez Swann», el libro con el que Marcel Proust abrió en 1913 «En busca del tiempo perdido», y se puede leer por separado. Es una buena forma de empezar con Proust.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/62100.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/62100",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:38.217Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1993
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2003
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 11131,
+      "titulo": "Pierre et Jean",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Maupassant, Guy de",
+          "nacimiento": 1850,
+          "muerte": 1893
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "Inheritance and succession -- Fiction",
+        "France -- Social life and customs -- Fiction",
+        "Brothers -- Fiction",
+        "Normandy (France) -- Fiction",
+        "Sibling rivalry -- Fiction"
+      ],
+      "estanterias": [
+        "FR Littérature",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "Pierre y Jean son hermanos y viven con sus padres en El Havre. Un amigo de la familia muere y deja toda su fortuna a Jean, el pequeño. Pierre empieza a preguntarse por qué solo a él, y la duda va envenenando la casa. Guy de Maupassant publicó en 1888 esta novela breve sobre los celos entre hermanos y los secretos de una familia corriente, con el puerto y la niebla siempre de fondo.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/11131.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/11131",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:43.345Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1964
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1974
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 34204,
+      "titulo": "La Petite Fadette",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Sand, George",
+          "nacimiento": 1804,
+          "muerte": 1876
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "Love stories",
+        "Brothers -- Fiction",
+        "Twins -- Fiction",
+        "French fiction -- 19th century",
+        "Peasants -- France -- Fiction"
+      ],
+      "estanterias": [
+        "FR Littérature",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "Landry y Sylvinet son gemelos y nunca se han separado. Cuando uno de ellos se va a trabajar a otra granja, el otro no lo soporta. Entre los dos aparece Fadette, una chica pobre y lista a la que todo el pueblo tiene por bruja. George Sand publicó en 1849 esta novela ambientada en el campo del Berry, donde creció. Cuenta una historia de amor y habla de cómo se juzga a quien es diferente.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/34204.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/34204",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:49.435Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1947
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1957
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 18797,
+      "titulo": "La Princesse de Clèves",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "La Fayette, Madame de (Marie-Madeleine Pioche de La Vergne)",
+          "nacimiento": 1634,
+          "muerte": 1693
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "Historical fiction",
+        "Psychological fiction",
+        "Love stories",
+        "Married women -- Fiction",
+        "Nobility -- Fiction",
+        "France -- History -- 16th century -- Fiction"
+      ],
+      "estanterias": [
+        "FR Littérature",
+        "Category: Historical Novels",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "En la corte de Enrique II, donde todos se vigilan, una joven recién casada se enamora del duque de Nemours. Respeta al hombre con el que se ha casado y decide resistirse, hasta el punto de confesarle que quiere a otro. Madame de La Fayette publicó esta historia en 1678 sin firmarla. Suele considerarse la primera novela moderna francesa, porque lo que importa no son las aventuras, sino lo que ocurre dentro de los personajes.",
+      "idiomaResumen": "es",
+      "portada": "datos/portadas/18797.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/18797",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T15:23:55.401Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1764
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1774
         },
         "eeuu": {
           "libre": true,
