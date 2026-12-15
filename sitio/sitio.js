@@ -178,26 +178,64 @@
     }
   }
 
-  // Tamaño de letra, sin perder el punto de lectura
-  let escala = Number(leer('escala')) || 1;
-  function cambiarEscala(cambio) {
+  // Hace un cambio que mueve el texto, sin perder el punto de lectura
+  function sinPerderElPunto(cambiar) {
     const ancla = window.scrollY > 200 ? parrafoActual() : null;
     // Parte del párrafo que ya ha pasado por debajo de la barra
     const limite = $('.barra').getBoundingClientRect().bottom + 12;
     const antes = ancla && ancla.getBoundingClientRect();
     const leido = ancla && (limite - antes.top) / antes.height;
-    escala = Math.min(1.8, Math.max(0.8, Math.round((escala + cambio) * 10) / 10));
-    raiz.style.setProperty('--escala', escala);
-    $('#tamano').textContent = Math.round(escala * 100) + ' %';
-    if (cambio) guardar('escala', escala);
+    cambiar();
     if (ancla) {
       const { top, height } = ancla.getBoundingClientRect();
       window.scrollBy(0, leido > 0 ? top + leido * height - limite : top - antes.top);
     }
   }
+
+  // Tamaño de letra
+  let escala = Number(leer('escala')) || 1;
+  function cambiarEscala(cambio) {
+    escala = Math.min(1.8, Math.max(0.8, Math.round((escala + cambio) * 10) / 10));
+    sinPerderElPunto(() => raiz.style.setProperty('--escala', escala));
+    $('#tamano').textContent = Math.round(escala * 100) + ' %';
+    if (cambio) guardar('escala', escala);
+  }
   cambiarEscala(0);
   $('#menor').addEventListener('click', () => cambiarEscala(-0.1));
   $('#mayor').addEventListener('click', () => cambiarEscala(0.1));
+
+  // Fuente y espacios. Los nombres son los de data-fuente, data-lineas y data-letras
+  for (const lista of document.querySelectorAll('.ajustes select')) {
+    const ajuste = lista.name;
+    const guardado = raiz.dataset[ajuste];
+    if ([...lista.options].some(({ value }) => value === guardado)) lista.value = guardado;
+    lista.addEventListener('change', async () => {
+      const valor = lista.value;
+      guardar(ajuste, valor);
+      if (ajuste === 'fuente') await descargarFuente(valor);
+      // Mientras se descargaba, puede que se haya elegido otra
+      if (lista.value === valor) sinPerderElPunto(() => (raiz.dataset[ajuste] = valor));
+    });
+  }
+  /** Descarga la fuente antes de usarla, para que el texto se mueva una sola vez. */
+  async function descargarFuente(valor) {
+    const familia = { literata: 'Literata', 'source-serif': 'Source Serif', opendyslexic: 'OpenDyslexic' }[valor];
+    if (!familia) return;
+    try {
+      await Promise.all(['', 'italic ', '700 '].map((estilo) => document.fonts.load(estilo + '1em "' + familia + '"')));
+    } catch {
+      // Sin conexión se verá la letra de reserva
+    }
+  }
+
+  // Al entrar por un enlace a un párrafo, la fuente puede llegar después y moverlo
+  const destino = location.hash && document.getElementById(location.hash.slice(1));
+  if (destino && document.fonts) {
+    let haTocado = false;
+    const alTocar = () => (haTocado = true);
+    for (const gesto of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(gesto, alTocar, { once: true, passive: true });
+    document.fonts.ready.then(() => haTocado || destino.scrollIntoView({ behavior: 'instant' }));
+  }
 
   // Aviso para seguir donde se dejó
   const guardado = leer('punto-' + id);

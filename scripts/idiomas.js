@@ -58,8 +58,13 @@ const es = {
   letra: 'Letra',
   letraMenor: 'Letra más pequeña',
   letraMayor: 'Letra más grande',
+  fuenteLetra: 'Fuente',
+  nombresFuentes: { atkinson: 'Atkinson', literata: 'Literata', 'source-serif': 'Source Serif', opendyslexic: 'OpenDyslexic' },
+  entreLineas: 'Entre líneas',
+  entreLetras: 'Entre letras',
+  nombresEspacios: { compacto: 'Compacto', normal: 'Normal', amplio: 'Amplio' },
   tema: 'Tema',
-  nombresTemas: { crema: 'Crema', blanco: 'Blanco', oscuro: 'Oscuro' },
+  nombresTemas: { crema: 'Crema', blanco: 'Blanco', sepia: 'Sepia', oscuro: 'Oscuro', negro: 'Negro' },
   seguirDondeLoDejaste: 'Seguir donde lo dejaste',
   pagina: 'Página',
   irAPagina: 'Página actual. Escribe otra para ir a ella',
@@ -88,9 +93,9 @@ const es = {
 <p>Si una obra tiene varios autores, contamos desde la muerte del último. Si falta algún dato, no se publica. De momento no incluimos traducciones, porque el traductor tiene sus propios derechos.</p>
 <p>En otros países los plazos pueden ser distintos. Esta información es orientativa y no es asesoramiento legal.</p>
 <h2>Portadas y resúmenes</h2>
-<p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y revisados por una persona. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto.</p>
+<p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y revisados por una persona. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto. Para leer también se pueden elegir <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> y <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, pensada para personas con dislexia.</p>
 <h2>Privacidad</h2>
-<p>La web no usa cookies, anuncios ni estadísticas. El tema, el tamaño de letra y el punto de lectura se guardan solo en tu navegador: si borras sus datos, se pierden. Por eso cada obra muestra la página por la que vas. Es la misma en el móvil y en el ordenador, así que puedes apuntarla y volver a ella.</p>
+<p>La web no usa cookies, anuncios ni estadísticas. Los ajustes de lectura y el punto por el que vas se guardan solo en tu navegador: si borras sus datos, se pierden. Por eso cada obra muestra la página por la que vas. Es la misma en el móvil y en el ordenador, así que puedes apuntarla y volver a ella.</p>
 <h2>¿Has visto un error?</h2>
 <p>Si encuentras un fallo o crees que una obra no debería estar aquí, <a href="${REPOSITORIO}/issues">avísanos en GitHub</a>.</p>`,
 };
@@ -141,8 +146,13 @@ const en = {
   letra: 'Text',
   letraMenor: 'Smaller text',
   letraMayor: 'Larger text',
+  fuenteLetra: 'Font',
+  nombresFuentes: { atkinson: 'Atkinson', literata: 'Literata', 'source-serif': 'Source Serif', opendyslexic: 'OpenDyslexic' },
+  entreLineas: 'Line spacing',
+  entreLetras: 'Letter spacing',
+  nombresEspacios: { compacto: 'Tight', normal: 'Normal', amplio: 'Wide' },
   tema: 'Colours',
-  nombresTemas: { crema: 'Cream', blanco: 'White', oscuro: 'Dark' },
+  nombresTemas: { crema: 'Cream', blanco: 'White', sepia: 'Sepia', oscuro: 'Dark', negro: 'Black' },
   seguirDondeLoDejaste: 'Pick up where you left off',
   pagina: 'Page',
   irAPagina: 'Current page. Type another to go to it',
@@ -170,9 +180,9 @@ const en = {
 <p>When a work has several authors, we count from the death of the last one. If any detail is missing, the work is not published. For now we do not include translations, because translators hold rights of their own.</p>
 <p>Terms may differ in other countries. This information is for guidance only and is not legal advice.</p>
 <h2>Covers and summaries</h2>
-<p>The covers are our own and are drawn by code. The summaries were written with the help of artificial intelligence and reviewed by a person. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else.</p>
+<p>The covers are our own and are drawn by code. The summaries were written with the help of artificial intelligence and reviewed by a person. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, designed for people with dyslexia.</p>
 <h2>Privacy</h2>
-<p>This site uses no cookies, ads or analytics. Your colours, text size and reading position are stored only in your browser: if you clear its data, they are lost. That is why every work shows the page you are on. It is the same on your phone and your computer, so you can write it down and come back to it.</p>
+<p>This site uses no cookies, ads or analytics. Your reading settings and your place in each book are stored only in your browser: if you clear its data, they are lost. That is why every work shows the page you are on. It is the same on your phone and your computer, so you can write it down and come back to it.</p>
 <h2>Found a mistake?</h2>
 <p>If you spot an error or think a work should not be here, <a href="${REPOSITORIO}/issues">let us know on GitHub</a>.</p>`,
 };
