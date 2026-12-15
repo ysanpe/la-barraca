@@ -10,6 +10,11 @@
 //   5. Guarda cada texto en datos/libros/<id>.txt
 //   6. Genera datos/catalogo.json con los metadatos de todas las obras
 //
+// Solo se importan obras originales: las traducciones se omiten, porque el
+// traductor tiene sus propios derechos de autor.
+//
+// Después de importar, ejecuta "node scripts/derechos.js" para calcular los derechos.
+//
 // Uso:  node scripts/importar.js
 // Requisitos: Node.js 18 o superior (trae fetch integrado). Sin dependencias.
 // =============================================================================
@@ -208,8 +213,16 @@ function leerAnio(texto) {
   return texto.includes('BCE') ? -anio : anio;
 }
 
+/** Convierte "Lovecraft, H. P. (Howard Phillips), 1890-1937" al formato de Gutendex. */
+function leerPersona(texto) {
+  // Las fechas van al final y puede faltar una: "1890-1937", "1866-", "-1742"
+  const partes = texto.match(/^(.+), (\d+\??(?: BCE)?)?-(\d+\??(?: BCE)?)?$/);
+  if (!partes) return { name: texto, birth_year: null, death_year: null };
+  return { name: partes[1], birth_year: leerAnio(partes[2]), death_year: leerAnio(partes[3]) };
+}
+
 /**
- * Convierte la columna "Authors" del CSV al formato de autores de Gutendex.
+ * Saca los autores de la columna "Authors" del CSV.
  *
  * Ejemplo: "Lovecraft, H. P. (Howard Phillips), 1890-1937; Bok, Hannes, 1914-1964 [Illustrator]"
  * Quien lleva un papel entre corchetes (ilustrador, traductor...) no es autor,
@@ -218,12 +231,15 @@ function leerAnio(texto) {
 function leerAutores(texto) {
   return separarLista(texto)
     .filter((persona) => !/\[[^\]]+\]$/.test(persona))
-    .map((persona) => {
-      // Las fechas van al final y puede faltar una: "1890-1937", "1866-", "-1742"
-      const partes = persona.match(/^(.+), (\d+\??(?: BCE)?)?-(\d+\??(?: BCE)?)?$/);
-      if (!partes) return { name: persona, birth_year: null, death_year: null };
-      return { name: partes[1], birth_year: leerAnio(partes[2]), death_year: leerAnio(partes[3]) };
-    });
+    .map(leerPersona);
+}
+
+/** Saca los traductores de la misma columna: los que llevan "[Translator]". */
+function leerTraductores(texto) {
+  const marca = /\s*\[Translator\]$/;
+  return separarLista(texto)
+    .filter((persona) => marca.test(persona))
+    .map((persona) => leerPersona(persona.replace(marca, '')));
 }
 
 /**
@@ -244,10 +260,12 @@ function libroDesdeCsv(fila) {
     // Los subtítulos van en líneas aparte: los unimos en una sola ("Título: subtítulo")
     title: fila.Title.trim().replace(/\s*\n\s*/, ': ').replace(/\s*\n\s*/g, '; '),
     authors: leerAutores(fila.Authors),
+    translators: leerTraductores(fila.Authors),
     languages: separarLista(fila.Language),
     subjects: separarLista(fila.Subjects),
     bookshelves: separarLista(fila.Bookshelves),
     summaries: [], // el CSV no trae resúmenes
+    copyright: null, // tampoco los derechos: se piden aparte (ver completarCopyright)
     formats: formatos,
   };
 }
@@ -288,6 +306,54 @@ async function obtenerMetadatosConPlanB(ids) {
     console.log('Plan B: descargando el catálogo oficial de Project Gutenberg (unos 20 MB)...');
     return { fuente: 'El catálogo de Project Gutenberg', libros: await obtenerMetadatosDelCsv(ids) };
   }
+}
+
+// -----------------------------------------------------------------------------
+// Derechos: descartar traducciones y completar el campo "copyright"
+// -----------------------------------------------------------------------------
+
+/**
+ * Indica si la obra es una traducción, es decir, si tiene algún traductor.
+ * Ojo: si Gutenberg no acredita al traductor, la obra parecerá original. Por
+ * eso conviene revisar a mano cada colección nueva.
+ */
+function esTraduccion(libro) {
+  return (libro.translators ?? []).length > 0;
+}
+
+/**
+ * Lee los derechos en EE. UU. de la ficha RDF de un libro, con los mismos
+ * valores que usa Gutendex: false (dominio público), true (protegida) o
+ * null (no se sabe).
+ */
+function leerCopyrightRdf(rdf) {
+  const derechos = rdf.match(/<dcterms:rights[^>]*>\s*([^<]*)/)?.[1] ?? '';
+  if (derechos.startsWith('Public domain in the USA.')) return false;
+  if (derechos.startsWith('Copyrighted.')) return true;
+  return null;
+}
+
+/**
+ * Si no sabemos los derechos en EE. UU. (pasa con el plan B), los toma del
+ * catálogo anterior o, si tampoco están ahí, de la ficha del libro en
+ * gutenberg.org. Si la ficha falla, la obra se importa igual, con null.
+ */
+async function completarCopyright(libro, anterior) {
+  if (typeof libro.copyright === 'boolean') return;
+
+  libro.copyright = anterior?.copyright ?? null;
+  if (libro.copyright !== null) return;
+
+  try {
+    const respuesta = await pedirConReintentos(
+      `${WEB_GUTENBERG}/ebooks/${libro.id}.rdf`,
+      `la ficha del libro ${libro.id}`
+    );
+    libro.copyright = leerCopyrightRdf(await respuesta.text());
+  } catch (error) {
+    console.warn(`   ⚠ No se han podido saber los derechos en EE. UU.: ${error.message}`);
+  }
+  await esperar(ESPERA_ENTRE_DESCARGAS_MS); // para no saturar el servidor
 }
 
 // -----------------------------------------------------------------------------
@@ -409,8 +475,12 @@ function crearEntradaCatalogo(libro, anterior) {
     resumen: libro.summaries?.[0] ?? anterior?.resumen ?? null,
     portada: libro.formats['image/jpeg'] ?? null,
     fuente: `https://www.gutenberg.org/ebooks/${libro.id}`,
+    // Derechos en EE. UU.: false = dominio público, true = protegida, null = no se sabe
+    copyright: libro.copyright ?? anterior?.copyright ?? null,
     // Si la obra ya estaba en el catálogo, mantenemos su fecha original
     fechaImportacion: anterior?.fechaImportacion ?? new Date().toISOString(),
+    // Lo calcula derechos.js. Si aún no existe (undefined), no se escribe en el JSON
+    derechos: anterior?.derechos,
   };
 }
 
@@ -429,14 +499,21 @@ async function main() {
   fs.mkdirSync(CARPETA_LIBROS, { recursive: true });
 
   // 2. Metadatos
-  const { fuente, libros } = await obtenerMetadatosConPlanB(coleccion.ids);
-  console.log(`✓ Recibidos metadatos de ${libros.length} obras.\n`);
+  const { fuente, libros: recibidos } = await obtenerMetadatosConPlanB(coleccion.ids);
+  console.log(`✓ Recibidos metadatos de ${recibidos.length} obras.\n`);
 
   // Avisamos si la fuente no conoce algún ID
-  const idsRecibidos = new Set(libros.map((libro) => libro.id));
+  const idsRecibidos = new Set(recibidos.map((libro) => libro.id));
   const faltan = coleccion.ids.filter((id) => !idsRecibidos.has(id));
   if (faltan.length > 0) {
     console.warn(`⚠ ${fuente} no devolvió estos IDs: ${faltan.join(', ')}\n`);
+  }
+
+  // Solo publicamos originales: descartamos las traducciones
+  const libros = recibidos.filter((libro) => !esTraduccion(libro));
+  for (const libro of recibidos.filter(esTraduccion)) {
+    const traductores = libro.translators.map((persona) => persona.name).join('; ');
+    console.warn(`⚠ "${libro.title}" (id ${libro.id}) es una traducción de ${traductores}: se omite.\n`);
   }
 
   // Ordenamos los libros en el mismo orden que la colección
@@ -458,7 +535,9 @@ async function main() {
       }
       if (await importarTexto(libro)) descargados++;
 
-      obras.push(crearEntradaCatalogo(libro, catalogoAnterior.get(libro.id)));
+      const anterior = catalogoAnterior.get(libro.id);
+      await completarCopyright(libro, anterior);
+      obras.push(crearEntradaCatalogo(libro, anterior));
     } catch (error) {
       // Un libro que falla no detiene a los demás
       console.error(`   ✗ Error: ${error.message}`);
@@ -484,6 +563,7 @@ async function main() {
     console.log(`Obras con errores: ${errores.join(', ')} (vuelve a ejecutar el script para reintentarlas)`);
   }
   console.log(`Catálogo guardado en datos/catalogo.json`);
+  console.log('Siguiente paso: node scripts/derechos.js (calcula los derechos por país)');
 }
 
 // Solo ejecutamos main() si lanzamos este archivo directamente con
@@ -497,4 +577,12 @@ if (require.main === module) {
   });
 }
 
-module.exports = { limpiarTexto, leerCsv, leerAutores, libroDesdeCsv, crearEntradaCatalogo };
+module.exports = {
+  limpiarTexto,
+  leerCsv,
+  leerAutores,
+  libroDesdeCsv,
+  esTraduccion,
+  leerCopyrightRdf,
+  crearEntradaCatalogo,
+};
