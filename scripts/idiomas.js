@@ -25,7 +25,7 @@ const es = {
   variosIdiomas: 'Idiomas: {idiomas}',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia de temática.',
   // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
-  tematicas: { 'Literatura hispánica': 'Literatura hispánica', 'Literatura en alemán': 'Literatura en alemán', 'Literatura en francés': 'Literatura en francés',
+  tematicas: { 'Literatura hispanoamericana': 'Literatura hispanoamericana', 'Literatura en alemán': 'Literatura en alemán', 'Literatura en francés': 'Literatura en francés',
     'Literatura estadounidense': 'Literatura estadounidense', 'Literatura británica': 'Literatura británica' },
 
   // Ficha
@@ -53,17 +53,22 @@ const es = {
   // Lector
   tituloLector: (obra) => `${obra} — Leer en La Barraca`,
   descripcionLector: (obra, autor) => `Texto completo de ${obra}, de ${autor}.`,
-  ajustes: 'Ajustes',
+  ajustes: 'Ajustes de lectura',
+  ajustesCorto: 'Ajustes', // en el móvil
   letra: 'Letra',
   letraMenor: 'Letra más pequeña',
   letraMayor: 'Letra más grande',
   tema: 'Tema',
   nombresTemas: { crema: 'Crema', blanco: 'Blanco', oscuro: 'Oscuro' },
   seguirDondeLoDejaste: 'Seguir donde lo dejaste',
+  pagina: 'Página',
+  irAPagina: 'Página actual. Escribe otra para ir a ella',
+  dePaginas: 'de',
   indice: 'Índice',
   capitulo: (numero) => `Capítulo ${numero}`,
   procedencia: 'Texto procedente de',
-  volverALaFicha: 'Volver a la ficha',
+  volverALaFicha: 'Volver al resumen',
+  volverCorto: 'Resumen', // en el móvil
 
   // Acerca de. "raiz" es el camino hasta la carpeta principal de la web
   descripcionAcerca: 'De dónde salen los textos de La Barraca y cómo se calculan los derechos.',
@@ -85,7 +90,7 @@ const es = {
 <h2>Portadas y resúmenes</h2>
 <p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y revisados por una persona. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto.</p>
 <h2>Privacidad</h2>
-<p>La web no usa cookies, anuncios ni estadísticas. El tema, el tamaño de letra y el punto de lectura se guardan solo en tu navegador.</p>
+<p>La web no usa cookies, anuncios ni estadísticas. El tema, el tamaño de letra y el punto de lectura se guardan solo en tu navegador: si borras sus datos, se pierden. Por eso cada obra muestra la página por la que vas. Es la misma en el móvil y en el ordenador, así que puedes apuntarla y volver a ella.</p>
 <h2>¿Has visto un error?</h2>
 <p>Si encuentras un fallo o crees que una obra no debería estar aquí, <a href="${REPOSITORIO}/issues">avísanos en GitHub</a>.</p>`,
 };
@@ -105,7 +110,7 @@ const en = {
   unIdioma: 'Language: {idiomas}',
   variosIdiomas: 'Languages: {idiomas}',
   ningunaObra: 'No works match. Try another search or change the theme.',
-  tematicas: { 'Literatura hispánica': 'Hispanic literature', 'Literatura en alemán': 'German-language literature', 'Literatura en francés': 'French-language literature',
+  tematicas: { 'Literatura hispanoamericana': 'Hispanic literature', 'Literatura en alemán': 'German-language literature', 'Literatura en francés': 'French-language literature',
     'Literatura estadounidense': 'American literature', 'Literatura británica': 'British literature' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
@@ -131,17 +136,22 @@ const en = {
 
   tituloLector: (obra) => `${obra} — Read on La Barraca`,
   descripcionLector: (obra, autor) => `Full text of ${obra}, by ${autor}.`,
-  ajustes: 'Settings',
+  ajustes: 'Reading settings',
+  ajustesCorto: 'Settings',
   letra: 'Text',
   letraMenor: 'Smaller text',
   letraMayor: 'Larger text',
   tema: 'Colours',
   nombresTemas: { crema: 'Cream', blanco: 'White', oscuro: 'Dark' },
   seguirDondeLoDejaste: 'Pick up where you left off',
+  pagina: 'Page',
+  irAPagina: 'Current page. Type another to go to it',
+  dePaginas: 'of',
   indice: 'Contents',
   capitulo: (numero) => `Chapter ${numero}`,
   procedencia: 'Text from',
-  volverALaFicha: 'Back to the book page',
+  volverALaFicha: 'Back to summary',
+  volverCorto: 'Summary',
 
   descripcionAcerca: 'Where the texts on La Barraca come from and how we work out their copyright status.',
   acerca: (raiz) => `<h1>About the project</h1>
@@ -162,7 +172,7 @@ const en = {
 <h2>Covers and summaries</h2>
 <p>The covers are our own and are drawn by code. The summaries were written with the help of artificial intelligence and reviewed by a person. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else.</p>
 <h2>Privacy</h2>
-<p>This site uses no cookies, ads or analytics. Your colours, text size and reading position are stored only in your browser.</p>
+<p>This site uses no cookies, ads or analytics. Your colours, text size and reading position are stored only in your browser: if you clear its data, they are lost. That is why every work shows the page you are on. It is the same on your phone and your computer, so you can write it down and come back to it.</p>
 <h2>Found a mistake?</h2>
 <p>If you spot an error or think a work should not be here, <a href="${REPOSITORIO}/issues">let us know on GitHub</a>.</p>`,
 };

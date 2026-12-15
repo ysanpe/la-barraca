@@ -129,6 +129,20 @@ test('Francés: partes, capítulos con nombre y notas al pie', () => {
   assert.match(html, /class="centrado">Fin de la première partie</);
 });
 
+test('Títulos señalados: los números romanos pasan a ser subtítulos', () => {
+  const { titulos, html } = convertir('## El fardo\n\nCRÓNICA DE UN PUERTO\n\nI\n\nUno.\n\n### Primavera\n\nDos.\n\n## La ninfa\n\nTres.');
+  assert.deepEqual(titulos, [[null, 'El fardo'], [null, 'La ninfa']]);
+  assert.match(html, /class="centrado">CRÓNICA.*\n<h3>I<\/h3>[\s\S]*<h3>Primavera<\/h3>/);
+});
+
+test('Una estrofa señalada con barras es un verso, aunque sea larga', () => {
+  assert.match(convertir('Uno.\n\n| que esperaba a su amante, bajo el techo de su camarín,\n| o que, llevada en hombros,').html, /class="verso">que esperaba[^|]*\no que/);
+});
+
+test('Español: partes y capítulos', () => {
+  assert.deepEqual(convertir('PRIMERA PARTE\n\nCAPITULO I\n\nUno.\n\nCONCLUSIÓN\n\nDos.').titulos, [[null, 'Primera parte'], ['I', null], [null, 'Conclusión']]);
+});
+
 test('Inglés: partes, cartas y capítulos con nombre', () => {
   const { titulos } = convertir('PART FIRST\n\n                    I.\n\n            THE P. C. AND P. O.\n\nUno.\n\nCHAPTER II\n\nTHE ROAD: THE INN\n\nDos.\n\nLETTER I.\n\nTres.\n\nCHAPTER III—CONCLUSION\n\nFin.');
   assert.deepEqual(titulos, [[null, 'Part First'], ['I', 'The P. C. and P. O.'], ['II', 'The Road: The Inn'], [null, 'Letter I'], ['III', 'Conclusion']]);
@@ -161,7 +175,7 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
     // Sin distinguir mayúsculas: los títulos del teatro y la poesía pasan a minúsculas.
     // En los franceses, además, añadimos las tildes que faltan y quitamos "CHAPITRE"
     const frances = obra.idiomas[0] === 'fr';
-    const sinTildes = (texto) => (frances ? texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/^CHAPITRE (?=[IVXL]+$)/gm, '').replace(/^CHAPITRE PREMIER$/gm, 'I') : texto.replace(/^CHAPTER (?=[IVXL]+(\.?|—\p{Lu}+)$)/gmu, ''));
+    const sinTildes = (texto) => (frances ? texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/^CHAPITRE (?=[IVXL]+$)/gm, '').replace(/^CHAPITRE PREMIER$/gm, 'I') : texto.replace(/^(?:CHAPTER|CAPITULO) (?=[IVXL]+(\.?|—\p{Lu}+)$)/gmu, ''));
     const palabras = (texto) => sinTildes(texto).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 
     const convertido = capitulos

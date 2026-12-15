@@ -36,7 +36,7 @@ test('Cada colección tiene sus colores', () => {
   const autores = [{ nombre: 'Alcott, Louisa May' }];
   const fondo = (datos) => crearPortada({ ...obra('Prueba'), ...datos }, '').match(/<rect[^>]*>/)[0] + crearPortada({ ...obra('Prueba'), ...datos }, '').match(/#[0-9a-f]{6}/)[0];
   const estadounidense = fondo({ autores, tematicas: ['Literatura estadounidense'] });
-  assert.notEqual(estadounidense, fondo({ autores, tematicas: ['Literatura hispánica'] }));
+  assert.notEqual(estadounidense, fondo({ autores, tematicas: ['Literatura hispanoamericana'] }));
   // Lovecraft conserva los colores del horror dentro de la colección estadounidense
   assert.notEqual(estadounidense, fondo({ tematicas: ['Literatura estadounidense'] }));
 });

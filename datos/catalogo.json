@@ -17,11 +17,11 @@
       "descripcion": "Novelas y relatos de Estados Unidos, de Hawthorne y Louisa May Alcott a Lovecraft."
     },
     {
-      "nombre": "Literatura hispánica",
-      "descripcion": "Novela, teatro y poesía en español, de los Siglos de Oro a la Generación del 27."
+      "nombre": "Literatura hispanoamericana",
+      "descripcion": "Novela, relato, teatro y poesía en español, de España y América."
     }
   ],
-  "actualizado": "2026-12-15T16:12:40.511Z",
+  "actualizado": "2026-12-15T16:31:03.082Z",
   "obras": [
     {
       "id": 1342,
@@ -1359,6 +1359,375 @@
       }
     },
     {
+      "id": 72665,
+      "titulo": "Romancero gitano",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "García Lorca, Federico",
+          "nacimiento": 1898,
+          "muerte": 1936
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish poetry -- 20th century"
+      ],
+      "estanterias": [
+        "Category: Poetry"
+      ],
+      "resumen": "Federico García Lorca reunió en este libro, publicado en 1928, dieciocho romances escritos entre 1924 y 1927. La luna baja a una fragua a por un niño, el viento persigue a Preciosa, Antoñito el Camborio camina preso hacia Sevilla y la Guardia Civil avanza sobre la ciudad de los gitanos. Con el verso de los romances antiguos e imágenes completamente nuevas, Lorca levanta una Andalucía de mito, atravesada por el deseo, la pena y la muerte.",
+      "portada": "datos/portadas/72665.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/72665",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:27.288Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2007
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2017
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 68525,
+      "titulo": "Poesías completas",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Machado, Antonio",
+          "nacimiento": 1875,
+          "muerte": 1939
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish poetry"
+      ],
+      "estanterias": [
+        "Category: Poetry"
+      ],
+      "resumen": "Este libro de 1917 reúne la poesía que Antonio Machado había publicado hasta entonces. En «Soledades» y «Galerías» hay tardes lentas, fuentes, caminos y sueños. En los poemas de Castilla aparecen el Duero, las encinas, los pueblos de Soria y el romance trágico de «La tierra de Alvargonzález». También están «A un olmo seco», los versos por la muerte de Leonor, su mujer, y los «Proverbios y cantares», con el famoso «Caminante, son tus huellas». Es una poesía clara y honda, escrita para quien lee despacio.",
+      "portada": "datos/portadas/68525.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/68525",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:30:49.948Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2010
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2020
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 17340,
+      "titulo": "Marianela",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Pérez Galdós, Benito",
+          "nacimiento": 1843,
+          "muerte": 1920
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish fiction"
+      ],
+      "estanterias": [
+        "Category: Novels"
+      ],
+      "resumen": "En un pueblo minero del norte de España, Marianela, una huérfana a la que nadie presta atención, hace de lazarillo de Pablo, un joven ciego de buena familia. Él está convencido de que ella es hermosa, y ella es feliz a su lado. Entonces llega Teodoro Golfín, un médico que quizá pueda devolverle la vista. Benito Pérez Galdós publicó en 1878 esta novela sobre el amor, la belleza y la pobreza, y sobre lo que cuesta mirar de verdad a los demás.",
+      "portada": "datos/portadas/17340.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/17340",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:39.216Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1991
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2001
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 16961,
+      "titulo": "Trafalgar",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Pérez Galdós, Benito",
+          "nacimiento": 1843,
+          "muerte": 1920
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Trafalgar, Battle of, 1805 -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Historical Novels"
+      ],
+      "resumen": "Gabriel Araceli, ya anciano, recuerda cómo, siendo un muchacho sin familia de Cádiz, acabó a bordo del Santísima Trinidad en octubre de 1805. Su amo, un viejo marino retirado, no quería perderse la batalla, a pesar de las protestas de su mujer. Con esta novela de 1873, Benito Pérez Galdós abrió los «Episodios nacionales». Cuenta el combate de Trafalgar desde la cubierta, con el miedo, el ruido y las dudas de quien descubre a la vez la guerra y la idea de patria.",
+      "portada": "datos/portadas/16961.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/16961",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:45.181Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1991
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2001
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 52597,
+      "titulo": "Insolación",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Pardo Bazán, Emilia, condesa de",
+          "nacimiento": 1852,
+          "muerte": 1921
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish fiction -- 19th century",
+        "Romance fiction, Spanish"
+      ],
+      "estanterias": [
+        "Category: Romance",
+        "Category: Novels"
+      ],
+      "resumen": "Asís Taboada, una marquesa gallega, viuda y muy respetable, se despierta en Madrid con un dolor de cabeza terrible y la conciencia intranquila. La víspera fue a la romería de San Isidro con Diego Pacheco, un gaditano al que apenas conocía. ¿Tuvo la culpa el sol? Emilia Pardo Bazán publicó en 1889 esta novela breve e irónica sobre el deseo de una mujer y el qué dirán, que resultó escandalosa en su época.",
+      "portada": "datos/portadas/52597.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/52597",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:51.183Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1992
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2002
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 54436,
+      "titulo": "La vida es sueño",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "teatro",
+      "autores": [
+        {
+          "nombre": "Calderón de la Barca, Pedro",
+          "nacimiento": 1600,
+          "muerte": 1681
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish drama -- Classical period, 1500-1700"
+      ],
+      "estanterias": [
+        "Category: Plays/Films/Dramas"
+      ],
+      "resumen": "Segismundo ha crecido encadenado en una torre, sin saber quién es ni por qué lo castigan. Es el príncipe de Polonia: su padre, el rey Basilio, lo encerró al nacer porque los astros anunciaban que sería un tirano. Un día decide ponerlo a prueba y lo lleva dormido a palacio. Pedro Calderón de la Barca escribió en el siglo XVII este drama en verso sobre la libertad, el destino y el poder, en el que nadie está del todo seguro de estar despierto.",
+      "portada": "datos/portadas/54436.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/54436",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:57.337Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1752
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1762
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 78160,
+      "titulo": "El castigo sin venganza",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "teatro",
+      "autores": [
+        {
+          "nombre": "Vega, Lope de",
+          "nacimiento": 1562,
+          "muerte": 1635
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Tragedies (Drama)",
+        "Spanish drama -- Classical period, 1500-1700"
+      ],
+      "estanterias": [],
+      "resumen": "El duque de Ferrara, famoso por sus aventuras amorosas, se casa por fin para tener un heredero legítimo. Envía a su hijo Federico, nacido fuera del matrimonio, a recibir a la novia. El joven salva de un accidente en el río a una desconocida, que resulta ser Casandra, la mujer que va a casarse con su padre. Lope de Vega escribió esta tragedia en 1631, al final de su vida. Es una historia de deseo, celos y honor que avanza hacia un castigo que nadie quiere nombrar.",
+      "portada": "datos/portadas/78160.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/78160",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:16:03.386Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1706
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1716
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 50027,
+      "titulo": "El sí de las niñas",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "teatro",
+      "autores": [
+        {
+          "nombre": "Fernández de Moratín, Leandro",
+          "nacimiento": 1760,
+          "muerte": 1828
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish drama (Comedy)"
+      ],
+      "estanterias": [
+        "Category: Plays/Films/Dramas"
+      ],
+      "resumen": "En una posada de Alcalá de Henares coinciden una noche de calor don Diego, un caballero rico de cincuenta y nueve años, y doña Francisca, la joven de dieciséis con la que va a casarse. La madre de ella está encantada con la boda. Nadie le ha preguntado a la muchacha, que quiere a otro. Leandro Fernández de Moratín estrenó en 1806 esta comedia en prosa, una crítica a los matrimonios impuestos y a la educación que enseñaba a las jóvenes a callar.",
+      "portada": "datos/portadas/50027.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/50027",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:16:09.135Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1899
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1909
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
       "id": 37106,
       "titulo": "Little Women",
       "tematicas": [
@@ -2046,44 +2415,284 @@
       }
     },
     {
-      "id": 72665,
-      "titulo": "Romancero gitano",
+      "id": 13507,
+      "titulo": "Cuentos de amor de locura y de muerte",
       "tematicas": [
-        "Literatura hispánica"
+        "Literatura hispanoamericana"
       ],
-      "formato": "poesia",
+      "formato": "prosa",
       "autores": [
         {
-          "nombre": "García Lorca, Federico",
-          "nacimiento": 1898,
-          "muerte": 1936
+          "nombre": "Quiroga, Horacio",
+          "nacimiento": 1878,
+          "muerte": 1937
         }
       ],
       "idiomas": [
         "es"
       ],
       "temas": [
-        "Spanish poetry -- 20th century"
+        "Short stories, Uruguayan",
+        "Uruguayan fiction"
       ],
       "estanterias": [
-        "Category: Poetry"
+        "Category: Short Stories"
       ],
-      "resumen": "Federico García Lorca reunió en este libro, publicado en 1928, dieciocho romances escritos entre 1924 y 1927. La luna baja a una fragua a por un niño, el viento persigue a Preciosa, Antoñito el Camborio camina preso hacia Sevilla y la Guardia Civil avanza sobre la ciudad de los gitanos. Con el verso de los romances antiguos e imágenes completamente nuevas, Lorca levanta una Andalucía de mito, atravesada por el deseo, la pena y la muerte.",
-      "portada": "datos/portadas/72665.svg",
+      "resumen": "Una recién casada que se apaga sin que nadie sepa por qué, un hombre al que muerde una víbora junto al Paraná, dos trabajadores que intentan huir de una explotación en la selva. Horacio Quiroga, nacido en Uruguay, reunió en 1917 estos dieciocho cuentos, muchos de ellos ambientados en el norte de Argentina, donde vivió. Son historias breves, tensas y a veces muy duras, en las que la naturaleza no perdona un descuido. Aquí están «El almohadón de pluma», «A la deriva» y «La gallina degollada».",
+      "portada": "datos/portadas/13507.svg",
       "audio": null,
       "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/72665",
+      "fuente": "https://www.gutenberg.org/ebooks/13507",
       "copyright": false,
-      "fechaImportacion": "2026-12-15T14:15:27.288Z",
+      "fechaImportacion": "2026-12-15T16:30:15.753Z",
       "derechos": {
         "revisarAMano": false,
         "ue": {
           "libre": true,
-          "desde": 2007
+          "desde": 2008
         },
         "espana": {
           "libre": true,
-          "desde": 2017
+          "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 74087,
+      "titulo": "Respuesta a sor Filotea de la Cruz",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Juana Inés de la Cruz, Sister",
+          "nacimiento": 1651,
+          "muerte": 1695
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Mexican literature -- 17th century"
+      ],
+      "estanterias": [
+        "Category: Poetry",
+        "Category: Biographies"
+      ],
+      "resumen": "En 1690, el obispo de Puebla publicó un escrito de sor Juana Inés de la Cruz con una carta en la que, firmando como «sor Filotea», le aconsejaba dejar las letras profanas. Ella contestó en marzo de 1691 con este texto. Cuenta cómo aprendió a leer a los tres años, cómo estudió sola en el convento y por qué no puede dejar de hacerse preguntas, y defiende que las mujeres también tienen derecho al estudio. Es una carta inteligente e irónica, y uno de los grandes textos en prosa del México colonial.",
+      "portada": "datos/portadas/74087.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/74087",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T16:30:22.102Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1766
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1776
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 75126,
+      "titulo": "Sab",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Gómez de Avellaneda, Gertrudis",
+          "nacimiento": 1814,
+          "muerte": 1873
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Slavery -- Fiction",
+        "Love stories",
+        "Cuba -- Fiction",
+        "Enslaved persons -- Fiction",
+        "Sugar plantations -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Historical Novels",
+        "Category: Novels"
+      ],
+      "resumen": "En una hacienda azucarera de Cuba, Sab, un esclavo culto y generoso, ama en secreto a Carlota, la hija de su amo. Ella va a casarse con Enrique Otway, hijo de un comerciante, al que quizá le interese más la dote que la novia. Gertrudis Gómez de Avellaneda, nacida en Cuba, publicó esta novela en Madrid en 1841, y en la isla estuvo prohibida. Es una historia de amor romántica y una de las primeras novelas en español contra la esclavitud, que compara además con la situación de las mujeres casadas.",
+      "portada": "datos/portadas/75126.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/75126",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T16:30:28.307Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1944
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1954
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 52894,
+      "titulo": "Azul...",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Darío, Rubén",
+          "nacimiento": 1867,
+          "muerte": 1916
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Nicaraguan literature"
+      ],
+      "estanterias": [
+        "6 Best Loved Spanish Literary Classics",
+        "Category: Literature - Other",
+        "Category: Poetry",
+        "Category: Essays, Letters & Speeches"
+      ],
+      "resumen": "Un rey rico que no sabe qué hacer con un poeta, un pájaro azul encerrado en la cabeza de un artista, un viejo del puerto que ha perdido a su hijo. Rubén Darío, nicaragüense, publicó «Azul...» en Valparaíso en 1888, con veintiún años, y lo amplió después con nuevos textos. Reúne cuentos y poemas llenos de color, música y fantasía. Con este libro suele darse por empezado el modernismo, que renovó la forma de escribir en español a los dos lados del Atlántico.",
+      "portada": "datos/portadas/52894.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/52894",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T16:30:34.343Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1987
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1997
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 16082,
+      "titulo": "Angelina",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Delgado, Rafael",
+          "nacimiento": 1853,
+          "muerte": 1914
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Man-woman relationships -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Novels"
+      ],
+      "resumen": "Rodolfo vuelve a Villaverde, su pueblo, después de diez años estudiando fuera. Encuentra a las tías que lo criaron enfermas y arruinadas, y con ellas a Angelina, una huérfana que las cuida. Entre los dos nace un amor callado, mientras él busca trabajo y trata de abrirse camino. Rafael Delgado publicó la novela en México en la década de 1890. Es un relato melancólico sobre el primer amor, la vida de provincias y lo que se deja atrás al hacerse mayor.",
+      "portada": "datos/portadas/16082.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/16082",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T16:30:40.325Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1985
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1995
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 62564,
+      "titulo": "Oasis en la vida",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Gorriti, Juana Manuela",
+          "nacimiento": 1818,
+          "muerte": 1892
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Argentine fiction -- 19th century"
+      ],
+      "estanterias": [
+        "Category: Novels"
+      ],
+      "resumen": "Mauricio Ridel se ha criado en un colegio de París, lejos de un padre dominado por su segunda mujer. De vuelta en Buenos Aires, sin dinero, escribe folletines para un periódico y se enamora de Julia López, una joven pianista que también vive de su trabajo. Juana Manuela Gorriti, una de las primeras novelistas argentinas, publicó esta novela breve en 1888 y se la dedicó a una compañía de seguros, que aparece en la historia. Retrata una ciudad moderna donde ahorrar y trabajar también pueden ser una aventura.",
+      "portada": "datos/portadas/62564.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/62564",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T16:30:46.027Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1963
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1973
         },
         "eeuu": {
           "libre": true,
@@ -2095,7 +2704,7 @@
       "id": 14765,
       "titulo": "El Gaucho Martín Fierro",
       "tematicas": [
-        "Literatura hispánica"
+        "Literatura hispanoamericana"
       ],
       "formato": "poesia",
       "autores": [
@@ -2140,90 +2749,45 @@
       }
     },
     {
-      "id": 68525,
-      "titulo": "Poesías completas",
+      "id": 10825,
+      "titulo": "La Navidad en las montañas",
       "tematicas": [
-        "Literatura hispánica"
-      ],
-      "formato": "poesia",
-      "autores": [
-        {
-          "nombre": "Machado, Antonio",
-          "nacimiento": 1875,
-          "muerte": 1939
-        }
-      ],
-      "idiomas": [
-        "es"
-      ],
-      "temas": [
-        "Spanish poetry"
-      ],
-      "estanterias": [
-        "Category: Poetry"
-      ],
-      "resumen": "Este libro de 1917 reúne la poesía que Antonio Machado había publicado hasta entonces. En «Soledades» y «Galerías» hay tardes lentas, fuentes, caminos y sueños. En los poemas de Castilla aparecen el Duero, las encinas, los pueblos de Soria y el romance trágico de «La tierra de Alvargonzález». También están «A un olmo seco», los versos por la muerte de Leonor, su mujer, y los «Proverbios y cantares», con el famoso «Caminante, son tus huellas». Es una poesía clara y honda, escrita para quien lee despacio.",
-      "portada": "datos/portadas/68525.svg",
-      "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/68525",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T14:30:49.948Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 2010
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2020
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 17340,
-      "titulo": "Marianela",
-      "tematicas": [
-        "Literatura hispánica"
+        "Literatura hispanoamericana"
       ],
       "formato": "prosa",
       "autores": [
         {
-          "nombre": "Pérez Galdós, Benito",
-          "nacimiento": 1843,
-          "muerte": 1920
+          "nombre": "Altamirano, Ignacio Manuel",
+          "nacimiento": 1834,
+          "muerte": 1893
         }
       ],
       "idiomas": [
         "es"
       ],
       "temas": [
-        "Spanish fiction"
+        "Christmas stories"
       ],
       "estanterias": [
+        "Christmas",
         "Category: Novels"
       ],
-      "resumen": "En un pueblo minero del norte de España, Marianela, una huérfana a la que nadie presta atención, hace de lazarillo de Pablo, un joven ciego de buena familia. Él está convencido de que ella es hermosa, y ella es feliz a su lado. Entonces llega Teodoro Golfín, un médico que quizá pueda devolverle la vista. Benito Pérez Galdós publicó en 1878 esta novela sobre el amor, la belleza y la pobreza, y sobre lo que cuesta mirar de verdad a los demás.",
-      "portada": "datos/portadas/17340.svg",
+      "resumen": "En la Nochebuena, un militar cansado de la guerra cruza a caballo las montañas de México y recuerda las navidades de su infancia. En el camino se encuentra con un cura español, que lo invita a pasar la fiesta en su pueblo. Allí descubre una comunidad pobre que ha aprendido a vivir mejor, y una historia de amor que sigue pendiente. Ignacio Manuel Altamirano escribió esta novela corta en 1871. Es un cuento de Navidad y también su idea de un país en paz.",
+      "portada": "datos/portadas/10825.svg",
       "audio": null,
       "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/17340",
+      "fuente": "https://www.gutenberg.org/ebooks/10825",
       "copyright": false,
-      "fechaImportacion": "2026-12-15T14:15:39.216Z",
+      "fechaImportacion": "2026-12-15T16:30:51.752Z",
       "derechos": {
         "revisarAMano": false,
         "ue": {
           "libre": true,
-          "desde": 1991
+          "desde": 1964
         },
         "espana": {
           "libre": true,
-          "desde": 2001
+          "desde": 1974
         },
         "eeuu": {
           "libre": true,
@@ -2232,92 +2796,45 @@
       }
     },
     {
-      "id": 16961,
-      "titulo": "Trafalgar",
+      "id": 62952,
+      "titulo": "El casamiento de Laucha",
       "tematicas": [
-        "Literatura hispánica"
+        "Literatura hispanoamericana"
       ],
       "formato": "prosa",
       "autores": [
         {
-          "nombre": "Pérez Galdós, Benito",
-          "nacimiento": 1843,
-          "muerte": 1920
+          "nombre": "Payró, Roberto Jorge",
+          "nacimiento": 1867,
+          "muerte": 1928
         }
       ],
       "idiomas": [
         "es"
       ],
       "temas": [
-        "Trafalgar, Battle of, 1805 -- Fiction"
+        "Argentine fiction -- 20th century"
       ],
       "estanterias": [
-        "Category: Historical Novels"
-      ],
-      "resumen": "Gabriel Araceli, ya anciano, recuerda cómo, siendo un muchacho sin familia de Cádiz, acabó a bordo del Santísima Trinidad en octubre de 1805. Su amo, un viejo marino retirado, no quería perderse la batalla, a pesar de las protestas de su mujer. Con esta novela de 1873, Benito Pérez Galdós abrió los «Episodios nacionales». Cuenta el combate de Trafalgar desde la cubierta, con el miedo, el ruido y las dudas de quien descubre a la vez la guerra y la idea de patria.",
-      "portada": "datos/portadas/16961.svg",
-      "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/16961",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T14:15:45.181Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1991
-        },
-        "espana": {
-          "libre": true,
-          "desde": 2001
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 52597,
-      "titulo": "Insolación",
-      "tematicas": [
-        "Literatura hispánica"
-      ],
-      "formato": "prosa",
-      "autores": [
-        {
-          "nombre": "Pardo Bazán, Emilia, condesa de",
-          "nacimiento": 1852,
-          "muerte": 1921
-        }
-      ],
-      "idiomas": [
-        "es"
-      ],
-      "temas": [
-        "Spanish fiction -- 19th century",
-        "Romance fiction, Spanish"
-      ],
-      "estanterias": [
-        "Category: Romance",
+        "Category: Humour",
         "Category: Novels"
       ],
-      "resumen": "Asís Taboada, una marquesa gallega, viuda y muy respetable, se despierta en Madrid con un dolor de cabeza terrible y la conciencia intranquila. La víspera fue a la romería de San Isidro con Diego Pacheco, un gaditano al que apenas conocía. ¿Tuvo la culpa el sol? Emilia Pardo Bazán publicó en 1889 esta novela breve e irónica sobre el deseo de una mujer y el qué dirán, que resultó escandalosa en su época.",
-      "portada": "datos/portadas/52597.svg",
+      "resumen": "Laucha es pequeño, listo y vago, y ha recorrido media Argentina viviendo de lo que sale. Un día llega a la pulpería de doña Carolina, una viuda italiana con un negocio que marcha bien, y decide que ya ha encontrado su sitio. Para la boda cuenta con un cura de pocos escrúpulos. Roberto J. Payró publicó en 1906 esta novela corta, contada por el propio Laucha con mucha gracia y ninguna vergüenza. Es una picaresca criolla, divertida hasta que uno piensa en Carolina.",
+      "portada": "datos/portadas/62952.svg",
       "audio": null,
       "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/52597",
+      "fuente": "https://www.gutenberg.org/ebooks/62952",
       "copyright": false,
-      "fechaImportacion": "2026-12-15T14:15:51.183Z",
+      "fechaImportacion": "2026-12-15T16:30:56.984Z",
       "derechos": {
         "revisarAMano": false,
         "ue": {
           "libre": true,
-          "desde": 1992
+          "desde": 1999
         },
         "espana": {
           "libre": true,
-          "desde": 2002
+          "desde": 2009
         },
         "eeuu": {
           "libre": true,
@@ -2326,135 +2843,47 @@
       }
     },
     {
-      "id": 54436,
-      "titulo": "La vida es sueño",
+      "id": 21282,
+      "titulo": "Tradiciones peruanas",
       "tematicas": [
-        "Literatura hispánica"
+        "Literatura hispanoamericana"
       ],
-      "formato": "teatro",
+      "formato": "prosa",
       "autores": [
         {
-          "nombre": "Calderón de la Barca, Pedro",
-          "nacimiento": 1600,
-          "muerte": 1681
+          "nombre": "Palma, Ricardo",
+          "nacimiento": 1833,
+          "muerte": 1919
         }
       ],
       "idiomas": [
         "es"
       ],
       "temas": [
-        "Spanish drama -- Classical period, 1500-1700"
+        "Legends -- Peru",
+        "Peru -- History"
       ],
       "estanterias": [
-        "Category: Plays/Films/Dramas"
+        "6 Best Loved Spanish Literary Classics",
+        "Category: Short Stories",
+        "Category: Mythology, Legends & Folklore"
       ],
-      "resumen": "Segismundo ha crecido encadenado en una torre, sin saber quién es ni por qué lo castigan. Es el príncipe de Polonia: su padre, el rey Basilio, lo encerró al nacer porque los astros anunciaban que sería un tirano. Un día decide ponerlo a prueba y lo lleva dormido a palacio. Pedro Calderón de la Barca escribió en el siglo XVII este drama en verso sobre la libertad, el destino y el poder, en el que nadie está del todo seguro de estar despierto.",
-      "portada": "datos/portadas/54436.svg",
+      "resumen": "Virreyes, frailes, bandidos, duendes y damas con mal genio: Ricardo Palma buscó en archivos y en la memoria popular las anécdotas del Perú, sobre todo las de la Lima colonial, y las contó a su manera. Llamó «tradiciones» a estos relatos breves, mitad historia y mitad invención, que empezó a publicar en libro en 1872. Este volumen reúne veintisiete. Se pueden leer sueltos y en cualquier orden, y casi todos tienen humor, refranes y algo de chisme.",
+      "portada": "datos/portadas/21282.svg",
       "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/54436",
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/21282",
       "copyright": false,
-      "fechaImportacion": "2026-12-15T14:15:57.337Z",
+      "fechaImportacion": "2026-12-15T16:31:03.082Z",
       "derechos": {
         "revisarAMano": false,
         "ue": {
           "libre": true,
-          "desde": 1752
+          "desde": 1990
         },
         "espana": {
           "libre": true,
-          "desde": 1762
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 78160,
-      "titulo": "El castigo sin venganza",
-      "tematicas": [
-        "Literatura hispánica"
-      ],
-      "formato": "teatro",
-      "autores": [
-        {
-          "nombre": "Vega, Lope de",
-          "nacimiento": 1562,
-          "muerte": 1635
-        }
-      ],
-      "idiomas": [
-        "es"
-      ],
-      "temas": [
-        "Tragedies (Drama)",
-        "Spanish drama -- Classical period, 1500-1700"
-      ],
-      "estanterias": [],
-      "resumen": "El duque de Ferrara, famoso por sus aventuras amorosas, se casa por fin para tener un heredero legítimo. Envía a su hijo Federico, nacido fuera del matrimonio, a recibir a la novia. El joven salva de un accidente en el río a una desconocida, que resulta ser Casandra, la mujer que va a casarse con su padre. Lope de Vega escribió esta tragedia en 1631, al final de su vida. Es una historia de deseo, celos y honor que avanza hacia un castigo que nadie quiere nombrar.",
-      "portada": "datos/portadas/78160.svg",
-      "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/78160",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T14:16:03.386Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1706
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1716
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
-    },
-    {
-      "id": 50027,
-      "titulo": "El sí de las niñas",
-      "tematicas": [
-        "Literatura hispánica"
-      ],
-      "formato": "teatro",
-      "autores": [
-        {
-          "nombre": "Fernández de Moratín, Leandro",
-          "nacimiento": 1760,
-          "muerte": 1828
-        }
-      ],
-      "idiomas": [
-        "es"
-      ],
-      "temas": [
-        "Spanish drama (Comedy)"
-      ],
-      "estanterias": [
-        "Category: Plays/Films/Dramas"
-      ],
-      "resumen": "En una posada de Alcalá de Henares coinciden una noche de calor don Diego, un caballero rico de cincuenta y nueve años, y doña Francisca, la joven de dieciséis con la que va a casarse. La madre de ella está encantada con la boda. Nadie le ha preguntado a la muchacha, que quiere a otro. Leandro Fernández de Moratín estrenó en 1806 esta comedia en prosa, una crítica a los matrimonios impuestos y a la educación que enseñaba a las jóvenes a callar.",
-      "portada": "datos/portadas/50027.svg",
-      "audio": null,
-      "notaPrejuicios": false,
-      "fuente": "https://www.gutenberg.org/ebooks/50027",
-      "copyright": false,
-      "fechaImportacion": "2026-12-15T14:16:09.135Z",
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1899
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1909
+          "desde": 2000
         },
         "eeuu": {
           "libre": true,

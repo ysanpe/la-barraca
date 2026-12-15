@@ -61,16 +61,57 @@
     { "errata": "\nII\n\nTHE PORTRAIT", "correcta": "\nCHAPTER II\n\nTHE PORTRAIT" },
     { "hasta": "1881\n" }
   ],
+  "10825": [
+    { "hasta": "PARÍS, Diciembre 26 de 1890\n" },
+    { "desde": "LA NAVIDAD EN LAS MONTAÑAS\n", "hasta": "LA NAVIDAD EN LAS MONTAÑAS\n" },
+    { "desde": "VOCABULARY\n" },
+    { "notas": true }
+  ],
   "11131": [
     { "hasta": "PIERRE ET JEAN\n" }
   ],
   "11231": [
     { "hasta": "by Herman Melville\n" }
   ],
+  "13507": [
+    { "errata": "_Estimado amigo:", "correcta": "Estimado amigo:" },
+    { "errata": "Luis María Funes_.", "correcta": "Luis María Funes." },
+    { "errata": "_Amigo Durán:", "correcta": "Amigo Durán:" },
+    { "errata": "nervios, y véngase_.", "correcta": "nervios, y véngase." },
+    { "hasta": "La meningitis y su sombra\n" },
+    { "titulo": "#UNA ESTACION DE AMOR#", "como": "Una estación de amor" },
+    { "titulo": "#LOS OJOS SOMBRIOS#", "como": "Los ojos sombríos" },
+    { "titulo": "#EL SOLITARIO#", "como": "El solitario" },
+    { "titulo": "#LA MUERTE DE ISOLDA#", "como": "La muerte de Isolda" },
+    { "titulo": "#EL INFIERNO ARTIFICIAL#", "como": "El infierno artificial" },
+    { "titulo": "#LA GALLINA DEGOLLADA#", "como": "La gallina degollada" },
+    { "titulo": "#LOS BUQUES SUICIDANTES#", "como": "Los buques suicidantes" },
+    { "titulo": "#EL ALMOHADON DE PLUMA#", "como": "El almohadón de pluma" },
+    { "titulo": "#EL PERRO RABIOSO#", "como": "El perro rabioso" },
+    { "titulo": "#A LA DERIVA#", "como": "A la deriva" },
+    { "titulo": "#LA INSOLACION#", "como": "La insolación" },
+    { "titulo": "#EL ALAMBRE DE PUA#", "como": "El alambre de púa" },
+    { "titulo": "#LOS MENSÚ#", "como": "Los Mensú" },
+    { "titulo": "#YAGUAÍ#", "como": "Yaguaí" },
+    { "titulo": "#LOS PESCADORES DE VIGAS#", "como": "Los pescadores de vigas" },
+    { "titulo": "#LA MIEL SILVESTRE#", "como": "La miel silvestre" },
+    { "titulo": "#NUESTRO PRIMER CIGARRO#", "como": "Nuestro primer cigarro" },
+    { "titulo": "#LA MENINGITIS Y SU SOMBRA#", "como": "La meningitis y su sombra" },
+    { "subtitulo": "#Primavera#", "como": "Primavera" },
+    { "negritas": true },
+    { "subtitulo": "#Verano#", "como": "Verano" },
+    { "subtitulo": "#Otoño#", "como": "Otoño" },
+    { "subtitulo": "#Invierno#", "como": "Invierno" }
+  ],
   "14765": [
     { "hasta": "1872.\n" },
     { "desde": "El Gaucho Martín Fierro", "hasta": "El Gaucho Martín Fierro" },
     { "desde": "End of Project Gutenberg's" }
+  ],
+  "16082": [
+    { "errata": "XXIV\n\n\nCayóme en gracia el viejecito. Fino, afable, cortés, jovial, sin", "correcta": "XXXIV\n\n\nCayóme en gracia el viejecito. Fino, afable, cortés, jovial, sin" },
+    { "hasta": "Orizaba, a 30 de Julio de 1893.\n" },
+    { "ilustraciones": true }
   ],
   "16961": [
     { "hasta": "1882\n" },
@@ -97,6 +138,37 @@
   ],
   "18797": [
     { "hasta": "agréable au Public que je\nl'espère." }
+  ],
+  "21282": [
+    { "hasta": "INDICE\n" },
+    { "desde": "Los duendes del Cuzco\n", "hasta": "TRADICIONES PERUANAS\n" },
+    { "titulo": "LOS DUENDES DEL CUZCO", "como": "Los duendes del Cuzco" },
+    { "titulo": "LOS POLVOS DE LA CONDESA", "como": "Los polvos de la condesa" },
+    { "titulo": "EL JUSTICIA MAYOR DE LAYCACOTA", "como": "El justicia mayor de Laycacota" },
+    { "titulo": "RACIMO DE HORCA", "como": "Racimo de horca" },
+    { "titulo": "AMOR DE MADRE", "como": "Amor de madre" },
+    { "titulo": "LUCAS EL SACRÍLEGO", "como": "Lucas el sacrílego" },
+    { "titulo": "RUDAMENTE, PULIDAMENTE, MAÑOSAMENTE", "como": "Rudamente, pulidamente, mañosamente" },
+    { "titulo": "EL RESUCITADO", "como": "El resucitado" },
+    { "titulo": "EL CORREGIDOR DE TINTA", "como": "El corregidor de Tinta" },
+    { "titulo": "LA GATITA DE MARI-RAMOS QUE HALAGA CON LA COLA Y ARAÑA CON LAS MANOS", "como": "La gatita de Mari-Ramos que halaga con la cola y araña con las manos" },
+    { "titulo": "¡A LA CÁRCEL TODO CRISTO!", "como": "¡A la cárcel todo Cristo!" },
+    { "titulo": "NADIE SE MUERE HASTA QUE DIOS QUIERE", "como": "Nadie se muere hasta que Dios quiere" },
+    { "titulo": "EL FRAILE Y LA MONJA DEL CALLAO", "como": "El fraile y la monja del Callao" },
+    { "titulo": "POR BEBER UNA COPA DE ORO", "como": "Por beber una copa de oro" },
+    { "titulo": "UNA EXCOMUNION FAMOSA", "como": "Una excomunión famosa" },
+    { "titulo": "ACEITUNA, UNA", "como": "Aceituna, una" },
+    { "titulo": "OFICIOSIDAD NO AGRADECIDA", "como": "Oficiosidad no agradecida" },
+    { "titulo": "EL ALMA DE FRAY VENANCIO", "como": "El alma de fray Venancio" },
+    { "titulo": "LA TRENZA DE SUS CABELLOS", "como": "La trenza de sus cabellos" },
+    { "titulo": "DE ASTA Y REJON", "como": "De asta y rejón" },
+    { "titulo": "LOS ARGUMENTOS DEL CORREGIDOR", "como": "Los argumentos del corregidor" },
+    { "titulo": "LA NIÑA DEL ANTOJO", "como": "La niña del antojo" },
+    { "titulo": "LA LLORONA DEL VIERNES SANTO", "como": "La llorona del Viernes Santo" },
+    { "titulo": "¡A NADAR, PECES!", "como": "¡A nadar, peces!" },
+    { "titulo": "CONVERSION DE UN LIBERTINO", "como": "Conversión de un libertino" },
+    { "titulo": "EL REY DEL MONTE", "como": "El Rey del Monte" },
+    { "titulo": "TRES CUESTIONES HISTORICAS SOBRE PIZARRO", "como": "Tres cuestiones históricas sobre Pizarro" }
   ],
   "22367": [
     { "hasta": "LEIPZIG. 1917" }
@@ -162,6 +234,44 @@
     { "desde": "                              INSOLACIÓN\n", "hasta": "INSOLACIÓN\n" },
     { "desde": "                   *       *       *       *       *\n\n\n\n                                MORRIÑA" }
   ],
+  "52894": [
+    { "errata": "[Illustration: EN CHILE]", "correcta": "EN CHILE" },
+    { "errata": "[Illustration: EL AÑO LÍRICO]", "correcta": "EL AÑO LÍRICO" },
+    { "hasta": "venidero, y con él el ideal...]\n" },
+    { "desde": "INDICE\n" },
+    { "ilustraciones": true },
+    { "titulo": "EL REY BURGUÉS", "como": "El rey burgués" },
+    { "titulo": "EL SÁTIRO SORDO", "como": "El sátiro sordo" },
+    { "titulo": "LA NINFA", "como": "La ninfa" },
+    { "titulo": "EL FARDO", "como": "El fardo" },
+    { "titulo": "EL VELO DE LA REINA MAB", "como": "El velo de la reina Mab" },
+    { "titulo": "LA CANCIÓN DEL ORO", "como": "La canción del oro" },
+    { "titulo": "EL RUBÍ", "como": "El rubí" },
+    { "titulo": "EL PALACIO DEL SOL", "como": "El palacio del sol" },
+    { "titulo": "EL PÁJARO AZUL", "como": "El pájaro azul" },
+    { "titulo": "PALOMAS BLANCAS Y GARZAS MORENAS", "como": "Palomas blancas y garzas morenas" },
+    { "titulo": "EN CHILE", "como": "En Chile" },
+    { "titulo": "LA MUERTE DE LA EMPERATRIZ DE LA CHINA", "como": "La muerte de la emperatriz de la China" },
+    { "titulo": "A UNA ESTRELLA", "como": "A una estrella" },
+    { "titulo": "EL AÑO LÍRICO", "como": "El año lírico" },
+    { "titulo": "PRIMAVERAL", "como": "Primaveral" },
+    { "titulo": "ESTIVAL", "como": "Estival" },
+    { "titulo": "AUTUMNAL", "como": "Autumnal" },
+    { "titulo": "INVERNAL", "como": "Invernal" },
+    { "titulo": "PENSAMIENTOS DE OTOÑO", "como": "Pensamientos de otoño" },
+    { "titulo": "A UN POETA", "como": "A un poeta" },
+    { "titulo": "ANAGKE", "como": "Anagke" },
+    { "titulo": "SONETOS", "como": "Sonetos" },
+    { "titulo": "MEDALLONES", "como": "Medallones" },
+    { "subtitulo": "CAUPOLICÁN", "como": "Caupolicán" },
+    { "subtitulo": "VENUS", "como": "Venus" },
+    { "subtitulo": "DE INVIERNO", "como": "De invierno" },
+    { "verso": "Es algo formidable que vió" },
+    { "verso": "En la tranquila noche, mis" },
+    { "verso": "A mi alma enamorada" },
+    { "verso": "«¡Oh, reina rubia!" },
+    { "verso": "y en siderales éxtasis" }
+  ],
   "54436": [
     { "hasta": "DRAMAS RELIGIOSOS Y FILOSÓFICOS." },
     { "desde": "LA VIDA ES SUEÑO.", "hasta": "LA VIDA ES SUEÑO." },
@@ -185,6 +295,16 @@
   ],
   "62100": [
     { "hasta": "GALIMARD\n" }
+  ],
+  "62564": [
+    { "hasta": "_LA AUTORA._\n" },
+    { "desde": "OASIS EN LA VIDA.\n", "hasta": "OASIS EN LA VIDA.\n" },
+    { "desde": "End of Project Gutenberg's" }
+  ],
+  "62952": [
+    { "hasta": "            X                                       95\n" },
+    { "desde": "End of Project Gutenberg's" },
+    { "ilustraciones": true }
   ],
   "68236": [
     { "desde": "_Here is a totally different story", "hasta": "read this marvellous tale._" }
@@ -221,6 +341,15 @@
   ],
   "73233": [
     { "desde": "_A powerful story about", "hasta": "all who knew it._" }
+  ],
+  "74087": [
+    { "hasta": "_Respuesta de la poetisa\ná la muy ilustre\nSor Filotea de la Cruz._\n" },
+    { "desde": "INDICE.\n" }
+  ],
+  "75126": [
+    { "errata": "\nCONCLUSION\n", "correcta": "\nCONCLUSIÓN\n" },
+    { "hasta": "[Illustration: * SAB *]" },
+    { "desde": "NOTAS:\n", "hasta": "NOTAS:\n" }
   ],
   "78160": [
     { "hasta": "_Don Franciscus de Erill, Cancell._" }
