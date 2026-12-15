@@ -44,6 +44,9 @@ jspm_packages/
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
 
+# Web generada por scripts/web.js (se puede volver a crear en cualquier momento)
+/web/
+
 # TypeScript cache
 *.tsbuildinfo
 

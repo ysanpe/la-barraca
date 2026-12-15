@@ -1,0 +1,387 @@
+// =============================================================================
+// web.js — Genera la web de "La Barraca" en la carpeta web/
+//
+// Qué hace:
+//   1. Lee datos/catalogo.json y los textos de datos/libros/
+//   2. Elige las obras que se pueden publicar (ver esPublicable)
+//   3. Crea la página de inicio, una ficha y un lector por obra, y "Sobre el proyecto"
+//   4. Copia los estilos, el JavaScript, la tipografía y las portadas
+//
+// Cada página se crea en los dos idiomas: en español en web/ y en inglés en web/en/
+//
+// Uso:  node scripts/web.js   (después, abre web/index.html)
+//
+// La carpeta web/ se borra y se vuelve a crear cada vez: no la edites a mano.
+// El aspecto se cambia en sitio/estilos.css, y los textos, en scripts/idiomas.js.
+// =============================================================================
+
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+const { calcularDerechos } = require('./derechos.js');
+const IDIOMAS = require('./idiomas.js');
+const { nombreParaPortada } = require('./portadas.js');
+const { convertirTexto, escaparHtml } = require('./texto.js');
+
+const RAIZ = path.join(__dirname, '..');
+const CARPETA_WEB = path.join(RAIZ, 'web');
+
+/**
+ * Añade a un archivo de sitio/ una versión que depende de su contenido:
+ * "estilos.css?v=1a2b3c4d". Al cambiarlo, los navegadores piden el nuevo en vez
+ * de usar la copia antigua que tenían guardada.
+ */
+function conVersion(archivo) {
+  const contenido = fs.readFileSync(path.join(RAIZ, 'sitio', archivo));
+  return `${archivo}?v=${crypto.createHash('sha256').update(contenido).digest('hex').slice(0, 8)}`;
+}
+
+/** Dibujo del inicio. Va dentro de la página, para que no haya que descargarlo aparte. */
+const ESCENARIO = fs.readFileSync(path.join(RAIZ, 'sitio', 'escenario.svg'), 'utf-8').trim();
+
+/** Globo terráqueo: símbolo para cambiar de idioma */
+const GLOBO =
+  '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg>';
+
+// -----------------------------------------------------------------------------
+// Datos
+// -----------------------------------------------------------------------------
+
+/**
+ * Solo publicamos obras libres en los tres territorios y sin dudas pendientes.
+ * Una web estática no puede impedir el acceso desde un país concreto, así que
+ * una obra protegida en cualquiera de ellos se queda fuera.
+ */
+function esPublicable(derechos) {
+  return !derechos.revisarAMano && [derechos.ue, derechos.espana, derechos.eeuu].every(({ libre }) => libre === true);
+}
+
+/** Nombre del archivo de la obra: "68283-the-call-of-cthulhu.html" */
+function nombreArchivo(obra) {
+  const titulo = obra.titulo
+    .normalize('NFD')
+    .replace(/[̀-ͯ'’]/g, '') // tildes y apóstrofos
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .slice(0, 60)
+    .replace(/^-|-$/g, '');
+  return `${[obra.id, titulo].filter(Boolean).join('-')}.html`;
+}
+
+/** Nombre de un idioma escrito en otro: ("en", "es") → "Inglés" */
+function nombreIdioma(codigo, idioma) {
+  const nombre = new Intl.DisplayNames([idioma], { type: 'language' }).of(codigo);
+  return nombre[0].toUpperCase() + nombre.slice(1);
+}
+
+/**
+ * Temáticas de una obra, para el filtro del inicio. De momento cada catálogo
+ * tiene una sola colección, y esa es la temática de todas sus obras.
+ */
+function tematicasDe(obra, catalogo, idioma) {
+  return (obra.tematicas ?? [catalogo.coleccion]).map((tematica) => IDIOMAS[idioma].tematicas[tematica] ?? tematica);
+}
+
+/** Opciones de un desplegable, ordenadas y sin repetir: [[valor, texto], ...] */
+function crearOpciones(valores, idioma, aTexto = (valor) => valor) {
+  return [...new Set(valores)]
+    .map((valor) => [valor, aTexto(valor)])
+    .sort((a, b) => a[1].localeCompare(b[1], idioma))
+    .map(([valor, texto]) => `<option value="${escaparHtml(valor)}">${escaparHtml(texto)}</option>`)
+    .join('');
+}
+
+function autoresDe(obra, idioma) {
+  return obra.autores.map((autor) => nombreParaPortada(autor.nombre)).join(', ') || IDIOMAS[idioma].autorDesconocido;
+}
+
+/** "H. P. Lovecraft (1890–1937)" */
+function autoresConFechas(obra, idioma = 'es') {
+  const anio = (numero) => {
+    if (numero === null) return '?';
+    return numero < 0 ? `${-numero} ${IDIOMAS[idioma].antesDeCristo}` : numero;
+  };
+  return obra.autores
+    .map(({ nombre, nacimiento, muerte }) => {
+      const fechas = nacimiento === null && muerte === null ? '' : ` (${anio(nacimiento)}–${anio(muerte)})`;
+      return nombreParaPortada(nombre) + fechas;
+    })
+    .join(', ');
+}
+
+// -----------------------------------------------------------------------------
+// Páginas
+// -----------------------------------------------------------------------------
+
+/** Caminos desde una página hasta la portada de su idioma y hasta la raíz de la web. */
+function caminos(ruta, idioma) {
+  const base = '../'.repeat(ruta.split('/').length - 1);
+  return { base, raiz: idioma === 'es' ? base : `${base}../` };
+}
+
+/**
+ * Estructura común de todas las páginas.
+ * "ruta" es la de la página dentro de su idioma, como "obras/68283-....html".
+ * Todos los enlaces son relativos: así la web funciona también sin servidor.
+ */
+function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca = true, enHead = '' }) {
+  const t = IDIOMAS[idioma];
+  const { base, raiz } = caminos(ruta, idioma);
+
+  // Enlace a esta misma página en el otro idioma: un símbolo con las siglas.
+  // El nombre completo lo leen los lectores de pantalla y sale al pasar el ratón
+  const otro = idioma === 'es' ? 'en' : 'es';
+  const rutaOtro = idioma === 'es' ? `${base}en/${ruta}` : `${raiz}${ruta}`;
+  const cambiarIdioma = `<a href="${rutaOtro}" lang="${otro}" hreflang="${otro}" class="idioma" title="${IDIOMAS[otro].nombreIdioma}" aria-label="${IDIOMAS[otro].nombreIdioma} (${otro.toUpperCase()})">${GLOBO}${otro.toUpperCase()}</a>`;
+  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html">${t.acercaDe}</a>${cambiarIdioma}</nav></div></header>`;
+
+  return `<!DOCTYPE html>
+<html lang="${idioma}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escaparHtml(titulo)}</title>
+<meta name="description" content="${escaparHtml(descripcion)}">
+<link rel="icon" href="${raiz}${conVersion('icono.png')}" type="image/png" sizes="180x180">
+<link rel="icon" href="${raiz}${conVersion('icono.svg')}" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="${raiz}${conVersion('icono.png')}">
+<link rel="stylesheet" href="${raiz}${conVersion('estilos.css')}">
+${enHead}</head>
+<body>
+<a class="saltar" href="#contenido">${t.saltar}</a>
+${barra ? barra(cambiarIdioma) : cabecera}
+${contenido}
+<footer class="pie"><div><span>La Barraca · ${t.lema}</span><a href="${base}acerca.html#textos">${t.pieDerechos}</a></div></footer>
+<script src="${raiz}${conVersion('sitio.js')}"></script>
+</body>
+</html>
+`;
+}
+
+function paginaInicio(catalogo, obras, idioma = 'es') {
+  const t = IDIOMAS[idioma];
+  const ruta = 'index.html';
+  const { raiz } = caminos(ruta, idioma);
+  const tematicas = crearOpciones(obras.flatMap((obra) => tematicasDe(obra, catalogo, idioma)), idioma);
+  const idiomas = crearOpciones(obras.flatMap((obra) => obra.idiomas), idioma, (codigo) => nombreIdioma(codigo, idioma));
+
+  const tarjetas = obras.map((obra) => {
+    const titulo = escaparHtml(obra.titulo);
+    const autores = escaparHtml(autoresDe(obra, idioma));
+    const imagen = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900" loading="lazy">` : '';
+    return `<li data-texto="${titulo} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, catalogo, idioma).join('|'))}" data-idiomas="${escaparHtml(obra.idiomas.join(' '))}">
+<a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(obra.idiomas[0])}">${titulo}</span><span class="autor">${autores}</span></a>
+</li>`;
+  });
+
+  return pagina({
+    idioma,
+    ruta,
+    titulo: `La Barraca — ${t.lema}`,
+    descripcion: t.presentacion,
+    conMarca: false, // el nombre ya está en grande en el cartel
+    contenido: `<main id="contenido" class="inicio">
+<div class="cartel"><div>
+<div><h1>La <span>Barraca</span></h1>
+<p>${t.presentacion}</p></div>
+${ESCENARIO}
+</div></div>
+<div class="catalogo">
+<form class="filtros" role="search" data-ninguna="${t.ningunaObra}" data-una="${t.unaObra}" data-varias="${t.variasObras}" hidden>
+<label>${t.buscar}<input type="search" id="buscar" autocomplete="off"></label>
+<label>${t.tematica}<select id="tematica"><option value="">${t.todas}</option>${tematicas}</select></label>
+<label>${t.idioma}<select id="idioma"><option value="">${t.todos}</option>${idiomas}</select></label>
+</form>
+<p class="recuento" role="status">${t.variasObras.replace('{n}', obras.length)}</p>
+<ul class="obras">
+${tarjetas.join('\n')}
+</ul>
+</div>
+</main>`,
+  });
+}
+
+function paginaFicha(obra, derechos, catalogo, idioma = 'es') {
+  const t = IDIOMAS[idioma];
+  const ruta = `obras/${nombreArchivo(obra)}`;
+  const { base, raiz } = caminos(ruta, idioma);
+  const autores = autoresDe(obra, idioma);
+  const estado = ({ desde }) => (desde === null ? t.libre : t.libreDesde(desde));
+  const temas = obra.temas.map((tema) => tema.replaceAll(' -- ', ' — ')).join(' · ');
+  const portada = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900">` : '';
+  // El resumen va en el idioma de la obra, y los temas de Gutenberg, en inglés.
+  // "lang" se lo indica a los lectores de pantalla.
+  const resumen = obra.resumen ? `<p class="resumen" lang="${escaparHtml(obra.idiomas[0])}">${escaparHtml(obra.resumen)}</p>` : '';
+  const notaPrejuicios = obra.notaPrejuicios ? `<p class="prejuicios">${t.notaPrejuicios}</p>` : '';
+  const escuchar = obra.audio ? `<a class="boton" href="${escaparHtml(obra.audio)}">${t.escuchar}</a>` : '';
+
+  return pagina({
+    idioma,
+    ruta,
+    titulo: `${t.tituloFicha(obra.titulo, autores)} — La Barraca`,
+    descripcion: t.descripcionFicha(obra.titulo, autores),
+    contenido: `<main id="contenido" class="ficha">
+<header>
+<h1 lang="${escaparHtml(obra.idiomas[0])}">${escaparHtml(obra.titulo)}</h1>
+<p>${escaparHtml(autoresConFechas(obra, idioma) || t.autorDesconocido)}</p>
+</header>
+${portada}
+<div class="presentacion">
+${resumen}
+${notaPrejuicios}
+<p class="acciones"><a class="boton principal" href="${base}leer/${nombreArchivo(obra)}" data-leer="${obra.id}" data-seguir="${t.seguirLeyendo}">${t.leer}</a>${escuchar}</p>
+</div>
+<div class="detalles">
+<h2>${t.derechos}</h2>
+<table>
+<tr><th scope="row">${t.ue}</th><td>${estado(derechos.ue)}</td></tr>
+<tr><th scope="row">${t.espana}</th><td>${estado(derechos.espana)}</td></tr>
+<tr><th scope="row">${t.eeuu}</th><td>${estado(derechos.eeuu)}</td></tr>
+</table>
+<p class="nota">${t.otrosPaises} <a href="${base}acerca.html#derechos">${t.comoLoCalculamos}</a></p>
+<h2>${t.datos}</h2>
+<dl class="datos">
+<dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, catalogo, idioma).join(', '))}</dd>
+<dt>${t.idioma}</dt><dd>${escaparHtml(obra.idiomas.map((codigo) => nombreIdioma(codigo, idioma)).join(', '))}</dd>
+${temas ? `<dt>${t.temas}</dt><dd lang="en">${escaparHtml(temas)}</dd>` : ''}
+<dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${t.libroDeGutenberg(obra.id)}</a></dd>
+</dl>
+</div>
+</main>`,
+  });
+}
+
+function paginaLector(obra, texto, idioma = 'es') {
+  const t = IDIOMAS[idioma];
+  const ruta = `leer/${nombreArchivo(obra)}`;
+  const { base } = caminos(ruta, idioma);
+  const { capitulos, notas } = convertirTexto(texto);
+  const idiomaObra = escaparHtml(obra.idiomas[0]);
+  const titulo = escaparHtml(obra.titulo);
+  const autores = autoresDe(obra, idioma);
+  const ficha = `${base}obras/${nombreArchivo(obra)}`;
+
+  // Cada capítulo va en su propia sección. La primera puede no tener número,
+  // si es una cita inicial o si la obra no está dividida en capítulos.
+  const secciones = [];
+  const indice = [];
+  for (const { numero, nombre, html } of capitulos) {
+    if (numero === null) {
+      secciones.push(`<section>\n${html}\n</section>`);
+      continue;
+    }
+    const ancla = `capitulo-${indice.length + 1}`;
+    const encabezado = nombre ? `${numero}. ${escaparHtml(nombre)}` : numero;
+    secciones.push(`<section id="${ancla}">\n<h2>${encabezado}</h2>\n${html}\n</section>`);
+    indice.push(`<li><a href="#${ancla}"${nombre ? ` lang="${idiomaObra}"` : ''}>${nombre ? encabezado : t.capitulo(numero)}</a></li>`);
+  }
+
+  const temas = Object.entries(t.nombresTemas).map(
+    ([tema, nombre]) => `<label><input type="radio" name="tema" value="${tema}">${nombre}</label>`
+  );
+
+  return pagina({
+    idioma,
+    ruta,
+    titulo: t.tituloLector(obra.titulo),
+    descripcion: t.descripcionLector(obra.titulo, autores),
+    // Aplicamos el tema antes de pintar la página, para que no parpadee
+    enHead: `<script>try{document.documentElement.dataset.tema=localStorage.getItem('barraca-tema')||'crema'}catch{}</script>\n`,
+    barra: (cambiarIdioma) => `<div class="barra">
+<div><a class="volver" href="${ficha}">← <span lang="${idiomaObra}">${titulo}</span></a><span class="derecha">${cambiarIdioma}<button class="boton" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden>${t.ajustes}</button></span></div>
+<div class="ajustes" id="ajustes" hidden>
+<fieldset><legend>${t.letra}</legend><button class="boton" id="menor" type="button" aria-label="${t.letraMenor}">A−</button><span id="tamano" role="status">100 %</span><button class="boton" id="mayor" type="button" aria-label="${t.letraMayor}">A+</button></fieldset>
+<fieldset><legend>${t.tema}</legend>${temas.join('')}</fieldset>
+</div>
+<span class="avance" aria-hidden="true"></span>
+</div>`,
+    contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}">
+<header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p></header>
+<p class="seguir" hidden><a class="boton" href="#">${t.seguirDondeLoDejaste}</a></p>
+${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
+<article lang="${idiomaObra}">
+${secciones.join('\n')}
+</article>
+<div class="final">
+${notas.map((nota) => `<p lang="en">${nota}</p>`).join('\n')}
+<p>${t.procedencia} <a href="${escaparHtml(obra.fuente)}">Project Gutenberg</a>. <a href="${ficha}">${t.volverALaFicha}</a></p>
+</div>
+</main>`,
+  });
+}
+
+function paginaAcerca(idioma = 'es') {
+  const t = IDIOMAS[idioma];
+  const ruta = 'acerca.html';
+  return pagina({
+    idioma,
+    ruta,
+    titulo: `${t.acercaDe} — La Barraca`,
+    descripcion: t.descripcionAcerca,
+    contenido: `<main id="contenido" class="prosa">\n${t.acerca(caminos(ruta, idioma).raiz)}\n</main>`,
+  });
+}
+
+// -----------------------------------------------------------------------------
+// Programa principal
+// -----------------------------------------------------------------------------
+
+function main() {
+  const catalogo = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'catalogo.json'), 'utf-8'));
+
+  const publicadas = [];
+  for (const obra of catalogo.obras) {
+    // Recalculamos los derechos: así valen aunque haya cambiado el año
+    const derechos = calcularDerechos(obra);
+    const rutaTexto = path.join(RAIZ, 'datos', 'libros', `${obra.id}.txt`);
+    if (!esPublicable(derechos)) {
+      console.warn(`⚠ No se publica "${obra.titulo}": no consta como libre en la UE, España y EE. UU.`);
+    } else if (!fs.existsSync(rutaTexto)) {
+      console.warn(`⚠ No se publica "${obra.titulo}": falta su texto, datos/libros/${obra.id}.txt`);
+    } else {
+      publicadas.push({ obra, derechos, texto: fs.readFileSync(rutaTexto, 'utf-8') });
+    }
+  }
+
+  // Empezamos de cero para que no queden páginas de obras retiradas
+  fs.rmSync(CARPETA_WEB, { recursive: true, force: true });
+  for (const carpeta of ['obras', 'leer', 'en/obras', 'en/leer', 'portadas', 'fuentes']) {
+    fs.mkdirSync(path.join(CARPETA_WEB, carpeta), { recursive: true });
+  }
+  const escribir = (ruta, contenido) => fs.writeFileSync(path.join(CARPETA_WEB, ruta), contenido, 'utf-8');
+  const copiar = (origen, destino) => fs.copyFileSync(path.join(RAIZ, origen), path.join(CARPETA_WEB, destino));
+
+  for (const idioma of Object.keys(IDIOMAS)) {
+    const carpeta = idioma === 'es' ? '' : `${idioma}/`;
+    for (const { obra, derechos, texto } of publicadas) {
+      escribir(`${carpeta}obras/${nombreArchivo(obra)}`, paginaFicha(obra, derechos, catalogo, idioma));
+      escribir(`${carpeta}leer/${nombreArchivo(obra)}`, paginaLector(obra, texto, idioma));
+    }
+    escribir(`${carpeta}index.html`, paginaInicio(catalogo, publicadas.map(({ obra }) => obra), idioma));
+    escribir(`${carpeta}acerca.html`, paginaAcerca(idioma));
+  }
+
+  // Archivos comunes a los dos idiomas
+  for (const { obra } of publicadas) {
+    if (obra.portada) copiar(obra.portada, `portadas/${obra.id}.svg`);
+  }
+  for (const archivo of ['estilos.css', 'sitio.js', 'icono.svg', 'icono.png']) copiar(`sitio/${archivo}`, archivo);
+  for (const familia of ['cinzel', 'atkinson']) {
+    for (const archivo of fs.readdirSync(path.join(RAIZ, 'fuentes', familia))) {
+      copiar(`fuentes/${familia}/${archivo}`, `fuentes/${archivo === 'OFL.txt' ? `licencia-${familia}.txt` : archivo}`);
+    }
+  }
+
+  console.log(`✓ Web creada con ${publicadas.length} obras, en español e inglés. Ábrela en web/index.html`);
+}
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (error) {
+    console.error(`✗ No se ha podido crear la web: ${error.message}`);
+    process.exit(1);
+  }
+}
+
+module.exports = { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca };

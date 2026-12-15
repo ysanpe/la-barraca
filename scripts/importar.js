@@ -530,6 +530,11 @@ function crearEntradaCatalogo(libro, anterior) {
     // dibujos de otros artistas, que pueden seguir protegidos en la UE.
     // Las nuestras las crea portadas.js; aquí solo conservamos la que ya hubiera
     portada: anterior?.portada ?? null,
+    // Dirección del audiolibro, si la obra tiene uno. Se escribe a mano
+    audio: anterior?.audio ?? null,
+    // true si la ficha debe avisar de que la obra refleja prejuicios de su época.
+    // Se decide al revisar la colección y se escribe a mano
+    notaPrejuicios: anterior?.notaPrejuicios ?? false,
     fuente: `https://www.gutenberg.org/ebooks/${libro.id}`,
     // Derechos en EE. UU.: false = dominio público, true = protegida, null = no se sabe
     copyright: libro.copyright ?? anterior?.copyright ?? null,
