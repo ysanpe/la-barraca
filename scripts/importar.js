@@ -4,6 +4,7 @@
 // Qué hace:
 //   1. Lee una colección (lista de IDs) desde colecciones/horror-cosmico.json
 //   2. Pide los metadatos de esas obras a la API de Gutendex
+//      (plan B, si Gutendex no responde: el catálogo CSV de gutenberg.org)
 //   3. Descarga el texto plano de cada obra (si no lo tenemos ya)
 //   4. Quita la cabecera y el pie de licencia de Project Gutenberg
 //   5. Guarda cada texto en datos/libros/<id>.txt
@@ -31,9 +32,15 @@ const RUTA_CATALOGO = path.join(RAIZ, 'datos', 'catalogo.json');
 
 const API_GUTENDEX = 'https://gutendex.com/books/';
 
+// Plan B: si Gutendex falla, usamos la web oficial de Project Gutenberg
+const WEB_GUTENBERG = 'https://www.gutenberg.org';
+const URL_CATALOGO_CSV = `${WEB_GUTENBERG}/cache/epub/feeds/pg_catalog.csv`;
+
 const ESPERA_ENTRE_DESCARGAS_MS = 2000; // 2 segundos entre descargas de libros
 const MAX_REINTENTOS = 3; // reintentos extra si una petición falla
 const ESPERA_BASE_REINTENTO_MS = 3000; // 3 s, 6 s, 9 s... (crece en cada reintento)
+const TIEMPO_MAXIMO_MS = 60_000; // si una petición tarda más, la damos por fallida
+const TIEMPO_MAXIMO_CSV_MS = 300_000; // el catálogo CSV pesa unos 20 MB: le damos 5 minutos
 
 // -----------------------------------------------------------------------------
 // Utilidades
@@ -54,9 +61,10 @@ function esperar(ms) {
  *
  * @param {string} url - Dirección a pedir
  * @param {string} descripcion - Texto para los mensajes (p. ej. "metadatos")
+ * @param {number} [tiempoMaximo] - Milisegundos antes de dar la petición por fallida
  * @returns {Promise<Response>} La respuesta, si fue correcta
  */
-async function pedirConReintentos(url, descripcion) {
+async function pedirConReintentos(url, descripcion, tiempoMaximo = TIEMPO_MAXIMO_MS) {
   const totalIntentos = 1 + MAX_REINTENTOS;
 
   for (let intento = 1; intento <= totalIntentos; intento++) {
@@ -66,8 +74,8 @@ async function pedirConReintentos(url, descripcion) {
       const respuesta = await fetch(url, {
         // Nos identificamos de forma genérica: es una buena práctica
         headers: { 'User-Agent': 'LaBarraca-importador/1.0' },
-        // Si en 60 s no hay respuesta, lo damos por fallido
-        signal: AbortSignal.timeout(60_000),
+        // Si se agota el tiempo sin respuesta, lo damos por fallido
+        signal: AbortSignal.timeout(tiempoMaximo),
       });
 
       if (respuesta.ok) {
@@ -135,6 +143,151 @@ async function obtenerMetadatos(ids) {
     url = datos.next; // null cuando no hay más páginas
   }
   return libros;
+}
+
+// -----------------------------------------------------------------------------
+// Paso 2 (plan B): metadatos del catálogo oficial de Project Gutenberg
+// -----------------------------------------------------------------------------
+
+/**
+ * Convierte un texto CSV en una lista de filas (cada fila, una lista de campos).
+ *
+ * No basta con split('\n') y split(','): los campos entre comillas pueden
+ * contener comas, saltos de línea y comillas dobles escapadas ("").
+ */
+function leerCsv(texto) {
+  const filas = [];
+  let fila = [];
+  let campo = '';
+  let entreComillas = false;
+
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+
+    if (entreComillas) {
+      if (c !== '"') {
+        campo += c;
+      } else if (texto[i + 1] === '"') {
+        campo += '"'; // "" dentro de un campo significa una comilla literal
+        i++;
+      } else {
+        entreComillas = false;
+      }
+    } else if (c === '"') {
+      entreComillas = true;
+    } else if (c === ',') {
+      fila.push(campo);
+      campo = '';
+    } else if (c === '\n') {
+      fila.push(campo);
+      filas.push(fila);
+      fila = [];
+      campo = '';
+    } else if (c !== '\r') {
+      campo += c;
+    }
+  }
+
+  // Última fila, si el archivo no termina en salto de línea
+  if (campo !== '' || fila.length > 0) {
+    fila.push(campo);
+    filas.push(fila);
+  }
+  return filas;
+}
+
+/** Separa una lista del CSV ("a; b; c") en sus elementos. */
+function separarLista(texto) {
+  return texto.split(';').map((parte) => parte.trim()).filter(Boolean);
+}
+
+/** Convierte "1890", "621?" o "71 BCE" en un número (negativo si es a. C.). */
+function leerAnio(texto) {
+  if (!texto) return null;
+  const anio = parseInt(texto, 10);
+  return texto.includes('BCE') ? -anio : anio;
+}
+
+/**
+ * Convierte la columna "Authors" del CSV al formato de autores de Gutendex.
+ *
+ * Ejemplo: "Lovecraft, H. P. (Howard Phillips), 1890-1937; Bok, Hannes, 1914-1964 [Illustrator]"
+ * Quien lleva un papel entre corchetes (ilustrador, traductor...) no es autor,
+ * y Gutendex tampoco lo incluye en "authors", así que lo descartamos.
+ */
+function leerAutores(texto) {
+  return separarLista(texto)
+    .filter((persona) => !/\[[^\]]+\]$/.test(persona))
+    .map((persona) => {
+      // Las fechas van al final y puede faltar una: "1890-1937", "1866-", "-1742"
+      const partes = persona.match(/^(.+), (\d+\??(?: BCE)?)?-(\d+\??(?: BCE)?)?$/);
+      if (!partes) return { name: persona, birth_year: null, death_year: null };
+      return { name: partes[1], birth_year: leerAnio(partes[2]), death_year: leerAnio(partes[3]) };
+    });
+}
+
+/**
+ * Convierte una fila del CSV (como objeto columna → valor) en un libro con la
+ * misma forma que los de Gutendex. Así el resto del script no nota la diferencia.
+ */
+function libroDesdeCsv(fila) {
+  const id = Number(fila['Text#']);
+  const formatos = {};
+  // El catálogo también tiene audios, imágenes, etc., que no tienen texto plano
+  if (fila.Type === 'Text') {
+    formatos['text/plain; charset=utf-8'] = `${WEB_GUTENBERG}/ebooks/${id}.txt.utf-8`;
+    formatos['image/jpeg'] = `${WEB_GUTENBERG}/cache/epub/${id}/pg${id}.cover.medium.jpg`;
+  }
+
+  return {
+    id,
+    // Los subtítulos van en líneas aparte: los unimos en una sola ("Título: subtítulo")
+    title: fila.Title.trim().replace(/\s*\n\s*/, ': ').replace(/\s*\n\s*/g, '; '),
+    authors: leerAutores(fila.Authors),
+    languages: separarLista(fila.Language),
+    subjects: separarLista(fila.Subjects),
+    bookshelves: separarLista(fila.Bookshelves),
+    summaries: [], // el CSV no trae resúmenes
+    formats: formatos,
+  };
+}
+
+/** Descarga el catálogo oficial (unos 20 MB) y devuelve los libros pedidos. */
+async function obtenerMetadatosDelCsv(ids) {
+  const respuesta = await pedirConReintentos(
+    URL_CATALOGO_CSV,
+    'el catálogo de Project Gutenberg',
+    TIEMPO_MAXIMO_CSV_MS
+  );
+  const [cabecera, ...filas] = leerCsv(await respuesta.text());
+
+  // Si cambia el formato (o nos llega una página de error), mejor parar aquí
+  const columnas = ['Text#', 'Type', 'Title', 'Language', 'Authors', 'Subjects', 'Bookshelves'];
+  const ausentes = columnas.filter((columna) => !cabecera?.includes(columna));
+  if (ausentes.length > 0) {
+    throw new Error(`El catálogo de Project Gutenberg no tiene las columnas esperadas: ${ausentes.join(', ')}.`);
+  }
+
+  const buscados = new Set(ids);
+  const columnaId = cabecera.indexOf('Text#');
+  return filas
+    .filter((fila) => buscados.has(Number(fila[columnaId])))
+    .map((fila) => libroDesdeCsv(Object.fromEntries(cabecera.map((nombre, i) => [nombre, fila[i] ?? '']))));
+}
+
+/**
+ * Pide los metadatos a Gutendex y, si falla, al catálogo oficial.
+ * Devuelve también el nombre de la fuente, para los mensajes.
+ */
+async function obtenerMetadatosConPlanB(ids) {
+  try {
+    console.log('Pidiendo metadatos a Gutendex...');
+    return { fuente: 'Gutendex', libros: await obtenerMetadatos(ids) };
+  } catch (error) {
+    console.warn(`⚠ Gutendex ha fallado: ${error.message}`);
+    console.log('Plan B: descargando el catálogo oficial de Project Gutenberg (unos 20 MB)...');
+    return { fuente: 'El catálogo de Project Gutenberg', libros: await obtenerMetadatosDelCsv(ids) };
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -251,8 +404,9 @@ function crearEntradaCatalogo(libro, anterior) {
     idiomas: libro.languages,
     temas: libro.subjects,
     estanterias: libro.bookshelves,
-    // "summaries" puede no existir o estar vacío: en ese caso, null
-    resumen: libro.summaries?.[0] ?? null,
+    // "summaries" puede no existir o estar vacío (con el plan B siempre lo está):
+    // en ese caso conservamos el resumen que ya tuviéramos, o null
+    resumen: libro.summaries?.[0] ?? anterior?.resumen ?? null,
     portada: libro.formats['image/jpeg'] ?? null,
     fuente: `https://www.gutenberg.org/ebooks/${libro.id}`,
     // Si la obra ya estaba en el catálogo, mantenemos su fecha original
@@ -275,15 +429,14 @@ async function main() {
   fs.mkdirSync(CARPETA_LIBROS, { recursive: true });
 
   // 2. Metadatos
-  console.log('Pidiendo metadatos a Gutendex...');
-  const libros = await obtenerMetadatos(coleccion.ids);
+  const { fuente, libros } = await obtenerMetadatosConPlanB(coleccion.ids);
   console.log(`✓ Recibidos metadatos de ${libros.length} obras.\n`);
 
-  // Avisamos si Gutendex no conoce algún ID
+  // Avisamos si la fuente no conoce algún ID
   const idsRecibidos = new Set(libros.map((libro) => libro.id));
   const faltan = coleccion.ids.filter((id) => !idsRecibidos.has(id));
   if (faltan.length > 0) {
-    console.warn(`⚠ Gutendex no devolvió estos IDs: ${faltan.join(', ')}\n`);
+    console.warn(`⚠ ${fuente} no devolvió estos IDs: ${faltan.join(', ')}\n`);
   }
 
   // Ordenamos los libros en el mismo orden que la colección
@@ -344,4 +497,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { limpiarTexto };
+module.exports = { limpiarTexto, leerCsv, leerAutores, libroDesdeCsv, crearEntradaCatalogo };
