@@ -27,7 +27,8 @@
     { "desde": "Contents\n", "hasta": " CONCLUSION\n" }
   ],
   "768": [
-    { "hasta": "by Emily Brontë\n" }
+    { "hasta": "by Emily Brontë\n" },
+    { "verso": "It was far in the night" }
   ],
   "1260": [
     { "hasta": "_April_ 13_th_, 1848.\n" }
@@ -37,7 +38,13 @@
     { "errata": "Chapter I.]\n", "correcta": "Chapter I.]\n\nCHAPTER I.\n" },
     { "hasta": "Chapter I.]\n" },
     { "desde": "             CHISWICK PRESS:--CHARLES WHITTINGHAM AND CO.\n                  TOOKS" },
-    { "ilustraciones": true }
+    { "ilustraciones": true },
+    { "errata": "idea of his\n\n[Illustration:\n\n     “When the Party entered”\n\n[_Copyright 1894 by George Allen._]]\n\nbeing gone", "correcta": "idea of his\nbeing gone" },
+    { "errata": "invite him\n\n[Illustration:\n\n“Protested\nthat he never read novels”      H.T Feb 94\n]\n\nto read aloud", "correcta": "invite him\nto read aloud" },
+    { "errata": "matter had ever\n\n[Illustration:\n\n     “So much love and eloquence”\n\n[_Copyright 1894 by George Allen._]]\n\nexcited before", "correcta": "matter had ever\nexcited before" },
+    { "errata": "in order to have\n\n[Illustration:\n\n“The gentlemen accompanied him.”\n\n[_Copyright 1894 by George Allen._]]\n\nthe earliest", "correcta": "in order to have\nthe earliest" },
+    { "errata": "what he told\n\n[Illustration:\n\n     “Meeting accidentally in Town”\n\n[_Copyright 1894 by George Allen._]]\n\nhimself. As", "correcta": "what he told\nhimself. As" },
+    { "errata": "indistinctly of his\n\n[Illustration:\n\n     “I have not an instant to lose”\n]\n\nconcern, and", "correcta": "indistinctly of his\nconcern, and" }
   ],
   "1952": [
     { "hasta": "By Charlotte Perkins Gilman\n" }
@@ -54,7 +61,8 @@
   "6838": [
     { "hasta": "Préface de 1829\n" },
     { "desde": "Avant-propos de la première édition", "hasta": "LE DERNIER JOUR D'UN CONDAMNÉ\n" },
-    { "desde": "NOTES\n\nDERNIER JOUR" }
+    { "desde": "NOTES\n\nDERNIER JOUR" },
+    { "errata": "XLVII\n\n\nMON HISTOIRE.\n", "correcta": "-XLVII-\n\nMon histoire\n" }
   ],
   "10052": [
     { "errata": "\nI\n\nTHE OPEN DOOR.", "correcta": "\nCHAPTER I\n\nTHE OPEN DOOR." },
@@ -199,7 +207,8 @@
     { "errata": "                                 XXIV.\n", "correcta": "PART SECOND\n\n                                 XXIV.\n" },
     { "hasta": "[Illustration: Tail-piece to Illustrations]" },
     { "desde": "Louisa M. Alcott's Writings\n" },
-    { "ilustraciones": true }
+    { "ilustraciones": true },
+    { "errata": "    ***************************************************************\n    *                                                             *\n    *                     THE PUBLIC BEREAVEMENT.                 *\n    *                                                             *\n    * It is our painful duty to record the sudden and mysterious  *\n    * disappearance of our cherished friend, Mrs. Snowball Pat    *\n    * Paw. This lovely and beloved cat was the pet of a large     *\n    * circle of warm and admiring friends; for her beauty         *\n    * attracted all eyes, her graces and virtues endeared her to  *\n    * all hearts, and her loss is deeply felt by the whole        *\n    * community.                                                  *\n    *                                                             *\n    * When last seen, she was sitting at the gate, watching the   *\n    * butcher's cart; and it is feared that some villain, tempted *\n    * by her charms, basely stole her. Weeks have passed, but no  *\n    * trace of her has been discovered; and we relinquish all     *\n    * hope, tie a black ribbon to her basket, set aside her dish, *\n    * and weep for her as one lost to us forever.                 *\n    *                                                             *\n    ***************************************************************\n", "correcta": "                        THE PUBLIC BEREAVEMENT.\n\n    It is our painful duty to record the sudden and mysterious\n    disappearance of our cherished friend, Mrs. Snowball Pat\n    Paw. This lovely and beloved cat was the pet of a large\n    circle of warm and admiring friends; for her beauty\n    attracted all eyes, her graces and virtues endeared her to\n    all hearts, and her loss is deeply felt by the whole\n    community.\n\n    When last seen, she was sitting at the gate, watching the\n    butcher's cart; and it is feared that some villain, tempted\n    by her charms, basely stole her. Weeks have passed, but no\n    trace of her has been discovered; and we relinquish all\n    hope, tie a black ribbon to her basket, set aside her dish,\n    and weep for her as one lost to us forever.\n" }
   ],
   "41445": [
     { "errata": "\nLETTER I.\n", "correcta": "\nVOLUME I\n\nLETTER I.\n" },
@@ -246,7 +255,8 @@
   "52597": [
     { "hasta": "Establecimiento tipográfico, Campomanes, 4." },
     { "desde": "                              INSOLACIÓN\n", "hasta": "INSOLACIÓN\n" },
-    { "desde": "                   *       *       *       *       *\n\n\n\n                                MORRIÑA" }
+    { "desde": "                   *       *       *       *       *\n\n\n\n                                MORRIÑA" },
+    { "errata": "XXII\n\nEPÍLOGO\n", "correcta": "-XXII-\n\nEpílogo\n" }
   ],
   "52894": [
     { "errata": "[Illustration: EN CHILE]", "correcta": "EN CHILE" },
@@ -300,7 +310,8 @@
     { "desde": "TABLE DES MATIÈRES.\n" },
     { "errata": "CHAPITRE PREMIER\n\nUN ÉCUEIL", "correcta": "PREMIÈRE PARTIE\n\nCHAPITRE PREMIER\n\nUN ÉCUEIL" },
     { "errata": "LE POLE SUD.", "correcta": "LE PÔLE SUD." },
-    { "errata": "capitaine Nemo?\n\n                                                       J. V.\n", "correcta": "capitaine Nemo? (J. V.)\n" }
+    { "errata": "capitaine Nemo?\n\n                                                       J. V.\n", "correcta": "capitaine Nemo? (J. V.)\n" },
+    { "errata": "manquait\npas,\n\nà la", "correcta": "manquait\npas, à la" }
   ],
   "55860": [
     { "hasta": "LE PÈRE GORIOT.]" },
@@ -366,7 +377,8 @@
     { "verso": "--¡No me mates, traidora ilusión!" }
   ],
   "68236": [
-    { "desde": "_Here is a totally different story", "hasta": "read this marvellous tale._" }
+    { "desde": "_Here is a totally different story", "hasta": "read this marvellous tale._" },
+    { "errata": "WidmÃ¤nstÃ¤tten", "correcta": "Widmänstätten" }
   ],
   "68525": [
     { "hasta": "POESÍAS COMPLETAS\n                              (1899-1917)" },
@@ -430,7 +442,8 @@
   "75126": [
     { "errata": "\nCONCLUSION\n", "correcta": "\nCONCLUSIÓN\n" },
     { "hasta": "[Illustration: * SAB *]" },
-    { "desde": "NOTAS:\n", "hasta": "NOTAS:\n" }
+    { "desde": "NOTAS:\n", "hasta": "NOTAS:\n" },
+    { "errata": "¿Juráis\n\nacudir a", "correcta": "¿Juráis\nacudir a" }
   ],
   "75703": [
     { "errata": "VELETA\n\n_Julio de 1920_\n\n(FUENTE VAQUEROS\nGRANADA)\n", "correcta": "## Veleta\n\nJulio de 1920 (Fuente Vaqueros, Granada)\n" },

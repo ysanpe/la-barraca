@@ -78,6 +78,7 @@ function leerCapitulo(bloque) {
   if (/^(PREMI[EÈ]RE|SECONDE|(DEUX|TROIS|QUATR)I[EÈ]ME) PARTIE$/.test(linea)) {
     return { numero: null, nombre: aMinusculas(linea.replace(/I[EÈ](?=[RM]E)/, 'IÈ')) };
   }
+  if (linea === 'ÉPILOGUE') return { numero: null, nombre: 'Épilogue' };
   const frances = linea.match(/^CHAPITRE (PREMIER|[IVXL]+)$/);
   if (frances) return { numero: frances[1] === 'PREMIER' ? 'I' : frances[1], nombre: null };
   const espanol = linea.match(/^CAP[IÍ]TULO ([IVXL]+)\.?$/);
