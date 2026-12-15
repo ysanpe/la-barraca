@@ -8,26 +8,14 @@
 //   - sangría y líneas cortas: versos
 //   - muy a la derecha: firma o fecha de una carta
 // Además, _esto_ son cursivas y una línea de asteriscos separa escenas.
+//
+// Eso vale para la prosa. El teatro y la poesía tienen sus propias reglas, en
+// teatro.js y poesia.js; el formato de cada obra se indica en su colección.
 // =============================================================================
 
-/** Evita que el texto se interprete como etiquetas HTML. */
-function escaparHtml(texto) {
-  return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-/** Formato dentro de un bloque: cursivas y rayas. */
-function formatear(texto) {
-  return escaparHtml(texto)
-    .replace(/_([^_]+)_/g, '<em>$1</em>')
-    .replace(/--/g, '—');
-}
-
-/** Une las líneas de un párrafo: los cortes del original no significan nada. */
-function unirLineas(lineas) {
-  return lineas.map((linea) => linea.trim()).join(' ');
-}
-
-const sangria = (linea) => linea.length - linea.trimStart().length;
+const { escaparHtml, formatear, unirLineas, sangria } = require('./marcas.js');
+const { leerPoesia } = require('./poesia.js');
+const { leerTeatro } = require('./teatro.js');
 
 // -----------------------------------------------------------------------------
 // Limpieza previa: marcas de ilustración, notas y encabezado
@@ -53,7 +41,7 @@ function separarNotas(texto) {
   };
   const resto = texto
     .replace(/\[(Transcriber['’]s note:[^\]]*)\]/gi, guardar)
-    .replace(/\[(Footnote \d+:[^\]]*)\]/g, guardar)
+    .replace(/\[((?:Footnote|Nota) \d+:[^\]]*)\]/g, guardar)
     // Sin corchetes, la nota ocupa el final del archivo
     .replace(/^(Transcriber['’]s note:\s*\n[\s\S]*)$/im, guardar);
   return { resto, notas };
@@ -73,14 +61,20 @@ function quitarEncabezado(bloques) {
 
 /**
  * Si el bloque es un título de capítulo, devuelve su número y su nombre.
- * Formas que aparecen: "2", "XII.", "_1. The Horror in Clay._"
+ * Formas que aparecen: "2", "XII.", "-I-", "_1. The Horror in Clay._"
  */
 function leerCapitulo(bloque) {
   const linea = bloque.trim();
   const conNombre = linea.match(/^_(\d+)\. (.+?)\.?_$/);
   if (conNombre) return { numero: conNombre[1], nombre: conNombre[2] };
-  const soloNumero = linea.match(/^(\d{1,2}|[IVXL]+)\.?$/);
-  return soloNumero ? { numero: soloNumero[1], nombre: null } : null;
+  const soloNumero = linea.match(/^(\d{1,2}|[IVXL]+)\.?$|^-([IVXL]+)-$/);
+  return soloNumero ? { numero: soloNumero[1] ?? soloNumero[2], nombre: null } : null;
+}
+
+/** Quita la sangría común a todas las líneas. */
+function sinMargen(lineas) {
+  const minima = Math.min(...lineas.map(sangria));
+  return lineas.map((linea) => linea.slice(minima)).join('\n');
 }
 
 /** Decide qué es un bloque y lo convierte en HTML (sin la etiqueta exterior). */
@@ -88,6 +82,8 @@ function leerBloque(bloque) {
   const lineas = bloque.split('\n').filter((linea) => linea.trim());
   if (/^[\s*]+$/.test(bloque)) return { tipo: 'separador' };
   if (bloque.trim() === 'THE END') return { tipo: 'centrado', html: 'THE END' };
+  // Esquema dibujado con letras (el orden de batalla de Trafalgar): se deja tal cual
+  if (lineas.length > 3 && lineas.every((linea) => /[+|]\s*$/.test(linea))) return { tipo: 'html', html: `<pre tabindex="0">${escaparHtml(sinMargen(lineas))}</pre>` };
 
   const minima = Math.min(...lineas.map(sangria));
   if (minima === 0) return { tipo: 'parrafo', html: formatear(unirLineas(lineas)) };
@@ -111,24 +107,22 @@ function leerBloque(bloque) {
 // Conversión completa
 // -----------------------------------------------------------------------------
 
-/**
- * Convierte el texto de una obra.
- *
- * Cada párrafo recibe un identificador (p-1, p-2...). Sirven para recordar por
- * dónde iba la lectura y, en el futuro, para sincronizar el texto con el audio.
- *
- * @returns {{capitulos: {numero: ?string, nombre: ?string, html: string}[], notas: string[]}}
- */
-function convertirTexto(texto) {
-  // En Windows, Git guarda los saltos de línea como \r\n: los igualamos
-  const { resto, notas } = separarNotas(quitarIlustraciones(texto.replace(/\r\n/g, '\n')));
+/** Lee una obra en prosa: capítulos con sus partes, y notas. */
+function leerProsa(texto) {
+  const { resto, notas } = separarNotas(quitarIlustraciones(texto));
   const bloques = quitarEncabezado(resto.split(/\n[ \t]*\n/).filter((bloque) => bloque.trim()));
 
   const capitulos = [{ numero: null, nombre: null, partes: [] }];
   for (const bloque of bloques) {
     const capitulo = leerCapitulo(bloque);
-    if (capitulo) capitulos.push({ ...capitulo, partes: [] });
-    else capitulos.at(-1).partes.push(leerBloque(bloque));
+    const actual = capitulos.at(-1);
+    if (capitulo) {
+      capitulos.push({ ...capitulo, conGuiones: bloque.trim().startsWith('-'), partes: [] });
+    } else if (actual.conGuiones && !actual.nombre && actual.partes.length === 0 && /^.{1,60}$/.test(bloque.trim())) {
+      actual.nombre = bloque.trim(); // "-I-" y, en el bloque siguiente, "Perdido"
+    } else {
+      actual.partes.push(leerBloque(bloque));
+    }
   }
 
   // Lo que hay antes del primer título puede ser una cita inicial (si el primer
@@ -136,19 +130,40 @@ function convertirTexto(texto) {
   const primero = capitulos[1]?.numero;
   if (primero === '2') capitulos[0].numero = '1';
   if (primero === 'II') capitulos[0].numero = 'I';
-  if (capitulos[0].partes.length === 0) capitulos.shift();
+  return { capitulos, notas };
+}
+
+const LECTORES = { prosa: leerProsa, teatro: leerTeatro, poesia: leerPoesia };
+
+/**
+ * Convierte el texto de una obra.
+ *
+ * Cada párrafo recibe un identificador (p-1, p-2...). Sirven para recordar por
+ * dónde iba la lectura y, en el futuro, para sincronizar el texto con el audio.
+ *
+ * @param {string} texto
+ * @param {'prosa'|'teatro'|'poesia'} [formato]
+ * @returns {{capitulos: {numero: ?string, nombre: ?string, entrada: ?string, html: string}[], notas: string[]}}
+ */
+function convertirTexto(texto, formato = 'prosa') {
+  // En Windows, Git guarda los saltos de línea como \r\n: los igualamos
+  const { capitulos, notas } = LECTORES[formato](texto.replace(/\r\n/g, '\n'));
+  // Una línea de asteriscos al final de un capítulo no separa nada
+  for (const { partes } of capitulos) while (partes.at(-1)?.tipo === 'separador') partes.pop();
+  if (capitulos[0].partes.length === 0 && !capitulos[0].nombre && !capitulos[0].numero) capitulos.shift();
 
   let contador = 0;
   const aHtml = ({ tipo, html }) => {
     if (tipo === 'separador') return '<hr>';
+    if (tipo === 'html') return html;
+    if (tipo === 'subtitulo') return `<h3>${html}</h3>`;
     contador++;
-    const clase = { parrafo: '', cita: ' class="cita"', verso: ' class="verso"', firma: ' class="firma"', centrado: ' class="centrado"' }[tipo];
-    return `<p id="p-${contador}"${clase}>${html}</p>`;
+    return `<p id="p-${contador}"${tipo === 'parrafo' ? '' : ` class="${tipo}"`}>${html}</p>`;
   };
 
   return {
     notas,
-    capitulos: capitulos.map(({ numero, nombre, partes }) => ({ numero, nombre, html: partes.map(aHtml).join('\n') })),
+    capitulos: capitulos.map(({ numero, nombre, entrada, partes }) => ({ numero, nombre, entrada, html: partes.map(aHtml).join('\n') })),
   };
 }
 

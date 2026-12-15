@@ -9,11 +9,10 @@ const { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha
 const LOVECRAFT = { nombre: 'Lovecraft, H. P.', nacimiento: 1890, muerte: 1937 };
 const BISHOP = { nombre: 'Bishop, Zealia', nacimiento: 1897, muerte: 1968 };
 
-const CATALOGO = { coleccion: 'Horror cósmico', descripcion: 'Relatos' };
-
 const crearObra = (cambios = {}) => ({
   id: 1,
   titulo: 'Prueba',
+  tematicas: ['Horror cósmico'],
   autores: [LOVECRAFT],
   idiomas: ['en'],
   temas: ['Horror tales -- Fiction'],
@@ -51,23 +50,23 @@ test('Las fechas del autor toleran datos que faltan y años antes de Cristo', ()
 });
 
 test('Los datos del catálogo no pueden colar HTML en las páginas', () => {
-  const obra = crearObra({ titulo: '<script>malo</script>', resumen: '<img src=x>' });
+  const obra = crearObra({ titulo: '<script>malo</script>', tematicas: ['<b>', '<i>'], resumen: '<img src=x>' });
   const paginas = [
-    paginaInicio({ coleccion: '<b>' }, [obra]),
-    paginaFicha(obra, calcularDerechos(obra, 2026), { coleccion: '<i>' }),
+    paginaInicio([obra]),
+    paginaFicha(obra, calcularDerechos(obra, 2026)),
     paginaLector(obra, 'Uno.'),
   ];
   for (const html of paginas) assert.doesNotMatch(html, /<script>malo|<img src=x>|<b>|<i>/);
 });
 
 test('El botón "Escuchar" solo aparece si la obra tiene audio', () => {
-  const ficha = (obra) => paginaFicha(obra, calcularDerechos(obra, 2026), CATALOGO);
+  const ficha = (obra) => paginaFicha(obra, calcularDerechos(obra, 2026));
   assert.doesNotMatch(ficha(crearObra()), /Escuchar/);
   assert.match(ficha(crearObra({ audio: 'https://ejemplo.test/audio.mp3' })), /Escuchar/);
 });
 
 test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idioma', () => {
-  const ficha = (obra, idioma) => paginaFicha(obra, calcularDerechos(obra, 2026), CATALOGO, idioma);
+  const ficha = (obra, idioma) => paginaFicha(obra, calcularDerechos(obra, 2026), idioma);
   const marcada = crearObra({ notaPrejuicios: true });
   assert.doesNotMatch(ficha(crearObra(), 'es'), /prejuicios/);
   assert.match(ficha(marcada, 'es'), /refleja prejuicios de su época/);
@@ -76,7 +75,7 @@ test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idiom
 
 test('El inicio presenta el proyecto y ofrece cada temática e idioma una sola vez', () => {
   const obras = [crearObra(), crearObra({ id: 2, idiomas: ['es'], tematicas: ['Teatro'] }), crearObra({ id: 3 })];
-  const html = paginaInicio(CATALOGO, obras);
+  const html = paginaInicio(obras);
   assert.match(html, /La Barraca reúne clásicos de dominio público/);
   const opciones = [...html.matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
   assert.deepEqual(opciones, ['Horror cósmico:Horror cósmico', 'Teatro:Teatro', 'es:Español', 'en:Inglés']);
@@ -93,8 +92,8 @@ test('Los dos idiomas tienen los mismos textos, y ninguno está vacío', () => {
 test('Las páginas en inglés no tienen textos en español y enlazan con su versión', () => {
   const obra = crearObra();
   const paginas = {
-    'index.html': paginaInicio(CATALOGO, [obra], 'en'),
-    'obras/1-prueba.html': paginaFicha(obra, calcularDerechos(obra, 2026), CATALOGO, 'en'),
+    'index.html': paginaInicio([obra], 'en'),
+    'obras/1-prueba.html': paginaFicha(obra, calcularDerechos(obra, 2026), 'en'),
     'leer/1-prueba.html': paginaLector(obra, 'One.\n\n    II.\n\nTwo.', 'en'),
     'acerca.html': paginaAcerca('en'),
   };
@@ -111,4 +110,20 @@ test('Las páginas en inglés no tienen textos en español y enlazan con su vers
 test('El índice solo aparece en obras con varios capítulos', () => {
   assert.doesNotMatch(paginaLector(crearObra(), 'Uno.'), /class="indice"/);
   assert.match(paginaLector(crearObra(), 'Uno.\n\n    II.\n\nDos.'), /href="#capitulo-2">Capítulo II</);
+});
+
+test('El teatro usa los nombres de los actos como títulos, sin número', () => {
+  const obra = crearObra({ formato: 'teatro', idiomas: ['es'] });
+  const html = paginaLector(obra, 'ACTO PRIMERO.\n\nRITA. Sí.\n\nACTO SEGUNDO.\n\nRITA. No.');
+  assert.match(html, /<h2>Acto primero<\/h2>/);
+  assert.match(html, /<a href="#capitulo-2" lang="es">Acto segundo<\/a>/);
+});
+
+test('En las obras muy antiguas no se da un año de entrada en el dominio público', () => {
+  const ficha = (muerte) => {
+    const obra = crearObra({ autores: [{ nombre: 'X', nacimiento: null, muerte }] });
+    return paginaFicha(obra, calcularDerechos(obra, 2026));
+  };
+  assert.match(ficha(1920), /Dominio público desde 1991/);
+  assert.doesNotMatch(ficha(1681), /Dominio público desde/);
 });

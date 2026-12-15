@@ -29,11 +29,20 @@ const RUTA_FUENTE = path.join(RAIZ, 'fuentes', 'cinzel', 'Cinzel-latin.woff2');
 const ANCHO = 600;
 const ALTO = 900;
 
+// Cada colección tiene sus colores. Una obra usa los de su primera temática
 const COLORES = {
-  fondo: '#0d1211', // casi negro, con un punto verde
-  texto: '#e8dfc8', // hueso
-  adorno: '#6f9480', // verde apagado
+  'Horror cósmico': {
+    fondo: '#0d1211', // casi negro, con un punto verde
+    texto: '#e8dfc8', // hueso
+    adorno: '#6f9480', // verde apagado
+  },
+  'Literatura hispánica': {
+    fondo: '#22374d', // azul apagado
+    texto: '#f6ecd2', // crema
+    adorno: '#d8b25c', // dorado
+  },
 };
+const COLORES_NORMALES = COLORES['Horror cósmico'];
 
 // Adorno de cada obra (se dibujan más abajo, en ADORNOS)
 const ADORNO_POR_OBRA = {
@@ -49,6 +58,15 @@ const ADORNO_POR_OBRA = {
   79401: 'cuadro', // Pickman's model
   68553: 'procesion', // The festival
   70478: 'llave', // The silver key
+  72665: 'luna', // Romancero gitano
+  14765: 'guitarra', // El Gaucho Martín Fierro
+  17340: 'mirada', // Marianela
+  16961: 'navio', // Trafalgar
+  52597: 'abanico', // Insolación
+  54436: 'torre', // La vida es sueño
+  78160: 'espada', // El castigo sin venganza
+  50027: 'jaula', // El sí de las niñas
+  68525: 'camino', // Poesías completas, de Machado
 };
 
 // Las obras que no estén en la lista reciben uno de estos, según su id
@@ -67,9 +85,12 @@ function escaparXml(texto) {
   return texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/** "Lovecraft, H. P. (Howard Phillips)" → "H. P. Lovecraft" */
+/**
+ * "Lovecraft, H. P. (Howard Phillips)" → "H. P. Lovecraft"
+ * Los títulos nobiliarios se quitan: "Pardo Bazán, Emilia, condesa de" → "Emilia Pardo Bazán"
+ */
 function nombreParaPortada(nombre) {
-  const [apellidos, ...resto] = nombre.replace(/\s*\([^)]*\)/g, '').split(', ');
+  const [apellidos, ...resto] = nombre.replace(/\s*\([^)]*\)/g, '').replace(/, \p{Ll}[^,]* de$/u, '').split(', ');
   return [...resto, apellidos].join(' ');
 }
 
@@ -353,6 +374,230 @@ const ADORNOS = {
     partes.push(`<path d="M${x + 8} ${y + 86}H${x + 58}V${y + 104}H${x + 40}V${y + 114}H${x + 58}V${y + 146}H${x + 34}V${y + 130}H${x + 22}V${y + 146}H${x + 8}"/>`);
     return partes;
   },
+
+  /** Luna menguante rodeada de nardos (Romancero gitano). */
+  luna() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [96, 106].map((r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`);
+    partes.push(`<path d="M${x + 22} ${y - 74}A76 76 0 1 0 ${x + 22} ${y + 74}A58 58 0 1 1 ${x + 22} ${y - 74}Z" class="lleno"/>`);
+    // Cada nardo es un tallo con una flor de tres pétalos
+    for (let i = 0; i < 16; i++) {
+      const giro = (i * 360) / 16;
+      partes.push(
+        `<g transform="rotate(${giro} ${x} ${y})"><path d="M${x} ${y - 106}V${y - 134}"/>` +
+          `<path d="M${x} ${y - 132}Q${x - 13} ${y - 150} ${x} ${y - 168}Q${x + 13} ${y - 150} ${x} ${y - 132}Z"/>` +
+          `<path d="M${x} ${y - 132}Q${x - 18} ${y - 134} ${x - 19} ${y - 152}M${x} ${y - 132}Q${x + 18} ${y - 134} ${x + 19} ${y - 152}"/></g>`
+      );
+    }
+    return partes;
+  },
+
+  /** Guitarra delante del sol que sale en la pampa (Martín Fierro). */
+  guitarra() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 70;
+    const partes = [];
+    for (let i = 0; i <= 18; i++) {
+      const angulo = Math.PI + (i / 18) * Math.PI;
+      const desde = i % 2 ? 132 : 122;
+      const hasta = i % 2 ? 150 : 172;
+      const p = (r) => `${n(x + r * Math.cos(angulo))} ${n(suelo + r * Math.sin(angulo))}`;
+      partes.push(`<path d="M${p(desde)}L${p(hasta)}"/>`);
+    }
+    partes.push(`<path d="M${x - 112} ${suelo}A112 112 0 0 1 ${x + 112} ${suelo}"/>`);
+    for (const [medio, dy] of [[185, 0], [165, 22], [140, 44], [110, 66]]) partes.push(`<path d="M${x - medio} ${suelo + dy}H${x + medio}"/>`);
+    // Guitarra: caja, boca, puente, mástil y clavijas
+    partes.push(`<path d="M${x} ${y - 24}C${x + 46} ${y - 30} ${x + 48} ${y + 20} ${x + 32} ${y + 40}C${x + 26} ${y + 52} ${x + 62} ${y + 66} ${x + 60} ${y + 104}C${x + 58} ${y + 144} ${x + 26} ${y + 152} ${x} ${y + 152}C${x - 26} ${y + 152} ${x - 58} ${y + 144} ${x - 60} ${y + 104}C${x - 62} ${y + 66} ${x - 26} ${y + 52} ${x - 32} ${y + 40}C${x - 48} ${y + 20} ${x - 46} ${y - 30} ${x} ${y - 24}Z" class="tapa"/>`);
+    partes.push(`<circle cx="${x}" cy="${y + 46}" r="18"/><circle cx="${x}" cy="${y + 46}" r="23"/>`);
+    partes.push(`<path d="M${x - 9} ${y + 28}V${y - 124}H${x + 9}V${y + 28}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 12} ${y - 124}L${x - 15} ${y - 164}H${x + 15}L${x + 12} ${y - 124}Z" class="tapa"/>`);
+    for (const dy of [-156, -145, -134]) partes.push(`<path d="M${x - 15} ${y + dy}H${x - 23}M${x + 15} ${y + dy}H${x + 23}"/>`);
+    for (let i = 0; i < 8; i++) partes.push(`<path d="M${x - 9} ${y - 108 + i * 16}H${x + 9}"/>`);
+    for (const dx of [-5, 0, 5]) partes.push(`<path d="M${x + dx} ${y - 124}V${y + 112}"/>`);
+    partes.push(`<path d="M${x - 24} ${y + 112}H${x + 24}V${y + 119}H${x - 24}Z" class="lleno"/>`);
+    return partes;
+  },
+
+  /** Ojo con una flor en lugar de pupila (Marianela). */
+  mirada() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [0, 14].map((d) => `<path d="M${x - 172 + d * 1.8} ${y}Q${x} ${y - 190 + d * 2} ${x + 172 - d * 1.8} ${y}Q${x} ${y + 190 - d * 2} ${x - 172 + d * 1.8} ${y}Z"/>`);
+    partes.push(`<circle cx="${x}" cy="${y}" r="74" class="tapa"/>`);
+    for (let i = 0; i < 12; i++) {
+      partes.push(`<path d="M${x} ${y - 18}Q${x - 17} ${y - 44} ${x} ${y - 68}Q${x + 17} ${y - 44} ${x} ${y - 18}Z" transform="rotate(${i * 30} ${x} ${y})"/>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${y}" r="14" class="lleno"/>`);
+    // Pestañas de arriba y abajo
+    for (let i = -5; i <= 5; i++) {
+      const alto = 101 - i * i * 2.6;
+      for (const lado of [-1, 1]) partes.push(`<path d="M${x + i * 25} ${n(y + lado * alto)}L${x + i * 31} ${n(y + lado * (alto + 34))}"/>`);
+    }
+    return partes;
+  },
+
+  /** Navío de línea con las velas desplegadas (Trafalgar). */
+  navio() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    // Palos, con tres velas cada uno
+    for (const [dx, alto, ancho] of [[-78, 205, 32], [0, 240, 40], [78, 205, 32]]) {
+      const pie = y + 72;
+      partes.push(`<path d="M${x + dx} ${pie}V${pie - alto}"/>`);
+      partes.push(`<path d="M${x + dx} ${pie - alto}l22 7l-22 7Z" class="lleno"/>`);
+      const tramo = (alto - 32) / 3;
+      for (let i = 0; i < 3; i++) {
+        const arriba = n(pie - alto + 20 + i * tramo);
+        const abajo = n(arriba + tramo - 7);
+        const a = ancho * (0.62 + i * 0.16);
+        const b = ancho * (0.76 + i * 0.16);
+        partes.push(`<path d="M${n(x + dx - a)} ${arriba}H${n(x + dx + a)}Q${n(x + dx + b + 7)} ${n((arriba + abajo) / 2)} ${n(x + dx + b)} ${abajo}Q${x + dx} ${n(abajo - 12)} ${n(x + dx - b)} ${abajo}Q${n(x + dx - a + 3)} ${n((arriba + abajo) / 2)} ${n(x + dx - a)} ${arriba}Z" class="tapa"/>`);
+      }
+    }
+    partes.push(`<path d="M${x + 128} ${y + 80}L${x + 182} ${y + 38}M${x + 78} ${y - 110}L${x + 176} ${y + 43}"/>`);
+    // Casco con dos filas de cañones
+    partes.push(`<path d="M${x - 142} ${y + 56}L${x - 108} ${y + 72}H${x + 136}Q${x + 126} ${y + 118} ${x + 104} ${y + 132}H${x - 118}Q${x - 138} ${y + 100} ${x - 142} ${y + 56}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 134} ${y + 91}H${x + 131}M${x - 127} ${y + 112}H${x + 121}"/>`);
+    for (let i = 0; i < 11; i++) {
+      partes.push(`<rect x="${x - 112 + i * 21}" y="${y + 78}" width="8" height="8" class="lleno"/>`);
+      if (i < 10) partes.push(`<rect x="${x - 103 + i * 21}" y="${y + 98}" width="8" height="8" class="lleno"/>`);
+    }
+    for (let fila = 0; fila < 3; fila++) partes.push(`<path d="M${x - 168 + fila * 21} ${y + 138 + fila * 14}${'q10.5 -11 21 0t21 0'.repeat(8 - fila)}"/>`);
+    return partes;
+  },
+
+  /** Abanico abierto que es también un sol (Insolación). */
+  abanico() {
+    const { x, y } = CENTRO_ADORNO;
+    const eje = y + 118;
+    const partes = [];
+    const polar = (r, angulo) => `${n(x + r * Math.cos(angulo))} ${n(eje + r * Math.sin(angulo))}`;
+    const varillas = 16;
+    const angulo = (i) => Math.PI * 1.06 + (i / varillas) * Math.PI * 0.88;
+    const arco = (r) => `<path d="M${polar(r, angulo(0))}A${r} ${r} 0 0 1 ${polar(r, angulo(varillas))}"/>`;
+    for (const r of [84, 92, 150, 196]) partes.push(arco(r));
+    for (let i = 0; i <= varillas; i++) partes.push(`<path d="M${x} ${eje}L${polar(196, angulo(i))}"/>`);
+    for (let i = 0; i < varillas; i++) {
+      const medio = (angulo(i) + angulo(i + 1)) / 2;
+      // Rayos: uno por pliegue, largos y cortos
+      partes.push(`<path d="M${polar(196, angulo(i))}L${polar(i % 2 ? 222 : 240, medio)}L${polar(196, angulo(i + 1))}"/>`);
+      partes.push(`<path d="M${polar(98, medio)}L${polar(146, angulo(i) + 0.03)}L${polar(146, angulo(i + 1) - 0.03)}Z" class="${i % 2 ? 'tapa' : 'lleno'}"/>`);
+      partes.push(`<circle cx="${polar(173, medio).split(' ')[0]}" cy="${polar(173, medio).split(' ')[1]}" r="6"/>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${eje}" r="13" class="tapa"/><circle cx="${x}" cy="${eje}" r="4" class="lleno"/>`);
+    partes.push(`<path d="M${x} ${eje + 13}Q${x + 14} ${eje + 28} ${x} ${eje + 42}"/>`);
+    return partes;
+  },
+
+  /** Torre cerrada con cadena, bajo las estrellas (La vida es sueño). */
+  torre(azar) {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 140;
+    const partes = [];
+    // Estrellas de cuatro puntas a los lados
+    for (const [dx, dy] of [[-142, -110], [-98, -58], [-160, -22], [-112, 34], [142, -120], [104, -70], [162, -38], [116, 20]]) {
+      const r = n(7 + azar() * 8);
+      partes.push(`<path d="M${x + dx} ${y + dy - r}L${x + dx + 2.5} ${y + dy - 2.5}L${n(x + dx + r)} ${y + dy}L${x + dx + 2.5} ${y + dy + 2.5}L${x + dx} ${y + dy + r}L${x + dx - 2.5} ${y + dy + 2.5}L${n(x + dx - r)} ${y + dy}L${x + dx - 2.5} ${y + dy - 2.5}Z" class="lleno"/>`);
+    }
+    partes.push(`<path d="M${x - 64} ${suelo}L${x - 52} ${y - 104}H${x + 52}L${x + 64} ${suelo}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 66} ${y - 104}V${y - 158}H${x - 44}V${y - 138}H${x - 22}V${y - 158}H${x + 22}V${y - 138}H${x + 44}V${y - 158}H${x + 66}V${y - 104}Z" class="tapa"/>`);
+    for (let fila = 0; fila < 12; fila++) {
+      const alto = y - 84 + fila * 19;
+      const medio = 52 + ((alto - y + 104) / 244) * 12;
+      partes.push(`<path d="M${n(x - medio)} ${alto}H${n(x + medio)}"/>`);
+      for (let k = -2; k <= 2; k++) {
+        const pieza = x + k * 24 + (fila % 2 ? 12 : 0);
+        if (Math.abs(pieza - x) < medio - 5 && fila < 11) partes.push(`<path d="M${pieza} ${alto}V${alto + 19}"/>`);
+      }
+    }
+    // Ventana con rejas y, dentro, la luna
+    partes.push(`<path d="M${x - 30} ${y + 24}V${y - 38}A30 30 0 0 1 ${x + 30} ${y - 38}V${y + 24}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x + 6} ${y - 40}A20 20 0 1 0 ${x + 6} ${y - 4}A15 15 0 1 1 ${x + 6} ${y - 40}Z" class="lleno"/>`);
+    for (const dx of [-15, 0, 15]) partes.push(`<path d="M${x + dx} ${y - (dx ? 64 : 68)}V${y + 24}"/>`);
+    // Cadena que cuelga de lado a lado
+    for (let i = 0; i <= 10; i++) {
+      const t = i / 10;
+      const cx = n(x - 100 + t * 200);
+      const cy = n(y + 56 + 150 * t * (1 - t));
+      const giro = n((Math.atan2(150 * (1 - 2 * t), 200) * 180) / Math.PI);
+      partes.push(`<ellipse cx="${cx}" cy="${cy}" rx="13" ry="${i % 2 ? 4 : 7.5}" transform="rotate(${giro} ${cx} ${cy})" class="tapa"/>`);
+    }
+    partes.push(`<path d="M${x - 180} ${suelo}H${x + 180}"/>`);
+    return partes;
+  },
+
+  /** Espada que atraviesa una corona ducal (El castigo sin venganza). */
+  espada() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    for (let i = 0; i < 40; i++) {
+      const a = punto(150, (i / 40) * Math.PI * 2);
+      const b = punto(i % 2 ? 160 : 170, (i / 40) * Math.PI * 2);
+      partes.push(`<path d="M${a.x} ${a.y}L${b.x} ${b.y}"/>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${y}" r="142"/>`);
+    // Corona: parte de atrás del aro, puntas y joyas
+    partes.push(`<ellipse cx="${x}" cy="${y + 34}" rx="88" ry="20"/>`);
+    // Espada: hoja, guarda, puño y pomo
+    partes.push(`<path d="M${x - 9} ${y - 84}L${x - 7} ${y + 138}L${x} ${y + 160}L${x + 7} ${y + 138}L${x + 9} ${y - 84}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x} ${y - 84}V${y + 138}"/>`);
+    partes.push(`<path d="M${x - 50} ${y - 96}Q${x} ${y - 78} ${x + 50} ${y - 96}L${x + 46} ${y - 84}Q${x} ${y - 68} ${x - 46} ${y - 84}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 6} ${y - 88}V${y - 132}H${x + 6}V${y - 88}" class="tapa"/><circle cx="${x}" cy="${y - 141}" r="10" class="tapa"/>`);
+    for (let i = 0; i < 4; i++) partes.push(`<path d="M${x - 6} ${y - 96 - i * 9}L${x + 6} ${y - 102 - i * 9}"/>`);
+    // Frente de la corona, que tapa la hoja
+    partes.push(`<path d="M${x - 88} ${y + 34}L${x - 108} ${y - 34}L${x - 62} ${y + 18}L${x - 44} ${y - 40}L${x} ${y + 22}L${x + 44} ${y - 40}L${x + 62} ${y + 18}L${x + 108} ${y - 34}L${x + 88} ${y + 34}V${y + 62}A88 20 0 0 1 ${x - 88} ${y + 62}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 88} ${y + 34}A88 20 0 0 0 ${x + 88} ${y + 34}"/>`);
+    for (const [dx, dy] of [[-108, -42], [-44, -48], [44, -48], [108, -42]]) partes.push(`<circle cx="${x + dx}" cy="${y + dy}" r="7" class="lleno"/>`);
+    for (const [dx, dy] of [[-60, 62], [-21, 67], [21, 67], [60, 62]]) partes.push(`<path d="M${x + dx} ${y + dy - 8}l8 8l-8 8l-8 -8Z" class="lleno"/>`);
+    return partes;
+  },
+
+  /** Jaula abierta y el pájaro fuera (El sí de las niñas). */
+  jaula() {
+    const { x, y } = CENTRO_ADORNO;
+    const pie = y + 116;
+    const partes = [`<circle cx="${x}" cy="${y - 152}" r="11"/>`];
+    // Barrotes: rectos abajo y curvados hacia la punta de la cúpula
+    for (let i = -5; i <= 5; i++) {
+      const dx = i * 18;
+      if (i >= 1 && i <= 3) partes.push(`<path d="M${x + dx} ${y - 14}V${y - 50}Q${x + dx} ${y - 122} ${x} ${y - 140}M${x + dx} ${pie}V${y + 76}"/>`);
+      else partes.push(`<path d="M${x + dx} ${pie}V${y - 50}Q${x + dx} ${y - 122} ${x} ${y - 140}"/>`);
+    }
+    partes.push(`<path d="M${x - 90} ${y - 50}H${x + 90}"/>`);
+    // Hueco de la puerta y puerta abierta hacia fuera
+    partes.push(`<path d="M${x + 12} ${y - 14}H${x + 60}V${y + 76}H${x + 12}Z"/>`);
+    partes.push(`<path d="M${x + 60} ${y - 14}L${x + 122} ${y - 2}V${y + 94}L${x + 60} ${y + 76}Z" class="tapa"/>`);
+    for (const t of [0.33, 0.66]) partes.push(`<path d="M${n(x + 60 + 62 * t)} ${n(y - 14 + 12 * t)}V${n(y + 76 + 18 * t)}"/>`);
+    partes.push(`<path d="M${x - 102} ${pie}H${x + 102}V${pie + 14}H${x - 102}ZM${x - 84} ${pie + 14}H${x + 84}V${pie + 24}H${x - 84}Z" class="tapa"/>`);
+    // Columpio vacío
+    partes.push(`<path d="M${x - 52} ${y - 100}V${y + 14}M${x - 20} ${y - 120}V${y + 14}"/><path d="M${x - 58} ${y + 12}H${x - 14}V${y + 18}H${x - 58}Z" class="lleno"/>`);
+    // Pájaro que se va volando
+    partes.push(`<path d="M${x + 104} ${y - 92}Q${x + 122} ${y - 104} ${x + 140} ${y - 98}Q${x + 132} ${y - 132} ${x + 106} ${y - 146}Q${x + 146} ${y - 144} ${x + 158} ${y - 106}Q${x + 170} ${y - 116} ${x + 180} ${y - 108}L${x + 190} ${y - 104}L${x + 179} ${y - 100}Q${x + 168} ${y - 78} ${x + 136} ${y - 82}Q${x + 120} ${y - 80} ${x + 104} ${y - 92}Z" class="lleno"/>`);
+    return partes;
+  },
+
+  /** Camino entre campos, con un olmo seco y el sol al fondo (Antonio Machado). */
+  camino() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [`<circle cx="${x - 34}" cy="${y - 52}" r="58"/>`, `<circle cx="${x - 34}" cy="${y - 52}" r="48"/>`];
+    // Sierra al fondo
+    partes.push(`<path d="M${x - 180} ${y}L${x - 128} ${y - 44}L${x - 92} ${y - 18}L${x - 40} ${y - 62}L${x + 14} ${y - 14}L${x + 62} ${y - 46}L${x + 180} ${y + 6}V${y + 20}H${x - 180}Z" class="tapa"/>`);
+    // Lomas, de la más lejana a la más cercana
+    partes.push(`<path d="M${x - 180} ${y + 22}Q${x - 80} ${y - 22} ${x + 20} ${y + 12}Q${x + 100} ${y + 36} ${x + 180} ${y + 10}V${y + 150}H${x - 180}Z" class="tapa"/>`);
+    // Surcos
+    for (let i = 0; i < 5; i++) {
+      partes.push(`<path d="M${x - 180} ${y + 50 + i * 23}Q${x - 130} ${y + 34 + i * 23} ${x - 66 - i * 7} ${y + 38 + i * 24}"/>`);
+      partes.push(`<path d="M${x + 180} ${y + 48 + i * 23}Q${x + 120} ${y + 38 + i * 23} ${x + 52 + i * 15} ${y + 46 + i * 23}"/>`);
+    }
+    // Camino que se estrecha hasta perderse
+    partes.push(`<path d="M${x - 74} ${y + 150}C${x - 30} ${y + 100} ${x - 62} ${y + 70} ${x - 8} ${y + 50}C${x + 24} ${y + 38} ${x + 2} ${y + 22} ${x + 18} ${y + 11}L${x + 24} ${y + 13}C${x + 16} ${y + 26} ${x + 54} ${y + 40} ${x + 28} ${y + 62}C${x + 6} ${y + 82} ${x + 66} ${y + 104} ${x + 62} ${y + 150}Z" class="lleno"/>`);
+    // Olmo seco, con una sola rama verde
+    partes.push(`<path d="M${x + 112} ${y + 74}Q${x + 120} ${y + 20} ${x + 112} ${y - 34}L${x + 84} ${y - 82}M${x + 114} ${y - 6}L${x + 148} ${y - 62}L${x + 144} ${y - 98}M${x + 148} ${y - 62}L${x + 172} ${y - 82}M${x + 112} ${y - 34}L${x + 122} ${y - 88}L${x + 110} ${y - 122}M${x + 122} ${y - 88}L${x + 136} ${y - 120}M${x + 97} ${y - 60}L${x + 72} ${y - 62}M${x + 84} ${y - 82}L${x + 88} ${y - 110}M${x + 126} ${y + 74}Q${x + 130} ${y + 24} ${x + 122} ${y - 18}"/>`);
+    for (const [dx, dy, giro] of [[66, -64, -100], [70, -70, -50], [72, -54, -140]]) {
+      partes.push(`<path d="M${x + dx} ${y + dy}q-6 -9 0 -18q6 9 0 18Z" transform="rotate(${giro} ${x + dx} ${y + dy})" class="lleno"/>`);
+    }
+    partes.push(`<path d="M${x - 180} ${y + 150}H${x + 180}"/>`);
+    return partes;
+  },
 };
 
 // -----------------------------------------------------------------------------
@@ -364,6 +609,7 @@ const ADORNOS = {
  * La fuente va dentro del archivo: así se ve igual en cualquier dispositivo.
  */
 function crearPortada(obra, fuenteBase64) {
+  const colores = COLORES[obra.tematicas?.[0]] ?? COLORES_NORMALES;
   const { lineas, tamano } = ajustarTitulo(obra.titulo);
   const interlineado = tamano * TITULO.interlineado;
   const primeraLinea = TITULO.centroY - ((lineas.length - 1) * interlineado) / 2 + tamano * 0.35;
@@ -380,13 +626,13 @@ function crearPortada(obra, fuenteBase64) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ANCHO} ${ALTO}" width="${ANCHO}" height="${ALTO}" role="img" aria-label="${descripcion}">
   <style>
     @font-face { font-family: "Cinzel"; font-weight: 400 700; src: url(data:font/woff2;base64,${fuenteBase64}) format("woff2"); }
-    text { font-family: "Cinzel", Georgia, serif; fill: ${COLORES.texto}; text-anchor: middle; }
-    .adorno { fill: none; stroke: ${COLORES.adorno}; stroke-width: 1.8; stroke-linejoin: round; }
-    .adorno .lleno { fill: ${COLORES.adorno}; stroke: none; }
-    .adorno .tapa { fill: ${COLORES.fondo}; }
+    text { font-family: "Cinzel", Georgia, serif; fill: ${colores.texto}; text-anchor: middle; }
+    .adorno { fill: none; stroke: ${colores.adorno}; stroke-width: 1.8; stroke-linejoin: round; }
+    .adorno .lleno { fill: ${colores.adorno}; stroke: none; }
+    .adorno .tapa { fill: ${colores.fondo}; }
   </style>
-  <rect width="${ANCHO}" height="${ALTO}" fill="${COLORES.fondo}"/>
-  <rect x="28" y="28" width="${ANCHO - 56}" height="${ALTO - 56}" fill="none" stroke="${COLORES.adorno}" stroke-width="1.5"/>
+  <rect width="${ANCHO}" height="${ALTO}" fill="${colores.fondo}"/>
+  <rect x="28" y="28" width="${ANCHO - 56}" height="${ALTO - 56}" fill="none" stroke="${colores.adorno}" stroke-width="1.5"/>
   <g>
     ${titulo}
   </g>

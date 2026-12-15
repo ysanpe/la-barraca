@@ -22,7 +22,7 @@ test('Distingue citas, versos, firmas, centrados y separadores', () => {
   assert.match(html('    Verso uno\n      verso dos'), /class="verso">Verso uno\n {2}verso dos</);
   assert.match(html(`${' '.repeat(50)}Simon O.`), /class="firma"/);
   assert.match(html(`${' '.repeat(15)}TITULAR`), /class="centrado"/);
-  assert.equal(html('       *       *       *'), '<hr>');
+  assert.equal(html('Uno.\n\n       *       *       *\n\nDos.'), '<p id="p-1">Uno.</p>\n<hr>\n<p id="p-2">Dos.</p>');
   assert.equal(html('Uno.\r\n\r\nDos.'), '<p id="p-1">Uno.</p>\n<p id="p-2">Dos.</p>'); // saltos de Windows
 });
 
@@ -44,18 +44,107 @@ test('Las notas del transcriptor van aparte', () => {
   assert.equal(capitulos[0].html, '<p id="p-1">Uno.</p>');
 });
 
+/** Convierte un texto en otro formato y devuelve el resultado con todo su HTML junto. */
+function convertir(texto, formato) {
+  const { capitulos } = convertirTexto(texto, formato);
+  return { titulos: capitulos.map((c) => [c.numero, c.nombre]), html: capitulos.map((c) => c.html).join('\n') };
+}
+
+test('Prosa en español: capítulos entre guiones, con o sin título', () => {
+  const larga = 'palabra '.repeat(12).trim();
+  const { titulos } = convertir(`-I-\n\nPerdido\n\n${larga}\n\n-II-\n\n${larga}`, 'prosa');
+  assert.deepEqual(titulos, [['I', 'Perdido'], ['II', null]]);
+});
+
+test('Teatro en verso: actos, escenas, personajes, acotaciones y versos partidos', () => {
+  const { titulos, html } = convertir(
+    'PERSONAS.\n\n  ROSAURA, _dama_.\n\nJORNADA PRIMERA.\n\nESCENA II.\n\nROSAURA, CLARIN.\n\n_(Salen.)_\n\n' +
+      'ROSAURA.\n\n  Me parece que veo\n  Un edificio.\n\nCLARIN.\n\n              O miente mi deseo,\n  O termino las señas.',
+    'teatro'
+  );
+  assert.deepEqual(titulos, [[null, 'Personas'], [null, 'Jornada primera']]);
+  assert.match(html, /<li>ROSAURA, <em>dama<\/em>\.<\/li>/);
+  assert.match(html, /<h3>Escena II<\/h3>\n<p id="p-1" class="presentes">ROSAURA, CLARIN\.<\/p>/);
+  assert.match(html, /class="acotacion"><em>\(Salen\.\)<\/em>/);
+  assert.match(html, /class="personaje">ROSAURA\.<\/p>\n<p id="p-4" class="verso">Me parece que veo\nUn edificio\.</);
+  assert.match(html, /<span class="partido" style="--hueco:12">O miente mi deseo,<\/span>\nO termino/);
+});
+
+test('Teatro en prosa: el nombre va en la misma línea que el texto', () => {
+  const { html } = convertir('ACTO PRIMERO.\n\nD.ª FCA. (_Aparte._) Sí,\nseñor.\n\nD. DIE. Bien.', 'teatro');
+  assert.match(html, /<span class="nombre">D\.ª FCA\.<\/span> \(<em>Aparte\.<\/em>\) Sí, señor\./);
+  assert.match(html, /<span class="nombre">D\. DIE\.<\/span> Bien\./);
+});
+
+test('Una cursiva de varios versos se cierra y se abre en cada uno', () => {
+  const { html } = convertir('ACTO PRIMERO.\n\nVOZ.\n\n  _Uno\n  dos_ tres', 'teatro');
+  assert.match(html, /<em>Uno<\/em>\n<em>dos<\/em> tres/);
+});
+
+test('El reparto en dos columnas se lee columna a columna', () => {
+  const { html } = convertir('PERSONAS.\n\n  El Duque.  Autor.   Casandra.     Autora.\n  Albano.             Lucrecia.   Gerónima.', 'teatro');
+  assert.deepEqual([...html.matchAll(/<li>(.*?)<\/li>/g)].map((m) => m[1]), [
+    'El Duque. — Autor.', 'Albano.', 'Casandra. — Autora.', 'Lucrecia. — Gerónima.',
+  ]);
+});
+
+test('Poesía: poemas numerados, título repetido, dedicatoria y estrofas', () => {
+  const { titulos, html } = convertir('1\n\nLA LUNA\n\n_A Conchita._\n\nLA LUNA\n\n      Uno\n    dos\n    tres\n\n    •\n\n    Cuatro', 'poesia');
+  assert.deepEqual(titulos, [['1', 'La luna']]);
+  assert.match(html, /class="dedicatoria"><em>A Conchita\.<\/em><\/p>\n<p id="p-2" class="verso"> {2}Uno\ndos\ntres<\/p>\n<hr>/);
+});
+
+test('Un esquema dibujado con letras conserva sus espacios', () => {
+  const { html } = convertir('-I-\n\n     +--+\n     |A |\nSur  | B|\n     +--+', 'prosa');
+  assert.equal(html, '<pre tabindex="0">     +--+\n     |A |\nSur  | B|\n     +--+</pre>');
+});
+
+test('Poesía: títulos centrados, partes numeradas y primer verso para el índice', () => {
+  const centro = (texto) => ' '.repeat(30) + texto;
+  const { capitulos } = convertirTexto(
+    [centro('SOLEDADES'), centro('I') + '\n' + centro('EL VIAJERO'), '      Está\n      sombría.', centro('I'), '      Parte.',
+      centro('II'), '      He andado muchos caminos,\n      he abierto.', centro('_Soria, 1912._')].join('\n\n'),
+    'poesia'
+  );
+  assert.deepEqual(capitulos.map((c) => [c.numero, c.nombre, c.entrada]), [
+    [null, 'Soledades', undefined], ['I', 'El viajero', undefined], ['II', null, 'He andado muchos caminos'],
+  ]);
+  assert.match(capitulos[1].html, /<h3>I<\/h3>/);
+  assert.match(capitulos[2].html, /class="firma"><em>Soria, 1912\.<\/em>/);
+});
+
+test('Poesía: cantos con estrofas numeradas', () => {
+  const { titulos, html } = convertir('I - Cantor y Gaucho.\n\n1\nAquí me pongo\na cantar', 'poesia');
+  assert.deepEqual(titulos, [['I', 'Cantor y Gaucho']]);
+  assert.match(html, /<span class="estrofa">1<\/span>Aquí me pongo\na cantar/);
+});
+
 // La prueba importante: en los libros reales no se pierde ni se añade nada
+/** En el Romancero gitano, cada título aparece dos veces, y solo mostramos uno. */
+function titulosRepetidos(original, obra) {
+  if (obra.formato !== 'poesia') return '';
+  const bloques = original.split(/\n\s*\n/).map((bloque) => bloque.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  const repetidos = bloques.filter((bloque, i) => {
+    const titulo = [3, 2].map((n) => /^\d+$/.test(bloques[i - n - 1 + 1] ?? '') && bloques[i - n + 1]).find(Boolean);
+    return titulo && /^[^a-z]+$/.test(bloque) && titulo.replace('DON', 'D.').startsWith(bloque);
+  });
+  return [...repetidos, repetidos.some((bloque) => bloque.startsWith('BURLA')) ? 'ROMANCE CON LAGUNAS' : ''].join(' ');
+}
+
+const CATALOGO = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'catalogo.json'), 'utf-8'));
 for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
+  const obra = CATALOGO.obras.find(({ id }) => `${id}.txt` === archivo);
   test(`No se pierde ninguna palabra: ${archivo}`, () => {
     const original = fs.readFileSync(path.join(CARPETA_LIBROS, archivo), 'utf-8').replace(/\r\n/g, '\n');
-    const { capitulos, notas } = convertirTexto(original);
-    const palabras = (texto) => texto.match(/[\p{L}\p{N}]+/gu) ?? [];
+    const { capitulos, notas } = convertirTexto(original, obra.formato);
+    // Sin distinguir mayúsculas: los títulos del teatro y la poesía pasan a minúsculas
+    const palabras = (texto) => texto.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 
     const convertido = capitulos
-      .map((c) => `${c.numero ?? ''} ${c.nombre ?? ''} ${c.html.replace(/ id="[^"]*"| class="[^"]*"/g, '')}`)
+      .map((c) => `${c.numero ?? ''} ${c.nombre ?? ''} ${c.html.replace(/ (id|class|style|tabindex)="[^"]*"/g, '')}`)
       .concat(notas)
       .join(' ')
-      .replace(/<br>/g, ' ')
+      .replace(/<br>|<\/?(span|li|p|h3)>/g, ' ')
       .replace(/<[^>]+>/g, '')
       .replace(/&(amp|lt|gt|quot);/g, ' ');
 
@@ -67,7 +156,7 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
     // Solo puede faltar el título, el autor y los pies de ilustración
     const esperado = new Map();
     const pies = (original.match(/\[Illustration(?!:[ ]*\n\s*\n)[^\]]*\](\[\d+\])?|\[Illustration:/g) ?? []).join(' ');
-    const encabezado = original.replace(/^\[[^\]]*\]/, '').split(/\n\s*\n/).filter((b) => b.trim()).slice(0, 2).join(' ');
+    const encabezado = obra.idiomas[0] === 'es' ? titulosRepetidos(original, obra) : original.replace(/^\[[^\]]*\]/, '').split(/\n\s*\n/).filter((b) => b.trim()).slice(0, 2).join(' ');
     const autorDe = original.match(/^Author of .*$/m)?.[0] ?? '';
     for (const palabra of palabras(`${pies} ${encabezado} ${autorDe}`.replace(/_/g, ''))) {
       esperado.set(palabra, (esperado.get(palabra) ?? 0) + 1);
@@ -75,7 +164,7 @@ for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
     const diferencias = [...cuenta]
       .map(([palabra, n]) => [palabra, n - (esperado.get(palabra) ?? 0)])
       // Cuando el primer capítulo no lleva número en el original, lo añadimos
-      .filter(([palabra, n]) => n !== 0 && !(n === -1 && ['1', 'I'].includes(palabra)));
+      .filter(([palabra, n]) => n !== 0 && !(n === -1 && ['1', 'i'].includes(palabra)));
     assert.deepEqual(diferencias, []);
     assert.doesNotMatch(convertido, /_/, 'queda alguna marca de cursiva sin convertir');
   });

@@ -10,6 +10,7 @@ test('El nombre del autor se escribe en orden natural', () => {
   assert.equal(nombreParaPortada('Lovecraft, H. P. (Howard Phillips)'), 'H. P. Lovecraft');
   assert.equal(nombreParaPortada('García Lorca, Federico'), 'Federico García Lorca');
   assert.equal(nombreParaPortada('Virgil'), 'Virgil');
+  assert.equal(nombreParaPortada('Pardo Bazán, Emilia, condesa de'), 'Emilia Pardo Bazán');
 });
 
 test('El título conserva todas sus palabras y un título largo usa letra más pequeña', () => {
@@ -28,6 +29,13 @@ test('Los caracteres especiales no rompen el SVG', () => {
   const svg = crearPortada(obra('Ángeles & <demonios>'), '');
   assert.match(svg, /&amp;/);
   assert.doesNotMatch(svg, /<DEMONIOS>/i);
+});
+
+test('Cada colección tiene sus colores', () => {
+  const horror = crearPortada({ ...obra('Prueba'), tematicas: ['Horror cósmico'] }, '');
+  const hispanica = crearPortada({ ...obra('Prueba'), tematicas: ['Literatura hispánica'] }, '');
+  assert.notEqual(horror, hispanica);
+  assert.equal(crearPortada(obra('Prueba'), ''), horror); // sin temática, los colores normales
 });
 
 test('La misma obra da siempre la misma portada', () => {
