@@ -2,7 +2,7 @@
 // web.js — Genera la web de "La Barraca" en la carpeta web/
 //
 // Qué hace:
-//   1. Lee datos/catalogo.json y los textos de datos/libros/
+//   1. Lee datos/catalogo.json y los libros de datos/libros/
 //   2. Elige las obras que se pueden publicar (ver esPublicable)
 //   3. Crea la página de inicio, una ficha y un lector por obra, y "Sobre el proyecto"
 //   4. Copia los estilos, el JavaScript, la tipografía y las portadas
@@ -21,7 +21,8 @@ const path = require('node:path');
 const { calcularDerechos } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
 const { nombreParaPortada } = require('./portadas.js');
-const { convertirTexto, escaparHtml } = require('./texto.js');
+const { leerLibro, pintarLibro } = require('./libros.js');
+const { escaparHtml } = require('./marcas.js');
 
 const RAIZ = path.join(__dirname, '..');
 const CARPETA_WEB = path.join(RAIZ, 'web');
@@ -255,11 +256,11 @@ ${temas ? `<dt>${t.temas}</dt><dd lang="en">${escaparHtml(temas)}</dd>` : ''}
   });
 }
 
-function paginaLector(obra, texto, idioma = 'es') {
+function paginaLector(obra, libro, idioma = 'es') {
   const t = IDIOMAS[idioma];
   const ruta = `leer/${nombreArchivo(obra)}`;
   const { base } = caminos(ruta, idioma);
-  const { capitulos, notas } = convertirTexto(texto, obra.formato);
+  const { capitulos, notas } = pintarLibro(libro);
   const idiomaObra = escaparHtml(obra.idiomas[0]);
   const titulo = escaparHtml(obra.titulo);
   const autores = autoresDe(obra, idioma);
@@ -270,7 +271,7 @@ function paginaLector(obra, texto, idioma = 'es') {
   // inicial o si la obra no está dividida en capítulos.
   const secciones = [];
   const indice = [];
-  for (const { numero, nombre, entrada, html } of capitulos) {
+  for (const { numero, titulo: nombre, primerVerso, html } of capitulos) {
     if (numero === null && nombre === null) {
       secciones.push(`<section>\n${html}\n</section>`);
       continue;
@@ -279,8 +280,8 @@ function paginaLector(obra, texto, idioma = 'es') {
     const encabezado = escaparHtml([numero, nombre].filter(Boolean).join('. '));
     secciones.push(`<section id="${ancla}">\n<h2>${encabezado}</h2>\n${html}\n</section>`);
     // En el índice, un poema sin título se reconoce por su primer verso
-    const enIndice = entrada ? `${numero}. ${entrada}` : encabezado;
-    indice.push(`<li><a href="#${ancla}"${nombre || entrada ? ` lang="${idiomaObra}"` : ''}>${nombre || entrada ? enIndice : t.capitulo(numero)}</a></li>`);
+    const enIndice = primerVerso ? escaparHtml(`${numero}. ${primerVerso}`) : encabezado;
+    indice.push(`<li><a href="#${ancla}"${nombre || primerVerso ? ` lang="${idiomaObra}"` : ''}>${nombre || primerVerso ? enIndice : t.capitulo(numero)}</a></li>`);
   }
 
   const temas = Object.entries(t.nombresTemas).map(
@@ -343,13 +344,13 @@ function main() {
   for (const obra of catalogo.obras) {
     // Recalculamos los derechos: así valen aunque haya cambiado el año
     const derechos = calcularDerechos(obra);
-    const rutaTexto = path.join(RAIZ, 'datos', 'libros', `${obra.id}.txt`);
+    const libro = leerLibro(obra.id, obra.idiomas[0]);
     if (!esPublicable(derechos)) {
       console.warn(`⚠ No se publica "${obra.titulo}": no consta como libre en la UE, España y EE. UU.`);
-    } else if (!fs.existsSync(rutaTexto)) {
-      console.warn(`⚠ No se publica "${obra.titulo}": falta su texto, datos/libros/${obra.id}.txt`);
+    } else if (!libro) {
+      console.warn(`⚠ No se publica "${obra.titulo}": falta su texto, datos/libros/${obra.id}.${obra.idiomas[0]}.json`);
     } else {
-      publicadas.push({ obra, derechos, texto: fs.readFileSync(rutaTexto, 'utf-8') });
+      publicadas.push({ obra, derechos, libro });
     }
   }
 
@@ -363,9 +364,9 @@ function main() {
 
   for (const idioma of Object.keys(IDIOMAS)) {
     const carpeta = idioma === 'es' ? '' : `${idioma}/`;
-    for (const { obra, derechos, texto } of publicadas) {
+    for (const { obra, derechos, libro } of publicadas) {
       escribir(`${carpeta}obras/${nombreArchivo(obra)}`, paginaFicha(obra, derechos, idioma));
-      escribir(`${carpeta}leer/${nombreArchivo(obra)}`, paginaLector(obra, texto, idioma));
+      escribir(`${carpeta}leer/${nombreArchivo(obra)}`, paginaLector(obra, libro, idioma));
     }
     escribir(`${carpeta}index.html`, paginaInicio(publicadas.map(({ obra }) => obra), idioma));
     escribir(`${carpeta}acerca.html`, paginaAcerca(idioma));

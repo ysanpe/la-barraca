@@ -6,10 +6,11 @@
 //   2. Pide los metadatos de esas obras a la API de Gutendex
 //      (plan B, si Gutendex no responde: el catálogo CSV de gutenberg.org)
 //   3. Descarga el texto plano de cada obra (si no lo tenemos ya)
-//   4. Quita la cabecera y el pie de licencia de Project Gutenberg
-//      y los textos ajenos al autor (ver colecciones/recortes.json)
-//   5. Guarda cada texto en datos/libros/<id>.txt
+//   4. Guarda el original, sin tocar, en datos/originales/
+//   5. Lo convierte a nuestro formato y lo guarda en datos/libros/ (ver libros.js)
 //   6. Genera datos/catalogo.json con los metadatos de todas las obras
+//
+// Importar solo añade: si una obra que ya tenemos desaparece de la fuente, se queda.
 //
 // Solo se importan obras originales: las traducciones se omiten, porque el
 // traductor tiene sus propios derechos de autor.
@@ -24,6 +25,8 @@
 // Módulos que vienen con Node.js (no hace falta instalar nada)
 const fs = require('node:fs');
 const path = require('node:path');
+const { convertirObra, guardarLibro, guardarOriginal, leerOriginal, rutaLibro } = require('./libros.js');
+const { vieneDeGutenbergDE } = require('./limpiar.js');
 
 // -----------------------------------------------------------------------------
 // Configuración
@@ -34,8 +37,6 @@ const path = require('node:path');
 const RAIZ = path.join(__dirname, '..');
 
 const CARPETA_COLECCIONES = path.join(RAIZ, 'colecciones');
-const RUTA_RECORTES = path.join(CARPETA_COLECCIONES, 'recortes.json');
-const CARPETA_LIBROS = path.join(RAIZ, 'datos', 'libros');
 const RUTA_CATALOGO = path.join(RAIZ, 'datos', 'catalogo.json');
 
 const API_GUTENDEX = 'https://gutendex.com/books/';
@@ -126,7 +127,7 @@ async function pedirConReintentos(url, descripcion, tiempoMaximo = TIEMPO_MAXIMO
 function leerColecciones() {
   return fs
     .readdirSync(CARPETA_COLECCIONES)
-    .filter((archivo) => archivo.endsWith('.json') && archivo !== path.basename(RUTA_RECORTES))
+    .filter((archivo) => archivo.endsWith('.json') && archivo !== 'recortes.json')
     .sort()
     .map((archivo) => {
       const coleccion = JSON.parse(fs.readFileSync(path.join(CARPETA_COLECCIONES, archivo), 'utf-8'));
@@ -407,7 +408,7 @@ async function completarConFicha(libro, anterior) {
 }
 
 // -----------------------------------------------------------------------------
-// Pasos 3 y 4: descargar y limpiar el texto
+// Pasos 3, 4 y 5: descargar el texto y convertirlo
 // -----------------------------------------------------------------------------
 
 /**
@@ -423,168 +424,49 @@ function urlDelTexto(formatos) {
 }
 
 /**
- * Quita la cabecera y el pie de licencia de Project Gutenberg.
- *
- * Los textos tienen esta forma:
- *   ...licencia...
- *   *** START OF THE PROJECT GUTENBERG EBOOK TÍTULO ***
- *   ...la obra...
- *   *** END OF THE PROJECT GUTENBERG EBOOK TÍTULO ***
- *   ...licencia...
- *
- * Algunos libros antiguos dicen "THIS" en lugar de "THE", así que la
- * expresión regular acepta ambas. La "i" final ignora mayúsculas/minúsculas.
- */
-function limpiarTexto(texto) {
-  // Normalizamos saltos de línea de Windows (\r\n) a \n y quitamos el BOM inicial
-  let limpio = texto.replace(/^﻿/, '').replace(/\r\n/g, '\n');
-
-  const marcaInicio = /\*\*\*\s*START OF (THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*\n/i;
-  const marcaFin = /\*\*\*\s*END OF (THE|THIS) PROJECT GUTENBERG EBOOK/i;
-
-  const inicio = limpio.match(marcaInicio);
-  if (inicio) {
-    // Nos quedamos con lo que va DESPUÉS de la línea de inicio
-    limpio = limpio.slice(inicio.index + inicio[0].length);
-  } else {
-    console.warn('   ⚠ No se encontró la marca de inicio; se guarda la cabecera tal cual.');
-  }
-
-  const fin = limpio.match(marcaFin);
-  if (fin) {
-    // Nos quedamos con lo que va ANTES de la línea de fin
-    limpio = limpio.slice(0, fin.index);
-  } else {
-    console.warn('   ⚠ No se encontró la marca de fin; se guarda el pie tal cual.');
-  }
-
-  return limpio.trim() + '\n';
-}
-
-/**
- * Projekt Gutenberg-DE es otra organización, sin relación con Project Gutenberg,
- * y limita el uso de sus textos. Algunos libros en alemán salieron de allí.
- */
-function vieneDeGutenbergDE(texto) {
-  return /Proje[ck]t Gutenberg[- ](of )?DE\b/.test(texto);
-}
-
-/** Lee los recortes: para cada id, los fragmentos que no escribió el autor. */
-function leerRecortes() {
-  if (!fs.existsSync(RUTA_RECORTES)) return {};
-  return JSON.parse(fs.readFileSync(RUTA_RECORTES, 'utf-8'));
-}
-
-/**
- * Quita del texto las presentaciones de la revista y otros añadidos ajenos.
- *
- * Cada recorte tiene dos frases, "desde" y "hasta": se borra todo lo que hay
- * entre ellas, ambas incluidas. Sin "desde", se borra desde el principio; sin
- * "hasta", hasta el final. Si no se encuentran, se avisa y no se toca nada.
- *
- * También puede ser { "nota": 3 }: quita esa nota al pie, si no es del autor.
- * O { "errata": "variolaban", "correcta": "bariolaban" }: corrige una errata de
- * imprenta, siempre que el propio libro la reconozca o sea evidente. También sirve
- * para pasar a minúsculas los títulos en alemán, que un programa no sabe escribir.
- *
- * Y { "ilustraciones": true } quita las marcas de ilustración con sus pies, en los
- * libros donde los pies ocupan varios bloques y podrían confundirse con el texto.
- *
- * { "titulo": "EL FARDO", "como": "El fardo" } señala el título de un cuento o poema, para
- * que el lector lo reconozca (queda como "## El fardo"). "subtitulo" hace lo mismo con
- * las divisiones menores ("### "). Y { "notas": true } quita todas las notas al pie, en
- * las ediciones en las que son de otra persona. { "negritas": true } convierte "#así#".
- * { "verso": "En la tranquila noche" } señala la estrofa que empieza así, si el lector la
- * confunde con prosa porque sus versos son largos.
- */
-function aplicarRecortes(texto, recortes = []) {
-  for (const { errata, correcta } of recortes.filter((recorte) => recorte.errata)) {
-    if (texto.split(errata).length !== 2) console.warn(`   ⚠ La errata "${errata}" no aparece exactamente una vez; no se corrige.`);
-    else texto = texto.replace(errata, correcta);
-  }
-  for (const { desde = '', hasta } of recortes.filter((recorte) => recorte.desde || recorte.hasta)) {
-    const inicio = texto.indexOf(desde);
-    const finHasta = hasta === undefined ? texto.length : texto.indexOf(hasta, inicio);
-    if (inicio === -1 || finHasta === -1) {
-      console.warn(`   ⚠ No se encontró el fragmento que había que quitar: "${desde || hasta}..."`);
-      continue;
-    }
-    const antes = texto.slice(0, inicio).trimEnd();
-    const despues = texto.slice(finHasta + (hasta ?? '').length).replace(/^\s*\n/, ''); // sin líneas en blanco sobrantes
-    texto = [antes, despues].filter(Boolean).join('\n\n');
-    if (hasta === undefined) texto += '\n';
-  }
-  if (recortes.some((recorte) => recorte.ilustraciones)) {
-    texto = texto.replace(/\[(?:Illustration|Ilustración)(?:[^[\]]|\[[^[\]]*\])*\]/g, '');
-  }
-  for (const recorte of recortes.filter(({ titulo, subtitulo }) => titulo || subtitulo)) {
-    const buscado = recorte.titulo ?? recorte.subtitulo;
-    const linea = new RegExp(`^ *${buscado.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} *$`, 'gm');
-    if ((texto.match(linea) ?? []).length !== 1) console.warn(`   ⚠ El título "${buscado}" no aparece exactamente una vez; no se marca.`);
-    else texto = texto.replace(linea, () => `${recorte.titulo ? '##' : '###'} ${recorte.como ?? buscado}`);
-  }
-  for (const { verso } of recortes.filter((recorte) => recorte.verso)) {
-    const estrofa = texto.split(/\n\s*\n/).find((bloque) => bloque.trim().startsWith(verso));
-    if (!estrofa) console.warn(`   ⚠ No se encontró la estrofa "${verso}"`);
-    else texto = texto.replace(estrofa, () => estrofa.split('\n').map((linea) => `| ${linea.trim()}`).join('\n'));
-  }
-  if (recortes.some((recorte) => recorte.notas)) {
-    texto = texto.replace(/\n\[Footnote \d+ ?[.:][\s\S]*?\]\n(?=\s*\n|$)/g, '\n').replace(/\[\d+\]/g, '');
-    // En esas ediciones, la nota con asterisco es la del autor: se conserva
-    texto = texto.replace('[*]', '[1]').replace('[*: ', '[Nota 1: ');
-  }
-  // "#así#" es negrita en algunos libros; la dejamos en cursiva, que el lector ya entiende
-  if (recortes.some((recorte) => recorte.negritas)) texto = texto.replace(/#([^#\n]+)#/g, '_$1_');
-  const notas = recortes.filter((recorte) => recorte.nota).map((recorte) => recorte.nota);
-  return notas.length > 0 ? quitarNotas(texto, notas) : texto;
-}
-
-/**
- * Quita las notas al pie indicadas y sus llamadas, y vuelve a numerar el resto.
- * Formas: "[Nota 1: texto]" o un bloque con sangría que empieza por "[1]".
- */
-function quitarNotas(texto, numeros) {
-  for (const numero of numeros) {
-    const nota = new RegExp(`\\n\\[Nota ${numero}:[^\\]]*\\]\\n|\\n +\\[${numero}\\] [\\s\\S]*?\\n(?=\\s*\\n)`);
-    if (!nota.test(texto)) console.warn(`   ⚠ No se encontró la nota ${numero}`);
-    texto = texto.replace(nota, '').replace(`[${numero}]`, '');
-  }
-  const quedan = [...texto.matchAll(/\[Nota (\d+):/g)].map((coincidencia) => coincidencia[1]);
-  return texto.replace(/\[(Nota )?(\d+)(?=[:\]])/g, (todo, palabra = '', numero) =>
-    quedan.includes(numero) ? `[${palabra}${quedan.indexOf(numero) + 1}` : todo
-  );
-}
-
-/**
- * Descarga y guarda un libro, salvo que ya exista en disco.
+ * Guarda el original de un libro y lo convierte a nuestro formato, salvo que ya
+ * lo tengamos. Los libros que ya están no se tocan nunca.
  * Devuelve true si ha descargado algo (para saber si hay que esperar luego).
  */
-async function importarTexto(libro, recortes) {
-  const rutaLibro = path.join(CARPETA_LIBROS, `${libro.id}.txt`);
-
-  if (fs.existsSync(rutaLibro)) {
-    console.log('   ✓ Ya estaba descargado, se omite.');
+async function importarTexto(libro, formato) {
+  if (fs.existsSync(rutaLibro(libro.id, libro.languages[0]))) {
+    console.log('   ✓ Ya lo teníamos, se omite.');
     return false;
   }
 
-  const url = urlDelTexto(libro.formats);
-  if (!url) {
-    console.warn('   ⚠ Esta obra no tiene versión en texto plano; se omite el texto.');
-    return false;
+  let descargado = false;
+  if (!leerOriginal(libro.id)) {
+    const url = urlDelTexto(libro.formats);
+    if (!url) {
+      console.warn('   ⚠ Esta obra no tiene versión en texto plano; se omite el texto.');
+      return false;
+    }
+    console.log(`   ↓ Descargando ${url}`);
+    const respuesta = await pedirConReintentos(url, `el texto del libro ${libro.id}`);
+    guardarOriginal(libro.id, Buffer.from(await respuesta.arrayBuffer()));
+    descargado = true;
   }
-
-  console.log(`   ↓ Descargando ${url}`);
-  const respuesta = await pedirConReintentos(url, `el texto del libro ${libro.id}`);
-  const textoOriginal = await respuesta.text();
-  if (vieneDeGutenbergDE(textoOriginal)) {
+  if (vieneDeGutenbergDE(leerOriginal(libro.id).texto)) {
     console.warn('   ⚠ El texto procede de Projekt Gutenberg-DE, que tiene sus propias condiciones de uso. Busca otra edición.');
   }
-  const textoLimpio = aplicarRecortes(limpiarTexto(textoOriginal), recortes);
+  const obra = crearEntradaCatalogo(libro, undefined, { formato });
+  guardarLibro(convertirObra(obra));
+  console.log(`   ✓ Guardado en datos/libros/${libro.id}.${libro.languages[0]}.json`);
+  return descargado;
+}
 
-  fs.writeFileSync(rutaLibro, textoLimpio, 'utf-8');
-  const kb = Math.round(Buffer.byteLength(textoLimpio) / 1024);
-  console.log(`   ✓ Guardado en datos/libros/${libro.id}.txt (${kb} KB)`);
-  return true;
+/**
+ * Obras que ya teníamos y que hoy no hemos podido consultar, porque la fuente
+ * no responde o las ha retirado. Se quedan en el catálogo tal como estaban.
+ */
+function conservarObras(obras, catalogoAnterior, ajustes) {
+  const recibidas = new Map(obras.map((obra) => [obra.id, obra]));
+  return [...ajustes]
+    .map(([id, { tematicas }]) => {
+      const anterior = catalogoAnterior.get(id);
+      return recibidas.get(id) ?? (anterior && { ...anterior, tematicas });
+    })
+    .filter(Boolean);
 }
 
 // -----------------------------------------------------------------------------
@@ -660,9 +542,6 @@ async function main() {
   const ajustes = reunirObras(colecciones);
   const ids = [...ajustes.keys()];
 
-  // Creamos las carpetas de datos si no existen (recursive: también las intermedias)
-  fs.mkdirSync(CARPETA_LIBROS, { recursive: true });
-
   // 2. Metadatos
   const { fuente, libros: recibidos } = await obtenerMetadatosConPlanB(ids);
   console.log(`✓ Recibidos metadatos de ${recibidos.length} obras.\n`);
@@ -684,9 +563,8 @@ async function main() {
   // Ordenamos los libros en el mismo orden que las colecciones
   libros.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 
-  // 3, 4 y 5. Descargar, limpiar y guardar los textos
+  // 3, 4 y 5. Descargar, convertir y guardar los textos
   const catalogoAnterior = leerCatalogoAnterior();
-  const recortes = leerRecortes();
   const obras = [];
   const errores = [];
   let descargados = 0;
@@ -696,10 +574,10 @@ async function main() {
 
     try {
       // Si la descarga anterior fue real, esperamos para no saturar el servidor
-      if (descargados > 0 && !fs.existsSync(path.join(CARPETA_LIBROS, `${libro.id}.txt`))) {
+      if (descargados > 0 && !leerOriginal(libro.id)) {
         await esperar(ESPERA_ENTRE_DESCARGAS_MS);
       }
-      if (await importarTexto(libro, recortes[libro.id])) descargados++;
+      if (await importarTexto(libro, ajustes.get(libro.id)?.formato)) descargados++;
 
       const anterior = catalogoAnterior.get(libro.id);
       await completarConFicha(libro, anterior);
@@ -711,18 +589,23 @@ async function main() {
     }
   }
 
+  const conservadas = conservarObras(obras, catalogoAnterior, ajustes);
+  if (conservadas.length > obras.length) {
+    console.warn(`⚠ ${conservadas.length - obras.length} obras no se han podido consultar: se conservan como estaban.`);
+  }
+
   // 6. Guardar el catálogo
   const catalogo = {
     colecciones: colecciones.map(({ nombre, descripcion }) => ({ nombre, descripcion })),
     actualizado: new Date().toISOString(),
-    obras,
+    obras: conservadas,
   };
   // JSON.stringify con 2 espacios para que el archivo sea legible
   fs.writeFileSync(RUTA_CATALOGO, JSON.stringify(catalogo, null, 2) + '\n', 'utf-8');
 
   // Resumen final
   console.log('\n──────────────── Resumen ────────────────');
-  console.log(`Obras en el catálogo: ${obras.length}`);
+  console.log(`Obras en el catálogo: ${conservadas.length}`);
   console.log(`Libros descargados ahora: ${descargados}`);
   if (errores.length > 0) {
     console.log(`Obras con errores: ${errores.join(', ')} (vuelve a ejecutar el script para reintentarlas)`);
@@ -735,7 +618,7 @@ async function main() {
 
 // Solo ejecutamos main() si lanzamos este archivo directamente con
 // "node scripts/importar.js". Si otro archivo lo importa con require()
-// (por ejemplo, para probar limpiarTexto), no se pone a descargar nada.
+// (por ejemplo, para probar leerCsv), no se pone a descargar nada.
 if (require.main === module) {
   // Si algo falla sin control, lo mostramos y salimos con código 1
   main().catch((error) => {
@@ -745,7 +628,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  limpiarTexto,
   leerCsv,
   leerAutores,
   libroDesdeCsv,
@@ -753,7 +635,6 @@ module.exports = {
   leerCopyrightRdf,
   leerResumenRdf,
   reunirObras,
-  aplicarRecortes,
-  vieneDeGutenbergDE,
+  conservarObras,
   crearEntradaCatalogo,
 };

@@ -1,7 +1,7 @@
 // =============================================================================
-// texto.js — Convierte los textos planos de Project Gutenberg en HTML
+// texto.js — Lee los textos planos de Project Gutenberg
 //
-// Lo usa web.js para crear el lector. En estos textos, los bloques se separan
+// Lo usa libros.js para pasarlos a nuestro formato. En estos textos, los bloques se separan
 // con líneas en blanco, y la sangría indica qué es cada cosa:
 //   - sin sangría: párrafo normal
 //   - con sangría: cita, carta o recorte de prensa
@@ -226,12 +226,12 @@ const LECTORES = { prosa: leerProsa, teatro: leerTeatro, poesia: leerPoesia };
 /**
  * Convierte el texto de una obra.
  *
- * Cada párrafo recibe un identificador (p-1, p-2...). Sirven para recordar por
- * dónde iba la lectura y, en el futuro, para sincronizar el texto con el audio.
+ * Devuelve los capítulos con sus partes, cada una con su tipo. libros.js las guarda
+ * en nuestro formato, numera los párrafos y crea el HTML del lector.
  *
  * @param {string} texto
  * @param {'prosa'|'teatro'|'poesia'} [formato]
- * @returns {{capitulos: {numero: ?string, nombre: ?string, entrada: ?string, html: string}[], notas: string[]}}
+ * @returns {{capitulos: {numero: ?string, nombre: ?string, entrada: ?string, partes: {tipo: string, html: ?string}[]}[], notas: string[]}}
  */
 function convertirTexto(texto, formato = 'prosa') {
   // En Windows, Git guarda los saltos de línea como \r\n: los igualamos
@@ -240,19 +240,7 @@ function convertirTexto(texto, formato = 'prosa') {
   for (const { partes } of capitulos) while (partes.at(-1)?.tipo === 'separador') partes.pop();
   if (capitulos[0].partes.length === 0 && !capitulos[0].nombre && !capitulos[0].numero) capitulos.shift();
 
-  let contador = 0;
-  const aHtml = ({ tipo, html }) => {
-    if (tipo === 'separador') return '<hr>';
-    if (tipo === 'html') return html;
-    if (tipo === 'subtitulo') return `<h3>${html}</h3>`;
-    contador++;
-    return `<p id="p-${contador}"${tipo === 'parrafo' ? '' : ` class="${tipo}"`}>${html}</p>`;
-  };
-
-  return {
-    notas,
-    capitulos: capitulos.map(({ numero, nombre, entrada, partes }) => ({ numero, nombre, entrada, html: partes.map(aHtml).join('\n') })),
-  };
+  return { notas, capitulos: capitulos.map(({ numero, nombre, entrada, partes }) => ({ numero, nombre, entrada, partes })) };
 }
 
-module.exports = { convertirTexto, escaparHtml };
+module.exports = { convertirTexto };

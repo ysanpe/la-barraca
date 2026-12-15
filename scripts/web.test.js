@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { calcularDerechos } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
+const { crearLibro } = require('./libros.js');
 const { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca } = require('./web.js');
 
 const LOVECRAFT = { nombre: 'Lovecraft, H. P.', nacimiento: 1890, muerte: 1937 };
@@ -23,6 +24,9 @@ const crearObra = (cambios = {}) => ({
   copyright: false,
   ...cambios,
 });
+
+/** Lector de una obra con un texto corto. */
+const lector = (obra, texto, idioma) => paginaLector(obra, crearLibro(obra, texto), idioma);
 
 test('Solo se publica lo que es libre en los tres territorios y sin dudas', () => {
   const publicable = (cambios, anio = 2026) => esPublicable(calcularDerechos(crearObra(cambios), anio));
@@ -54,7 +58,7 @@ test('Los datos del catálogo no pueden colar HTML en las páginas', () => {
   const paginas = [
     paginaInicio([obra]),
     paginaFicha(obra, calcularDerechos(obra, 2026)),
-    paginaLector(obra, 'Uno.'),
+    lector(obra, 'Uno.'),
   ];
   for (const html of paginas) assert.doesNotMatch(html, /<script>malo|<img src=x>|<b>|<i>/);
 });
@@ -67,7 +71,7 @@ test('El botón "Escuchar" solo aparece si la obra tiene audio', () => {
 
 test('El lector no comparte clase con la página "Sobre el proyecto", que va en dos columnas', () => {
   const clase = (html, etiqueta) => html.match(new RegExp(`<${etiqueta}[^>]* class="([^"]+)"`))[1];
-  const articulo = clase(paginaLector(crearObra({ formato: 'prosa' }), 'Uno.'), 'article');
+  const articulo = clase(lector(crearObra({ formato: 'prosa' }), 'Uno.'), 'article');
   assert.notEqual(articulo, clase(paginaAcerca(), 'main'));
 });
 
@@ -109,7 +113,7 @@ test('Las páginas en inglés no tienen textos en español y enlazan con su vers
   const paginas = {
     'index.html': paginaInicio([obra], 'en'),
     'obras/1-prueba.html': paginaFicha(obra, calcularDerechos(obra, 2026), 'en'),
-    'leer/1-prueba.html': paginaLector(obra, 'One.\n\n    II.\n\nTwo.', 'en'),
+    'leer/1-prueba.html': lector(obra, 'One.\n\n    II.\n\nTwo.', 'en'),
     'acerca.html': paginaAcerca('en'),
   };
   for (const [ruta, html] of Object.entries(paginas)) {
@@ -123,13 +127,13 @@ test('Las páginas en inglés no tienen textos en español y enlazan con su vers
 });
 
 test('El índice solo aparece en obras con varios capítulos', () => {
-  assert.doesNotMatch(paginaLector(crearObra(), 'Uno.'), /class="indice"/);
-  assert.match(paginaLector(crearObra(), 'Uno.\n\n    II.\n\nDos.'), /href="#capitulo-2">Capítulo II</);
+  assert.doesNotMatch(lector(crearObra(), 'Uno.'), /class="indice"/);
+  assert.match(lector(crearObra(), 'Uno.\n\n    II.\n\nDos.'), /href="#capitulo-2">Capítulo II</);
 });
 
 test('El teatro usa los nombres de los actos como títulos, sin número', () => {
   const obra = crearObra({ formato: 'teatro', idiomas: ['es'] });
-  const html = paginaLector(obra, 'ACTO PRIMERO.\n\nRITA. Sí.\n\nACTO SEGUNDO.\n\nRITA. No.');
+  const html = lector(obra, 'ACTO PRIMERO.\n\nRITA. Sí.\n\nACTO SEGUNDO.\n\nRITA. No.');
   assert.match(html, /<h2>Acto primero<\/h2>/);
   assert.match(html, /<a href="#capitulo-2" lang="es">Acto segundo<\/a>/);
 });
@@ -144,12 +148,12 @@ test('En las obras muy antiguas no se da un año de entrada en el dominio públi
 });
 
 test('El lector tiene una casilla para ver la página e ir a otra, oculta si no hay JavaScript', () => {
-  assert.match(paginaLector(crearObra(), 'Uno.'), /<form class="paginas" hidden><label for="pagina">Página<\/label><input id="pagina"/);
-  assert.match(paginaLector(crearObra(), 'One.', 'en'), />Page<\/label>/);
+  assert.match(lector(crearObra(), 'Uno.'), /<form class="paginas" hidden><label for="pagina">Página<\/label><input id="pagina"/);
+  assert.match(lector(crearObra(), 'One.', 'en'), />Page<\/label>/);
 });
 
 test('La barra del lector lleva al resumen y abre los ajustes de lectura', () => {
-  const html = paginaLector(crearObra(), 'Uno.');
+  const html = lector(crearObra(), 'Uno.');
   assert.match(html, /<a class="boton" href="\.\.\/obras\/1-prueba\.html">.*Volver al resumen/);
   assert.match(html, /id="abrir-ajustes".*Ajustes de lectura/);
 });
