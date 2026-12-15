@@ -4,9 +4,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { convertirTexto } = require('./texto.js');
+const { crearLibro, leerTextoLimpio, pintarLibro } = require('./libros.js');
 
-const CARPETA_LIBROS = path.join(__dirname, '..', 'datos', 'libros');
+/** Convierte un texto a nuestro formato y, de ahí, al HTML del lector. */
+function convertirTexto(texto, formato = 'prosa') {
+  const obra = { id: 1, titulo: 'Prueba', autores: [], idiomas: ['es'], formato, fuente: 'https://ejemplo.test' };
+  const { capitulos, notas } = pintarLibro(crearLibro(obra, texto));
+  return { notas, capitulos: capitulos.map(({ titulo, primerVerso, ...resto }) => ({ ...resto, nombre: titulo, entrada: primerVerso })) };
+}
 const ENCABEZADO = 'Título\n\n          By H. P. LOVECRAFT\n\n';
 
 /** Convierte un texto corto y devuelve todo su HTML junto. */
@@ -167,10 +172,9 @@ function titulosRepetidos(original, obra) {
 }
 
 const CATALOGO = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'catalogo.json'), 'utf-8'));
-for (const archivo of fs.readdirSync(CARPETA_LIBROS)) {
-  const obra = CATALOGO.obras.find(({ id }) => `${id}.txt` === archivo);
-  test(`No se pierde ninguna palabra: ${archivo}`, () => {
-    const original = fs.readFileSync(path.join(CARPETA_LIBROS, archivo), 'utf-8').replace(/\r\n/g, '\n');
+for (const obra of CATALOGO.obras) {
+  test(`No se pierde ninguna palabra: ${obra.titulo} (${obra.id})`, () => {
+    const original = leerTextoLimpio(obra.id);
     const { capitulos, notas } = convertirTexto(original, obra.formato);
     // Sin distinguir mayúsculas: los títulos del teatro y la poesía pasan a minúsculas.
     // En los franceses, además, añadimos las tildes que faltan y quitamos "CHAPITRE"

@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "obra": 72665,
+  "idioma": "es",
+  "titulo": "Romancero gitano",
+  "autores": [
+    "García Lorca, Federico"
+  ],
+  "traductor": null,
+  "formato": "poesia",
+  "fuente": {
+    "nombre": "Project Gutenberg",
+    "enlace": "https://www.gutenberg.org/ebooks/72665",
+    "descargado": "2026-12-15"
+  },
+  "ultimoParrafo": 103,
+  "capitulos": [
+    {"numero":"1","titulo":"Romance de la luna, luna","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Conchita García Lorca._","id":"p-1"},
+      {"tipo":"verso","texto":"  La luna vino a la fragua\ncon su polisón de nardos.\nEl niño la mira mira.\nEl niño la está mirando.\nEn el aire conmovido\nmueve la luna sus brazos\ny enseña, lúbrica y pura,\nsus senos de duro estaño.\nHuye luna, luna, luna.\nSi vinieran los gitanos,\nharían con tu corazón\ncollares y anillos blancos.\nNiño, déjame que baile.\nCuando vengan los gitanos,\nte encontrarán sobre el yunque\ncon los ojillos cerrados.\nHuye luna, luna, luna,\nque ya siento sus caballos.\nNiño, déjame, no pises\nmi blancor almidonado.","id":"p-2"},
+      {"tipo":"verso","texto":"  El jinete se acercaba\ntocando el tambor del llano.\nDentro de la fragua el niño,\ntiene los ojos cerrados.\nPor el olivar venían,\nbronce y sueño, los gitanos.\nLas cabezas levantadas\ny los ojos entornados.","id":"p-3"},
+      {"tipo":"verso","texto":"  Cómo canta la zumaya,\n¡ay cómo canta en el árbol!\nPor el cielo va la luna\ncon un niño de la mano.","id":"p-4"},
+      {"tipo":"verso","texto":"  Dentro de la fragua lloran,\ndando gritos, los gitanos.\nEl aire la vela, vela.\nEl aire la está velando.","id":"p-5"}
+    ]},
+    {"numero":"2","titulo":"Preciosa y el aire","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Dámaso Alonso._","id":"p-6"},
+      {"tipo":"verso","texto":"  Su luna de pergamino\nPreciosa tocando viene,\npor un anfibio sendero\nde cristales y laureles.\nEl silencio sin estrellas,\nhuyendo del sonsonete,\ncae donde el mar bate y canta\nsu noche llena de peces.\nEn los picos de la sierra\nlos carabineros duermen\nguardando las blancas torres\ndonde viven los ingleses.\nY los gitanos del agua\nlevantan por distraerse,\nglorietas de caracolas\ny ramas de pino verde.","id":"p-7"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Su luna de pergamino\nPreciosa tocando viene.\nAl verla se ha levantado\nel viento, que nunca duerme.\nSan Cristobalón desnudo,\nlleno de lenguas celestes,\nmira a la niña tocando\nuna dulce gaita ausente.","id":"p-8"},
+      {"tipo":"verso","texto":"  Niña, deja que levante\ntu vestido para verte.\nAbre en mis dedos antiguos\nla rosa azul de tu vientre.","id":"p-9"},
+      {"tipo":"verso","texto":"  Preciosa tira el pandero\ny corre sin detenerse.\nEl viento-hombrón la persigue\ncon una espada caliente.","id":"p-10"},
+      {"tipo":"verso","texto":"  Frunce su rumor el mar.\nLos olivos palidecen.\nCantan las flautas de umbría\ny el liso gong de la nieve.","id":"p-11"},
+      {"tipo":"verso","texto":"  ¡Preciosa, corre, Preciosa,\nque te coge el viento verde!\n¡Preciosa, corre, Preciosa!\n¡Míralo por dónde viene!\nSátiro de estrellas bajas\ncon sus lenguas relucientes.","id":"p-12"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Preciosa, llena de miedo,\nentra en la casa que tiene\nmás arriba de los pinos,\nel cónsul de los ingleses.","id":"p-13"},
+      {"tipo":"verso","texto":"  Asustados por los gritos\ntres carabineros vienen,\nsus negras capas ceñidas\ny los gorros en las sienes.","id":"p-14"},
+      {"tipo":"verso","texto":"  El inglés da a la gitana\nun vaso de tibia leche,\ny una copa de ginebra\nque Preciosa no se bebe.","id":"p-15"},
+      {"tipo":"verso","texto":"  Y mientras cuenta, llorando,\nsu aventura a aquella gente,\nen las tejas de pizarra\nel viento, furioso, muerde.","id":"p-16"}
+    ]},
+    {"numero":"3","titulo":"Reyerta","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Rafael Méndez._","id":"p-17"},
+      {"tipo":"verso","texto":"  En la mitad del barranco\nlas navajas de Albacete\nbellas de sangre contraria,\nrelucen como los peces.\nUna dura luz de naipe\nrecorta en el agrio verde,\ncaballos enfurecidos\ny perfiles de jinetes.\nEn la copa de un olivo\nlloran dos viejas mujeres.\nEl toro de la reyerta\nse sube por las paredes.\nÁngeles negros traían\npañuelos y agua de nieve.\nÁngeles con grandes alas\nde navajas de Albacete.\nJuan Antonio el de Montilla\nrueda muerto la pendiente,\nsu cuerpo lleno de lirios\ny una granada en las sienes.\nAhora monta cruz de fuego\ncarretera de la muerte.","id":"p-18"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  El juez, con guardia civil,\npor los olivares viene.\nSangre resbalada gime\nmuda canción de serpiente.\nSeñores guardias civiles:\naquí pasó lo de siempre.\nHan muerto cuatro romanos\ny cinco cartagineses.","id":"p-19"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  La tarde loca de higueras\ny de rumores calientes,\ncae desmayada en los muslos\nheridos de los jinetes.\nY ángeles negros volaban\npor el aire del poniente.\nÁngeles de largas trenzas\ny corazones de aceite.","id":"p-20"}
+    ]},
+    {"numero":"4","titulo":"Romance sonámbulo","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Gloria Giner y A Fernando de los Ríos._","id":"p-21"},
+      {"tipo":"verso","texto":"  Verde que te quiero verde.\nVerde viento. Verdes ramas.\nEl barco sobre la mar\ny el caballo en la montaña.\nCon la sombra en la cintura,\nella sueña en su baranda\nverde carne, pelo verde,\ncon ojos de fría plata.\nVerde que te quiero verde.\nBajo la luna gitana,\nlas cosas la están mirando\ny ella no puede mirarlas.","id":"p-22"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Verde que te quiero verde.\nGrandes estrellas de escarcha,\nvienen con el pez de sombra\nque abre el camino del alba.\nLa higuera frota su viento\ncon la lija de sus ramas,\ny el monte, gato garduño,\neriza sus pitas agrias.\n¿Pero quién vendrá? ¿Y por dónde?...\nElla sigue en su baranda\nverde carne, pelo verde,\nsoñando en la mar amarga.","id":"p-23"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Compadre, quiero cambiar,\nmi caballo por su casa,\nmi montura por su espejo,\nmi cuchillo por su manta.\nCompadre, vengo sangrando,\ndesde los puertos de Cabra.\nSi yo pudiera, mocito,\neste trato se cerraba.\nPero yo ya no soy yo,\nni mi casa es ya mi casa.\nCompadre, quiero morir\ndecentemente en mi cama.\nDe acero, si puede ser,\ncon las sábanas de holanda.\n¿No ves la herida que tengo\ndesde el pecho a la garganta?\nTrescientas rosas morenas\nlleva tu pechera blanca.\nTu sangre rezuma y huele\nalrededor de tu faja.\nPero yo ya no soy yo.\nNi mi casa es ya mi casa.\nDejadme subir al menos\nhasta las altas barandas,\n¡dejadme subir!, dejadme\nhasta las verdes barandas.\nBarandales de la luna\npor donde retumba el agua.","id":"p-24"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Ya suben los dos compadres\nhacia las altas barandas.\nDejando un rastro de sangre.\nDejando un rastro de lágrimas.\nTemblaban en los tejados\nfarolillos de hojalata.\nMil panderos de cristal,\nherían la madrugada.","id":"p-25"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Verde que te quiero verde,\nverde viento, verdes ramas.\nLos dos compadres subieron.\nEl largo viento, dejaba\nen la boca un raro gusto\nde hiel, de menta y de albahaca.\n¡Compadre! ¿Dónde está, dime?\n¿Dónde está tu niña amarga?\n¡Cuántas veces te esperó!\n¡Cuántas veces te esperara\ncara fresca, negro pelo,\nen esta verde baranda!","id":"p-26"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Sobre el rostro del aljibe,\nse mecía la gitana.\nVerde carne, pelo verde,\ncon ojos de fría plata.\nUn carámbano de luna,\nla sostiene sobre el agua.\nLa noche se puso íntima\ncomo una pequeña plaza.\nGuardias civiles borrachos,\nen la puerta golpeaban.\nVerde que te quiero verde.\nVerde viento. Verdes ramas.\nEl barco sobre la mar.\nY el caballo en la montaña.","id":"p-27"}
+    ]},
+    {"numero":"5","titulo":"La monja gitana","bloques":[
+      {"tipo":"dedicatoria","texto":"_A José Moreno Villa._","id":"p-28"},
+      {"tipo":"verso","texto":"  Silencio de cal y mirto.\nMalvas en las hierbas finas.\nLa monja borda alhelíes\nsobre una tela pajiza.\nVuelan en la araña gris,\nsiete pájaros del prisma.\nLa iglesia gruñe a lo lejos\ncomo un oso panza arriba.\n¡Qué bien borda! ¡Con qué gracia!\nSobre la tela pajiza,\nella quisiera bordar\nflores de su fantasía.\n¡Qué girasol! ¡Qué magnolia\nde lentejuelas y cintas!\n¡Qué azafranes y qué lunas,\nen el mantel de la misa!\nCinco toronjas se endulzan\nen la cercana cocina.\nLas cinco llagas de Cristo\ncortadas en Almería.\nPor los ojos de la monja\ngalopan dos caballistas.\nUn rumor último y sordo\nle despega la camisa,\ny al mirar nubes y montes\nen las yertas lejanías,\nse quiebra su corazón\nde azúcar y yerbaluisa.\n¡Oh!, qué llanura empinada\ncon veinte soles arriba.\n¡Qué ríos puestos de pie\nvislumbra su fantasía!\nPero sigue con sus flores,\nmientras que de pie, en la brisa,\nla luz juega el ajedrez\nalto de la celosía.","id":"p-29"}
+    ]},
+    {"numero":"6","titulo":"La casada infiel","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Lydia Cabrera y a su negrita._","id":"p-30"},
+      {"tipo":"verso","texto":"  Y que yo me la llevé al río\ncreyendo que era mozuela,\npero tenía marido.\nFue la noche de Santiago\ny casi por compromiso.\nSe apagaron los faroles\ny se encendieron los grillos.\nEn las últimas esquinas\ntoqué sus pechos dormidos,\ny se me abrieron de pronto\ncomo ramos de jacintos.\nEl almidón de su enagua\nme sonaba en el oído,\ncomo una pieza de seda\nrasgada por diez cuchillos.\nSin luz de plata en sus copas\nlos árboles han crecido\ny un horizonte de perros\nladra muy lejos del río.","id":"p-31"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Pasadas las zarzamoras,\nlos juncos y los espinos,\nbajo su mata de pelo\nhice un hoyo sobre el limo.\nYo me quité la corbata.\nElla se quitó el vestido.\nYo el cinturón con revólver.\nElla sus cuatro corpiños.\nNi nardos ni caracolas\ntienen el cutis tan fino,\nni los cristales con luna\nrelumbran con ese brillo.\nSus muslos se me escapaban\ncomo peces sorprendidos,\nla mitad llenos de lumbre,\nla mitad llenos de frío.\nAquella noche corrí\nel mejor de los caminos,\nmontado en potra de nácar\nsin bridas y sin estribos.\nNo quiero decir, por hombre,\nlas cosas que ella me dijo.\nLa luz del entendimiento\nme hace ser muy comedido.\nSucia de besos y arena\nyo me la llevé del río.\nCon el aire se batían\nlas espadas de los lirios.","id":"p-32"},
+      {"tipo":"verso","texto":"  Me porté como quien soy.\nComo un gitano legítimo.\nLa regalé un costurero\ngrande de raso pajizo,\ny no quise enamorarme\nporque teniendo marido\nme dijo que era mozuela\ncuando la llevaba al río.","id":"p-33"}
+    ]},
+    {"numero":"7","titulo":"Romance de la pena negra","bloques":[
+      {"tipo":"dedicatoria","texto":"_A José Navarro Pardo._","id":"p-34"},
+      {"tipo":"verso","texto":"  Las piquetas de los gallos\ncavan buscando la aurora,\ncuando por el monte oscuro\nbaja Soledad Montoya.\nCobre amarillo, su carne,\nhuele a caballo y a sombra.\nYunques ahumados sus pechos,\ngimen canciones redondas.\nSoledad: ¿por quién preguntas\nsin compaña y a estas horas?\nPregunte por quien pregunte,\ndime: ¿a ti qué se te importa?\nVengo a buscar lo que busco,\nmi alegría y mi persona.\nSoledad de mis pesares,\ncaballo que se desboca,\nal fin encuentra la mar\ny se lo tragan las olas.\nNo me recuerdes el mar\nque la pena negra brota\nen las tierras de aceituna\nbajo el rumor de las hojas.\n¡Soledad, qué pena tienes!\n¡Qué pena tan lastimosa!\nLloras zumo de limón\nagrio de espera y de boca.\n¡Qué pena tan grande! Corro\nmi casa como una loca,\nmis dos trenzas por el suelo\nde la cocina a la alcoba.\n¡Qué pena! Me estoy poniendo\nde azabache, carne y ropa.\n¡Ay mis camisas de hilo!\n¡Ay mis muslos de amapola!\nSoledad: lava tu cuerpo\ncon agua de las alondras,\ny deja tu corazón\nen paz, Soledad Montoya.","id":"p-35"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Por abajo canta el río:\nvolante de cielo y hojas.\nCon flores de calabaza,\nla nueva luz se corona.\n¡Oh pena de los gitanos!\nPena limpia y siempre sola.\n¡Oh pena de cauce oculto\ny madrugada remota!","id":"p-36"}
+    ]},
+    {"numero":"8","titulo":"San Miguel (Granada)","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Diego Buigas de Dalmáu._","id":"p-37"},
+      {"tipo":"verso","texto":"  Se ven desde las barandas,\npor el monte, monte, monte,\nmulos y sombras de mulos\ncargados de girasoles.","id":"p-38"},
+      {"tipo":"verso","texto":"  Sus ojos en las umbrías\nse empañan de inmensa noche.\nEn los recodos del aire,\ncruje la aurora salobre.","id":"p-39"},
+      {"tipo":"verso","texto":"  Un cielo de mulos blancos\ncierra sus ojos de azogue\ndando a la quieta penumbra\nun final de corazones.\nY el agua se pone fría\npara que nadie la toque.\nAgua loca y descubierta\npor el monte, monte, monte.","id":"p-40"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  San Miguel lleno de encajes\nen la alcoba de su torre,\nenseña sus bellos muslos\nceñidos por los faroles.","id":"p-41"},
+      {"tipo":"verso","texto":"  Arcángel domesticado\nen el gesto de las doce,\nfinge una cólera dulce\nde plumas y ruiseñores.\nSan Miguel canta en los vidrios;\nEfebo de tres mil noches,\nfragante de agua colonia\ny lejano de las flores.","id":"p-42"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  El mar baila por la playa,\nun poema de balcones.\nLas orillas de la luna\npierden juncos, ganan voces.\nVienen manolas comiendo\nsemillas de girasoles,\nlos culos grandes y ocultos\ncomo planetas de cobre.\nVienen altos caballeros\ny damas de triste porte,\nmorenas por la nostalgia\nde un ayer de ruiseñores.\nY el obispo de Manila\nciego de azafrán y pobre,\ndice misa con dos filos\npara mujeres y hombres.","id":"p-43"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  San Miguel se estaba quieto\nen la alcoba de su torre,\ncon las enaguas cuajadas\nde espejitos y entredoses.","id":"p-44"},
+      {"tipo":"verso","texto":"  San Miguel, rey de los globos\ny de los números nones,\nen el primor berberisco\nde gritos y miradores.","id":"p-45"}
+    ]},
+    {"numero":"9","titulo":"San Rafael (Córdoba)","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Juan Izquierdo Croselles._","id":"p-46"},
+      {"tipo":"verso","texto":"  Coches cerrados llegaban\na las orillas de juncos\ndonde las ondas alisan\nromano torso desnudo.\nCoches, que el Guadalquivir\ntiende en su cristal maduro,\nentre láminas de flores\ny resonancias de nublos.\nLos niños tejen y cantan\nel desengaño del mundo\ncerca de los viejos coches\nperdidos en el nocturno.\nPero Córdoba no tiembla\nbajo el misterio confuso,\npues si la sombra levanta\nla arquitectura del humo,\nun pie de mármol afirma\nsu casto fulgor enjuto.\nPétalos de lata débil\nrecaman los grises puros\nde la brisa, desplegada\nsobre los arcos de triunfo.\nY mientras el puente sopla\ndiez rumores de Neptuno,\nvendedores de tabaco\nhuyen por el roto muro.","id":"p-47"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"  Un solo pez en el agua\nque a las dos Córdobas junta:\nBlanda Córdoba de juncos.\nCórdoba de arquitectura.\nNiños de cara impasible\nen la orilla se desnudan,\naprendices de Tobías\ny Merlines de cintura,\npara fastidiar al pez\nen irónica pregunta\nsi quiere flores de vino\no saltos de media luna.\nPero el pez que dora el agua\ny los mármoles enluta,\nles da lección y equilibrio\nde solitaria columna.\nEl Arcángel aljamiado\nde lentejuelas oscuras,\nen el mitin de las ondas\nbuscaba rumor y cuna.","id":"p-48"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Un solo pez en el agua.\nDos Córdobas de hermosura.\nCórdoba quebrada en chorros.\nCeleste Córdoba enjuta.","id":"p-49"}
+    ]},
+    {"numero":"10","titulo":"San Gabriel (Sevilla)","bloques":[
+      {"tipo":"dedicatoria","texto":"_A D. Agustín Viñuales._","id":"p-50"},
+      {"tipo":"verso","texto":"  Un bello niño de junco,\nanchos hombros, fino talle,\npiel de nocturna manzana,\nboca triste y ojos grandes,\nnervio de plata caliente,\nronda la desierta calle.\nSus zapatos de charol\nrompen las dalias del aire,\ncon los dos ritmos que cantan\nbreves lutos celestiales.\nEn la ribera del mar\nno hay palma que se le iguale,\nni emperador coronado\nni lucero caminante.\nCuando la cabeza inclina\nsobre su pecho de jaspe,\nla noche busca llanuras\nporque quiere arrodillarse.\nLas guitarras suenan solas\npara San Gabriel Arcángel,\ndomador de palomillas\ny enemigo de los sauces.\nSan Gabriel: El niño llora\nen el vientre de su madre.\nNo olvides que los gitanos\nte regalaron el traje.","id":"p-51"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"  Anunciación de los Reyes\nbien lunada y mal vestida,\nabre la puerta al lucero\nque por la calle venía.\nEl Arcángel San Gabriel\nentre azucena y sonrisa,\nbiznieto de la Giralda\nse acercaba de visita.\nEn su chaleco bordado\ngrillos ocultos palpitan.\nLas estrellas de la noche,\nse volvieron campanillas.\nSan Gabriel: Aquí me tienes\ncon tres clavos de alegría.\nTu fulgor abre jazmines\nsobre mi cara encendida.\nDios te salve, Anunciación.\nMorena de maravilla.\nTendrás un niño más bello\nque los tallos de la brisa.\n¡Ay San Gabriel de mis ojos!\n¡Gabrielillo de mi vida!\npara sentarte yo sueño\nun sillón de clavellinas.\nDios te salve, Anunciación,\nbien lunada y mal vestida.\nTu niño tendrá en el pecho\nun lunar y tres heridas.\n¡Ay San Gabriel que reluces!\n¡Gabrielillo de mi vida!\nEn el fondo de mis pechos\nya nace la leche tibia.\nDios te salve, Anunciación.\nMadre de cien dinastías.\nÁridos lucen tus ojos,\npaisajes de caballista.","id":"p-52"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  El niño canta en el seno\nde Anunciación sorprendida.\nTres balas de almendra verde\ntiemblan en su vocecita.","id":"p-53"},
+      {"tipo":"verso","texto":"  Ya San Gabriel en el aire\npor una escala subía.\nLas estrellas de la noche\nse volvieron siemprevivas.","id":"p-54"}
+    ]},
+    {"numero":"11","titulo":"Prendimiento de Antoñito el Camborio en el camino de Sevilla","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Margarita Xirgu._","id":"p-55"},
+      {"tipo":"verso","texto":"  Antonio Torres Heredia,\nhijo y nieto de Camborios,\ncon una vara de mimbre\nva a Sevilla a ver los toros.\nMoreno de verde luna\nanda despacio y garboso.\nSus empavonados bucles\nle brillan entre los ojos.\nA la mitad del camino\ncortó limones redondos,\ny los fue tirando al agua\nhasta que la puso de oro.\nY a la mitad del camino,\nbajo las ramas de un olmo,\nguardia civil caminera\nlo llevó codo con codo.","id":"p-56"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  El día se va despacio,\nla tarde colgada a un hombro,\ndando una larga torera\nsobre el mar y los arroyos.\nLas aceitunas aguardan\nla noche de Capricornio,\ny una corta brisa, ecuestre,\nsalta los montes de plomo.\nAntonio Torres Heredia\nhijo y nieto de Camborios,\nviene sin vara de mimbre\nentre los cinco tricornios.","id":"p-57"},
+      {"tipo":"verso","texto":"  Antonio, ¿quién eres tú?\nSi te llamaras Camborio,\nhubieras hecho una fuente\nde sangre, con cinco chorros.\nNi tú eres hijo de nadie,\nni legítimo Camborio.\n¡Se acabaron los gitanos\nque iban por el monte solos!\nEstán los viejos cuchillos,\ntiritando bajo el polvo.","id":"p-58"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  A las nueve de la noche\nlo llevan al calabozo,\nmientras los guardias civiles\nbeben limonada todos.\nY a las nueve de la noche\nle cierran el calabozo,\nmientras el cielo reluce\ncomo la grupa de un potro.","id":"p-59"}
+    ]},
+    {"numero":"12","titulo":"Muerte de Antoñito el Camborio","bloques":[
+      {"tipo":"dedicatoria","texto":"_A José Antonio Rubio Sacristán._","id":"p-60"},
+      {"tipo":"verso","texto":"  Voces de muerte sonaron\ncerca del Guadalquivir.\nVoces antiguas que cercan\nvoz de clavel varonil.\nLes clavó sobre las botas\nmordiscos de jabalí.\nEn la lucha daba saltos\njabonados de delfín.\nBañó con sangre enemiga\nsu corbata carmesí,\npero eran cuatro puñales\ny tuvo que sucumbir.\nCuando las estrellas clavan\nrejones al agua gris,\ncuando los erales sueñan\nverónicas de alhelí,\nvoces de muerte sonaron\ncerca del Guadalquivir.","id":"p-61"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Antonio Torres Heredia,\nCamborio de dura crin,\nmoreno de verde luna,\nvoz de clavel varonil:\n¿Quién te ha quitado la vida\ncerca del Guadalquivir?\nMis cuatro primos Heredias\nhijos de Benamejí.\nLo que en otros no envidiaban,\nya lo envidiaban en mí.\nZapatos color corinto,\nmedallones de marfil,\ny este cutis amasado\ncon aceituna y jazmín.\n¡Ay Antoñito el Camborio\ndigno de una Emperatriz!\nAcuérdate de la Virgen\nporque te vas a morir.\n¡Ay Federico García!\nllama a la Guardia civil.\nYa mi talle se ha quebrado\ncomo caña de maíz.","id":"p-62"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Tres golpes de sangre tuvo,\ny se murió de perfil.\nViva moneda que nunca\nse volverá a repetir.\nUn ángel marchoso pone\nsu cabeza en un cojín.\nOtros de rubor cansado,\nencendieron un candil.\nY cuando los cuatro primos\nllegan a Benamejí,\nvoces de muerte cesaron\ncerca del Guadalquivir.","id":"p-63"}
+    ]},
+    {"numero":"13","titulo":"Muerto de amor","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Margarita Manso._","id":"p-64"},
+      {"tipo":"verso","texto":"  ¿Qué es aquello que reluce\npor los altos corredores?\nCierra la puerta, hijo mío,\nacaban de dar las once.\nEn mis ojos, sin querer,\nrelumbran cuatro faroles.\nSerá que la gente aquella,\nestará fregando el cobre.","id":"p-65"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Ajo de agónica plata\nla luna menguante, pone\ncabelleras amarillas\na las amarillas torres.\nLa noche llama temblando\nal cristal de los balcones\nperseguida por los mil\nperros que no la conocen,\ny un olor de vino y ámbar\nviene de los corredores.","id":"p-66"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Brisas de caña mojada\ny rumor de viejas voces,\nresonaban por el arco\nroto de la media noche.\nBueyes y rosas dormían.\nSolo por los corredores\nlas cuatro luces clamaban\ncon el furor de San Jorge.\nTristes mujeres del valle\nbajaban su sangre de hombre,\ntranquila de flor cortada\ny amarga de muslo joven.\nViejas mujeres del río\nlloraban al pie del monte,\nun minuto intransitable\nde cabelleras y nombres.\nFachadas de cal, ponían\ncuadrada y blanca la noche.\nSerafines y gitanos\ntocaban acordeones.\nMadre, cuando yo me muera\nque se enteren los señores.\nPon telegramas azules\nque vayan del Sur al Norte.\nSiete gritos, siete sangres,\nsiete adormideras dobles,\nquebraron opacas lunas\nen los oscuros salones.\nLleno de manos cortadas\ny coronitas de flores,\nel mar de los juramentos\nresonaba, no sé dónde.\nY el cielo daba portazos\nal brusco rumor del bosque,\nmientras clamaban las luces\nen los altos corredores.","id":"p-67"}
+    ]},
+    {"numero":"14","titulo":"El emplazado","bloques":[
+      {"tipo":"dedicatoria","texto":"_Para Emilio Aladrén._","id":"p-68"},
+      {"tipo":"subtitulo","texto":"Romance del emplazado"},
+      {"tipo":"verso","texto":"  ¡Mi soledad sin descanso!\nOjos chicos de mi cuerpo\ny grandes de mi caballo,\nno se cierran por la noche\nni miran al otro lado\ndonde se aleja tranquilo\nun sueño de trece barcos.\nSino que limpios y duros\nescuderos desvelados,\nmis ojos miran un norte\nde metales y peñascos\ndonde mi cuerpo sin venas\nconsulta naipes helados.","id":"p-69"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Los densos bueyes del agua\nembisten a los muchachos\nque se bañan en las lunas\nde sus cuernos ondulados.\nY los martillos cantaban\nsobre los yunques sonámbulos,\nel insomnio del jinete\ny el insomnio del caballo.","id":"p-70"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  El veinticinco de junio\nle dijeron a el Amargo:\nYa puedes cortar si gustas\nlas adelfas de tu patio.\nPinta una cruz en la puerta\ny pon tu nombre debajo,\nporque cicutas y ortigas\nnacerán en tu costado,\ny agujas de cal mojada\nte morderán los zapatos.\nSerá de noche, en lo oscuro,\npor los montes imantados\ndonde los bueyes del agua\nbeben los juncos soñando.\nPide luces y campanas.\nAprende a cruzar las manos,\ny gusta los aires fríos\nde metales y peñascos.\nPorque dentro de dos meses\nyacerás amortajado.","id":"p-71"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Espadón de nebulosa\nmueve en el aire Santiago.\nGrave silencio, de espalda,\nmanaba el cielo combado.","id":"p-72"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  El veinticinco de junio\nabrió sus ojos Amargo,\ny el veinticinco de agosto\nse tendió para cerrarlos.\nHombres bajaban la calle\npara ver al emplazado,\nque fijaba sobre el muro\nsu soledad con descanso.\nY la sábana impecable,\nde duro acento romano,\ndaba equilibrio a la muerte\ncon las rectas de sus paños.","id":"p-73"}
+    ]},
+    {"numero":"15","titulo":"Romance de la Guardia Civil española","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Juan Guerrero._ Cónsul general de la poesía.","id":"p-74"},
+      {"tipo":"verso","texto":"  Los caballos negros son.\nLas herraduras son negras.\nSobre las capas relucen\nmanchas de tinta y de cera.\nTienen, por eso no lloran,\nde plomo las calaveras.\nCon el alma de charol\nvienen por la carretera.\nJorobados y nocturnos,\npor donde animan ordenan\nsilencios de goma oscura\ny miedos de fina arena.\nPasan, si quieren pasar,\ny ocultan en la cabeza\nuna vaga astronomía\nde pistolas inconcretas.","id":"p-75"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  ¡Oh ciudad de los gitanos!\nEn las esquinas banderas.\nLa luna y la calabaza\ncon las guindas en conserva.\n¡Oh ciudad de los gitanos!\n¿Quién te vio y no te recuerda?\nCiudad de dolor y almizcle\ncon las torres de canela.","id":"p-76"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Cuando llegaba la noche\nnoche que noche nochera,\nlos gitanos en sus fraguas\nforjaban soles y flechas.\nUn caballo malherido,\nllamaba a todas las puertas.\nGallos de vidrio cantaban\npor Jerez de la Frontera.\nEl viento, vuelve desnudo\nla esquina de la sorpresa,\nen la noche platinoche\nnoche, que noche nochera.","id":"p-77"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  La Virgen y San José\nperdieron sus castañuelas,\ny buscan a los gitanos\npara ver si las encuentran.\nLa virgen viene vestida\ncon un traje de alcaldesa\nde papel de chocolate\ncon los collares de almendras.\nSan José mueve los brazos\nbajo una capa de seda.\nDetrás va Pedro Domecq\ncon tres sultanes de Persia.\nLa media luna, soñaba\nun éxtasis de cigüeña.\nEstandartes y faroles\ninvaden las azoteas.\nPor los espejos sollozan\nbailarinas sin caderas.\nAgua y sombra, sombra y agua\npor Jerez de la Frontera.","id":"p-78"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  ¡Oh ciudad de los gitanos!\nEn las esquinas banderas.\nApaga tus verdes luces\nque viene la benemérita.\n¡Oh ciudad de los gitanos!\n¿Quién te vio y no te recuerda?\nDejadla lejos del mar\nsin peines para sus crenchas.","id":"p-79"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Avanzan de dos en fondo\na la ciudad de la fiesta.\nUn rumor de siemprevivas,\ninvade las cartucheras.\nAvanzan de dos en fondo.\nDoble nocturno de tela.\nEl cielo, se les antoja,\nuna vitrina de espuelas.","id":"p-80"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  La ciudad libre de miedo,\nmultiplicaba sus puertas.\nCuarenta guardias civiles\nentran a saco por ellas.\nLos relojes se pararon,\ny el coñac de las botellas\nse disfrazó de noviembre\npara no infundir sospechas.\nUn vuelo de gritos largos\nse levantó en las veletas.\nLos sables cortan las brisas\nque los cascos atropellan.\nPor las calles de penumbra,\nhuyen las gitanas viejas\ncon los caballos dormidos\ny las orzas de moneda.\nPor las calles empinadas\nsuben las capas siniestras,\ndejando detrás fugaces\nremolinos de tijeras.","id":"p-81"},
+      {"tipo":"verso","texto":"  En el Portal de Belén,\nlos gitanos se congregan.\nSan José, lleno de heridas,\namortaja a una doncella.\nTercos fusiles agudos\npor toda la noche suenan.\nLa Virgen cura a los niños\ncon salivilla de estrella.\nPero la Guardia Civil\navanza sembrando hogueras,\ndonde joven y desnuda\nla imaginación se quema.\nRosa la de los Camborios,\ngime sentada en su puerta\ncon sus dos pechos cortados\npuestos en una bandeja.\nY otras muchachas corrían\nperseguidas por sus trenzas,\nen un aire donde estallan\nrosas de pólvora negra.\nCuando todos los tejados\neran surcos en la tierra,\nel alba meció sus hombros\nen largo perfil de piedra.","id":"p-82"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  ¡Oh ciudad de los gitanos!\nLa Guardia Civil se aleja\npor un túnel de silencio\nmientras las llamas te cercan.","id":"p-83"},
+      {"tipo":"verso","texto":"  ¡Oh ciudad de los gitanos!\n¿Quién te vio y no te recuerda?\nQue te busquen en mi frente.\nJuego de luna y arena.","id":"p-84"}
+    ]},
+    {"numero":null,"titulo":"Tres romances históricos","bloques":[]},
+    {"numero":"16","titulo":"Martirio de Santa Olalla","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Rafael Martínez Nadal._","id":"p-85"},
+      {"tipo":"subtitulo","texto":"I. Panorama de Mérida"},
+      {"tipo":"verso","texto":"  Por la calle brinca y corre\ncaballo de larga cola,\nmientras juegan o dormitan\nviejos soldados de Roma.\nMedio monte de Minervas\nabre sus brazos sin hojas.\nAgua en vilo redoraba\nlas aristas de las rocas.\nNoche de torsos yacentes\ny estrellas de nariz rota,\naguarda grietas del alba\npara derrumbarse toda.\nDe cuando en cuando sonaban\nblasfemias de cresta roja.\nAl gemir la santa niña,\nquiebra el cristal de las copas.\nLa rueda afila cuchillos\ny garfios de aguda comba:\nBrama el toro de los yunques,\ny Mérida se corona\nde nardos casi despiertos\ny tallos de zarzamora.","id":"p-86"},
+      {"tipo":"subtitulo","texto":"II. El martirio"},
+      {"tipo":"verso","texto":"  Flora desnuda se sube\npor escalerillas de agua.\nEl Cónsul pide bandeja\npara los senos de Olalla.\nUn chorro de venas verdes\nle brota de la garganta.\nSu sexo tiembla enredado\ncomo un pájaro en las zarzas.\nPor el suelo, ya sin norma,\nbrincan sus manos cortadas\nque aún pueden cruzarse en tenue\noración decapitada.\nPor los rojos agujeros\ndonde sus pechos estaban\nse ven cielos diminutos\ny arroyos de leche blanca.\nMil arbolillos de sangre\nle cubren toda la espalda\ny oponen húmedos troncos\nal bisturí de las llamas.\nCenturiones amarillos\nde carne gris, desvelada,\nllegan al cielo sonando\nsus armaduras de plata.\nY mientras vibra confusa\npasión de crines y espadas,\nel Cónsul porta en bandeja\nsenos ahumados de Olalla.","id":"p-87"},
+      {"tipo":"subtitulo","texto":"III. Infierno y gloria"},
+      {"tipo":"verso","texto":"  Nieve ondulada reposa.\nOlalla pende del árbol.\nSu desnudo de carbón\ntizna los aires helados.\nNoche tirante reluce.\nOlalla muerta en el árbol.\nTinteros de las ciudades\nvuelcan la tinta despacio.\nNegros maniquíes de sastre\ncubren la nieve del campo\nen largas filas que gimen\nsu silencio mutilado.\nNieve partida comienza.\nOlalla blanca en el árbol.\nEscuadras de níquel juntan\nlos picos en su costado.","id":"p-88"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Una Custodia reluce\nsobre los cielos quemados,\nentre gargantas de arroyo\ny ruiseñores en ramos.\n¡Saltan vidrios de colores!\nOlalla blanca en lo blanco.\nÁngeles y serafines\ndicen: Santo, Santo, Santo.","id":"p-89"}
+    ]},
+    {"numero":"17","titulo":"Burla de Don Pedro a caballo. Romance con lagunas","bloques":[
+      {"tipo":"dedicatoria","texto":"_A Jean Cassou._","id":"p-90"},
+      {"tipo":"verso","texto":"  Por una vereda\nvenía Don Pedro.\n¡Ay cómo lloraba\nel caballero!\nMontado en un ágil\ncaballo sin freno,\nvenía en la busca\ndel pan y del beso.\nTodas las ventanas\npreguntan al viento,\npor el llanto oscuro\ndel caballero.","id":"p-91"},
+      {"tipo":"subtitulo","texto":"Primera laguna"},
+      {"tipo":"verso","texto":"  Bajo el agua\nsiguen las palabras.\nSobre el agua\nuna luna redonda\nse baña,\ndando envidia a la otra\n¡tan alta!\nEn la orilla,\nun niño,\nve las lunas y dice:\n¡Noche; toca los platillos!","id":"p-92"},
+      {"tipo":"subtitulo","texto":"Sigue"},
+      {"tipo":"verso","texto":"  A una ciudad lejana\nha llegado Don Pedro.\nUna ciudad lejana\nentre un bosque de cedros.\n¿Es Belén? Por el aire\nyerbaluisa y romero.\nBrillan las azoteas\ny las nubes. Don Pedro\npasa por arcos rotos.\nDos mujeres y un viejo\ncon velones de plata\nle salen al encuentro.\nLos chopos dicen: No.\nY el ruiseñor: Veremos.","id":"p-93"},
+      {"tipo":"subtitulo","texto":"Secunda laguna"},
+      {"tipo":"verso","texto":"  Bajo el agua\nsiguen las palabras.\nSobre el peinado del agua\nun círculo de pájaros y llamas.\nY por los cañaverales,\ntestigos que conocen lo que falta.\nSueño concreto y sin norte\nde madera de guitarra.","id":"p-94"},
+      {"tipo":"subtitulo","texto":"Sigue"},
+      {"tipo":"verso","texto":"  Por el camino llano\ndos mujeres y un viejo\ncon velones de plata\nvan al cementerio.\nEntre los azafranes\nhan encontrado muerto\nel sombrío caballo\nde Don Pedro.\nVoz secreta de tarde\nbalaba por el cielo.\nUnicornio de ausencia\nrompe en cristal su cuerno.\nLa gran ciudad lejana\nestá ardiendo\ny un hombre va llorando\ntierras adentro.\nAl Norte hay una estrella.\nAl Sur un marinero.","id":"p-95"},
+      {"tipo":"subtitulo","texto":"Última laguna"},
+      {"tipo":"verso","texto":"  Bajo el agua\nestán las palabras.\nLimo de voces perdidas.\nSobre la flor enfriada,\nestá Don Pedro olvidado\n¡ay! jugando con las ranas.","id":"p-96"}
+    ]},
+    {"numero":"18","titulo":"Thamár y Amnón","bloques":[
+      {"tipo":"dedicatoria","texto":"_Para Alfonso García Valdecasas._","id":"p-97"},
+      {"tipo":"verso","texto":"  La luna gira en el cielo\nsobre las tierras sin agua\nmientras el verano siembra\nrumores de tigre y llama.\nPor encima de los techos\nnervios de metal sonaban.\nAire rizado venía\ncon los balidos de lana.\nLa tierra se ofrece llena\nde heridas cicatrizadas,\no estremecida de agudos\ncauterios de luces blancas.","id":"p-98"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"Thamár estaba soñando\npájaros en su garganta,\nal son de panderos fríos\ny cítaras enlunadas.\nSu desnudo en el alero,\nagudo norte de palma,\npide copos a su vientre\ny granizo a sus espaldas.\nThamár estaba cantando\ndesnuda por la terraza.\nAlrededor de sus pies,\ncinco palomas heladas.\nAmnón delgado y concreto,\nen la torre la miraba\nllenas las ingles de espuma\ny oscilaciones la barba.\nSu desnudo iluminado\nse tendía en la terraza,\ncon un rumor entre dientes\nde flecha recién clavada.\nAmnón estaba mirando\nla luna redonda y baja,\ny vio en la luna los pechos\ndurísimos de su hermana.","id":"p-99"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Amnón a las tres y media\nse tendió sobre la cama.\nToda la alcoba sufría\ncon sus ojos llenos de alas.\nLa luz maciza, sepulta\npueblos en la arena parda,\no descubre transitorio\ncoral de rosas y dalias.\nLinfa de pozo oprimida,\nbrota silencio en las jarras.\nEn el musgo de los troncos\nla cobra tendida canta.\nAmnón gime por la tela\nfresquísima de la cama.\nYedra del escalofrío\ncubre su carne quemada.\nThamár entró silenciosa\nen la alcoba silenciada,\ncolor de vena y Danubio\nturbia de huellas lejanas.\nThamár, bórrame los ojos\ncon tu fija madrugada.\nMis hilos de sangre tejen\nvolantes sobre tu falda.\nDéjame tranquila, hermano.\nSon tus besos en mi espalda,\navispas y vientecillos\nen doble enjambre de flautas.\nThamár, en tus pechos altos\nhay dos peces que me llaman\ny en las yemas de tus dedos\nrumor de rosa encerrada.","id":"p-100"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Los cien caballos del rey\nen el patio relinchaban.\nSol en cubos resistía\nla delgadez de la parra.\nYa la coge del cabello,\nya la camisa le rasga.\nCorales tibios dibujan\narroyos en rubio mapa.","id":"p-101"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  ¡Oh, qué gritos se sentían\npor encima de las casas!\nQué espesura de puñales\ny túnicas desgarradas.\nPor las escaleras tristes\nesclavos suben y bajan.\nÉmbolos y muslos juegan\nbajo las nubes paradas.\nAlrededor de Thamár\ngritan vírgenes gitanas\ny otras recogen las gotas\nde su flor martirizada.\nPaños blancos, enrojecen\nen las alcobas cerradas.\nRumores de tibia aurora\npámpanos y peces cambian.","id":"p-102"},
+      {"tipo":"separador"},
+      {"tipo":"verso","texto":"  Violador enfurecido,\nAmnón huye con su jaca.\nNegros le dirigen flechas\nen los muros y atalayas.\nY cuando los cuatro cascos\neran cuatro resonancias,\nDavid con unas tijeras\ncortó las cuerdas del arpa.","id":"p-103"}
+    ]}
+  ],
+  "notas": []
+}

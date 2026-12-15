@@ -8,9 +8,10 @@ const {
   leerCopyrightRdf,
   leerResumenRdf,
   reunirObras,
-  aplicarRecortes, vieneDeGutenbergDE,
+  conservarObras,
   crearEntradaCatalogo,
 } = require('./importar.js');
+const { aplicarRecortes, vieneDeGutenbergDE } = require('./limpiar.js');
 
 /** Crea un libro a partir de una fila del CSV con la columna "Authors" indicada. */
 function libroCon(autores) {
@@ -120,4 +121,11 @@ test('No se usan las portadas de Gutenberg, aunque vengan en los datos', () => {
   const anterior = { portada: 'datos/portadas/1.svg', notaPrejuicios: true };
   assert.equal(crearEntradaCatalogo(libro, anterior).portada, 'datos/portadas/1.svg');
   assert.equal(crearEntradaCatalogo(libro, anterior).notaPrejuicios, true);
+});
+
+test('Si la fuente retira una obra que ya teníamos, se conserva en su sitio', () => {
+  const ajustes = reunirObras([{ nombre: 'Novela', ids: [1, 2, 3] }]);
+  const anterior = new Map([[1, { id: 1, resumen: 'viejo' }], [2, { id: 2, resumen: 'mío' }]]);
+  const obras = conservarObras([{ id: 1, resumen: 'nuevo' }], anterior, ajustes);
+  assert.deepEqual(obras, [{ id: 1, resumen: 'nuevo' }, { id: 2, resumen: 'mío', tematicas: ['Novela'] }]);
 });
