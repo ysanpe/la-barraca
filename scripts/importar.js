@@ -7,6 +7,7 @@
 //      (plan B, si Gutendex no responde: el catálogo CSV de gutenberg.org)
 //   3. Descarga el texto plano de cada obra (si no lo tenemos ya)
 //   4. Quita la cabecera y el pie de licencia de Project Gutenberg
+//      y las presentaciones ajenas al autor (ver colecciones/recortes.json)
 //   5. Guarda cada texto en datos/libros/<id>.txt
 //   6. Genera datos/catalogo.json con los metadatos de todas las obras
 //
@@ -32,6 +33,7 @@ const path = require('node:path');
 const RAIZ = path.join(__dirname, '..');
 
 const RUTA_COLECCION = path.join(RAIZ, 'colecciones', 'horror-cosmico.json');
+const RUTA_RECORTES = path.join(RAIZ, 'colecciones', 'recortes.json');
 const CARPETA_LIBROS = path.join(RAIZ, 'datos', 'libros');
 const RUTA_CATALOGO = path.join(RAIZ, 'datos', 'catalogo.json');
 
@@ -252,7 +254,6 @@ function libroDesdeCsv(fila) {
   // El catálogo también tiene audios, imágenes, etc., que no tienen texto plano
   if (fila.Type === 'Text') {
     formatos['text/plain; charset=utf-8'] = `${WEB_GUTENBERG}/ebooks/${id}.txt.utf-8`;
-    formatos['image/jpeg'] = `${WEB_GUTENBERG}/cache/epub/${id}/pg${id}.cover.medium.jpg`;
   }
 
   return {
@@ -264,8 +265,9 @@ function libroDesdeCsv(fila) {
     languages: separarLista(fila.Language),
     subjects: separarLista(fila.Subjects),
     bookshelves: separarLista(fila.Bookshelves),
-    summaries: [], // el CSV no trae resúmenes
-    copyright: null, // tampoco los derechos: se piden aparte (ver completarCopyright)
+    // El CSV no trae resúmenes ni derechos: se piden aparte (ver completarConFicha)
+    summaries: [],
+    copyright: null,
     formats: formatos,
   };
 }
@@ -309,7 +311,7 @@ async function obtenerMetadatosConPlanB(ids) {
 }
 
 // -----------------------------------------------------------------------------
-// Derechos: descartar traducciones y completar el campo "copyright"
+// Derechos y resúmenes: descartar traducciones y completar lo que falte
 // -----------------------------------------------------------------------------
 
 /**
@@ -334,24 +336,47 @@ function leerCopyrightRdf(rdf) {
 }
 
 /**
- * Si no sabemos los derechos en EE. UU. (pasa con el plan B), los toma del
- * catálogo anterior o, si tampoco están ahí, de la ficha del libro en
- * gutenberg.org. Si la ficha falla, la obra se importa igual, con null.
+ * Lee el resumen de la ficha RDF, o null si no tiene. Gutenberg los genera
+ * automáticamente y lo avisa al final del texto; conservamos ese aviso.
  */
-async function completarCopyright(libro, anterior) {
-  if (typeof libro.copyright === 'boolean') return;
+function leerResumenRdf(rdf) {
+  const resumen = rdf.match(/<pgterms:marc520[^>]*>([^<]*)/)?.[1].trim();
+  if (!resumen) return null;
 
-  libro.copyright = anterior?.copyright ?? null;
-  if (libro.copyright !== null) return;
+  // En XML, algunos caracteres van codificados (&amp; es "&"). El &amp; se
+  // cambia el último, para no decodificar dos veces.
+  return resumen
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+
+/**
+ * Completa los derechos en EE. UU. y el resumen si faltan (pasa con el plan B).
+ * Los toma del catálogo anterior o, si tampoco están ahí, de la ficha del libro
+ * en gutenberg.org. Si la ficha falla, la obra se importa igual, con null.
+ */
+async function completarConFicha(libro, anterior) {
+  libro.copyright ??= anterior?.copyright ?? null;
+  if (!libro.summaries?.length) {
+    libro.summaries = anterior?.resumen ? [anterior.resumen] : [];
+  }
+  if (libro.copyright !== null && libro.summaries.length > 0) return;
 
   try {
     const respuesta = await pedirConReintentos(
       `${WEB_GUTENBERG}/ebooks/${libro.id}.rdf`,
       `la ficha del libro ${libro.id}`
     );
-    libro.copyright = leerCopyrightRdf(await respuesta.text());
+    const rdf = await respuesta.text();
+    libro.copyright ??= leerCopyrightRdf(rdf);
+
+    const resumen = leerResumenRdf(rdf);
+    if (libro.summaries.length === 0 && resumen) libro.summaries = [resumen];
   } catch (error) {
-    console.warn(`   ⚠ No se han podido saber los derechos en EE. UU.: ${error.message}`);
+    console.warn(`   ⚠ No se ha podido leer la ficha del libro: ${error.message}`);
   }
   await esperar(ESPERA_ENTRE_DESCARGAS_MS); // para no saturar el servidor
 }
@@ -411,11 +436,38 @@ function limpiarTexto(texto) {
   return limpio.trim() + '\n';
 }
 
+/** Lee los recortes: para cada id, los fragmentos que no escribió el autor. */
+function leerRecortes() {
+  if (!fs.existsSync(RUTA_RECORTES)) return {};
+  return JSON.parse(fs.readFileSync(RUTA_RECORTES, 'utf-8'));
+}
+
+/**
+ * Quita del texto las presentaciones de la revista y otros añadidos ajenos.
+ *
+ * Cada recorte tiene dos frases, "desde" y "hasta": se borra todo lo que hay
+ * entre ellas, ambas incluidas. Si no se encuentran, se avisa y no se toca nada.
+ */
+function aplicarRecortes(texto, recortes = []) {
+  for (const { desde, hasta } of recortes) {
+    const inicio = texto.indexOf(desde);
+    const fin = inicio === -1 ? -1 : texto.indexOf(hasta, inicio);
+    if (fin === -1) {
+      console.warn(`   ⚠ No se encontró el fragmento que había que quitar: "${desde}..."`);
+      continue;
+    }
+    const antes = texto.slice(0, inicio).trimEnd();
+    const despues = texto.slice(fin + hasta.length).replace(/^\s*\n/, ''); // sin líneas en blanco sobrantes
+    texto = `${antes}\n\n${despues}`;
+  }
+  return texto;
+}
+
 /**
  * Descarga y guarda un libro, salvo que ya exista en disco.
  * Devuelve true si ha descargado algo (para saber si hay que esperar luego).
  */
-async function importarTexto(libro) {
+async function importarTexto(libro, recortes) {
   const rutaLibro = path.join(CARPETA_LIBROS, `${libro.id}.txt`);
 
   if (fs.existsSync(rutaLibro)) {
@@ -432,7 +484,7 @@ async function importarTexto(libro) {
   console.log(`   ↓ Descargando ${url}`);
   const respuesta = await pedirConReintentos(url, `el texto del libro ${libro.id}`);
   const textoOriginal = await respuesta.text();
-  const textoLimpio = limpiarTexto(textoOriginal);
+  const textoLimpio = aplicarRecortes(limpiarTexto(textoOriginal), recortes);
 
   fs.writeFileSync(rutaLibro, textoLimpio, 'utf-8');
   const kb = Math.round(Buffer.byteLength(textoLimpio) / 1024);
@@ -470,10 +522,12 @@ function crearEntradaCatalogo(libro, anterior) {
     idiomas: libro.languages,
     temas: libro.subjects,
     estanterias: libro.bookshelves,
-    // "summaries" puede no existir o estar vacío (con el plan B siempre lo está):
-    // en ese caso conservamos el resumen que ya tuviéramos, o null
+    // "summaries" puede no existir o estar vacío: en ese caso conservamos
+    // el resumen que ya tuviéramos, o null
     resumen: libro.summaries?.[0] ?? anterior?.resumen ?? null,
-    portada: libro.formats['image/jpeg'] ?? null,
+    // No usamos las portadas de Gutenberg: suelen ser cubiertas de revista con
+    // dibujos de otros artistas, que pueden seguir protegidos en la UE
+    portada: null,
     fuente: `https://www.gutenberg.org/ebooks/${libro.id}`,
     // Derechos en EE. UU.: false = dominio público, true = protegida, null = no se sabe
     copyright: libro.copyright ?? anterior?.copyright ?? null,
@@ -521,6 +575,7 @@ async function main() {
 
   // 3, 4 y 5. Descargar, limpiar y guardar los textos
   const catalogoAnterior = leerCatalogoAnterior();
+  const recortes = leerRecortes();
   const obras = [];
   const errores = [];
   let descargados = 0;
@@ -533,10 +588,10 @@ async function main() {
       if (descargados > 0 && !fs.existsSync(path.join(CARPETA_LIBROS, `${libro.id}.txt`))) {
         await esperar(ESPERA_ENTRE_DESCARGAS_MS);
       }
-      if (await importarTexto(libro)) descargados++;
+      if (await importarTexto(libro, recortes[libro.id])) descargados++;
 
       const anterior = catalogoAnterior.get(libro.id);
-      await completarCopyright(libro, anterior);
+      await completarConFicha(libro, anterior);
       obras.push(crearEntradaCatalogo(libro, anterior));
     } catch (error) {
       // Un libro que falla no detiene a los demás
@@ -584,5 +639,7 @@ module.exports = {
   libroDesdeCsv,
   esTraduccion,
   leerCopyrightRdf,
+  leerResumenRdf,
+  aplicarRecortes,
   crearEntradaCatalogo,
 };
