@@ -82,7 +82,7 @@ function leerCapitulo(bloque) {
   if (frances) return { numero: frances[1] === 'PREMIER' ? 'I' : frances[1], nombre: null };
   const espanol = linea.match(/^CAP[IÍ]TULO ([IVXL]+)\.?$/);
   if (espanol) return { numero: espanol[1], nombre: null };
-  if (/^((PRIMERA|SEGUNDA) PARTE|INTRODUCCIÓN|CONCLUSIÓN)$/.test(linea)) return { numero: null, nombre: aMinusculas(linea) };
+  if (/^((PRIMERA|SEGUNDA) PARTE|INTRODUCCIÓN|CONCLUSIÓN|PRÓLOGO|POST-PRÓLOGO|ORACIÓN FÚNEBRE POR MODO DE EPÍLOGO)$/.test(linea)) return { numero: null, nombre: aMinusculas(linea) };
   const ingles = linea.match(/^CHAPTER ([IVXL]+)(?:\.?|—(\p{Lu}+))$/u);
   if (ingles) return { numero: ingles[1], nombre: ingles[2] ? tituloIngles(ingles[2]) : null };
   const conNumero = linea.match(/^(LETTER|VOLUME|PART|Book) ([IVX]+|FIRST|SECOND)\.?$/);

@@ -3,6 +3,7 @@
 //
 // Lo usa texto.js. Formas que aparecen en los textos de Project Gutenberg:
 //   - "ACTO PRIMERO." o "JORNADA PRIMERA.": cada uno es un capítulo
+//   - "## Escena primera": títulos señalados a mano en colecciones/recortes.json
 //   - "ESCENA II." y, debajo, los personajes que están en escena
 //   - "ROSAURA." en su línea y, debajo, sus versos con sangría
 //   - "D. DIE. ¿No han venido todavía?": nombre y texto seguidos (teatro en prosa)
@@ -60,6 +61,10 @@ function leerTeatro(texto) {
 
     if (/^[\s*]+$/.test(bloque)) {
       partes.push({ tipo: 'separador' });
+    } else if (bloque.startsWith('## ')) {
+      // Título señalado a mano en recortes.json: en "Luces de bohemia" no hay actos, solo escenas
+      empezada = !bloque.includes('personæ');
+      capitulos.push({ numero: null, nombre: bloque.slice(3), partes: [] });
     } else if (ACTO.test(bloque)) {
       empezada = true;
       capitulos.push({ numero: null, nombre: aMinusculas(bloque.slice(0, -1)), partes: [] });
@@ -67,7 +72,12 @@ function leerTeatro(texto) {
       const titulo = leerTituloPreliminar(bloque);
       if (titulo) capitulos.push({ numero: null, nombre: titulo, partes: [] });
       else if (!conSangria) partes.push({ tipo: 'parrafo', html: formatear(seguido) });
-      else if (capitulos.at(-1).nombre?.startsWith('Personas')) partes.push({ tipo: 'html', html: leerReparto(bloque) });
+      else if (capitulos.at(-1).nombre?.match(/^Personas|personæ/)) {
+        // Si cada personaje viene en su propio bloque, los juntamos en una sola lista
+        const anterior = partes.at(-1);
+        if (anterior?.tipo === 'html') anterior.html = (anterior.html + leerReparto(bloque)).replace('</ul><ul class="reparto">', '');
+        else partes.push({ tipo: 'html', html: leerReparto(bloque) });
+      }
       else partes.push({ tipo: 'firma', html: formatear(seguido) });
     } else if (ESCENA.test(bloque)) {
       trasEscena = true;
