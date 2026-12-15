@@ -2,12 +2,12 @@
 // importar.js — Importa obras de Project Gutenberg para "La Barraca"
 //
 // Qué hace:
-//   1. Lee una colección (lista de IDs) desde colecciones/horror-cosmico.json
+//   1. Lee las colecciones (listas de IDs) de la carpeta colecciones/
 //   2. Pide los metadatos de esas obras a la API de Gutendex
 //      (plan B, si Gutendex no responde: el catálogo CSV de gutenberg.org)
 //   3. Descarga el texto plano de cada obra (si no lo tenemos ya)
 //   4. Quita la cabecera y el pie de licencia de Project Gutenberg
-//      y las presentaciones ajenas al autor (ver colecciones/recortes.json)
+//      y los textos ajenos al autor (ver colecciones/recortes.json)
 //   5. Guarda cada texto en datos/libros/<id>.txt
 //   6. Genera datos/catalogo.json con los metadatos de todas las obras
 //
@@ -33,8 +33,8 @@ const path = require('node:path');
 // Así el script funciona igual lo ejecutes desde donde lo ejecutes.
 const RAIZ = path.join(__dirname, '..');
 
-const RUTA_COLECCION = path.join(RAIZ, 'colecciones', 'horror-cosmico.json');
-const RUTA_RECORTES = path.join(RAIZ, 'colecciones', 'recortes.json');
+const CARPETA_COLECCIONES = path.join(RAIZ, 'colecciones');
+const RUTA_RECORTES = path.join(CARPETA_COLECCIONES, 'recortes.json');
 const CARPETA_LIBROS = path.join(RAIZ, 'datos', 'libros');
 const RUTA_CATALOGO = path.join(RAIZ, 'datos', 'catalogo.json');
 
@@ -119,17 +119,41 @@ async function pedirConReintentos(url, descripcion, tiempoMaximo = TIEMPO_MAXIMO
 }
 
 // -----------------------------------------------------------------------------
-// Paso 1: leer la colección
+// Paso 1: leer las colecciones
 // -----------------------------------------------------------------------------
 
-function leerColeccion() {
-  const contenido = fs.readFileSync(RUTA_COLECCION, 'utf-8');
-  const coleccion = JSON.parse(contenido);
+/** Lee todas las colecciones, por orden alfabético de archivo. */
+function leerColecciones() {
+  return fs
+    .readdirSync(CARPETA_COLECCIONES)
+    .filter((archivo) => archivo.endsWith('.json') && archivo !== path.basename(RUTA_RECORTES))
+    .sort()
+    .map((archivo) => {
+      const coleccion = JSON.parse(fs.readFileSync(path.join(CARPETA_COLECCIONES, archivo), 'utf-8'));
+      if (!Array.isArray(coleccion.ids) || coleccion.ids.length === 0) {
+        throw new Error(`La colección ${archivo} no tiene una lista "ids" válida.`);
+      }
+      return coleccion;
+    });
+}
 
-  if (!Array.isArray(coleccion.ids) || coleccion.ids.length === 0) {
-    throw new Error(`La colección ${RUTA_COLECCION} no tiene una lista "ids" válida.`);
+/**
+ * Junta las colecciones en un Map: id → ajustes de esa obra.
+ *
+ * Los ajustes se escriben en el archivo de la colección, en "ajustes":
+ *   - titulo: si el de Gutenberg no sirve (p. ej. si sacamos una obra de un tomo)
+ *   - formato: "prosa" (si no se indica), "teatro" o "poesia"
+ * Aquí añadimos "tematicas": los nombres de las colecciones donde está la obra.
+ */
+function reunirObras(colecciones) {
+  const obras = new Map();
+  for (const { nombre, ids, ajustes = {} } of colecciones) {
+    for (const id of ids) {
+      const { tematicas = [], ...resto } = obras.get(id) ?? {};
+      obras.set(id, { ...resto, ...ajustes[id], tematicas: [...tematicas, nombre] });
+    }
   }
-  return coleccion;
+  return obras;
 }
 
 // -----------------------------------------------------------------------------
@@ -447,21 +471,48 @@ function leerRecortes() {
  * Quita del texto las presentaciones de la revista y otros añadidos ajenos.
  *
  * Cada recorte tiene dos frases, "desde" y "hasta": se borra todo lo que hay
- * entre ellas, ambas incluidas. Si no se encuentran, se avisa y no se toca nada.
+ * entre ellas, ambas incluidas. Sin "desde", se borra desde el principio; sin
+ * "hasta", hasta el final. Si no se encuentran, se avisa y no se toca nada.
+ *
+ * También puede ser { "nota": 3 }: quita esa nota al pie, si no es del autor.
+ * O { "errata": "variolaban", "correcta": "bariolaban" }: corrige una errata de
+ * imprenta, siempre que el propio libro la reconozca o sea evidente.
  */
 function aplicarRecortes(texto, recortes = []) {
-  for (const { desde, hasta } of recortes) {
+  for (const { errata, correcta } of recortes.filter((recorte) => recorte.errata)) {
+    if (texto.split(errata).length !== 2) console.warn(`   ⚠ La errata "${errata}" no aparece exactamente una vez; no se corrige.`);
+    else texto = texto.replace(errata, correcta);
+  }
+  for (const { desde = '', hasta } of recortes.filter((recorte) => !recorte.nota && !recorte.errata)) {
     const inicio = texto.indexOf(desde);
-    const fin = inicio === -1 ? -1 : texto.indexOf(hasta, inicio);
-    if (fin === -1) {
-      console.warn(`   ⚠ No se encontró el fragmento que había que quitar: "${desde}..."`);
+    const finHasta = hasta === undefined ? texto.length : texto.indexOf(hasta, inicio);
+    if (inicio === -1 || finHasta === -1) {
+      console.warn(`   ⚠ No se encontró el fragmento que había que quitar: "${desde || hasta}..."`);
       continue;
     }
     const antes = texto.slice(0, inicio).trimEnd();
-    const despues = texto.slice(fin + hasta.length).replace(/^\s*\n/, ''); // sin líneas en blanco sobrantes
-    texto = `${antes}\n\n${despues}`;
+    const despues = texto.slice(finHasta + (hasta ?? '').length).replace(/^\s*\n/, ''); // sin líneas en blanco sobrantes
+    texto = [antes, despues].filter(Boolean).join('\n\n');
+    if (hasta === undefined) texto += '\n';
   }
-  return texto;
+  const notas = recortes.filter((recorte) => recorte.nota).map((recorte) => recorte.nota);
+  return notas.length > 0 ? quitarNotas(texto, notas) : texto;
+}
+
+/**
+ * Quita las notas al pie indicadas y sus llamadas, y vuelve a numerar el resto.
+ * Formas: "[Nota 1: texto]" o un bloque con sangría que empieza por "[1]".
+ */
+function quitarNotas(texto, numeros) {
+  for (const numero of numeros) {
+    const nota = new RegExp(`\\n\\[Nota ${numero}:[^\\]]*\\]\\n|\\n +\\[${numero}\\] [\\s\\S]*?\\n(?=\\s*\\n)`);
+    if (!nota.test(texto)) console.warn(`   ⚠ No se encontró la nota ${numero}`);
+    texto = texto.replace(nota, '').replace(`[${numero}]`, '');
+  }
+  const quedan = [...texto.matchAll(/\[Nota (\d+):/g)].map((coincidencia) => coincidencia[1]);
+  return texto.replace(/\[(Nota )?(\d+)(?=[:\]])/g, (todo, palabra = '', numero) =>
+    quedan.includes(numero) ? `[${palabra}${quedan.indexOf(numero) + 1}` : todo
+  );
 }
 
 /**
@@ -510,11 +561,16 @@ function leerCatalogoAnterior() {
   }
 }
 
-/** Convierte un libro de Gutendex en una entrada de nuestro catálogo. */
-function crearEntradaCatalogo(libro, anterior) {
+/**
+ * Convierte un libro de Gutendex en una entrada de nuestro catálogo.
+ * Los "ajustes" vienen de las colecciones (ver reunirObras).
+ */
+function crearEntradaCatalogo(libro, anterior, ajustes = {}) {
   return {
     id: libro.id,
-    titulo: libro.title,
+    titulo: ajustes.titulo ?? libro.title,
+    tematicas: ajustes.tematicas ?? [],
+    formato: ajustes.formato ?? 'prosa',
     autores: libro.authors.map((autor) => ({
       nombre: autor.name,
       nacimiento: autor.birth_year,
@@ -552,20 +608,23 @@ function crearEntradaCatalogo(libro, anterior) {
 async function main() {
   console.log('📚 La Barraca — importador de Project Gutenberg\n');
 
-  // 1. Leer la colección
-  const coleccion = leerColeccion();
-  console.log(`Colección: "${coleccion.nombre}" (${coleccion.ids.length} obras)\n`);
+  // 1. Leer las colecciones
+  const colecciones = leerColecciones();
+  for (const { nombre, ids: suyos } of colecciones) console.log(`Colección: "${nombre}" (${suyos.length} obras)`);
+  console.log();
+  const ajustes = reunirObras(colecciones);
+  const ids = [...ajustes.keys()];
 
   // Creamos las carpetas de datos si no existen (recursive: también las intermedias)
   fs.mkdirSync(CARPETA_LIBROS, { recursive: true });
 
   // 2. Metadatos
-  const { fuente, libros: recibidos } = await obtenerMetadatosConPlanB(coleccion.ids);
+  const { fuente, libros: recibidos } = await obtenerMetadatosConPlanB(ids);
   console.log(`✓ Recibidos metadatos de ${recibidos.length} obras.\n`);
 
   // Avisamos si la fuente no conoce algún ID
   const idsRecibidos = new Set(recibidos.map((libro) => libro.id));
-  const faltan = coleccion.ids.filter((id) => !idsRecibidos.has(id));
+  const faltan = ids.filter((id) => !idsRecibidos.has(id));
   if (faltan.length > 0) {
     console.warn(`⚠ ${fuente} no devolvió estos IDs: ${faltan.join(', ')}\n`);
   }
@@ -577,8 +636,8 @@ async function main() {
     console.warn(`⚠ "${libro.title}" (id ${libro.id}) es una traducción de ${traductores}: se omite.\n`);
   }
 
-  // Ordenamos los libros en el mismo orden que la colección
-  libros.sort((a, b) => coleccion.ids.indexOf(a.id) - coleccion.ids.indexOf(b.id));
+  // Ordenamos los libros en el mismo orden que las colecciones
+  libros.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 
   // 3, 4 y 5. Descargar, limpiar y guardar los textos
   const catalogoAnterior = leerCatalogoAnterior();
@@ -599,7 +658,7 @@ async function main() {
 
       const anterior = catalogoAnterior.get(libro.id);
       await completarConFicha(libro, anterior);
-      obras.push(crearEntradaCatalogo(libro, anterior));
+      obras.push(crearEntradaCatalogo(libro, anterior, ajustes.get(libro.id)));
     } catch (error) {
       // Un libro que falla no detiene a los demás
       console.error(`   ✗ Error: ${error.message}`);
@@ -609,8 +668,7 @@ async function main() {
 
   // 6. Guardar el catálogo
   const catalogo = {
-    coleccion: coleccion.nombre,
-    descripcion: coleccion.descripcion,
+    colecciones: colecciones.map(({ nombre, descripcion }) => ({ nombre, descripcion })),
     actualizado: new Date().toISOString(),
     obras,
   };
@@ -649,6 +707,7 @@ module.exports = {
   esTraduccion,
   leerCopyrightRdf,
   leerResumenRdf,
+  reunirObras,
   aplicarRecortes,
   crearEntradaCatalogo,
 };

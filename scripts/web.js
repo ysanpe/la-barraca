@@ -74,12 +74,9 @@ function nombreIdioma(codigo, idioma) {
   return nombre[0].toUpperCase() + nombre.slice(1);
 }
 
-/**
- * Temáticas de una obra, para el filtro del inicio. De momento cada catálogo
- * tiene una sola colección, y esa es la temática de todas sus obras.
- */
-function tematicasDe(obra, catalogo, idioma) {
-  return (obra.tematicas ?? [catalogo.coleccion]).map((tematica) => IDIOMAS[idioma].tematicas[tematica] ?? tematica);
+/** Temáticas de una obra (los nombres de sus colecciones), para el filtro del inicio. */
+function tematicasDe(obra, idioma) {
+  return obra.tematicas.map((tematica) => IDIOMAS[idioma].tematicas[tematica] ?? tematica);
 }
 
 /** Opciones de un desplegable, ordenadas y sin repetir: [[valor, texto], ...] */
@@ -158,18 +155,18 @@ ${contenido}
 `;
 }
 
-function paginaInicio(catalogo, obras, idioma = 'es') {
+function paginaInicio(obras, idioma = 'es') {
   const t = IDIOMAS[idioma];
   const ruta = 'index.html';
   const { raiz } = caminos(ruta, idioma);
-  const tematicas = crearOpciones(obras.flatMap((obra) => tematicasDe(obra, catalogo, idioma)), idioma);
+  const tematicas = crearOpciones(obras.flatMap((obra) => tematicasDe(obra, idioma)), idioma);
   const idiomas = crearOpciones(obras.flatMap((obra) => obra.idiomas), idioma, (codigo) => nombreIdioma(codigo, idioma));
 
   const tarjetas = obras.map((obra) => {
     const titulo = escaparHtml(obra.titulo);
     const autores = escaparHtml(autoresDe(obra, idioma));
     const imagen = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900" loading="lazy">` : '';
-    return `<li data-texto="${titulo} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, catalogo, idioma).join('|'))}" data-idiomas="${escaparHtml(obra.idiomas.join(' '))}">
+    return `<li data-texto="${titulo} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(obra.idiomas.join(' '))}">
 <a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(obra.idiomas[0])}">${titulo}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
@@ -201,12 +198,13 @@ ${tarjetas.join('\n')}
   });
 }
 
-function paginaFicha(obra, derechos, catalogo, idioma = 'es') {
+function paginaFicha(obra, derechos, idioma = 'es') {
   const t = IDIOMAS[idioma];
   const ruta = `obras/${nombreArchivo(obra)}`;
   const { base, raiz } = caminos(ruta, idioma);
   const autores = autoresDe(obra, idioma);
-  const estado = ({ desde }) => (desde === null ? t.libre : t.libreDesde(desde));
+  // En las obras muy antiguas el año no dice nada: aún no existían estas leyes
+  const estado = ({ desde }) => (desde === null || desde < 1900 ? t.libre : t.libreDesde(desde));
   const temas = obra.temas.map((tema) => tema.replaceAll(' -- ', ' — ')).join(' · ');
   const portada = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900">` : '';
   // El resumen va en el idioma de la obra, y los temas de Gutenberg, en inglés.
@@ -241,7 +239,7 @@ ${notaPrejuicios}
 <p class="nota">${t.otrosPaises} <a href="${base}acerca.html#derechos">${t.comoLoCalculamos}</a></p>
 <h2>${t.datos}</h2>
 <dl class="datos">
-<dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, catalogo, idioma).join(', '))}</dd>
+<dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, idioma).join(', '))}</dd>
 <dt>${t.idioma}</dt><dd>${escaparHtml(obra.idiomas.map((codigo) => nombreIdioma(codigo, idioma)).join(', '))}</dd>
 ${temas ? `<dt>${t.temas}</dt><dd lang="en">${escaparHtml(temas)}</dd>` : ''}
 <dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${t.libroDeGutenberg(obra.id)}</a></dd>
@@ -255,25 +253,28 @@ function paginaLector(obra, texto, idioma = 'es') {
   const t = IDIOMAS[idioma];
   const ruta = `leer/${nombreArchivo(obra)}`;
   const { base } = caminos(ruta, idioma);
-  const { capitulos, notas } = convertirTexto(texto);
+  const { capitulos, notas } = convertirTexto(texto, obra.formato);
   const idiomaObra = escaparHtml(obra.idiomas[0]);
   const titulo = escaparHtml(obra.titulo);
   const autores = autoresDe(obra, idioma);
   const ficha = `${base}obras/${nombreArchivo(obra)}`;
 
-  // Cada capítulo va en su propia sección. La primera puede no tener número,
-  // si es una cita inicial o si la obra no está dividida en capítulos.
+  // Cada capítulo va en su propia sección. Puede tener número, nombre ("Acto
+  // primero") o las dos cosas. La primera puede no tener nada, si es una cita
+  // inicial o si la obra no está dividida en capítulos.
   const secciones = [];
   const indice = [];
-  for (const { numero, nombre, html } of capitulos) {
-    if (numero === null) {
+  for (const { numero, nombre, entrada, html } of capitulos) {
+    if (numero === null && nombre === null) {
       secciones.push(`<section>\n${html}\n</section>`);
       continue;
     }
     const ancla = `capitulo-${indice.length + 1}`;
-    const encabezado = nombre ? `${numero}. ${escaparHtml(nombre)}` : numero;
+    const encabezado = escaparHtml([numero, nombre].filter(Boolean).join('. '));
     secciones.push(`<section id="${ancla}">\n<h2>${encabezado}</h2>\n${html}\n</section>`);
-    indice.push(`<li><a href="#${ancla}"${nombre ? ` lang="${idiomaObra}"` : ''}>${nombre ? encabezado : t.capitulo(numero)}</a></li>`);
+    // En el índice, un poema sin título se reconoce por su primer verso
+    const enIndice = entrada ? `${numero}. ${entrada}` : encabezado;
+    indice.push(`<li><a href="#${ancla}"${nombre || entrada ? ` lang="${idiomaObra}"` : ''}>${nombre || entrada ? enIndice : t.capitulo(numero)}</a></li>`);
   }
 
   const temas = Object.entries(t.nombresTemas).map(
@@ -299,11 +300,11 @@ function paginaLector(obra, texto, idioma = 'es') {
 <header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p></header>
 <p class="seguir" hidden><a class="boton" href="#">${t.seguirDondeLoDejaste}</a></p>
 ${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
-<article lang="${idiomaObra}">
+<article lang="${idiomaObra}" class="${escaparHtml(obra.formato ?? 'prosa')}">
 ${secciones.join('\n')}
 </article>
 <div class="final">
-${notas.map((nota) => `<p lang="en">${nota}</p>`).join('\n')}
+${notas.map((nota) => `<p lang="${idiomaObra}">${nota}</p>`).join('\n')}
 <p>${t.procedencia} <a href="${escaparHtml(obra.fuente)}">Project Gutenberg</a>. <a href="${ficha}">${t.volverALaFicha}</a></p>
 </div>
 </main>`,
@@ -354,10 +355,10 @@ function main() {
   for (const idioma of Object.keys(IDIOMAS)) {
     const carpeta = idioma === 'es' ? '' : `${idioma}/`;
     for (const { obra, derechos, texto } of publicadas) {
-      escribir(`${carpeta}obras/${nombreArchivo(obra)}`, paginaFicha(obra, derechos, catalogo, idioma));
+      escribir(`${carpeta}obras/${nombreArchivo(obra)}`, paginaFicha(obra, derechos, idioma));
       escribir(`${carpeta}leer/${nombreArchivo(obra)}`, paginaLector(obra, texto, idioma));
     }
-    escribir(`${carpeta}index.html`, paginaInicio(catalogo, publicadas.map(({ obra }) => obra), idioma));
+    escribir(`${carpeta}index.html`, paginaInicio(publicadas.map(({ obra }) => obra), idioma));
     escribir(`${carpeta}acerca.html`, paginaAcerca(idioma));
   }
 

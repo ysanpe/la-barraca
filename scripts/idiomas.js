@@ -25,7 +25,7 @@ const es = {
   variasObras: '{n} obras',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
   // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
-  tematicas: { 'Horror cósmico': 'Horror cósmico' },
+  tematicas: { 'Horror cósmico': 'Horror cósmico', 'Literatura hispánica': 'Literatura hispánica' },
 
   // Ficha
   tituloFicha: (obra, autor) => `${obra}, de ${autor}`,
@@ -71,7 +71,7 @@ const es = {
 <p>El nombre es un homenaje a Federico García Lorca y a La Barraca, el grupo de teatro universitario que dirigió junto a Eduardo Ugarte durante la Segunda República. Desde 1932, sus estudiantes recorrieron España representando a Cervantes, Lope de Vega o Calderón en las plazas de los pueblos, para gente que apenas tenía acceso al teatro.</p>
 <p>Esta web comparte esa idea: que los clásicos estén al alcance de cualquiera.</p>
 <h2 id="textos">De dónde salen los textos</h2>
-<p>Los textos proceden de <a href="https://www.gutenberg.org/">Project Gutenberg</a>, preparados por su comunidad de voluntarios. Aquí los maquetamos para leerlos con comodidad: quitamos los pies de las ilustraciones y las presentaciones que añadieron las revistas donde se publicaron. Las palabras del autor no se cambian. La Barraca es un proyecto independiente, sin relación con Project Gutenberg.</p>
+<p>Los textos proceden de <a href="https://www.gutenberg.org/">Project Gutenberg</a>, preparados por su comunidad de voluntarios. Aquí los maquetamos para leerlos con comodidad: quitamos los pies de las ilustraciones y lo que añadieron otras personas, como presentaciones, prólogos, índices y notas de editores. No cambiamos las palabras del autor. La ortografía es la de la edición que usó Project Gutenberg: unas conservan la antigua y otras la modernizan. La Barraca es un proyecto independiente, sin relación con Project Gutenberg.</p>
 <h2 id="derechos">Cómo calculamos los derechos</h2>
 <p>Solo publicamos obras que, según nuestro cálculo, son de dominio público en estos tres territorios a la vez:</p>
 <ul>
@@ -105,7 +105,7 @@ const en = {
   unaObra: '1 work',
   variasObras: '{n} works',
   ningunaObra: 'No works match. Try another search or change the filters.',
-  tematicas: { 'Horror cósmico': 'Cosmic horror' },
+  tematicas: { 'Horror cósmico': 'Cosmic horror', 'Literatura hispánica': 'Hispanic literature' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
   descripcionFicha: (obra, autor) => `Read ${obra}, by ${autor}, for free.`,
@@ -148,7 +148,7 @@ const en = {
 <p>The name is a tribute to the Spanish poet and playwright Federico García Lorca and to La Barraca, the student theatre company he directed with Eduardo Ugarte during the Second Spanish Republic. From 1932, its students toured Spain performing Cervantes, Lope de Vega and Calderón in town squares, for people who had little access to theatre.</p>
 <p>This site shares that idea: classics within everyone’s reach.</p>
 <h2 id="textos">Where the texts come from</h2>
-<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, where a community of volunteers prepares them. Here we lay them out for comfortable reading: we remove illustration captions and the introductions added by the magazines that first printed them. The author’s words are not changed. La Barraca is an independent project and is not affiliated with Project Gutenberg.</p>
+<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, where a community of volunteers prepares them. Here we lay them out for comfortable reading: we remove illustration captions and anything added by other people, such as introductions, prefaces, indexes and editors’ notes. We do not change the author’s words. Spelling follows the edition Project Gutenberg used: some keep the old spelling and others modernise it. La Barraca is an independent project and is not affiliated with Project Gutenberg.</p>
 <h2 id="derechos">How we work out copyright</h2>
 <p>We only publish works that, by our calculation, are in the public domain in all three of these territories:</p>
 <ul>

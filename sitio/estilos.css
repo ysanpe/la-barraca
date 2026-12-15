@@ -221,10 +221,31 @@ article h2 { font-size: 1.35em; margin: 4rem 0 2rem; }
 article p { margin: 0 0 1em; overflow-wrap: break-word; }
 article .cita { margin-left: 1.5em; margin-right: 0.5em; font-size: 0.95em; }
 article .verso { white-space: pre-wrap; margin: 1.5em 0 1.5em 1.5em; }
+article h3 { font: 700 1.1em var(--cuerpo); margin: 3em 0 1em; }
+article h2 + h3 { margin-top: 0; }
 article .firma { text-align: right; }
 article .centrado { text-align: center; margin: 1.5em 0; }
 article hr { border: 0; text-align: center; margin: 2.5em 0; color: var(--suave); }
 article hr::before { content: '* * *'; letter-spacing: 0.5em; }
+/* Esquemas dibujados con letras: si no caben, se desplazan de lado */
+article pre { overflow-x: auto; margin: 2em 0; font: min(0.75em, 2.9vw * var(--escala, 1))/1.35 Consolas, Menlo, monospace; }
+
+/* Lector: teatro */
+article .reparto { list-style: none; margin: 0 0 1.5em; padding: 0; }
+article .presentes, article .acotacion { color: var(--suave); }
+article .presentes { margin-bottom: 1.5em; }
+article .nombre, article .personaje { font-weight: 700; }
+article .personaje { margin: 1.25em 0 0; font-size: 0.85em; letter-spacing: 0.03em; break-after: avoid; }
+article.teatro .verso { margin: 0 0 0.5em 1.25em; }
+article.teatro .acotacion { margin: 0.75em 0; }
+/* Verso que empezó otro personaje: entra a la altura donde aquel lo dejó */
+article .partido { margin-left: min(var(--hueco) * 0.37em, 50%); }
+
+/* Lector: poesía */
+article.poesia .verso { position: relative; margin-left: 2em; }
+article .estrofa { position: absolute; right: 100%; margin-right: 0.9em; color: var(--suave); font-size: 0.7em; line-height: 2.4; user-select: none; }
+article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
+
 .indice { border-bottom: 1px solid var(--texto); margin: -2rem 0 2.5rem; padding: 0.5rem 0; }
 .indice summary { line-height: 2.75rem; cursor: pointer; }
 .indice ul { list-style: none; margin: 0 0 0.75rem; padding: 0; }

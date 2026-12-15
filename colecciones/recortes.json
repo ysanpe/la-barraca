@@ -1,9 +1,56 @@
 {
+  "14765": [
+    { "hasta": "1872.\n" },
+    { "desde": "El Gaucho Martín Fierro", "hasta": "El Gaucho Martín Fierro" },
+    { "desde": "End of Project Gutenberg's" }
+  ],
+  "16961": [
+    { "hasta": "1882\n" },
+    { "desde": "Benito Pérez Galdós; edición ilustrada por Enrique y Arturo Mélida" },
+    { "nota": 1 },
+    { "nota": 2 },
+    { "nota": 4 },
+    { "nota": 5 }
+  ],
+  "17340": [
+    { "hasta": "1878\n" }
+  ],
   "31469": [
     { "desde": "_A posthumous story of immense power", "hasta": "tale presented here: \"The Shunned House.\"" }
   ],
+  "50027": [
+    { "hasta": "1875.\n" },
+    { "desde": "Imp. de EL PORVENIR", "hasta": "Tallers, 51." },
+    { "desde": "ÍNDICE\n\n\n" }
+  ],
+  "52597": [
+    { "hasta": "Establecimiento tipográfico, Campomanes, 4." },
+    { "desde": "                              INSOLACIÓN\n", "hasta": "INSOLACIÓN\n" },
+    { "desde": "                   *       *       *       *       *\n\n\n\n                                MORRIÑA" }
+  ],
+  "54436": [
+    { "hasta": "DRAMAS RELIGIOSOS Y FILOSÓFICOS." },
+    { "desde": "LA VIDA ES SUEÑO.", "hasta": "LA VIDA ES SUEÑO." },
+    { "desde": "LA DEVOCION DE LA CRUZ." },
+    { "nota": 1 },
+    { "nota": 2 },
+    { "nota": 3 },
+    { "nota": 4 }
+  ],
   "68236": [
     { "desde": "_Here is a totally different story", "hasta": "read this marvellous tale._" }
+  ],
+  "68525": [
+    { "hasta": "POESÍAS COMPLETAS\n                              (1899-1917)" },
+    { "desde": "                          PUBLICACIONES DE LA\n" },
+    { "errata": "variolaban la mancha", "correcta": "bariolaban la mancha" },
+    { "errata": "mi habitual hipocondría", "correcta": "mi usual hipocondría" },
+    { "errata": "y al segundo, los inquietos", "correcta": "y al segundón, los inquietos" },
+    { "errata": "CXL\n                              MIS POETAS", "correcta": "CL\n                              MIS POETAS" }
+  ],
+  "72665": [
+    { "hasta": "San Marcos, 4, Madrid." },
+    { "desde": "ÍNDICE\n" }
   ],
   "73181": [
     { "desde": "_Horrifying Novelette_", "hasta": "_Horrifying Novelette_" },
@@ -17,5 +64,8 @@
   ],
   "73547": [
     { "desde": "Here is THE CASE OF CHARLES DEXTER WARD", "hasta": "*       *       *       *       *" }
+  ],
+  "78160": [
+    { "hasta": "_Don Franciscus de Erill, Cancell._" }
   ]
 }

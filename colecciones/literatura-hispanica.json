@@ -1,0 +1,14 @@
+{
+  "nombre": "Literatura hispánica",
+  "descripcion": "Novela, teatro y poesía en español, de los Siglos de Oro a la Generación del 27.",
+  "ids": [72665, 14765, 68525, 17340, 16961, 52597, 54436, 78160, 50027],
+  "ajustes": {
+    "72665": { "formato": "poesia" },
+    "14765": { "formato": "poesia" },
+    "68525": { "formato": "poesia" },
+    "52597": { "titulo": "Insolación" },
+    "54436": { "titulo": "La vida es sueño", "formato": "teatro" },
+    "78160": { "formato": "teatro" },
+    "50027": { "formato": "teatro" }
+  }
+}

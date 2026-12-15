@@ -1,11 +1,23 @@
 {
-  "coleccion": "Horror cósmico",
-  "descripcion": "Relatos de H. P. Lovecraft sobre fuerzas antiguas e incomprensibles ante las que la humanidad es insignificante.",
-  "actualizado": "2026-12-15T12:15:10.836Z",
+  "colecciones": [
+    {
+      "nombre": "Horror cósmico",
+      "descripcion": "Relatos de H. P. Lovecraft sobre fuerzas antiguas e incomprensibles ante las que la humanidad es insignificante."
+    },
+    {
+      "nombre": "Literatura hispánica",
+      "descripcion": "Novela, teatro y poesía en español, de los Siglos de Oro a la Generación del 27."
+    }
+  ],
+  "actualizado": "2026-12-15T14:30:56.312Z",
   "obras": [
     {
       "id": 68283,
       "titulo": "The call of Cthulhu",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -28,9 +40,9 @@
       ],
       "resumen": "\"The Call of Cthulhu\" by H. P. Lovecraft is a cosmic horror short story written in 1926 and published in 1928. While sorting the papers of his late grand-uncle, a Providence professor, Francis Wayland Thurston comes across a strange clay bas-relief and a bundle of notes. A sculptor's fevered dreams, a police raid on a cult in the Louisiana swamps and a sailor's account of an island that should not exist slowly fit together, and Thurston begins to wish he had never connected them.",
       "portada": "datos/portadas/68283.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/68283",
       "audio": null,
       "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/68283",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:23.495Z",
       "derechos": {
@@ -52,6 +64,10 @@
     {
       "id": 70652,
       "titulo": "At the mountains of madness",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -78,9 +94,9 @@
       ],
       "resumen": "\"At the Mountains of Madness\" by H. P. Lovecraft is a cosmic horror and science fiction novella written in 1931 and published in 1936. Geologist William Dyer breaks his silence about a disastrous Antarctic expedition in the hope of stopping another from setting out. He tells of unclassifiable fossils, a camp found in ruins and a range of impossibly high peaks. Beyond them lies a vast, deserted city, whose carved walls tell a history of the Earth far older than humankind.",
       "portada": "datos/portadas/70652.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/70652",
       "audio": null,
       "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/70652",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:26.754Z",
       "derechos": {
@@ -102,6 +118,10 @@
     {
       "id": 73181,
       "titulo": "The shadow over Innsmouth",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -126,9 +146,9 @@
       ],
       "resumen": "\"The Shadow over Innsmouth\" by H. P. Lovecraft is a horror novella written in 1931. On a sightseeing tour of New England, a young man takes a cheap bus through Innsmouth, a half-ruined seaport that its neighbours avoid and prefer not to discuss. The odd look of its people, the strange jewellery linked to the town and the ramblings of an old drunkard hint at a bargain struck long ago with something from the sea. When the bus back fails to leave, he has to spend the night there.",
       "portada": "datos/portadas/73181.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/73181",
       "audio": null,
       "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/73181",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:30.019Z",
       "derechos": {
@@ -150,6 +170,10 @@
     {
       "id": 50133,
       "titulo": "The Dunwich horror",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -174,9 +198,9 @@
       ],
       "resumen": "\"The Dunwich Horror\" by H. P. Lovecraft is a cosmic horror novella written in 1928 and published in 1929. In a decaying corner of rural Massachusetts, Wilbur Whateley grows up far too fast under the eye of a grandfather with a reputation for sorcery, while the family keeps rebuilding its farmhouse to make room for something nobody sees. When that something gets loose, the librarian Henry Armitage and two colleagues from Miskatonic University must find a way to stop it.",
       "portada": "datos/portadas/50133.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/50133",
       "audio": null,
       "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/50133",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:33.233Z",
       "derechos": {
@@ -198,6 +222,10 @@
     {
       "id": 68236,
       "titulo": "The colour out of space",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -223,9 +251,9 @@
       ],
       "resumen": "\"The Colour Out of Space\" by H. P. Lovecraft is a science fiction and horror short story written and published in 1927. A surveyor planning a reservoir west of Arkham asks about a patch of grey, lifeless ground that the locals call the blasted heath. Only old Ammi Pierce will talk. He remembers the meteorite that fell beside Nahum Gardner's well, the unnatural hue that crept into crops and animals, and what became of the family who went on living there.",
       "portada": "datos/portadas/68236.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/68236",
       "audio": null,
       "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/68236",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:36.227Z",
       "derechos": {
@@ -247,6 +275,10 @@
     {
       "id": 73547,
       "titulo": "The case of Charles Dexter Ward",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -273,9 +305,9 @@
       ],
       "resumen": "\"The Case of Charles Dexter Ward\" by H. P. Lovecraft is a horror novel written in 1927 and published in 1941, after the author's death. A young antiquarian from Providence discovers that he descends from Joseph Curwen, a feared eighteenth-century merchant whose name had been struck from the records. As Ward tries to repeat his ancestor's experiments, his voice, memory and manners begin to change. Dr. Willett, the family physician, sets out to learn what has happened to him.",
       "portada": "datos/portadas/73547.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/73547",
       "audio": null,
       "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/73547",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:39.508Z",
       "derechos": {
@@ -297,6 +329,10 @@
     {
       "id": 73233,
       "titulo": "The haunter of the dark",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -321,9 +357,9 @@
       ],
       "resumen": "\"The Haunter of the Dark\" by H. P. Lovecraft is a horror short story written in 1935 and published in 1936. From his study window in Providence, the writer Robert Blake grows fascinated by a black, abandoned church on a distant hill. He breaks in and finds the remains of a forgotten sect and, up in the tower, a strange many-sided stone in a metal box. After he looks into it, something stirs in the windowless steeple, and only the city's lights seem to hold it back.",
       "portada": "datos/portadas/73233.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/73233",
       "audio": null,
       "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/73233",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:42.649Z",
       "derechos": {
@@ -345,6 +381,10 @@
     {
       "id": 73230,
       "titulo": "The thing on the door-step",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -366,9 +406,9 @@
       ],
       "resumen": "\"The Thing on the Door-Step\" by H. P. Lovecraft is a horror short story written in 1933 and published in 1937. Daniel Upton admits that he has shot his best friend, Edward Derby, yet swears that he is not his murderer. To explain himself, he goes back to Derby's marriage to Asenath Waite, a woman with a hypnotic stare and a sinister family. From then on, Edward seems at times to be someone else entirely, and in his lucid moments he hints at why.",
       "portada": "datos/portadas/73230.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/73230",
       "audio": null,
       "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/73230",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:45.630Z",
       "derechos": {
@@ -390,6 +430,10 @@
     {
       "id": 31469,
       "titulo": "The Shunned House",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -413,9 +457,9 @@
       ],
       "resumen": "\"The Shunned House\" by H. P. Lovecraft is a horror novelette written in 1924 and published in 1937, after the author's death. For generations, the people who lived in an old house on Benefit Street, in Providence, sickened and died, until nobody would rent it. The narrator and his uncle, Dr. Elihu Whipple, piece together its history and trace the trouble to the damp cellar, with its pale fungi and foul smell. One night they go down to keep watch.",
       "portada": "datos/portadas/31469.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/31469",
       "audio": null,
       "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/31469",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:48.628Z",
       "derechos": {
@@ -437,6 +481,10 @@
     {
       "id": 79401,
       "titulo": "Pickman's model",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -456,9 +504,9 @@
       "estanterias": [],
       "resumen": "\"Pickman's Model\" by H. P. Lovecraft is a horror short story written in 1926 and published in October 1927. Thurber explains to his friend Eliot why he broke with Richard Upton Pickman, a brilliant Boston painter shunned by his colleagues for his ghoulish canvases and now missing. He recalls the night Pickman led him through the old North End to a secret studio, where each picture was more disturbingly lifelike than the last. What he found in his coat the next day explains why he can no longer bear subways or cellars.",
       "portada": "datos/portadas/79401.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/79401",
       "audio": null,
       "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/79401",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:51.402Z",
       "derechos": {
@@ -480,6 +528,10 @@
     {
       "id": 68553,
       "titulo": "The festival",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -502,9 +554,9 @@
       ],
       "resumen": "\"The Festival\" by H. P. Lovecraft is a horror short story written in 1923 and published in 1925. At Yuletide, a traveller arrives for the first time in Kingsport, the snowy old seaport of his ancestors, to keep a festival that his family must attend once every century. He is received by a silent old man with a face like a mask, and joins a crowd that leaves no footprints on its way to the church on the hill. The ceremony itself takes place far below.",
       "portada": "datos/portadas/68553.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/68553",
       "audio": null,
       "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/68553",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:54.269Z",
       "derechos": {
@@ -526,6 +578,10 @@
     {
       "id": 70478,
       "titulo": "The silver key",
+      "tematicas": [
+        "Horror cósmico"
+      ],
+      "formato": "prosa",
       "autores": [
         {
           "nombre": "Lovecraft, H. P. (Howard Phillips)",
@@ -548,9 +604,9 @@
       ],
       "resumen": "\"The Silver Key\" by H. P. Lovecraft is a fantasy short story written in 1926 and published in 1929. Randolph Carter, once a traveller in the lands of dream, loses the way to them at thirty and finds no comfort in science, religion or fashionable ideas. Years later, his dead grandfather speaks to him in his sleep of an ornate silver key, forgotten in the attic. Carter takes it and drives into the hills of his childhood, looking for the way back.",
       "portada": "datos/portadas/70478.svg",
-      "fuente": "https://www.gutenberg.org/ebooks/70478",
       "audio": null,
       "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/70478",
       "copyright": false,
       "fechaImportacion": "2026-12-15T07:30:57.249Z",
       "derechos": {
@@ -562,6 +618,423 @@
         "espana": {
           "libre": true,
           "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 72665,
+      "titulo": "Romancero gitano",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "García Lorca, Federico",
+          "nacimiento": 1898,
+          "muerte": 1936
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish poetry -- 20th century"
+      ],
+      "estanterias": [
+        "Category: Poetry"
+      ],
+      "resumen": "Federico García Lorca reunió en este libro, publicado en 1928, dieciocho romances escritos entre 1924 y 1927. La luna baja a una fragua a por un niño, el viento persigue a Preciosa, Antoñito el Camborio camina preso hacia Sevilla y la Guardia Civil avanza sobre la ciudad de los gitanos. Con el verso de los romances antiguos e imágenes completamente nuevas, Lorca levanta una Andalucía de mito, atravesada por el deseo, la pena y la muerte.",
+      "portada": "datos/portadas/72665.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/72665",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:27.288Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2007
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2017
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 14765,
+      "titulo": "El Gaucho Martín Fierro",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Hernández, José",
+          "nacimiento": 1834,
+          "muerte": 1886
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Gauchos -- Poetry"
+      ],
+      "estanterias": [
+        "Argentina",
+        "6 Best Loved Spanish Literary Classics",
+        "Category: Poetry"
+      ],
+      "resumen": "Martín Fierro vive tranquilo con su mujer y sus hijos hasta que lo reclutan a la fuerza para servir en la frontera. Allí solo encuentra hambre, abusos y promesas sin cumplir. José Hernández publicó en 1872 este poema narrativo, en el que un gaucho cuenta su vida cantando y con su propia forma de hablar. Es una denuncia del trato que recibían los gauchos y una de las obras centrales de la literatura argentina. Esta es la primera parte; la segunda, «La vuelta de Martín Fierro», apareció en 1879.",
+      "portada": "datos/portadas/14765.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/14765",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:33.252Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1957
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1967
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 68525,
+      "titulo": "Poesías completas",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Machado, Antonio",
+          "nacimiento": 1875,
+          "muerte": 1939
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish poetry"
+      ],
+      "estanterias": [
+        "Category: Poetry"
+      ],
+      "resumen": "Este libro de 1917 reúne la poesía que Antonio Machado había publicado hasta entonces. En «Soledades» y «Galerías» hay tardes lentas, fuentes, caminos y sueños. En los poemas de Castilla aparecen el Duero, las encinas, los pueblos de Soria y el romance trágico de «La tierra de Alvargonzález». También están «A un olmo seco», los versos por la muerte de Leonor, su mujer, y los «Proverbios y cantares», con el famoso «Caminante, son tus huellas». Es una poesía clara y honda, escrita para quien lee despacio.",
+      "portada": "datos/portadas/68525.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/68525",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:30:49.948Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2010
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2020
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 17340,
+      "titulo": "Marianela",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Pérez Galdós, Benito",
+          "nacimiento": 1843,
+          "muerte": 1920
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish fiction"
+      ],
+      "estanterias": [
+        "Category: Novels"
+      ],
+      "resumen": "En un pueblo minero del norte de España, Marianela, una huérfana a la que nadie presta atención, hace de lazarillo de Pablo, un joven ciego de buena familia. Él está convencido de que ella es hermosa, y ella es feliz a su lado. Entonces llega Teodoro Golfín, un médico que quizá pueda devolverle la vista. Benito Pérez Galdós publicó en 1878 esta novela sobre el amor, la belleza y la pobreza, y sobre lo que cuesta mirar de verdad a los demás.",
+      "portada": "datos/portadas/17340.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/17340",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:39.216Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1991
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2001
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 16961,
+      "titulo": "Trafalgar",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Pérez Galdós, Benito",
+          "nacimiento": 1843,
+          "muerte": 1920
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Trafalgar, Battle of, 1805 -- Fiction"
+      ],
+      "estanterias": [
+        "Category: Historical Novels"
+      ],
+      "resumen": "Gabriel Araceli, ya anciano, recuerda cómo, siendo un muchacho sin familia de Cádiz, acabó a bordo del Santísima Trinidad en octubre de 1805. Su amo, un viejo marino retirado, no quería perderse la batalla, a pesar de las protestas de su mujer. Con esta novela de 1873, Benito Pérez Galdós abrió los «Episodios nacionales». Cuenta el combate de Trafalgar desde la cubierta, con el miedo, el ruido y las dudas de quien descubre a la vez la guerra y la idea de patria.",
+      "portada": "datos/portadas/16961.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/16961",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:45.181Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1991
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2001
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 52597,
+      "titulo": "Insolación",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Pardo Bazán, Emilia, condesa de",
+          "nacimiento": 1852,
+          "muerte": 1921
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish fiction -- 19th century",
+        "Romance fiction, Spanish"
+      ],
+      "estanterias": [
+        "Category: Romance",
+        "Category: Novels"
+      ],
+      "resumen": "Asís Taboada, una marquesa gallega, viuda y muy respetable, se despierta en Madrid con un dolor de cabeza terrible y la conciencia intranquila. La víspera fue a la romería de San Isidro con Diego Pacheco, un gaditano al que apenas conocía. ¿Tuvo la culpa el sol? Emilia Pardo Bazán publicó en 1889 esta novela breve e irónica sobre el deseo de una mujer y el qué dirán, que resultó escandalosa en su época.",
+      "portada": "datos/portadas/52597.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/52597",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:51.183Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1992
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2002
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 54436,
+      "titulo": "La vida es sueño",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "teatro",
+      "autores": [
+        {
+          "nombre": "Calderón de la Barca, Pedro",
+          "nacimiento": 1600,
+          "muerte": 1681
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish drama -- Classical period, 1500-1700"
+      ],
+      "estanterias": [
+        "Category: Plays/Films/Dramas"
+      ],
+      "resumen": "Segismundo ha crecido encadenado en una torre, sin saber quién es ni por qué lo castigan. Es el príncipe de Polonia: su padre, el rey Basilio, lo encerró al nacer porque los astros anunciaban que sería un tirano. Un día decide ponerlo a prueba y lo lleva dormido a palacio. Pedro Calderón de la Barca escribió en el siglo XVII este drama en verso sobre la libertad, el destino y el poder, en el que nadie está del todo seguro de estar despierto.",
+      "portada": "datos/portadas/54436.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/54436",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:15:57.337Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1752
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1762
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 78160,
+      "titulo": "El castigo sin venganza",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "teatro",
+      "autores": [
+        {
+          "nombre": "Vega, Lope de",
+          "nacimiento": 1562,
+          "muerte": 1635
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Tragedies (Drama)",
+        "Spanish drama -- Classical period, 1500-1700"
+      ],
+      "estanterias": [],
+      "resumen": "El duque de Ferrara, famoso por sus aventuras amorosas, se casa por fin para tener un heredero legítimo. Envía a su hijo Federico, nacido fuera del matrimonio, a recibir a la novia. El joven salva de un accidente en el río a una desconocida, que resulta ser Casandra, la mujer que va a casarse con su padre. Lope de Vega escribió esta tragedia en 1631, al final de su vida. Es una historia de deseo, celos y honor que avanza hacia un castigo que nadie quiere nombrar.",
+      "portada": "datos/portadas/78160.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/78160",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:16:03.386Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1706
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1716
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 50027,
+      "titulo": "El sí de las niñas",
+      "tematicas": [
+        "Literatura hispánica"
+      ],
+      "formato": "teatro",
+      "autores": [
+        {
+          "nombre": "Fernández de Moratín, Leandro",
+          "nacimiento": 1760,
+          "muerte": 1828
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish drama (Comedy)"
+      ],
+      "estanterias": [
+        "Category: Plays/Films/Dramas"
+      ],
+      "resumen": "En una posada de Alcalá de Henares coinciden una noche de calor don Diego, un caballero rico de cincuenta y nueve años, y doña Francisca, la joven de dieciséis con la que va a casarse. La madre de ella está encantada con la boda. Nadie le ha preguntado a la muchacha, que quiere a otro. Leandro Fernández de Moratín estrenó en 1806 esta comedia en prosa, una crítica a los matrimonios impuestos y a la educación que enseñaba a las jóvenes a callar.",
+      "portada": "datos/portadas/50027.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/50027",
+      "copyright": false,
+      "fechaImportacion": "2026-12-15T14:16:09.135Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1899
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1909
         },
         "eeuu": {
           "libre": true,

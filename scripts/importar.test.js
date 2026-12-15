@@ -7,6 +7,7 @@ const {
   esTraduccion,
   leerCopyrightRdf,
   leerResumenRdf,
+  reunirObras,
   aplicarRecortes,
   crearEntradaCatalogo,
 } = require('./importar.js');
@@ -53,6 +54,35 @@ test('Los recortes quitan la presentación y respetan el resto', () => {
   const texto = 'Título\n\n   _Una gran\n  historia._\n\n\n  Sangrado\nFin\n';
   const recortado = aplicarRecortes(texto, [{ desde: '_Una gran', hasta: 'historia._' }]);
   assert.equal(recortado, 'Título\n\n  Sangrado\nFin\n');
+});
+
+test('Un recorte sin "desde" quita el principio, y sin "hasta", el final', () => {
+  const texto = 'Prólogo ajeno\nOBRA\n\nTexto.\n\nÍNDICE\n1\n';
+  assert.equal(aplicarRecortes(texto, [{ hasta: 'OBRA\n' }, { desde: 'ÍNDICE' }]), 'Texto.\n');
+});
+
+test('Las notas ajenas se quitan con su llamada, y las del autor se vuelven a numerar', () => {
+  const texto = 'Uno[1] y dos[2].\n\n[Nota 1: Del editor.]\n\n[Nota 2: Del autor.]\n';
+  assert.equal(aplicarRecortes(texto, [{ nota: 1 }]), 'Uno y dos[1].\n\n[Nota 1: Del autor.]\n');
+  assert.equal(aplicarRecortes('  Verso[1]\n\n  [1] Nota\n  larga.\n\nFin\n', [{ nota: 1 }]), '  Verso\n\nFin\n');
+});
+
+test('Las erratas se corrigen solo si aparecen una vez', () => {
+  const recortes = [{ errata: 'variolaban', correcta: 'bariolaban' }];
+  assert.equal(aplicarRecortes('variolaban\n', recortes), 'bariolaban\n');
+  assert.equal(aplicarRecortes('variolaban variolaban\n', recortes), 'variolaban variolaban\n');
+});
+
+test('Cada obra recibe las temáticas y los ajustes de sus colecciones', () => {
+  const obras = reunirObras([
+    { nombre: 'A', ids: [1, 2] },
+    { nombre: 'B', ids: [2], ajustes: { 2: { titulo: 'Dos', formato: 'teatro' } } },
+  ]);
+  assert.deepEqual(obras.get(1), { tematicas: ['A'] });
+  assert.deepEqual(obras.get(2), { titulo: 'Dos', formato: 'teatro', tematicas: ['A', 'B'] });
+  const entrada = crearEntradaCatalogo(libroCon('Anónimo'), undefined, obras.get(2));
+  assert.deepEqual([entrada.titulo, entrada.formato, entrada.tematicas], ['Dos', 'teatro', ['A', 'B']]);
+  assert.equal(crearEntradaCatalogo(libroCon('Anónimo')).formato, 'prosa');
 });
 
 test('Si no se encuentra el fragmento, el texto no cambia', () => {
