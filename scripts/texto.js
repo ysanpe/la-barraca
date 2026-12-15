@@ -223,7 +223,13 @@ function leerProsa(texto) {
   return { capitulos, notas };
 }
 
-const LECTORES = { prosa: leerProsa, teatro: leerTeatro, poesia: leerPoesia };
+/** Obra de teatro, con sus notas al pie aparte. */
+function leerTeatroConNotas(texto) {
+  const { resto, notas } = separarNotas(texto);
+  return { ...leerTeatro(resto), notas };
+}
+
+const LECTORES = { prosa: leerProsa, teatro: leerTeatroConNotas, poesia: leerPoesia };
 
 /**
  * Convierte el texto de una obra.

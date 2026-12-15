@@ -38,6 +38,20 @@
     {"idioma": "en", "titulo": "Trafalgar", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927}, "textos": [47980]}
   ],
   "54436": [
-    {"idioma": "en", "titulo": "Life Is a Dream", "traductor": {"nombre": "MacCarthy, Denis Florence", "nacimiento": 1817, "muerte": 1882}, "textos": [6363]}
+    {"idioma": "en", "titulo": "Life Is a Dream", "traductor": {"nombre": "MacCarthy, Denis Florence", "nacimiento": 1817, "muerte": 1882}, "textos": [6363]},
+    {"idioma": "fr", "titulo": "La vie est un songe", "traductor": {"nombre": "Damas-Hinard", "nacimiento": 1805, "muerte": 1891}, "publicada": 1891, "textos": ["wikisource-54436-fr"], "wikisource": {"idioma": "fr", "obra": "La vie est un songe", "paginas": ["La vie est un songe"]}}
+  ],
+  "768": [
+    {"idioma": "fr", "titulo": "Les Hauts de Hurle-Vent", "traductor": {"nombre": "Delebecque, Frédéric", "nacimiento": 1870, "muerte": 1940}, "publicada": 1925, "textos": ["wikisource-768-fr"], "wikisource": {"idioma": "fr", "obra": "Les Hauts de Hurlevent (trad. Delebecque)", "paginas": ["Les Hauts de Hurlevent (trad. Delebecque)/Chapitre {1-34}"]}}
+  ],
+  "1342": [
+    {"idioma": "fr", "titulo": "Orgueil et Prévention", "traductor": {"nombre": "Perks, Eloïse", "nacimiento": 1790, "muerte": 1850}, "incompleta": true, "publicada": 1822, "textos": ["wikisource-1342-fr"], "wikisource": {"idioma": "fr", "obra": "Orgueil et Prévention", "paginas": ["Orgueil et Prévention/Texte entier"]}}
+  ],
+  "421": [
+    {"idioma": "fr", "titulo": "Enlevé !", "traductor": {"nombre": "Savine, Albert", "nacimiento": 1859, "muerte": 1927}, "publicada": 1905, "textos": ["wikisource-421-fr"], "wikisource": {"idioma": "fr", "obra": "Enlevé ! (traduction Savine)", "paginas": ["Enlevé ! (traduction Savine)/Texte entier"]}}
+  ],
+  "17362": [
+    {"idioma": "fr", "titulo": "Le Pot d’or", "traductor": {"nombre": "La Bédollière, Émile de", "nacimiento": 1812, "muerte": 1883}, "publicada": 1871, "textos": ["wikisource-17362-fr"], "wikisource": {"idioma": "fr", "obra": "Le Pot d’or", "paginas": ["Le Pot d’or/Chapitre {1-12}"]}},
+    {"idioma": "en", "titulo": "The Golden Pot", "traductor": {"nombre": "Carlyle, Thomas", "nacimiento": 1795, "muerte": 1881}, "publicada": 1827, "textos": ["wikisource-17362-en"], "wikisource": {"idioma": "en", "obra": "The Works of Thomas Carlyle/Volume 22/The Golden Pot", "paginas": ["The Works of Thomas Carlyle/Volume 22/The Golden Pot"]}}
   ]
 }

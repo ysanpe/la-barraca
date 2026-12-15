@@ -393,5 +393,35 @@
     "enlace": "https://www.gutenberg.org/ebooks/78160",
     "descargado": "2026-12-15",
     "sha256": "bd17832b70b4578eda699691d0d04f0ce4febf6c00c9eb29ffd83195ed2fe1ae"
+  },
+  "wikisource-1342-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/Orgueil_et_Pr%C3%A9vention",
+    "descargado": "2026-12-15",
+    "sha256": "3eec28a98ab09d013df121f92ce7e9bee0a49dd6e157d9235d57a6e215394a58"
+  },
+  "wikisource-768-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/Les_Hauts_de_Hurlevent_(trad._Delebecque)",
+    "descargado": "2026-12-15",
+    "sha256": "0be6f7bdc63969ae22040898f2849d0bab39ebb9f98dd9d0fb2da4c6554e010d"
+  },
+  "wikisource-421-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/Enlev%C3%A9_!_(traduction_Savine)",
+    "descargado": "2026-12-15",
+    "sha256": "8b0a10c9fc464e9e4464eb527b7ee7d32137567aa7a0b99567431a0a78b0cca5"
+  },
+  "wikisource-17362-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/Le_Pot_d%E2%80%99or",
+    "descargado": "2026-12-15",
+    "sha256": "72158f8d06adf9effe2657483b2a8ebca9fd0c625123c5c6bf57db5979a7f131"
+  },
+  "wikisource-17362-en": {
+    "enlace": "https://en.wikisource.org/wiki/The_Works_of_Thomas_Carlyle/Volume_22/The_Golden_Pot",
+    "descargado": "2026-12-15",
+    "sha256": "7ec76e500f7441e3f6efa599891442eebef6a9b18dc9a7ff41509220fb4fac32"
+  },
+  "wikisource-54436-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/La_vie_est_un_songe",
+    "descargado": "2026-12-15",
+    "sha256": "a4763e92d74fa883c867174cf8c9e9ab383b2915a9de9cf34261ba9e418b024e"
   }
 }

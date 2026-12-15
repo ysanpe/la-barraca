@@ -5,16 +5,18 @@ ni ninguna otra web.
 
 | Carpeta | Qué hay |
 |---|---|
-| `originales/` | El archivo de cada libro tal como se descargó, comprimido (`.txt.gz`) |
+| `originales/` | El archivo de cada libro tal como se descargó, comprimido: `.txt.gz` de Project Gutenberg y `.html.gz` de Wikisource |
 | `originales/origenes.json` | De dónde y cuándo se descargó cada uno, y su huella SHA-256 |
 | `libros/` | Los libros en nuestro formato, uno por idioma: `1342.en.json` |
 | `portadas/` | Las portadas |
 | `catalogo.json` | Los datos de cada obra: autores, resumen, derechos… |
 
 Las traducciones están junto a las demás: `43.es.json` es la obra 43 en español. Sus originales
-llevan el número que tienen en Project Gutenberg, que se indica en `colecciones/traducciones.json`.
+llevan el número que tienen en Project Gutenberg o, si son de Wikisource, un nombre como
+`wikisource-1342-fr`. Se indica en `colecciones/traducciones.json`.
 
-Los originales incluyen la licencia de Project Gutenberg y no se modifican nunca.
+Los originales no se modifican nunca. Los de Project Gutenberg incluyen su licencia, y los de
+Wikisource, el número de revisión de cada página.
 
 ## El formato (versión 1)
 
@@ -67,6 +69,7 @@ Es JSON en UTF-8, igual para novela, teatro y poesía:
 
 1. Comprueba cuándo murió quien tradujo: sus derechos cuentan igual que los del autor.
 2. Añádela a `colecciones/traducciones.json` y ejecuta `node scripts/traducciones.js`, que la descarga.
+   Si es de Wikisource, pon también `publicada` (el año) y `wikisource` (las páginas).
 3. Ejecuta `node scripts/derechos.js`. Si no es libre en los tres territorios, no se publicará.
 4. Corrige lo que haga falta, como se explica a continuación.
 

@@ -3,7 +3,7 @@
 //
 // Qué hace:
 //   1. Lee colecciones/traducciones.json: para cada obra, sus traducciones
-//   2. Descarga de Project Gutenberg los originales que falten
+//   2. Descarga de Project Gutenberg o de Wikisource los originales que falten
 //   3. Los convierte a nuestro formato: datos/libros/<obra>.<idioma>.json
 //   4. Las añade al catálogo, en el campo "traducciones" de cada obra
 //
@@ -12,6 +12,10 @@
 //
 // "textos" son los números de Project Gutenberg: más de uno, si va en varios tomos. Los
 // recortes y correcciones de cada uno están en colecciones/recortes.json.
+// Las de Wikisource llevan además "wikisource": su idioma, la obra (para el enlace) y las
+// páginas que hay que descargar. Wikisource no dice si son libres en EE. UU., así que se
+// calcula con "publicada", el año en que salió la traducción: lo son a los 95 años.
+//
 // "incompleta" es para las que se saltan pasajes del original: el lector lo avisa.
 //
 // Uso:  node scripts/traducciones.js   (después de importar.js y antes de derechos.js)
@@ -21,6 +25,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { esperar, leerCopyrightRdf, pedirConReintentos } = require('./importar.js');
 const { convertirObra, edicionesDe, guardarLibro, guardarOriginal, leerOriginal } = require('./libros.js');
+const { descargarWikisource, enlaceWikisource } = require('./wikisource.js');
 
 const RAIZ = path.join(__dirname, '..');
 const RUTA_CATALOGO = path.join(RAIZ, 'datos', 'catalogo.json');
@@ -35,7 +40,13 @@ async function descargar(url, descripcion) {
 }
 
 /** Prepara una traducción para el catálogo, y descarga lo que falte. */
-async function importarTraduccion({ idioma, titulo, traductor, textos, incompleta = false }, anterior) {
+async function importarTraduccion({ idioma, titulo, traductor, textos, incompleta = false, publicada, wikisource }, anterior) {
+  if (wikisource) {
+    const fuente = enlaceWikisource(wikisource);
+    if (!leerOriginal(textos[0])) guardarOriginal(textos[0], await descargarWikisource(wikisource), undefined, fuente);
+    const copyright = new Date().getFullYear() <= publicada + 95;
+    return { idioma, titulo, traductor, textos, incompleta, fuente, copyright, derechos: anterior?.derechos };
+  }
   for (const id of textos) {
     if (!leerOriginal(id)) guardarOriginal(id, await descargar(`${GUTENBERG}/${id}.txt.utf-8`, `el texto ${id}`));
   }

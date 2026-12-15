@@ -90,6 +90,7 @@ function leerRecortes() {
  * - { "patron": "^Part (I+)$", "por": "#: | Part $1" } es una expresión regular, línea a línea.
  *   "#: II | Nombre" es la marca de un capítulo, con su número y su nombre (pueden faltar).
  * - { "titulosBajoNumero": true }: el título va en mayúsculas debajo del número romano.
+ * - { "renumerarNotas": true }: si se han quitado notas, numera desde 1 las que quedan.
  * - { "teatroSeguido": true }: teatro en verso con el nombre delante (ver separarNombres).
  */
 function aplicarRecortes(texto, recortes = []) {
@@ -118,6 +119,10 @@ function aplicarRecortes(texto, recortes = []) {
     texto = texto.replace(/^([IVXL]+)\n\n([^\n]{3,80})\n(?=\n)/gm, (todo, numero, titulo) =>
       esMayusculas(titulo) ? `#: ${numero} | ${aMinusculas(titulo.replace(/\.$/, ''))}\n` : todo
     );
+  }
+  if (recortes.some((recorte) => recorte.renumerarNotas)) {
+    const numeros = [...new Set([...texto.matchAll(/^\[(\d+)\] /gm)].map(([, numero]) => numero))];
+    texto = texto.replace(/\[(\d+)\]/g, (todo, numero) => (numeros.includes(numero) ? `[${numeros.indexOf(numero) + 1}]` : todo));
   }
   if (recortes.some((recorte) => recorte.teatroSeguido)) texto = separarNombres(texto);
   if (recortes.some((recorte) => recorte.ilustraciones)) {
