@@ -112,16 +112,88 @@
     return parrafos[desde];
   }
 
+  // Páginas: cada una son 1500 letras. No dependen de la pantalla ni del tamaño
+  // de letra, para que la página 34 sea la misma en cualquier aparato
+  const LETRAS_POR_PAGINA = 1500;
+  const inicios = []; // letras que hay antes de cada párrafo
+  let letras = 0;
+  for (const parrafo of parrafos) {
+    inicios.push(letras);
+    letras += parrafo.textContent.length;
+  }
+  const totalPaginas = Math.max(1, Math.ceil(letras / LETRAS_POR_PAGINA));
+  const casilla = $('#pagina');
+
+  function paginaActual() {
+    if (raiz.scrollHeight - window.innerHeight - window.scrollY < 2) return totalPaginas;
+    const parrafo = parrafoActual();
+    const { top, height } = parrafo.getBoundingClientRect();
+    // Si el párrafo está a medias, contamos solo la parte ya leída
+    const leido = Math.min(1, Math.max(0, ($('.barra').getBoundingClientRect().bottom + 12 - top) / height));
+    const posicion = inicios[parrafos.indexOf(parrafo)] + leido * parrafo.textContent.length;
+    return Math.min(totalPaginas, Math.floor(posicion / LETRAS_POR_PAGINA) + 1);
+  }
+  function mostrarPagina() {
+    // Mientras se escribe en la casilla, no la cambiamos
+    if (parrafos.length && document.activeElement !== casilla) casilla.value = paginaActual();
+  }
+  function irAPagina(pagina) {
+    const destino = (pagina - 1) * LETRAS_POR_PAGINA;
+    let i = inicios.length - 1;
+    while (inicios[i] > destino) i--;
+    const { top, height } = parrafos[i].getBoundingClientRect();
+    const parte = (destino - inicios[i]) / parrafos[i].textContent.length;
+    const barra = $('.barra').getBoundingClientRect().height;
+    window.scrollTo({ top: pagina === 1 ? 0 : window.scrollY + top + parte * height - barra - 10, behavior: 'instant' });
+  }
+  if (parrafos.length) {
+    const formulario = $('.paginas');
+    formulario.hidden = false;
+    $('#total-paginas').textContent = totalPaginas;
+    casilla.addEventListener('focus', () => casilla.select());
+    casilla.addEventListener('blur', mostrarPagina);
+    const irALaEscrita = () => {
+      const pagina = Math.round(Number(casilla.value));
+      if (pagina > 0) irAPagina(Math.min(pagina, totalPaginas));
+    };
+    // El teclado numérico del iPhone no tiene Intro: basta con salir de la casilla
+    casilla.addEventListener('change', irALaEscrita);
+    formulario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      irALaEscrita();
+      casilla.blur(); // en el móvil, cierra el teclado
+      mostrarPagina();
+    });
+
+    // Si el teclado del móvil tapa el pie, lo subimos mientras se escribe
+    const vista = window.visualViewport;
+    const subirPie = () => {
+      const tapado = document.activeElement === casilla ? window.innerHeight - vista.height - vista.offsetTop : 0;
+      $('.pie-lector').style.transform = tapado > 1 ? 'translateY(-' + tapado + 'px)' : '';
+    };
+    if (vista) {
+      vista.addEventListener('resize', subirPie);
+      vista.addEventListener('scroll', subirPie);
+      casilla.addEventListener('blur', subirPie);
+    }
+  }
+
   // Tamaño de letra, sin perder el punto de lectura
   let escala = Number(leer('escala')) || 1;
   function cambiarEscala(cambio) {
     const ancla = window.scrollY > 200 ? parrafoActual() : null;
-    const antes = ancla && ancla.getBoundingClientRect().top;
+    // Parte del párrafo que ya ha pasado por debajo de la barra
+    const limite = $('.barra').getBoundingClientRect().bottom + 12;
+    const antes = ancla && ancla.getBoundingClientRect();
+    const leido = ancla && (limite - antes.top) / antes.height;
     escala = Math.min(1.8, Math.max(0.8, Math.round((escala + cambio) * 10) / 10));
     raiz.style.setProperty('--escala', escala);
     $('#tamano').textContent = Math.round(escala * 100) + ' %';
     if (cambio) guardar('escala', escala);
-    if (ancla) window.scrollBy(0, ancla.getBoundingClientRect().top - antes);
+    if (ancla) {
+      const { top, height } = ancla.getBoundingClientRect();
+      window.scrollBy(0, leido > 0 ? top + leido * height - limite : top - antes.top);
+    }
   }
   cambiarEscala(0);
   $('#menor').addEventListener('click', () => cambiarEscala(-0.1));
@@ -135,12 +207,14 @@
   }
 
   // Al desplazarse: barra de avance y punto de lectura
+  mostrarPagina();
   let pendiente = false;
   function alDesplazarse() {
     pendiente = false;
     const total = raiz.scrollHeight - window.innerHeight;
     const avance = total > 0 ? Math.min(1, window.scrollY / total) : 0;
     $('.avance').style.transform = 'scaleX(' + avance + ')';
+    mostrarPagina();
     // Al principio no guardamos nada, para no borrar el punto anterior
     if (window.scrollY > window.innerHeight) guardar('punto-' + id, parrafoActual().id);
   }

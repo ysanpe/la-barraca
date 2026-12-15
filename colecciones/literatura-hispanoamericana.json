@@ -1,0 +1,20 @@
+{
+  "nombre": "Literatura hispanoamericana",
+  "descripcion": "Novela, relato, teatro y poesía en español, de España y América.",
+  "ids": [72665, 68525, 17340, 16961, 52597, 54436, 78160, 50027, 13507, 74087, 75126, 52894, 16082, 62564, 14765, 10825, 62952, 21282],
+  "ajustes": {
+    "72665": { "formato": "poesia" },
+    "68525": { "formato": "poesia" },
+    "52597": { "titulo": "Insolación" },
+    "54436": { "titulo": "La vida es sueño", "formato": "teatro" },
+    "78160": { "formato": "teatro" },
+    "50027": { "formato": "teatro" },
+    "13507": { "titulo": "Cuentos de amor de locura y de muerte" },
+    "74087": { "titulo": "Respuesta a sor Filotea de la Cruz" },
+    "75126": { "titulo": "Sab" },
+    "52894": { "titulo": "Azul..." },
+    "16082": { "titulo": "Angelina" },
+    "14765": { "formato": "poesia" },
+    "10825": { "titulo": "La Navidad en las montañas" }
+  }
+}

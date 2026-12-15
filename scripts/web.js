@@ -295,12 +295,11 @@ function paginaLector(obra, texto, idioma = 'es') {
     // Aplicamos el tema antes de pintar la página, para que no parpadee
     enHead: `<script>try{document.documentElement.dataset.tema=localStorage.getItem('barraca-tema')||'crema'}catch{}</script>\n`,
     barra: (cambiarIdioma) => `<div class="barra">
-<div><a class="volver" href="${ficha}">← <span lang="${idiomaObra}">${titulo}</span></a><span class="derecha">${cambiarIdioma}<button class="boton" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden>${t.ajustes}</button></span></div>
+<div><a class="boton" href="${ficha}"><span class="largo">${t.volverALaFicha}</span><span class="corto">${t.volverCorto}</span></a><span class="obra" lang="${idiomaObra}">${titulo}</span><span class="derecha">${cambiarIdioma}<button class="boton relleno" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden><span class="largo">${t.ajustes}</span><span class="corto">${t.ajustesCorto}</span></button></span></div>
 <div class="ajustes" id="ajustes" hidden>
 <fieldset><legend>${t.letra}</legend><button class="boton" id="menor" type="button" aria-label="${t.letraMenor}">A−</button><span id="tamano" role="status">100 %</span><button class="boton" id="mayor" type="button" aria-label="${t.letraMayor}">A+</button></fieldset>
 <fieldset><legend>${t.tema}</legend>${temas.join('')}</fieldset>
 </div>
-<span class="avance" aria-hidden="true"></span>
 </div>`,
     contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}">
 <header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p></header>
@@ -313,7 +312,11 @@ ${secciones.join('\n')}
 ${notas.map((nota) => `<p lang="${idiomaObra}">${nota}</p>`).join('\n')}
 <p>${t.procedencia} <a href="${escaparHtml(obra.fuente)}">Project Gutenberg</a>. <a href="${ficha}">${t.volverALaFicha}</a></p>
 </div>
-</main>`,
+</main>
+<div class="pie-lector">
+<span class="avance" aria-hidden="true"></span>
+<form class="paginas" hidden><label for="pagina">${t.pagina}</label><input id="pagina" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-label="${t.irAPagina}"><span>${t.dePaginas} <span id="total-paginas"></span></span></form>
+</div>`,
   });
 }
 

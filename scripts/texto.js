@@ -43,7 +43,7 @@ function separarNotas(texto) {
     .replace(/\[(Transcriber['’]s note:[^\]]*)\]/gi, guardar)
     .replace(/\[((?:Footnote|Nota) \d+:[^\]]*)\]/g, guardar)
     // En los libros franceses, la nota es un bloque con sangría: "  [1] Environ 106 mètres."
-    .replace(/(?<=\n[ \t]*\n) {0,8}(\[\d+\] [^\n]+(?:\n {1,8}\S[^\n]*)*)(?=\n[ \t]*\n)/g, guardar)
+    .replace(/(?<=\n[ \t]*\n) {0,8}(\[\d+\] [^\n]+(?:\n {0,8}\S[^\n]*)*)(?=\n[ \t]*(?:\n|$))/g, guardar)
     // Sin corchetes, la nota ocupa el final del archivo
     .replace(/^(Transcriber['’]s note:\s*\n[\s\S]*)$/im, guardar);
   return { resto, notas };
@@ -65,10 +65,12 @@ function quitarEncabezado(bloques) {
  * Si el bloque es un título de capítulo, devuelve su número y su nombre.
  * Formas que aparecen: "2", "XII.", "-I-", "_1. The Horror in Clay._",
  * "Erstes Kapitel", "ERSTE VIGILIE.", "PREMIÈRE PARTIE", "CHAPITRE PREMIER",
- * "CHAPTER II.", "LETTER I.", "VOLUME I" y "PART FIRST".
+ * "CHAPTER II.", "LETTER I.", "VOLUME I", "PART FIRST", "CAPITULO II" y "SEGUNDA PARTE".
+ * También "## El fardo": los títulos que se señalan a mano en colecciones/recortes.json.
  */
 function leerCapitulo(bloque) {
   const linea = bloque.trim();
+  if (/^## [^\n]+$/.test(linea)) return { numero: null, nombre: linea.slice(3) };
   const conNombre = linea.match(/^_(\d+)\. (.+?)\.?_$/);
   if (conNombre) return { numero: conNombre[1], nombre: conNombre[2] };
   const aleman = linea.match(/^(\p{Lu}\p{L}+) (Kapitel|KAPITEL|VIGILIE)\.?$/u);
@@ -78,6 +80,9 @@ function leerCapitulo(bloque) {
   }
   const frances = linea.match(/^CHAPITRE (PREMIER|[IVXL]+)$/);
   if (frances) return { numero: frances[1] === 'PREMIER' ? 'I' : frances[1], nombre: null };
+  const espanol = linea.match(/^CAP[IÍ]TULO ([IVXL]+)\.?$/);
+  if (espanol) return { numero: espanol[1], nombre: null };
+  if (/^((PRIMERA|SEGUNDA) PARTE|INTRODUCCIÓN|CONCLUSIÓN)$/.test(linea)) return { numero: null, nombre: aMinusculas(linea) };
   const ingles = linea.match(/^CHAPTER ([IVXL]+)(?:\.?|—(\p{Lu}+))$/u);
   if (ingles) return { numero: ingles[1], nombre: ingles[2] ? tituloIngles(ingles[2]) : null };
   const conNumero = linea.match(/^(LETTER|VOLUME|PART|Book) ([IVX]+|FIRST|SECOND)\.?$/);
@@ -132,6 +137,9 @@ function leerBloque(bloque) {
   // Esquema dibujado con letras (el orden de batalla de Trafalgar): se deja tal cual
   if (lineas.length > 3 && lineas.every((linea) => /[+|]\s*$/.test(linea))) return { tipo: 'html', html: `<pre tabindex="0">${escaparHtml(sinMargen(lineas))}</pre>` };
 
+  // Estrofa señalada a mano en recortes.json, porque sus versos son largos como la prosa
+  if (lineas.every((linea) => linea.startsWith('| '))) return { tipo: 'verso', html: formatear(lineas.map((linea) => linea.slice(2)).join('\n')) };
+
   const minima = Math.min(...lineas.map(sangria));
   if (minima === 0) return { tipo: 'parrafo', html: formatear(unirLineas(lineas)) };
 
@@ -167,6 +175,9 @@ function leerProsa(texto) {
   let anterior = '';
   const titulosSueltos = buscarTitulosSueltos(resto);
 
+  // Con títulos señalados a mano, los números romanos son divisiones dentro de cada cuento
+  const conTitulosMarcados = /^## /m.test(resto);
+
   const capitulos = [{ numero: null, nombre: null, partes: [] }];
   for (const bloque of bloques) {
     // En los libros ingleses, el título va en mayúsculas debajo del número
@@ -180,7 +191,12 @@ function leerProsa(texto) {
     let capitulo = titulosSueltos.has(bloque.trim()) ? { numero: null, nombre: bloque.trim() } : leerCapitulo(bloque);
     if (/^CHAPITRE /.test(anterior)) capitulo = null;
     const actual = capitulos.at(-1);
-    if (capitulo) {
+    const subtitulo = bloque.trim().match(/^### ([^\n]+)$/)?.[1] ?? (conTitulosMarcados && capitulo?.numero);
+    if (subtitulo) {
+      actual.partes.push({ tipo: 'subtitulo', html: formatear(subtitulo) });
+    } else if (conTitulosMarcados && /^(##|[IVXL]+$)/.test(anterior) && esMayusculas(bloque)) {
+      actual.partes.push({ tipo: 'centrado', html: formatear(unirLineas(bloque.trim().split('\n'))) }); // entradilla del cuento
+    } else if (capitulo) {
       capitulos.push({ ...capitulo, conGuiones: bloque.trim().startsWith('-'), partes: [] });
     } else if (/ KAPITEL$/.test(anterior) && /^.{1,70}$/.test(bloque.trim())) {
       // "ERSTES KAPITEL" y, en el bloque siguiente, "Verhaftung"

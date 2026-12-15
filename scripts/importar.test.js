@@ -67,6 +67,12 @@ test('Las notas ajenas se quitan con su llamada, y las del autor se vuelven a nu
   assert.equal(aplicarRecortes('  Verso[1]\n\n  [1] Nota\n  larga.\n\nFin\n', [{ nota: 1 }]), '  Verso\n\nFin\n');
 });
 
+test('Los títulos señalados se marcan, y se pueden quitar todas las notas', () => {
+  const texto = 'EL FARDO\n\nUno[1].\n\n[Footnote 1: Ajena.]\n\nPRIMAVERA\n\nDos.\n';
+  const recortes = [{ titulo: 'EL FARDO', como: 'El fardo' }, { subtitulo: 'PRIMAVERA', como: 'Primavera' }, { notas: true }];
+  assert.equal(aplicarRecortes(texto, recortes).replace(/\n+/g, ' '), '## El fardo Uno. ### Primavera Dos. ');
+});
+
 test('Las ilustraciones se quitan enteras, aunque el pie lleve corchetes', () => {
   const texto = 'Uno.\n\n[Illustration:\n\n“Pie”\n\n[_Copyright 1894._]]\n\nDos.\n';
   assert.equal(aplicarRecortes(texto, [{ ilustraciones: true }]).replace(/\n+/g, ' '), 'Uno. Dos. ');

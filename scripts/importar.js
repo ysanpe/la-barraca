@@ -489,6 +489,13 @@ function leerRecortes() {
  *
  * Y { "ilustraciones": true } quita las marcas de ilustración con sus pies, en los
  * libros donde los pies ocupan varios bloques y podrían confundirse con el texto.
+ *
+ * { "titulo": "EL FARDO", "como": "El fardo" } señala el título de un cuento o poema, para
+ * que el lector lo reconozca (queda como "## El fardo"). "subtitulo" hace lo mismo con
+ * las divisiones menores ("### "). Y { "notas": true } quita todas las notas al pie, en
+ * las ediciones en las que son de otra persona. { "negritas": true } convierte "#así#".
+ * { "verso": "En la tranquila noche" } señala la estrofa que empieza así, si el lector la
+ * confunde con prosa porque sus versos son largos.
  */
 function aplicarRecortes(texto, recortes = []) {
   for (const { errata, correcta } of recortes.filter((recorte) => recorte.errata)) {
@@ -508,8 +515,26 @@ function aplicarRecortes(texto, recortes = []) {
     if (hasta === undefined) texto += '\n';
   }
   if (recortes.some((recorte) => recorte.ilustraciones)) {
-    texto = texto.replace(/\[Illustration(?:[^[\]]|\[[^[\]]*\])*\]/g, '');
+    texto = texto.replace(/\[(?:Illustration|Ilustración)(?:[^[\]]|\[[^[\]]*\])*\]/g, '');
   }
+  for (const recorte of recortes.filter(({ titulo, subtitulo }) => titulo || subtitulo)) {
+    const buscado = recorte.titulo ?? recorte.subtitulo;
+    const linea = new RegExp(`^ *${buscado.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} *$`, 'gm');
+    if ((texto.match(linea) ?? []).length !== 1) console.warn(`   ⚠ El título "${buscado}" no aparece exactamente una vez; no se marca.`);
+    else texto = texto.replace(linea, () => `${recorte.titulo ? '##' : '###'} ${recorte.como ?? buscado}`);
+  }
+  for (const { verso } of recortes.filter((recorte) => recorte.verso)) {
+    const estrofa = texto.split(/\n\s*\n/).find((bloque) => bloque.trim().startsWith(verso));
+    if (!estrofa) console.warn(`   ⚠ No se encontró la estrofa "${verso}"`);
+    else texto = texto.replace(estrofa, () => estrofa.split('\n').map((linea) => `| ${linea.trim()}`).join('\n'));
+  }
+  if (recortes.some((recorte) => recorte.notas)) {
+    texto = texto.replace(/\n\[Footnote \d+ ?[.:][\s\S]*?\]\n(?=\s*\n|$)/g, '\n').replace(/\[\d+\]/g, '');
+    // En esas ediciones, la nota con asterisco es la del autor: se conserva
+    texto = texto.replace('[*]', '[1]').replace('[*: ', '[Nota 1: ');
+  }
+  // "#así#" es negrita en algunos libros; la dejamos en cursiva, que el lector ya entiende
+  if (recortes.some((recorte) => recorte.negritas)) texto = texto.replace(/#([^#\n]+)#/g, '_$1_');
   const notas = recortes.filter((recorte) => recorte.nota).map((recorte) => recorte.nota);
   return notas.length > 0 ? quitarNotas(texto, notas) : texto;
 }

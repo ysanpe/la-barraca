@@ -142,3 +142,14 @@ test('En las obras muy antiguas no se da un año de entrada en el dominio públi
   assert.match(ficha(1920), /Dominio público desde 1991/);
   assert.doesNotMatch(ficha(1681), /Dominio público desde/);
 });
+
+test('El lector tiene una casilla para ver la página e ir a otra, oculta si no hay JavaScript', () => {
+  assert.match(paginaLector(crearObra(), 'Uno.'), /<form class="paginas" hidden><label for="pagina">Página<\/label><input id="pagina"/);
+  assert.match(paginaLector(crearObra(), 'One.', 'en'), />Page<\/label>/);
+});
+
+test('La barra del lector lleva al resumen y abre los ajustes de lectura', () => {
+  const html = paginaLector(crearObra(), 'Uno.');
+  assert.match(html, /<a class="boton" href="\.\.\/obras\/1-prueba\.html">.*Volver al resumen/);
+  assert.match(html, /id="abrir-ajustes".*Ajustes de lectura/);
+});
