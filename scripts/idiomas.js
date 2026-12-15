@@ -1,0 +1,169 @@
+// =============================================================================
+// idiomas.js — Textos de la web en cada idioma
+//
+// Lo usa web.js. Para cambiar un texto, edítalo aquí en los dos idiomas.
+// Las claves de "es" y "en" tienen que ser las mismas (lo comprueba una prueba).
+// =============================================================================
+
+const REPOSITORIO = 'https://github.com/ysanpe/la-barraca';
+
+const es = {
+  nombreIdioma: 'Español',
+  lema: 'Clásicos libres para todos',
+  saltar: 'Saltar al contenido',
+  acercaDe: 'Sobre el proyecto',
+  pieDerechos: 'Procedencia y derechos',
+
+  // Inicio
+  presentacion: 'La Barraca reúne clásicos de dominio público en colecciones escogidas, para leerlos gratis y sin registrarse.',
+  buscar: 'Buscar por título o autor',
+  tematica: 'Temática',
+  todas: 'Todas',
+  idioma: 'Idioma',
+  todos: 'Todos',
+  unaObra: '1 obra',
+  variasObras: '{n} obras',
+  ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
+  // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
+  tematicas: { 'Horror cósmico': 'Horror cósmico' },
+
+  // Ficha
+  tituloFicha: (obra, autor) => `${obra}, de ${autor}`,
+  descripcionFicha: (obra, autor) => `Lee gratis ${obra}, de ${autor}.`,
+  autorDesconocido: 'Autor desconocido',
+  antesDeCristo: 'a. C.',
+  leer: 'Leer',
+  seguirLeyendo: 'Seguir leyendo',
+  escuchar: 'Escuchar',
+  notaPrejuicios: 'Esta obra refleja prejuicios de su época. Se publica íntegra por su valor histórico y literario.',
+  derechos: 'Derechos de autor',
+  ue: 'Unión Europea',
+  espana: 'España',
+  eeuu: 'Estados Unidos',
+  libre: 'Dominio público',
+  libreDesde: (anio) => `Dominio público desde ${anio}`,
+  otrosPaises: 'En otros países los plazos pueden ser distintos. Si nos visitas desde fuera de estos territorios, comprueba la ley de tu país.',
+  comoLoCalculamos: 'Cómo lo calculamos',
+  datos: 'Datos',
+  temas: 'Temas',
+  fuente: 'Fuente',
+  libroDeGutenberg: (id) => `Project Gutenberg, libro ${id}`,
+
+  // Lector
+  tituloLector: (obra) => `${obra} — Leer en La Barraca`,
+  descripcionLector: (obra, autor) => `Texto completo de ${obra}, de ${autor}.`,
+  ajustes: 'Ajustes',
+  letra: 'Letra',
+  letraMenor: 'Letra más pequeña',
+  letraMayor: 'Letra más grande',
+  tema: 'Tema',
+  nombresTemas: { crema: 'Crema', blanco: 'Blanco', oscuro: 'Oscuro' },
+  seguirDondeLoDejaste: 'Seguir donde lo dejaste',
+  indice: 'Índice',
+  capitulo: (numero) => `Capítulo ${numero}`,
+  procedencia: 'Texto procedente de',
+  volverALaFicha: 'Volver a la ficha',
+
+  // Acerca de. "raiz" es el camino hasta la carpeta principal de la web
+  descripcionAcerca: 'De dónde salen los textos de La Barraca y cómo se calculan los derechos.',
+  acerca: (raiz) => `<h1>Sobre el proyecto</h1>
+<h2>Por qué se llama así</h2>
+<p>El nombre es un homenaje a Federico García Lorca y a La Barraca, el grupo de teatro universitario que dirigió junto a Eduardo Ugarte durante la Segunda República. Desde 1932, sus estudiantes recorrieron España representando a Cervantes, Lope de Vega o Calderón en las plazas de los pueblos, para gente que apenas tenía acceso al teatro.</p>
+<p>Esta web comparte esa idea: que los clásicos estén al alcance de cualquiera.</p>
+<h2 id="textos">De dónde salen los textos</h2>
+<p>Los textos proceden de <a href="https://www.gutenberg.org/">Project Gutenberg</a>, preparados por su comunidad de voluntarios. Aquí los maquetamos para leerlos con comodidad: quitamos los pies de las ilustraciones y las presentaciones que añadieron las revistas donde se publicaron. Las palabras del autor no se cambian. La Barraca es un proyecto independiente, sin relación con Project Gutenberg.</p>
+<h2 id="derechos">Cómo calculamos los derechos</h2>
+<p>Solo publicamos obras que, según nuestro cálculo, son de dominio público en estos tres territorios a la vez:</p>
+<ul>
+<li><strong>Unión Europea:</strong> desde el 1 de enero siguiente a los 70 años de la muerte del autor.</li>
+<li><strong>España:</strong> igual, salvo que el autor muriera antes del 7 de diciembre de 1987. En ese caso son 80 años.</li>
+<li><strong>Estados Unidos:</strong> según la información de Project Gutenberg.</li>
+</ul>
+<p>Si una obra tiene varios autores, contamos desde la muerte del último. Si falta algún dato, no se publica. De momento no incluimos traducciones, porque el traductor tiene sus propios derechos.</p>
+<p>En otros países los plazos pueden ser distintos. Esta información es orientativa y no es asesoramiento legal.</p>
+<h2>Portadas y resúmenes</h2>
+<p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y revisados por una persona. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto.</p>
+<h2>Privacidad</h2>
+<p>La web no usa cookies, anuncios ni estadísticas. El tema, el tamaño de letra y el punto de lectura se guardan solo en tu navegador.</p>
+<h2>¿Has visto un error?</h2>
+<p>Si encuentras un fallo o crees que una obra no debería estar aquí, <a href="${REPOSITORIO}/issues">avísanos en GitHub</a>.</p>`,
+};
+
+const en = {
+  nombreIdioma: 'English',
+  lema: 'Free classics for everyone',
+  saltar: 'Skip to content',
+  acercaDe: 'About the project',
+  pieDerechos: 'Sources and rights',
+
+  presentacion: 'La Barraca brings together public domain classics in hand-picked collections, to read for free and without signing up.',
+  buscar: 'Search by title or author',
+  tematica: 'Theme',
+  todas: 'All',
+  idioma: 'Language',
+  todos: 'All',
+  unaObra: '1 work',
+  variasObras: '{n} works',
+  ningunaObra: 'No works match. Try another search or change the filters.',
+  tematicas: { 'Horror cósmico': 'Cosmic horror' },
+
+  tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
+  descripcionFicha: (obra, autor) => `Read ${obra}, by ${autor}, for free.`,
+  autorDesconocido: 'Unknown author',
+  antesDeCristo: 'BC',
+  leer: 'Read',
+  seguirLeyendo: 'Continue reading',
+  escuchar: 'Listen',
+  notaPrejuicios: 'This work reflects prejudices of its time. It is published in full for its historical and literary value.',
+  derechos: 'Copyright',
+  ue: 'European Union',
+  espana: 'Spain',
+  eeuu: 'United States',
+  libre: 'Public domain',
+  libreDesde: (anio) => `Public domain since ${anio}`,
+  otrosPaises: 'Terms may differ in other countries. If you are visiting from outside these territories, check the law where you live.',
+  comoLoCalculamos: 'How we work this out',
+  datos: 'Details',
+  temas: 'Subjects',
+  fuente: 'Source',
+  libroDeGutenberg: (id) => `Project Gutenberg, book ${id}`,
+
+  tituloLector: (obra) => `${obra} — Read on La Barraca`,
+  descripcionLector: (obra, autor) => `Full text of ${obra}, by ${autor}.`,
+  ajustes: 'Settings',
+  letra: 'Text',
+  letraMenor: 'Smaller text',
+  letraMayor: 'Larger text',
+  tema: 'Colours',
+  nombresTemas: { crema: 'Cream', blanco: 'White', oscuro: 'Dark' },
+  seguirDondeLoDejaste: 'Pick up where you left off',
+  indice: 'Contents',
+  capitulo: (numero) => `Chapter ${numero}`,
+  procedencia: 'Text from',
+  volverALaFicha: 'Back to the book page',
+
+  descripcionAcerca: 'Where the texts on La Barraca come from and how we work out their copyright status.',
+  acerca: (raiz) => `<h1>About the project</h1>
+<h2>Why the name</h2>
+<p>The name is a tribute to the Spanish poet and playwright Federico García Lorca and to La Barraca, the student theatre company he directed with Eduardo Ugarte during the Second Spanish Republic. From 1932, its students toured Spain performing Cervantes, Lope de Vega and Calderón in town squares, for people who had little access to theatre.</p>
+<p>This site shares that idea: classics within everyone’s reach.</p>
+<h2 id="textos">Where the texts come from</h2>
+<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, where a community of volunteers prepares them. Here we lay them out for comfortable reading: we remove illustration captions and the introductions added by the magazines that first printed them. The author’s words are not changed. La Barraca is an independent project and is not affiliated with Project Gutenberg.</p>
+<h2 id="derechos">How we work out copyright</h2>
+<p>We only publish works that, by our calculation, are in the public domain in all three of these territories:</p>
+<ul>
+<li><strong>European Union:</strong> from 1 January after 70 years have passed since the author’s death.</li>
+<li><strong>Spain:</strong> the same, unless the author died before 7 December 1987. In that case the term is 80 years.</li>
+<li><strong>United States:</strong> according to Project Gutenberg.</li>
+</ul>
+<p>When a work has several authors, we count from the death of the last one. If any detail is missing, the work is not published. For now we do not include translations, because translators hold rights of their own.</p>
+<p>Terms may differ in other countries. This information is for guidance only and is not legal advice.</p>
+<h2>Covers and summaries</h2>
+<p>The covers are our own and are drawn by code. The summaries were written with the help of artificial intelligence and reviewed by a person. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else.</p>
+<h2>Privacy</h2>
+<p>This site uses no cookies, ads or analytics. Your colours, text size and reading position are stored only in your browser.</p>
+<h2>Found a mistake?</h2>
+<p>If you spot an error or think a work should not be here, <a href="${REPOSITORIO}/issues">let us know on GitHub</a>.</p>`,
+};
+
+module.exports = { es, en };
