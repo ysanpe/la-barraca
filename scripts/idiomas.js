@@ -25,7 +25,8 @@ const es = {
   variosIdiomas: 'Idiomas: {idiomas}',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia de temática.',
   // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
-  tematicas: { 'Horror cósmico': 'Horror cósmico', 'Literatura hispánica': 'Literatura hispánica', 'Literatura en alemán': 'Literatura en alemán', 'Literatura en francés': 'Literatura en francés' },
+  tematicas: { 'Literatura hispánica': 'Literatura hispánica', 'Literatura en alemán': 'Literatura en alemán', 'Literatura en francés': 'Literatura en francés',
+    'Literatura estadounidense': 'Literatura estadounidense', 'Literatura británica': 'Literatura británica' },
 
   // Ficha
   tituloFicha: (obra, autor) => `${obra}, de ${autor}`,
@@ -104,7 +105,8 @@ const en = {
   unIdioma: 'Language: {idiomas}',
   variosIdiomas: 'Languages: {idiomas}',
   ningunaObra: 'No works match. Try another search or change the theme.',
-  tematicas: { 'Horror cósmico': 'Cosmic horror', 'Literatura hispánica': 'Hispanic literature', 'Literatura en alemán': 'German-language literature', 'Literatura en francés': 'French-language literature' },
+  tematicas: { 'Literatura hispánica': 'Hispanic literature', 'Literatura en alemán': 'German-language literature', 'Literatura en francés': 'French-language literature',
+    'Literatura estadounidense': 'American literature', 'Literatura británica': 'British literature' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
   descripcionFicha: (obra, autor) => `Read ${obra}, by ${autor}, for free.`,

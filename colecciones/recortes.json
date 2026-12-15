@@ -1,4 +1,51 @@
 {
+  "43": [
+    { "errata": "\nSTORY OF THE DOOR\n", "correcta": "\n\n\n\n\nStory of the Door\n" },
+    { "errata": "\nSEARCH FOR MR. HYDE\n", "correcta": "\n\n\n\n\nSearch for Mr. Hyde\n" },
+    { "errata": "\nDR. JEKYLL WAS QUITE AT EASE\n", "correcta": "\n\n\n\n\nDr. Jekyll Was Quite at Ease\n" },
+    { "errata": "\nTHE CAREW MURDER CASE\n", "correcta": "\n\n\n\n\nThe Carew Murder Case\n" },
+    { "errata": "\nINCIDENT OF THE LETTER\n", "correcta": "\n\n\n\n\nIncident of the Letter\n" },
+    { "errata": "\nINCIDENT OF DR. LANYON\n", "correcta": "\n\n\n\n\nIncident of Dr. Lanyon\n" },
+    { "errata": "\nINCIDENT AT THE WINDOW\n", "correcta": "\n\n\n\n\nIncident at the Window\n" },
+    { "errata": "\nTHE LAST NIGHT\n", "correcta": "\n\n\n\n\nThe Last Night\n" },
+    { "errata": "\nDR. LANYON’S NARRATIVE\n", "correcta": "\n\n\n\n\nDr. Lanyon’s Narrative\n" },
+    { "errata": "\nHENRY JEKYLL’S FULL STATEMENT OF THE CASE\n", "correcta": "\n\n\n\n\nHenry Jekyll’s Full Statement of the Case\n" },
+    { "hasta": " HENRY JEKYLL’S FULL STATEMENT OF THE CASE\n" }
+  ],
+  "160": [
+    { "hasta": " A REFLECTION\n" },
+    { "desde": "THE AWAKENING\n", "hasta": "THE AWAKENING\n" },
+    { "desde": "BEYOND THE BAYOU\n" }
+  ],
+  "421": [
+    { "hasta": "F. V. DE G. S.\n" },
+    { "desde": "CONTENTS\n", "hasta": "GOOD-BYE\n" }
+  ],
+  "550": [
+    { "hasta": "1861\n" },
+    { "errata": "“A child, more than all other gifts\nThat earth can offer to declining man,\nBrings hope with it, and forward-looking thoughts.”\n—WORDSWORTH.", "correcta": "    “A child, more than all other gifts\n    That earth can offer to declining man,\n    Brings hope with it, and forward-looking thoughts.”\n    —WORDSWORTH." },
+    { "desde": "Contents\n", "hasta": " CONCLUSION\n" }
+  ],
+  "768": [
+    { "hasta": "by Emily Brontë\n" }
+  ],
+  "1260": [
+    { "hasta": "_April_ 13_th_, 1848.\n" }
+  ],
+  "1342": [
+    { "errata": "\nChapter XLVI.\n", "correcta": "\nCHAPTER XLVI.\n" },
+    { "errata": "Chapter I.]\n", "correcta": "Chapter I.]\n\nCHAPTER I.\n" },
+    { "hasta": "Chapter I.]\n" },
+    { "desde": "             CHISWICK PRESS:--CHARLES WHITTINGHAM AND CO.\n                  TOOKS" },
+    { "ilustraciones": true }
+  ],
+  "1952": [
+    { "hasta": "By Charlotte Perkins Gilman\n" }
+  ],
+  "4517": [
+    { "hasta": "By Edith Wharton\n" },
+    { "desde": "ETHAN FROME\n", "hasta": "ETHAN FROME\n" }
+  ],
   "5781": [
     { "hasta": "spécialement pour l'Auteur." },
     { "desde": "LE GRAND MEAULNES\n", "hasta": "LE GRAND MEAULNES\n" },
@@ -9,8 +56,16 @@
     { "desde": "Avant-propos de la première édition", "hasta": "LE DERNIER JOUR D'UN CONDAMNÉ\n" },
     { "desde": "NOTES\n\nDERNIER JOUR" }
   ],
+  "10052": [
+    { "errata": "\nI\n\nTHE OPEN DOOR.", "correcta": "\nCHAPTER I\n\nTHE OPEN DOOR." },
+    { "errata": "\nII\n\nTHE PORTRAIT", "correcta": "\nCHAPTER II\n\nTHE PORTRAIT" },
+    { "hasta": "1881\n" }
+  ],
   "11131": [
     { "hasta": "PIERRE ET JEAN\n" }
+  ],
+  "11231": [
+    { "hasta": "by Herman Melville\n" }
   ],
   "14765": [
     { "hasta": "1872.\n" },
@@ -50,6 +105,12 @@
     { "hasta": "16.-25. Tausend" },
     { "desde": "Druck von M. Lindenbaum" }
   ],
+  "25344": [
+    { "hasta": "[Illustration: The Custom-House]" },
+    { "desde": "[Illustration: The Prison Door]", "hasta": "THE SCARLET LETTER.\n" },
+    { "desde": "Cambridge: Electrotyped and Printed" },
+    { "ilustraciones": true }
+  ],
   "31469": [
     { "desde": "_A posthumous story of immense power", "hasta": "tale presented here: \"The Shunned House.\"" }
   ],
@@ -60,6 +121,23 @@
   "35312": [
     { "hasta": "  LEIPZIG\n" },
     { "desde": "Druck von Breitkopf und Härtel" }
+  ],
+  "37106": [
+    { "errata": "                                   I.\n\n                           PLAYING", "correcta": "PART FIRST\n\n                                   I.\n\n                           PLAYING" },
+    { "errata": "                                 XXIV.\n", "correcta": "PART SECOND\n\n                                 XXIV.\n" },
+    { "hasta": "[Illustration: Tail-piece to Illustrations]" },
+    { "desde": "Louisa M. Alcott's Writings\n" },
+    { "ilustraciones": true }
+  ],
+  "41445": [
+    { "errata": "\nLETTER I.\n", "correcta": "\nVOLUME I\n\nLETTER I.\n" },
+    { "errata": "END OF VOL. I.\n", "correcta": "VOLUME II\n\nEND OF VOL. I.\n" },
+    { "errata": "END OF VOL. II.\n", "correcta": "VOLUME III\n\nEND OF VOL. II.\n" },
+    { "hasta": "1818.\n\n       *       *       *       *       *\n" },
+    { "desde": "PREFACE.\n", "hasta": "_MODERN PROMETHEUS._\n" },
+    { "desde": "FRANKENSTEIN;\n\nOR,\n", "hasta": "THE MODERN PROMETHEUS.\n" },
+    { "desde": "END OF VOL. I.", "hasta": "Paradise Lost.\n" },
+    { "desde": "END OF VOL. II.", "hasta": "Paradise Lost.\n" }
   ],
   "45798": [
     { "hasta": "Druck der Spamerschen Buchdruckerei in Leipzig" },
@@ -133,22 +211,16 @@
     { "errata": "IM DOM", "correcta": "Im Dom" },
     { "errata": "ENDE\n", "correcta": "Ende\n" }
   ],
+  "71865": [
+    { "hasta": "PRINTED IN THE UNITED STATES OF AMERICA\n" },
+    { "desde": "       *       *       *       *       *\n\n\n\n\nTranscriber’s note" }
+  ],
   "72665": [
     { "hasta": "San Marcos, 4, Madrid." },
     { "desde": "ÍNDICE\n" }
   ],
-  "73181": [
-    { "desde": "_Horrifying Novelette_", "hasta": "_Horrifying Novelette_" },
-    { "desde": "_Unspeakable monstrousness", "hasta": "idea of dying...._" }
-  ],
-  "73230": [
-    { "desde": "_A powerful tale by one", "hasta": "all its hideous totality._" }
-  ],
   "73233": [
     { "desde": "_A powerful story about", "hasta": "all who knew it._" }
-  ],
-  "73547": [
-    { "desde": "Here is THE CASE OF CHARLES DEXTER WARD", "hasta": "*       *       *       *       *" }
   ],
   "78160": [
     { "hasta": "_Don Franciscus de Erill, Cancell._" }

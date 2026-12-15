@@ -486,13 +486,16 @@ function leerRecortes() {
  * O { "errata": "variolaban", "correcta": "bariolaban" }: corrige una errata de
  * imprenta, siempre que el propio libro la reconozca o sea evidente. También sirve
  * para pasar a minúsculas los títulos en alemán, que un programa no sabe escribir.
+ *
+ * Y { "ilustraciones": true } quita las marcas de ilustración con sus pies, en los
+ * libros donde los pies ocupan varios bloques y podrían confundirse con el texto.
  */
 function aplicarRecortes(texto, recortes = []) {
   for (const { errata, correcta } of recortes.filter((recorte) => recorte.errata)) {
     if (texto.split(errata).length !== 2) console.warn(`   ⚠ La errata "${errata}" no aparece exactamente una vez; no se corrige.`);
     else texto = texto.replace(errata, correcta);
   }
-  for (const { desde = '', hasta } of recortes.filter((recorte) => !recorte.nota && !recorte.errata)) {
+  for (const { desde = '', hasta } of recortes.filter((recorte) => recorte.desde || recorte.hasta)) {
     const inicio = texto.indexOf(desde);
     const finHasta = hasta === undefined ? texto.length : texto.indexOf(hasta, inicio);
     if (inicio === -1 || finHasta === -1) {
@@ -503,6 +506,9 @@ function aplicarRecortes(texto, recortes = []) {
     const despues = texto.slice(finHasta + (hasta ?? '').length).replace(/^\s*\n/, ''); // sin líneas en blanco sobrantes
     texto = [antes, despues].filter(Boolean).join('\n\n');
     if (hasta === undefined) texto += '\n';
+  }
+  if (recortes.some((recorte) => recorte.ilustraciones)) {
+    texto = texto.replace(/\[Illustration(?:[^[\]]|\[[^[\]]*\])*\]/g, '');
   }
   const notas = recortes.filter((recorte) => recorte.nota).map((recorte) => recorte.nota);
   return notas.length > 0 ? quitarNotas(texto, notas) : texto;
