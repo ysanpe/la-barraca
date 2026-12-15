@@ -47,12 +47,12 @@
   --linea: #b5b5ae;
 }
 [data-tema='oscuro'] {
-  --fondo: #121514;
-  --superficie: #222927;
-  --texto: #f2ecdd;
-  --suave: #bcc4bb;
+  --fondo: #1c211f; /* verde muy oscuro: más calmado que el negro */
+  --superficie: #28302d;
+  --texto: #e6dfcd;
+  --suave: #b0b8ae;
   --acento: #9acbb1;
-  --linea: #4a5a54;
+  --linea: #4f5d57;
   color-scheme: dark;
 }
 [data-tema='sepia'] {
@@ -95,10 +95,21 @@
   color-scheme: dark;
 }
 .cabecera a, .barra a, .pie a { color: var(--texto); }
+[data-tema='oscuro'] :is(.cabecera, .cartel, .barra, .pie, .pie-lector) { --fondo: #131716; --texto: #e6dfcd; }
 [data-tema='negro'] :is(.barra, .pie, .pie-lector) { --texto: #c9c5bb; --suave: #9c988f; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding: 5rem 0 4rem; -webkit-text-size-adjust: 100%; }
+
+/* Barra de desplazamiento: fina y con los colores del tema. Firefox solo entiende la segunda forma */
+::-webkit-scrollbar { width: 12px; height: 12px; background: var(--fondo); }
+::-webkit-scrollbar-thumb { border: 3px solid var(--fondo); border-radius: 6px; background: var(--linea); }
+::-webkit-scrollbar-thumb:hover { background: var(--suave); }
+::-webkit-scrollbar-corner { background: var(--fondo); }
+@supports not selector(::-webkit-scrollbar) {
+  html, .ajustes, article pre { scrollbar-width: thin; scrollbar-color: var(--linea) var(--fondo); }
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -127,14 +138,20 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .cabecera nav { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
 .cabecera .boton:hover, .barra .boton:hover, .pie .boton:hover { color: var(--fondo); }
 @media (max-width: 30rem) {
-  .cabecera > div { gap: 0.75rem; }
-  .cabecera nav { gap: 0.9rem; }
-  .cabecera .boton { padding: 0.25rem 0.7rem; font-size: 0.95rem; }
-  .cabecera .marca { font-size: 1.1rem; }
+  .cabecera > div { gap: 0.5rem; }
+  .cabecera nav { gap: 0.6rem; }
+  .cabecera .boton { padding: 0.25rem 0.5rem; font-size: 0.9rem; }
+  .cabecera .marca { font-size: 1rem; }
+  .cabecera .idioma { gap: 0.25rem; }
 }
 .marca { font: 600 1.25rem var(--titulos); color: var(--texto); text-decoration: none; }
 .idioma { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
 .idioma:hover { text-decoration: underline; }
+/* Modo noche: se ve la luna de día y el sol de noche */
+.noche { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: 0 -0.6rem; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
+.noche:hover { color: var(--acento); }
+.noche .sol, [data-tema='oscuro'] .noche .luna { display: none; }
+[data-tema='oscuro'] .noche .sol { display: block; }
 .pie { font-size: 0.95rem; }
 .pie > div { padding-top: 1.5rem; padding-bottom: 1.5rem; row-gap: 1rem; }
 
@@ -176,6 +193,7 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
   padding-right: 2.5rem;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6.5 6.5'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.4rem;
 }
+[data-tema='oscuro'] .filtros input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6dfcd' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6.5 6.5'/%3E%3C/svg%3E"); }
 .filtros select { cursor: pointer; }
 .filtros option { background: var(--fondo); }
 .filtros :focus-visible { outline-offset: 0; }
@@ -194,6 +212,8 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .obras a:hover .titulo { text-decoration: underline; }
 .obras .titulo { display: block; font-weight: 700; line-height: 1.3; }
 .obras .autor { display: block; color: var(--suave); font-size: 0.92rem; }
+.obras .por-donde { display: block; margin-bottom: 0.6rem; color: var(--acento); font-weight: 700; }
+[data-tema='oscuro'] :is(.obras, .ficha) img { filter: brightness(0.85); } /* que las portadas no deslumbren */
 .obras:not(.filtradas) > li:first-child { grid-column: span 2; grid-row: span 2; }
 .obras:not(.filtradas) > li:first-child .titulo { font-size: 1.35rem; }
 @media (min-width: 40rem) { .obras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

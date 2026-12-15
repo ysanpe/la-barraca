@@ -21,7 +21,74 @@
     }
   }
 
+  function borrar(clave) {
+    try {
+      localStorage.removeItem('barraca-' + clave);
+    } catch {
+      // Si no se puede guardar, tampoco hay nada que borrar
+    }
+  }
+
   const $ = (selector) => document.querySelector(selector);
+
+  // --- Idioma de la web: al entrar por el inicio se abre en el último elegido (ver web.js) ---
+  const otroIdioma = $('a.idioma');
+  otroIdioma.addEventListener('click', () => guardar('web', otroIdioma.lang));
+
+  // --- Modo noche. Es el mismo ajuste que el tema del lector: al quitarlo, vuelve el de antes ---
+  const esDeNoche = (tema) => tema === 'oscuro' || tema === 'negro';
+  const botonNoche = $('.noche');
+  if (botonNoche) {
+    const pintar = () => {
+      const noche = esDeNoche(leer('tema'));
+      if (noche) document.documentElement.dataset.tema = 'oscuro';
+      else delete document.documentElement.dataset.tema;
+      botonNoche.setAttribute('aria-pressed', String(noche));
+    };
+    botonNoche.hidden = false;
+    botonNoche.addEventListener('click', () => {
+      const tema = leer('tema') || 'crema';
+      const noche = !esDeNoche(tema);
+      guardar(noche ? 'tema-dia' : 'tema-noche', tema);
+      guardar('tema', leer(noche ? 'tema-noche' : 'tema-dia') || (noche ? 'oscuro' : 'crema'));
+      pintar();
+    });
+    pintar();
+    // Al volver atrás, el navegador puede enseñar la página tal como estaba: la ponemos al día
+    const leyendo = leer('leyendo');
+    window.addEventListener('pageshow', ({ persisted }) => {
+      if (!persisted) return;
+      if (leer('leyendo') === leyendo) pintar();
+      else location.reload();
+    });
+  }
+
+  // --- Inicio: el libro que se está leyendo va el primero y se abre por su página ---
+  const listaObras = $('.obras');
+  if (listaObras) {
+    let leyendo = null;
+    try {
+      leyendo = JSON.parse(leer('leyendo'));
+    } catch {
+      // Dato estropeado: como si no hubiera ninguno
+    }
+    const [obra, idioma] = String(leyendo?.libro).split('-'); // "43" o "43-es"
+    const tarjeta = [...listaObras.children].find(({ dataset }) => dataset.obra === obra);
+    if (tarjeta && (!idioma || tarjeta.dataset.traducciones.split(' ').includes(idioma))) {
+      const enlace = tarjeta.querySelector('a');
+      const punto = leer('punto-' + leyendo.libro);
+      enlace.href = enlace.getAttribute('href').replace('obras/', 'leer/').replace('.html', (idioma ? '-' + idioma : '') + '.html') + (punto ? '#' + punto : '');
+      const titulo = enlace.querySelector('.titulo');
+      titulo.textContent = leyendo.titulo;
+      titulo.lang = leyendo.idioma;
+      const aviso = document.createElement('span');
+      aviso.className = 'por-donde';
+      aviso.textContent = listaObras.dataset.leyendo.replace('{pagina}', leyendo.pagina).replace('{total}', leyendo.total);
+      enlace.prepend(aviso); // encima de la portada, para que se vea al llegar
+      tarjeta.querySelector('img')?.setAttribute('loading', 'eager');
+      listaObras.prepend(tarjeta);
+    }
+  }
 
   // --- Inicio: buscador y filtros por temática e idioma ---
   const filtros = $('.filtros');
@@ -325,6 +392,10 @@
   function guardarPunto({ parrafo, parte }) {
     guardar('punto-' + id, parrafo.id);
     guardar('parte-' + id, parte.toFixed(5));
+    // Para el inicio: este es el libro que se está leyendo, hasta llegar a la última página
+    const [pagina, total] = [paginaActual(), totalPaginas()];
+    if (pagina < total) guardar('leyendo', JSON.stringify({ libro: id, titulo: $('h1').textContent, idioma: $('article').lang, pagina, total }));
+    else if (leer('leyendo')?.includes('"libro":"' + id + '"')) borrar('leyendo');
   }
   window.addEventListener(
     'scroll',

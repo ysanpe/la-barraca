@@ -135,7 +135,7 @@ test('El lector de una traducción dice quién la hizo, de dónde sale y guarda 
 
 test('En el inicio, una obra traducida sale una vez y se encuentra por todos sus idiomas y títulos', () => {
   const html = paginaInicio([TRADUCIDA, crearObra({ id: 2 })]);
-  assert.equal(html.match(/<li data-texto/g).length, 2);
+  assert.equal(html.match(/<li [^>]*data-texto/g).length, 2);
   assert.match(html, /data-texto="Prueba Épreuve Ensayo H\. P\. Lovecraft"[^>]* data-idiomas="inglés\|francés\|español"/);
   assert.match(html, /id="idioma"><option value="">Todos<\/option><option value="español">Español<\/option><option value="francés">Francés<\/option><option value="inglés">Inglés</);
 });
@@ -196,4 +196,15 @@ test('La barra del lector lleva al resumen y abre los ajustes de lectura', () =>
   const html = lector(crearObra(), 'Uno.');
   assert.match(html, /<a class="boton" href="\.\.\/obras\/1-prueba\.html">.*Volver al resumen/);
   assert.match(html, /id="abrir-ajustes".*Ajustes de lectura/);
+});
+
+test('El inicio tiene modo noche, datos para el libro que se lee y abre el último idioma elegido', () => {
+  const obra = { ...crearObra(), id: 43, traducciones: [{ idioma: 'fr', titulo: 'Essai', traductor: { nombre: 'X, Y', nacimiento: 1800, muerte: 1850 }, textos: ['2'], fuente: 'https://ejemplo.test' }] };
+  for (const [idioma, otro, destino] of [['es', 'en', 'en/index.html'], ['en', 'es', '../index.html']]) {
+    const html = paginaInicio([obra], idioma);
+    assert.match(html, /<button class="noche" [^>]*aria-pressed="false" [^>]*hidden>/);
+    assert.match(html, /<li data-obra="43" data-traducciones="fr"/);
+    assert.match(html, /data-leyendo="[^"]*\{pagina\}[^"]*\{total\}"/);
+    assert.ok(html.includes(`i==='${otro}'`) && html.includes(`location.replace('${destino}')`));
+  }
 });
