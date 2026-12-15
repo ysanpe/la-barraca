@@ -21,7 +21,7 @@ const path = require('node:path');
 const { calcularDerechos, calcularDerechosTraduccion } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
 const { nombreParaPortada } = require('./portadas.js');
-const { edicionesDe, leerLibro, pintarLibro } = require('./libros.js');
+const { edicionesDe, leerLibro, nombreFuente, pintarLibro } = require('./libros.js');
 const { escaparHtml } = require('./marcas.js');
 
 const RAIZ = path.join(__dirname, '..');
@@ -355,7 +355,7 @@ ${secciones.join('\n')}
 </article>
 <div class="final">
 ${notas.map((nota) => `<p lang="${idiomaObra}">${nota}</p>`).join('\n')}
-${traductor ? `<p>${t.derechosTraduccion(traductor)}</p>\n` : ''}<p>${t.procedencia} <a href="${escaparHtml(edicion.fuente)}">Project Gutenberg</a>${tomos}. <a href="${ficha}">${t.volverALaFicha}</a></p>
+${traductor ? `<p>${t.derechosTraduccion(traductor)}</p>\n` : ''}<p>${t.procedencia} <a href="${escaparHtml(edicion.fuente)}">${nombreFuente(edicion.fuente)}</a>${tomos}. <a href="${ficha}">${t.volverALaFicha}</a></p>
 </div>
 </div>
 </main>

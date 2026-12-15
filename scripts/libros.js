@@ -20,6 +20,7 @@ const zlib = require('node:zlib');
 const { aplicarRecortes, leerRecortes, limpiarTexto } = require('./limpiar.js');
 const { escaparHtml } = require('./marcas.js');
 const { convertirTexto } = require('./texto.js');
+const { htmlATexto } = require('./wikisource.js');
 
 const DATOS = path.join(__dirname, '..', 'datos');
 const RUTA_ORIGENES = path.join(DATOS, 'originales', 'origenes.json');
@@ -40,25 +41,32 @@ const OTROS = new Set(['subtitulo', 'separador', 'reparto', 'esquema']);
 
 const huella = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
 
+const esDeWikisource = (id) => String(id).startsWith('wikisource-');
+
+/** Los originales de Project Gutenberg son texto plano, y los de Wikisource, HTML. */
+function rutaOriginal(id) {
+  return path.join(DATOS, 'originales', `${id}.${esDeWikisource(id) ? 'html' : 'txt'}.gz`);
+}
+
 /** De dónde y cuándo se descargó cada original: { "1342": { enlace, descargado, sha256 } } */
 function leerOrigenes() {
   return fs.existsSync(RUTA_ORIGENES) ? JSON.parse(fs.readFileSync(RUTA_ORIGENES, 'utf-8')) : {};
 }
 
 /** Guarda un original sin cambiar nada. Si ya lo teníamos, no lo sustituye. */
-function guardarOriginal(id, bytes, descargado = new Date().toISOString().slice(0, 10)) {
-  const ruta = path.join(DATOS, 'originales', `${id}.txt.gz`);
+function guardarOriginal(id, bytes, descargado = new Date().toISOString().slice(0, 10), enlace = `https://www.gutenberg.org/ebooks/${id}`) {
+  const ruta = rutaOriginal(id);
   if (fs.existsSync(ruta)) return;
   fs.mkdirSync(path.dirname(ruta), { recursive: true });
   fs.writeFileSync(ruta, zlib.gzipSync(bytes, { level: 9 }));
   const origenes = leerOrigenes();
-  origenes[id] = { enlace: `https://www.gutenberg.org/ebooks/${id}`, descargado, sha256: huella(bytes) };
+  origenes[id] = { enlace, descargado, sha256: huella(bytes) };
   fs.writeFileSync(RUTA_ORIGENES, JSON.stringify(origenes, null, 2) + '\n', 'utf-8');
 }
 
 /** Lee un original: su texto y su huella, para saber si el archivo se ha estropeado. Si no está, null. */
 function leerOriginal(id) {
-  const ruta = path.join(DATOS, 'originales', `${id}.txt.gz`);
+  const ruta = rutaOriginal(id);
   if (!fs.existsSync(ruta)) return null;
   const bytes = zlib.gunzipSync(fs.readFileSync(ruta));
   return { texto: bytes.toString('utf-8'), sha256: huella(bytes) };
@@ -67,8 +75,8 @@ function leerOriginal(id) {
 /** Texto de una obra listo para convertir: sin licencia y con sus correcciones. */
 function leerTextoLimpio(id) {
   const original = leerOriginal(id);
-  if (!original) throw new Error(`falta el original, datos/originales/${id}.txt.gz`);
-  return aplicarRecortes(limpiarTexto(original.texto), leerRecortes()[id]);
+  if (!original) throw new Error(`falta el original, ${path.relative(path.dirname(DATOS), rutaOriginal(id))}`);
+  return aplicarRecortes(esDeWikisource(id) ? htmlATexto(original.texto) : limpiarTexto(original.texto), leerRecortes()[id]);
 }
 
 // -----------------------------------------------------------------------------
@@ -180,7 +188,7 @@ function crearLibro(obra, texto, anterior, origen = {}) {
     autores: obra.autores.map(({ nombre }) => nombre),
     traductor: obra.traductor ?? null,
     formato,
-    fuente: { nombre: 'Project Gutenberg', enlace: obra.fuente, ...(origen.descargado && { descargado: origen.descargado }) },
+    fuente: { nombre: nombreFuente(obra.fuente), enlace: obra.fuente, ...(origen.descargado && { descargado: origen.descargado }) },
     ultimoParrafo,
     capitulos,
     notas: convertido.notas.map(quitarHtml),
@@ -272,6 +280,11 @@ function edicionesDe(obra) {
   ];
 }
 
+/** Nombre de la web de la que viene un texto, según su enlace. */
+function nombreFuente(enlace) {
+  return /wikisource\.org/.test(enlace) ? 'Wikisource' : 'Project Gutenberg';
+}
+
 /** Convierte una edición (ver edicionesDe) a partir de su original. */
 function convertirObra(edicion) {
   const textos = edicion.textos ?? [edicion.id];
@@ -350,5 +363,5 @@ if (require.main === module) {
 
 module.exports = {
   convertirObra, crearLibro, edicionesDe, emparejar, guardarLibro, guardarOriginal, leerLibro, leerOrigenes, leerOriginal, leerTextoLimpio,
-  pintarLibro, rutaLibro, validarLibro,
+  nombreFuente, pintarLibro, rutaLibro, validarLibro,
 };

@@ -16,6 +16,7 @@ const ACTO = /^(ACTO|JORNADA) \p{Lu}+\.$/u;
 const ESCENA = /^ESCENA\.? \p{Lu}+\.$/u;
 const ACOTACION = /^(\(_[^_]*_\)|_\([^_]*\)_|_[^_]*_)\.?$/;
 // Nombre y texto en la misma línea: "RITA. Sí, señor." o "D.ª FCA. (_Aparte._) No."
+const REPARTO = /^(## )?(Personas|Personnages|.*personæ)/;
 const NOMBRE_SEGUIDO = /^(D\.ª? \p{Lu}{2,4}\.|\p{Lu}{3,}\.)(?=[ \n])/u;
 
 /** Títulos anteriores al primer acto: dedicatoria, prólogo y reparto. */
@@ -66,7 +67,7 @@ function leerTeatro(texto) {
       partes.push({ tipo: 'subtitulo', html: formatear(bloque.slice(4)) });
     } else if (bloque.startsWith('## ')) {
       // Título señalado a mano en recortes.json: en "Luces de bohemia" no hay actos, solo escenas
-      empezada = !bloque.includes('personæ');
+      empezada = !REPARTO.test(bloque);
       capitulos.push({ numero: null, nombre: bloque.slice(3), partes: [] });
     } else if (ACTO.test(bloque)) {
       empezada = true;
@@ -75,7 +76,7 @@ function leerTeatro(texto) {
       const titulo = leerTituloPreliminar(bloque);
       if (titulo) capitulos.push({ numero: null, nombre: titulo, partes: [] });
       else if (!conSangria) partes.push({ tipo: 'parrafo', html: formatear(seguido) });
-      else if (capitulos.at(-1).nombre?.match(/^Personas|personæ/)) {
+      else if (capitulos.at(-1).nombre?.match(REPARTO)) {
         // Si cada personaje viene en su propio bloque, los juntamos en una sola lista
         const anterior = partes.at(-1);
         if (anterior?.tipo === 'html') anterior.html = (anterior.html + leerReparto(bloque)).replace('</ul><ul class="reparto">', '');
@@ -87,7 +88,7 @@ function leerTeatro(texto) {
       partes.push({ tipo: 'subtitulo', html: formatear(aMinusculas(bloque.replace('ESCENA.', 'ESCENA').slice(0, -1)).replace(/ ([ivx]+)$/, (numero) => numero.toUpperCase())) });
     } else if (conSangria) {
       partes.push({ tipo: 'verso', html: formatearVersos(bloque, base) });
-    } else if (eraEscena && (eraEscena === 'señalada' || esMayusculas(bloque))) {
+    } else if (eraEscena && !ACOTACION.test(seguido) && (eraEscena === 'señalada' || esMayusculas(bloque))) {
       partes.push({ tipo: 'presentes', html: formatear(seguido) });
     } else if (/^FIN\.?$/.test(bloque)) {
       partes.push({ tipo: 'centrado', html: bloque });
@@ -101,7 +102,7 @@ function leerTeatro(texto) {
       partes.push({ tipo: ACOTACION.test(seguido) ? 'acotacion' : 'parrafo', html: formatear(seguido) });
     }
   });
-  return { capitulos, notas: [] };
+  return { capitulos };
 }
 
 module.exports = { leerTeatro };

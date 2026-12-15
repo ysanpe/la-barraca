@@ -91,13 +91,13 @@ const es = {
 <p>El nombre es un homenaje a Federico García Lorca y a La Barraca, el grupo de teatro universitario que dirigió junto a Eduardo Ugarte durante la Segunda República. Desde 1932, sus estudiantes recorrieron España representando a Cervantes, Lope de Vega o Calderón en las plazas de los pueblos, para gente que apenas tenía acceso al teatro.</p>
 <p>Esta web comparte esa idea: que los clásicos estén al alcance de cualquiera.</p>
 <h2 id="textos">De dónde salen los textos</h2>
-<p>Los textos proceden de <a href="https://www.gutenberg.org/">Project Gutenberg</a>, preparados por su comunidad de voluntarios. Aquí los maquetamos para leerlos con comodidad: quitamos los pies de las ilustraciones y lo que añadieron otras personas, como presentaciones, prólogos, índices y notas de editores. No cambiamos las palabras del autor ni las del traductor. La ortografía es la de la edición que usó Project Gutenberg: unas conservan la antigua y otras la modernizan. La Barraca es un proyecto independiente, sin relación con Project Gutenberg.</p>
+<p>Los textos proceden de <a href="https://www.gutenberg.org/">Project Gutenberg</a>, y algunas traducciones, de <a href="https://wikisource.org/">Wikisource</a>. Los preparan sus comunidades de voluntarios. Aquí los maquetamos para leerlos con comodidad: quitamos los pies de las ilustraciones y lo que añadieron otras personas, como presentaciones, prólogos, índices y notas de editores. No cambiamos las palabras del autor ni las del traductor. La ortografía es la de la edición que usaron: unas conservan la antigua y otras la modernizan. La Barraca es un proyecto independiente, sin relación con Project Gutenberg ni con Wikisource.</p>
 <h2 id="derechos">Cómo calculamos los derechos</h2>
 <p>Solo publicamos obras que, según nuestro cálculo, son de dominio público en estos tres territorios a la vez:</p>
 <ul>
 <li><strong>Unión Europea:</strong> desde el 1 de enero siguiente a los 70 años de la muerte del autor.</li>
 <li><strong>España:</strong> igual, salvo que el autor muriera antes del 7 de diciembre de 1987. En ese caso son 80 años.</li>
-<li><strong>Estados Unidos:</strong> según la información de Project Gutenberg.</li>
+<li><strong>Estados Unidos:</strong> según la información de Project Gutenberg. Las traducciones de Wikisource, a los 95 años de publicarse.</li>
 </ul>
 <p>Si una obra tiene varios autores, contamos desde la muerte del último. Si falta algún dato, no se publica. El traductor también tiene derechos: una traducción solo se publica si han pasado los mismos plazos desde su muerte. Son traducciones antiguas, hechas por personas, y alguna puede apartarse del original.</p>
 <p>En otros países los plazos pueden ser distintos. Esta información es orientativa y no es asesoramiento legal.</p>
@@ -187,13 +187,13 @@ const en = {
 <p>The name is a tribute to the Spanish poet and playwright Federico García Lorca and to La Barraca, the student theatre company he directed with Eduardo Ugarte during the Second Spanish Republic. From 1932, its students toured Spain performing Cervantes, Lope de Vega and Calderón in town squares, for people who had little access to theatre.</p>
 <p>This site shares that idea: classics within everyone’s reach.</p>
 <h2 id="textos">Where the texts come from</h2>
-<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, where a community of volunteers prepares them. Here we lay them out for comfortable reading: we remove illustration captions and anything added by other people, such as introductions, prefaces, indexes and editors’ notes. We do not change the words of the author or the translator. Spelling follows the edition Project Gutenberg used: some keep the old spelling and others modernise it. La Barraca is an independent project and is not affiliated with Project Gutenberg.</p>
+<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, and some translations from <a href="https://wikisource.org/">Wikisource</a>. Their volunteer communities prepare them. Here we lay them out for comfortable reading: we remove illustration captions and anything added by other people, such as introductions, prefaces, indexes and editors’ notes. We do not change the words of the author or the translator. Spelling follows the edition they used: some keep the old spelling and others modernise it. La Barraca is an independent project and is not affiliated with Project Gutenberg or Wikisource.</p>
 <h2 id="derechos">How we work out copyright</h2>
 <p>We only publish works that, by our calculation, are in the public domain in all three of these territories:</p>
 <ul>
 <li><strong>European Union:</strong> from 1 January after 70 years have passed since the author’s death.</li>
 <li><strong>Spain:</strong> the same, unless the author died before 7 December 1987. In that case the term is 80 years.</li>
-<li><strong>United States:</strong> according to Project Gutenberg.</li>
+<li><strong>United States:</strong> according to Project Gutenberg. For translations from Wikisource, 95 years after publication.</li>
 </ul>
 <p>When a work has several authors, we count from the death of the last one. If any detail is missing, the work is not published. Translators hold rights too: we only publish a translation when the same terms have passed since the translator’s death. These are old translations, made by people, and some may depart from the original.</p>
 <p>Terms may differ in other countries. This information is for guidance only and is not legal advice.</p>

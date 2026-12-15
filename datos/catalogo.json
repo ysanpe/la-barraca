@@ -78,7 +78,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "fr",
+          "titulo": "Orgueil et Prévention",
+          "traductor": {
+            "nombre": "Perks, Eloïse",
+            "nacimiento": 1790,
+            "muerte": 1850
+          },
+          "textos": [
+            "wikisource-1342-fr"
+          ],
+          "incompleta": true,
+          "fuente": "https://fr.wikisource.org/wiki/Orgueil_et_Pr%C3%A9vention",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1921
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1931
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 43,
@@ -494,7 +526,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "fr",
+          "titulo": "Les Hauts de Hurle-Vent",
+          "traductor": {
+            "nombre": "Delebecque, Frédéric",
+            "nacimiento": 1870,
+            "muerte": 1940
+          },
+          "textos": [
+            "wikisource-768-fr"
+          ],
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/Les_Hauts_de_Hurlevent_(trad._Delebecque)",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 2011
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2021
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 421,
@@ -551,7 +615,39 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "fr",
+          "titulo": "Enlevé !",
+          "traductor": {
+            "nombre": "Savine, Albert",
+            "nacimiento": 1859,
+            "muerte": 1927
+          },
+          "textos": [
+            "wikisource-421-fr"
+          ],
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/Enlev%C3%A9_!_(traduction_Savine)",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1998
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2008
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 550,
@@ -1033,7 +1129,69 @@
           "libre": true,
           "desde": null
         }
-      }
+      },
+      "traducciones": [
+        {
+          "idioma": "fr",
+          "titulo": "Le Pot d’or",
+          "traductor": {
+            "nombre": "La Bédollière, Émile de",
+            "nacimiento": 1812,
+            "muerte": 1883
+          },
+          "textos": [
+            "wikisource-17362-fr"
+          ],
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/Le_Pot_d%E2%80%99or",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1954
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1964
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "en",
+          "titulo": "The Golden Pot",
+          "traductor": {
+            "nombre": "Carlyle, Thomas",
+            "nacimiento": 1795,
+            "muerte": 1881
+          },
+          "textos": [
+            "wikisource-17362-en"
+          ],
+          "incompleta": false,
+          "fuente": "https://en.wikisource.org/wiki/The_Works_of_Thomas_Carlyle/Volume_22/The_Golden_Pot",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1952
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1962
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": 48359,
@@ -3077,6 +3235,36 @@
             "espana": {
               "libre": true,
               "desde": 1963
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "fr",
+          "titulo": "La vie est un songe",
+          "traductor": {
+            "nombre": "Damas-Hinard",
+            "nacimiento": 1805,
+            "muerte": 1891
+          },
+          "textos": [
+            "wikisource-54436-fr"
+          ],
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/La_vie_est_un_songe",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1962
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1972
             },
             "eeuu": {
               "libre": true,

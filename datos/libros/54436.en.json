@@ -321,7 +321,7 @@
       {"tipo":"personaje","texto":"CLARIN.","id":"p-288"},
       {"tipo":"verso","texto":"See, sir, Sigismund advances.","id":"p-289"},
       {"tipo":"subtitulo","texto":"Scene III"},
-      {"tipo":"presentes","texto":"_[Music and song.]  SIGISMUND enters, lost in amazement.  Servants minister to him, presenting costly robes. —CLOTALDO, and CLARIN._","id":"p-290"},
+      {"tipo":"acotacion","texto":"_[Music and song.]  SIGISMUND enters, lost in amazement.  Servants minister to him, presenting costly robes. —CLOTALDO, and CLARIN._","id":"p-290"},
       {"tipo":"personaje","texto":"SIGISMUND.","id":"p-291"},
       {"tipo":"verso","texto":"Help me, Heaven, what's this I see!\nHelp me, Heaven, what's this I view!\nThings I scarce believe are true,\nBut, if true, which fright not me.\nI in palaces of state?\nI 'neath silks and cloth of gold?\nI, around me, to behold\nRich-robed servants watch and wait?\nI so soft a bed to press\nWhile sweet sleep my senses bowed?\nI to wake in such a crowd,\nWho assist me even to dress?\n'Twere deceit to say I dream,\nWaking I recall my lot,\nI am Sigismund, am I not?\nHeaven make plain what dark doth seem!\nTell me, what has phantasy —\nWild, misleading, dream-adept —\nSo effected while I slept,\nThat I still the phantoms see?\nBut let that be as it may,\nWhy perplex myself and brood?\nBetter taste the present good,\nCome what will some other day.","id":"p-292"},
       {"tipo":"personaje","texto":"FIRST SERVANT _[aside to the Second Servant, and to CLARIN]._","id":"p-293"},
