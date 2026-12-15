@@ -70,8 +70,13 @@ function nombreArchivo(obra) {
 
 /** Nombre de un idioma escrito en otro: ("en", "es") → "Inglés" */
 function nombreIdioma(codigo, idioma) {
-  const nombre = new Intl.DisplayNames([idioma], { type: 'language' }).of(codigo);
+  const nombre = idiomaEnFrase(codigo, idioma);
   return nombre[0].toUpperCase() + nombre.slice(1);
+}
+
+/** Nombre de un idioma dentro de una frase: ("en", "es") → "inglés", pero ("es", "en") → "Spanish" */
+function idiomaEnFrase(codigo, idioma) {
+  return new Intl.DisplayNames([idioma], { type: 'language' }).of(codigo);
 }
 
 /** Temáticas de una obra (los nombres de sus colecciones), para el filtro del inicio. */
@@ -79,13 +84,9 @@ function tematicasDe(obra, idioma) {
   return obra.tematicas.map((tematica) => IDIOMAS[idioma].tematicas[tematica] ?? tematica);
 }
 
-/** Opciones de un desplegable, ordenadas y sin repetir: [[valor, texto], ...] */
-function crearOpciones(valores, idioma, aTexto = (valor) => valor) {
-  return [...new Set(valores)]
-    .map((valor) => [valor, aTexto(valor)])
-    .sort((a, b) => a[1].localeCompare(b[1], idioma))
-    .map(([valor, texto]) => `<option value="${escaparHtml(valor)}">${escaparHtml(texto)}</option>`)
-    .join('');
+/** Ordena por orden alfabético y quita los repetidos. */
+function ordenar(valores, idioma) {
+  return [...new Set(valores)].sort((a, b) => a.localeCompare(b, idioma));
 }
 
 function autoresDe(obra, idioma) {
@@ -148,7 +149,7 @@ ${enHead}</head>
 <a class="saltar" href="#contenido">${t.saltar}</a>
 ${barra ? barra(cambiarIdioma) : cabecera}
 ${contenido}
-<footer class="pie"><div><span>La Barraca · ${t.lema}</span><a href="${base}acerca.html#textos">${t.pieDerechos}</a></div></footer>
+<footer class="pie"><div><span>La Barraca · ${t.lema}</span><a class="boton" href="${base}acerca.html#textos">${t.pieDerechos}</a></div></footer>
 <script src="${raiz}${conVersion('sitio.js')}"></script>
 </body>
 </html>
@@ -159,14 +160,19 @@ function paginaInicio(obras, idioma = 'es') {
   const t = IDIOMAS[idioma];
   const ruta = 'index.html';
   const { raiz } = caminos(ruta, idioma);
-  const tematicas = crearOpciones(obras.flatMap((obra) => tematicasDe(obra, idioma)), idioma);
-  const idiomas = crearOpciones(obras.flatMap((obra) => obra.idiomas), idioma, (codigo) => nombreIdioma(codigo, idioma));
+  const tematicas = ordenar(obras.flatMap((obra) => tematicasDe(obra, idioma)), idioma)
+    .map((tematica) => `<option value="${escaparHtml(tematica)}">${escaparHtml(tematica)}</option>`)
+    .join('');
+  // "Idiomas: alemán, español e inglés". Al filtrar, sitio.js lo vuelve a escribir
+  const idiomasDe = (obra) => obra.idiomas.map((codigo) => idiomaEnFrase(codigo, idioma));
+  const idiomas = ordenar(obras.flatMap(idiomasDe), idioma);
+  const textoIdiomas = (idiomas.length === 1 ? t.unIdioma : t.variosIdiomas).replace('{idiomas}', new Intl.ListFormat(idioma).format(idiomas));
 
   const tarjetas = obras.map((obra) => {
     const titulo = escaparHtml(obra.titulo);
     const autores = escaparHtml(autoresDe(obra, idioma));
     const imagen = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900" loading="lazy">` : '';
-    return `<li data-texto="${titulo} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(obra.idiomas.join(' '))}">
+    return `<li data-texto="${titulo} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
 <a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(obra.idiomas[0])}">${titulo}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
@@ -184,12 +190,11 @@ function paginaInicio(obras, idioma = 'es') {
 ${ESCENARIO}
 </div></div>
 <div class="catalogo">
-<form class="filtros" role="search" data-ninguna="${t.ningunaObra}" data-una="${t.unaObra}" data-varias="${t.variasObras}" hidden>
+<form class="filtros" role="search" data-ninguna="${t.ningunaObra}" data-un-idioma="${t.unIdioma}" data-varios-idiomas="${t.variosIdiomas}" hidden>
 <label>${t.buscar}<input type="search" id="buscar" autocomplete="off"></label>
 <label>${t.tematica}<select id="tematica"><option value="">${t.todas}</option>${tematicas}</select></label>
-<label>${t.idioma}<select id="idioma"><option value="">${t.todos}</option>${idiomas}</select></label>
 </form>
-<p class="recuento" role="status">${t.variasObras.replace('{n}', obras.length)}</p>
+<p class="idiomas" role="status">${escaparHtml(textoIdiomas)}</p>
 <ul class="obras">
 ${tarjetas.join('\n')}
 </ul>
@@ -207,9 +212,10 @@ function paginaFicha(obra, derechos, idioma = 'es') {
   const estado = ({ desde }) => (desde === null || desde < 1900 ? t.libre : t.libreDesde(desde));
   const temas = obra.temas.map((tema) => tema.replaceAll(' -- ', ' — ')).join(' · ');
   const portada = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900">` : '';
-  // El resumen va en el idioma de la obra, y los temas de Gutenberg, en inglés.
+  // El resumen va en el idioma de la obra, salvo que "idiomaResumen" diga otra
+  // cosa (los de las obras francesas, en español). Los temas de Gutenberg, en inglés.
   // "lang" se lo indica a los lectores de pantalla.
-  const resumen = obra.resumen ? `<p class="resumen" lang="${escaparHtml(obra.idiomas[0])}">${escaparHtml(obra.resumen)}</p>` : '';
+  const resumen = obra.resumen ? `<p class="resumen" lang="${escaparHtml(obra.idiomaResumen ?? obra.idiomas[0])}">${escaparHtml(obra.resumen)}</p>` : '';
   const notaPrejuicios = obra.notaPrejuicios ? `<p class="prejuicios">${t.notaPrejuicios}</p>` : '';
   const escuchar = obra.audio ? `<a class="boton" href="${escaparHtml(obra.audio)}">${t.escuchar}</a>` : '';
 
@@ -319,7 +325,7 @@ function paginaAcerca(idioma = 'es') {
     ruta,
     titulo: `${t.acercaDe} — La Barraca`,
     descripcion: t.descripcionAcerca,
-    contenido: `<main id="contenido" class="prosa">\n${t.acerca(caminos(ruta, idioma).raiz)}\n</main>`,
+    contenido: `<main id="contenido" class="acerca">\n${t.acerca(caminos(ruta, idioma).raiz)}\n</main>`,
   });
 }
 

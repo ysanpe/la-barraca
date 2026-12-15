@@ -15,17 +15,17 @@ const es = {
   pieDerechos: 'Procedencia y derechos',
 
   // Inicio
-  presentacion: 'La Barraca reúne clásicos de dominio público en colecciones escogidas, para leerlos gratis y sin registrarse.',
+  presentacion: 'La Barraca reúne clásicos originales de dominio público en colecciones escogidas, para leerlos gratis y sin registrarse.',
   buscar: 'Buscar por título o autor',
   tematica: 'Temática',
   todas: 'Todas',
   idioma: 'Idioma',
-  todos: 'Todos',
-  unaObra: '1 obra',
-  variasObras: '{n} obras',
-  ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
+  // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
+  unIdioma: 'Idioma: {idiomas}',
+  variosIdiomas: 'Idiomas: {idiomas}',
+  ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia de temática.',
   // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
-  tematicas: { 'Horror cósmico': 'Horror cósmico', 'Literatura hispánica': 'Literatura hispánica' },
+  tematicas: { 'Horror cósmico': 'Horror cósmico', 'Literatura hispánica': 'Literatura hispánica', 'Literatura en alemán': 'Literatura en alemán', 'Literatura en francés': 'Literatura en francés' },
 
   // Ficha
   tituloFicha: (obra, autor) => `${obra}, de ${autor}`,
@@ -96,16 +96,15 @@ const en = {
   acercaDe: 'About the project',
   pieDerechos: 'Sources and rights',
 
-  presentacion: 'La Barraca brings together public domain classics in hand-picked collections, to read for free and without signing up.',
+  presentacion: 'La Barraca brings together public domain classics, in their original language, in hand-picked collections to read for free and without signing up.',
   buscar: 'Search by title or author',
   tematica: 'Theme',
   todas: 'All',
   idioma: 'Language',
-  todos: 'All',
-  unaObra: '1 work',
-  variasObras: '{n} works',
-  ningunaObra: 'No works match. Try another search or change the filters.',
-  tematicas: { 'Horror cósmico': 'Cosmic horror', 'Literatura hispánica': 'Hispanic literature' },
+  unIdioma: 'Language: {idiomas}',
+  variosIdiomas: 'Languages: {idiomas}',
+  ningunaObra: 'No works match. Try another search or change the theme.',
+  tematicas: { 'Horror cósmico': 'Cosmic horror', 'Literatura hispánica': 'Hispanic literature', 'Literatura en alemán': 'German-language literature', 'Literatura en francés': 'French-language literature' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
   descripcionFicha: (obra, autor) => `Read ${obra}, by ${autor}, for free.`,

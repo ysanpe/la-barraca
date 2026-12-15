@@ -13,7 +13,7 @@
 // teatro.js y poesia.js; el formato de cada obra se indica en su colección.
 // =============================================================================
 
-const { escaparHtml, formatear, unirLineas, sangria } = require('./marcas.js');
+const { escaparHtml, formatear, unirLineas, sangria, aMinusculas } = require('./marcas.js');
 const { leerPoesia } = require('./poesia.js');
 const { leerTeatro } = require('./teatro.js');
 
@@ -42,6 +42,8 @@ function separarNotas(texto) {
   const resto = texto
     .replace(/\[(Transcriber['’]s note:[^\]]*)\]/gi, guardar)
     .replace(/\[((?:Footnote|Nota) \d+:[^\]]*)\]/g, guardar)
+    // En los libros franceses, la nota es un bloque con sangría: "  [1] Environ 106 mètres."
+    .replace(/(?<=\n[ \t]*\n) {1,4}(\[\d+\] [^\n]+(?:\n {1,4}\S[^\n]*)*)(?=\n[ \t]*\n)/g, guardar)
     // Sin corchetes, la nota ocupa el final del archivo
     .replace(/^(Transcriber['’]s note:\s*\n[\s\S]*)$/im, guardar);
   return { resto, notas };
@@ -61,14 +63,36 @@ function quitarEncabezado(bloques) {
 
 /**
  * Si el bloque es un título de capítulo, devuelve su número y su nombre.
- * Formas que aparecen: "2", "XII.", "-I-", "_1. The Horror in Clay._"
+ * Formas que aparecen: "2", "XII.", "-I-", "_1. The Horror in Clay._",
+ * "Erstes Kapitel", "ERSTE VIGILIE.", "PREMIÈRE PARTIE" y "CHAPITRE PREMIER".
  */
 function leerCapitulo(bloque) {
   const linea = bloque.trim();
   const conNombre = linea.match(/^_(\d+)\. (.+?)\.?_$/);
   if (conNombre) return { numero: conNombre[1], nombre: conNombre[2] };
+  const aleman = linea.match(/^(\p{Lu}\p{L}+) (Kapitel|KAPITEL|VIGILIE)\.?$/u);
+  if (aleman) return { numero: null, nombre: aleman.slice(1).map((palabra) => palabra[0] + palabra.slice(1).toLowerCase()).join(' ') };
+  if (/^(PREMI[EÈ]RE|SECONDE|(DEUX|TROIS|QUATR)I[EÈ]ME) PARTIE$/.test(linea)) {
+    return { numero: null, nombre: aMinusculas(linea.replace(/I[EÈ](?=[RM]E)/, 'IÈ')) };
+  }
+  const frances = linea.match(/^CHAPITRE (PREMIER|[IVXL]+)$/);
+  if (frances) return { numero: frances[1] === 'PREMIER' ? 'I' : frances[1], nombre: null };
   const soloNumero = linea.match(/^(\d{1,2}|[IVXL]+)\.?$|^-([IVXL]+)-$/);
   return soloNumero ? { numero: soloNumero[1] ?? soloNumero[2], nombre: null } : null;
+}
+
+/**
+ * Algunos libros no numeran los capítulos: su título es una línea suelta con
+ * cuatro líneas en blanco delante. Si hay menos de tres, no son capítulos.
+ */
+function buscarTitulosSueltos(texto) {
+  const titulos = [...`\n\n\n\n\n${texto.trimStart()}`.matchAll(/\n{5}(\p{Lu}[^\n]{2,40}[\p{L}])(?=\n\n)/gu)].map(([, titulo]) => titulo);
+  return new Set(titulos.length < 3 || titulos.some(leerCapitulo) ? [] : titulos);
+}
+
+/** "LE BOHÉMIEN A L'ÉCOLE" → "Le bohémien à l'école" (antes no se ponían tildes a la A) */
+function tituloFrances(titulo) {
+  return aMinusculas(titulo.replace(/_/g, '').replace(/(?<=^| )A(?= )/g, 'À').replace(/(?<!\.)\.$/, ''));
 }
 
 /** Quita la sangría común a todas las líneas. */
@@ -81,7 +105,9 @@ function sinMargen(lineas) {
 function leerBloque(bloque) {
   const lineas = bloque.split('\n').filter((linea) => linea.trim());
   if (/^[\s*]+$/.test(bloque)) return { tipo: 'separador' };
-  if (bloque.trim() === 'THE END') return { tipo: 'centrado', html: 'THE END' };
+  if (/^(THE END|ENDE|Ende|Ende des Märchens\.)$/.test(bloque.trim())) return { tipo: 'centrado', html: bloque.trim() };
+  if (/^FIN\.?$/.test(bloque.trim())) return { tipo: 'centrado', html: 'FIN' };
+  if (/^FIN DE LA \p{Lu}+ PARTIE\.?$/u.test(bloque.trim())) return { tipo: 'centrado', html: tituloFrances(bloque.trim()) };
   // Esquema dibujado con letras (el orden de batalla de Trafalgar): se deja tal cual
   if (lineas.length > 3 && lineas.every((linea) => /[+|]\s*$/.test(linea))) return { tipo: 'html', html: `<pre tabindex="0">${escaparHtml(sinMargen(lineas))}</pre>` };
 
@@ -112,17 +138,26 @@ function leerProsa(texto) {
   const { resto, notas } = separarNotas(quitarIlustraciones(texto));
   const bloques = quitarEncabezado(resto.split(/\n[ \t]*\n/).filter((bloque) => bloque.trim()));
 
+  let anterior = '';
+  const titulosSueltos = buscarTitulosSueltos(resto);
+
   const capitulos = [{ numero: null, nombre: null, partes: [] }];
   for (const bloque of bloques) {
-    const capitulo = leerCapitulo(bloque);
+    const capitulo = titulosSueltos.has(bloque.trim()) ? { numero: null, nombre: bloque.trim() } : leerCapitulo(bloque);
     const actual = capitulos.at(-1);
     if (capitulo) {
       capitulos.push({ ...capitulo, conGuiones: bloque.trim().startsWith('-'), partes: [] });
+    } else if (/ KAPITEL$/.test(anterior) && /^.{1,70}$/.test(bloque.trim())) {
+      // "ERSTES KAPITEL" y, en el bloque siguiente, "Verhaftung"
+      Object.assign(actual, { numero: actual.nombre, nombre: bloque.trim() });
+    } else if (/^CHAPITRE /.test(anterior) && /^[^\n]{1,70}$/.test(bloque.trim())) {
+      actual.nombre = tituloFrances(bloque.trim()); // "CHAPITRE II" y, en el bloque siguiente, "L'ÉVASION"
     } else if (actual.conGuiones && !actual.nombre && actual.partes.length === 0 && /^.{1,60}$/.test(bloque.trim())) {
       actual.nombre = bloque.trim(); // "-I-" y, en el bloque siguiente, "Perdido"
     } else {
       actual.partes.push(leerBloque(bloque));
     }
+    anterior = bloque.trim();
   }
 
   // Lo que hay antes del primer título puede ser una cita inicial (si el primer

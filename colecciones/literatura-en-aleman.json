@@ -1,0 +1,11 @@
+{
+  "nombre": "Literatura en alemán",
+  "descripcion": "Novelas y relatos en alemán, del Romanticismo a la Viena y la Praga de principios del siglo XX.",
+  "ids": [22367, 69327, 24173, 46184, 45798, 35312, 17362],
+  "ajustes": {
+    "69327": { "titulo": "Der Prozess" },
+    "24173": { "titulo": "Brennendes Geheimnis" },
+    "46184": { "titulo": "Frau Jenny Treibel" },
+    "35312": { "titulo": "Aus dem Leben eines Taugenichts" }
+  }
+}

@@ -65,6 +65,18 @@ test('El botón "Escuchar" solo aparece si la obra tiene audio', () => {
   assert.match(ficha(crearObra({ audio: 'https://ejemplo.test/audio.mp3' })), /Escuchar/);
 });
 
+test('El lector no comparte clase con la página "Sobre el proyecto", que va en dos columnas', () => {
+  const clase = (html, etiqueta) => html.match(new RegExp(`<${etiqueta}[^>]* class="([^"]+)"`))[1];
+  const articulo = clase(paginaLector(crearObra({ formato: 'prosa' }), 'Uno.'), 'article');
+  assert.notEqual(articulo, clase(paginaAcerca(), 'main'));
+});
+
+test('El resumen indica su idioma, aunque no sea el de la obra', () => {
+  const ficha = (obra) => paginaFicha(obra, calcularDerechos(obra, 2026));
+  assert.match(ficha(crearObra({ idiomas: ['fr'] })), /class="resumen" lang="fr"/);
+  assert.match(ficha(crearObra({ idiomas: ['fr'], idiomaResumen: 'es' })), /class="resumen" lang="es"/);
+});
+
 test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idioma', () => {
   const ficha = (obra, idioma) => paginaFicha(obra, calcularDerechos(obra, 2026), idioma);
   const marcada = crearObra({ notaPrejuicios: true });
@@ -73,12 +85,15 @@ test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idiom
   assert.match(ficha(marcada, 'en'), /reflects prejudices of its time/);
 });
 
-test('El inicio presenta el proyecto y ofrece cada temática e idioma una sola vez', () => {
+test('El inicio presenta el proyecto y ofrece cada temática una sola vez y dice los idiomas', () => {
   const obras = [crearObra(), crearObra({ id: 2, idiomas: ['es'], tematicas: ['Teatro'] }), crearObra({ id: 3 })];
   const html = paginaInicio(obras);
-  assert.match(html, /La Barraca reúne clásicos de dominio público/);
+  assert.match(html, /La Barraca reúne clásicos originales de dominio público/);
   const opciones = [...html.matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
-  assert.deepEqual(opciones, ['Horror cósmico:Horror cósmico', 'Teatro:Teatro', 'es:Español', 'en:Inglés']);
+  assert.deepEqual(opciones, ['Horror cósmico:Horror cósmico', 'Teatro:Teatro']);
+  assert.match(html, />Idiomas: español e inglés</);
+  assert.match(paginaInicio(obras, 'en'), />Languages: English and Spanish</);
+  assert.match(paginaInicio([crearObra()]), />Idioma: inglés</);
 });
 
 test('Los dos idiomas tienen los mismos textos, y ninguno está vacío', () => {
