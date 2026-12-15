@@ -178,7 +178,7 @@ function crearLibro(obra, texto, anterior, origen = {}) {
     idioma: obra.idiomas[0],
     titulo: obra.titulo,
     autores: obra.autores.map(({ nombre }) => nombre),
-    traductor: null, // por ahora solo publicamos originales
+    traductor: obra.traductor ?? null,
     formato,
     fuente: { nombre: 'Project Gutenberg', enlace: obra.fuente, ...(origen.descargado && { descargado: origen.descargado }) },
     ultimoParrafo,
@@ -254,9 +254,28 @@ function guardarLibro(libro) {
   fs.writeFileSync(rutaLibro(libro.obra, libro.idioma), escribirJson(libro), 'utf-8');
 }
 
-/** Convierte una obra del catálogo a partir de su original. */
-function convertirObra(obra) {
-  return crearLibro(obra, leerTextoLimpio(obra.id), leerLibro(obra.id, obra.idiomas[0]), leerOrigenes()[obra.id]);
+/**
+ * Ediciones de una obra: la original y sus traducciones. Cada una tiene la misma forma que
+ * una obra del catálogo, con su idioma, su título y, si es una traducción, su traductor.
+ * "textos" son los números de los originales, porque una edición puede tener varios tomos.
+ */
+function edicionesDe(obra) {
+  const { traducciones = [], ...original } = obra;
+  return [
+    { ...original, textos: [obra.id] },
+    ...traducciones.map(({ idioma, traductor, ...traduccion }) => ({
+      ...original,
+      ...traduccion,
+      idiomas: [idioma],
+      traductor: traductor.nombre,
+    })),
+  ];
+}
+
+/** Convierte una edición (ver edicionesDe) a partir de su original. */
+function convertirObra(edicion) {
+  const textos = edicion.textos ?? [edicion.id];
+  return crearLibro(edicion, textos.map(leerTextoLimpio).join('\n\n'), leerLibro(edicion.id, edicion.idiomas[0]), leerOrigenes()[textos[0]]);
 }
 
 // -----------------------------------------------------------------------------
@@ -307,16 +326,17 @@ function pintarLibro({ capitulos, notas, formato }) {
 
 function main() {
   const { obras } = JSON.parse(fs.readFileSync(path.join(DATOS, 'catalogo.json'), 'utf-8'));
+  const ediciones = obras.flatMap(edicionesDe);
   let cambiados = 0;
-  for (const obra of obras) {
+  for (const obra of ediciones) {
     const antes = JSON.stringify(leerLibro(obra.id, obra.idiomas[0]));
     const libro = convertirObra(obra);
     if (JSON.stringify(libro) === antes) continue;
     guardarLibro(libro);
     cambiados++;
-    console.log(`✓ ${obra.titulo} (${obra.id})`);
+    console.log(`✓ ${obra.titulo} (${obra.id}, ${obra.idiomas[0]})`);
   }
-  console.log(`${obras.length} libros revisados; ${cambiados} han cambiado.`);
+  console.log(`${ediciones.length} libros revisados; ${cambiados} han cambiado.`);
 }
 
 if (require.main === module) {
@@ -329,6 +349,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  convertirObra, crearLibro, emparejar, guardarLibro, guardarOriginal, leerLibro, leerOrigenes, leerOriginal, leerTextoLimpio,
+  convertirObra, crearLibro, edicionesDe, emparejar, guardarLibro, guardarOriginal, leerLibro, leerOrigenes, leerOriginal, leerTextoLimpio,
   pintarLibro, rutaLibro, validarLibro,
 };

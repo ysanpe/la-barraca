@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calcularDerechos } = require('./derechos.js');
+const { calcularDerechos, calcularDerechosTraduccion } = require('./derechos.js');
 
 // Fijamos el año para que las pruebas den lo mismo dentro de 20 años
 const ANIO = 2026;
@@ -73,6 +73,18 @@ test('Muerte en 1987: España usa 80 años por prudencia y se revisa a mano', ()
   assert.equal(derechos.revisarAMano, true);
   assert.equal(derechos.ue.desde, 2058);
   assert.equal(derechos.espana.desde, 2068);
+});
+
+test('Una traducción no es libre hasta que lo son la obra y el trabajo de quien traduce', () => {
+  const traducir = (traductor, copyright = false, original = obra([LORCA])) => calcularDerechosTraduccion(original, { traductor, copyright }, ANIO);
+  const antiguo = { nombre: 'Antiguo', nacimiento: 1850, muerte: 1900 };
+  const moderno = { nombre: 'Moderno', nacimiento: 1880, muerte: 1946 };
+  assert.deepEqual(traducir(antiguo).ue, { libre: true, desde: 2007 }); // manda Lorca
+  assert.deepEqual(traducir(moderno).espana, { libre: false, desde: 2027 }); // manda quien traduce
+  assert.equal(traducir({ nombre: 'X', nacimiento: null, muerte: null }).revisarAMano, true);
+  assert.equal(traducir(antiguo, true).eeuu.libre, false);
+  assert.equal(traducir(antiguo, false, obra([LORCA], true)).eeuu.libre, false);
+  assert.equal(traducir(antiguo, null).eeuu.libre, null);
 });
 
 test('EE. UU. depende del campo "copyright" de Gutenberg', () => {

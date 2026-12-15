@@ -7,6 +7,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { aMinusculas, esMayusculas } = require('./marcas.js');
 
 const RUTA_RECORTES = path.join(__dirname, '..', 'colecciones', 'recortes.json');
 
@@ -84,6 +85,12 @@ function leerRecortes() {
  * las ediciones en las que son de otra persona. { "negritas": true } convierte "#así#".
  * { "verso": "En la tranquila noche" } señala la estrofa que empieza así, si el lector la
  * confunde con prosa porque sus versos son largos.
+ *
+ * Para los libros en los que cambia algo de forma regular:
+ * - { "patron": "^Part (I+)$", "por": "#: | Part $1" } es una expresión regular, línea a línea.
+ *   "#: II | Nombre" es la marca de un capítulo, con su número y su nombre (pueden faltar).
+ * - { "titulosBajoNumero": true }: el título va en mayúsculas debajo del número romano.
+ * - { "teatroSeguido": true }: teatro en verso con el nombre delante (ver separarNombres).
  */
 function aplicarRecortes(texto, recortes = []) {
   for (const { errata, correcta } of recortes.filter((recorte) => recorte.errata)) {
@@ -102,6 +109,17 @@ function aplicarRecortes(texto, recortes = []) {
     texto = [antes, despues].filter(Boolean).join('\n\n');
     if (hasta === undefined) texto += '\n';
   }
+  for (const { patron, por } of recortes.filter((recorte) => recorte.patron)) {
+    const cambiado = texto.replace(new RegExp(patron, 'gmu'), por);
+    if (cambiado === texto) console.warn(`   ⚠ El patrón "${patron}" no aparece; no cambia nada.`);
+    texto = cambiado;
+  }
+  if (recortes.some((recorte) => recorte.titulosBajoNumero)) {
+    texto = texto.replace(/^([IVXL]+)\n\n([^\n]{3,80})\n(?=\n)/gm, (todo, numero, titulo) =>
+      esMayusculas(titulo) ? `#: ${numero} | ${aMinusculas(titulo.replace(/\.$/, ''))}\n` : todo
+    );
+  }
+  if (recortes.some((recorte) => recorte.teatroSeguido)) texto = separarNombres(texto);
   if (recortes.some((recorte) => recorte.ilustraciones)) {
     texto = texto.replace(/\[(?:Illustration|Ilustración)(?:[^[\]]|\[[^[\]]*\])*\]/g, '');
   }
@@ -125,6 +143,52 @@ function aplicarRecortes(texto, recortes = []) {
   if (recortes.some((recorte) => recorte.negritas)) texto = texto.replace(/#([^#\n]+)#/g, '_$1_');
   const notas = recortes.filter((recorte) => recorte.nota).map((recorte) => recorte.nota);
   return notas.length > 0 ? quitarNotas(texto, notas) : texto;
+}
+
+/**
+ * Teatro en verso con el nombre en la primera línea y los versos sin sangría:
+ *
+ *   CLARIN [aside].  Say two, if you please;
+ *   Don't leave me out when making plaints like these.
+ *
+ * Lo deja como lo entiende teatro.js: el nombre en su línea y los versos con sangría. Un
+ * hueco grande tras el nombre indica que el verso lo empezó otro personaje.
+ * Lo que va antes de que hable nadie en la escena son acotaciones.
+ */
+function separarNombres(texto) {
+  const NOMBRE = /^(\p{Lu}[\p{Lu} ]*\p{Lu}\.?)( ?[[(][^\])]+[\])]\.?)?( {2,})(?=\S)/u;
+  let hablan = false;
+  let primero = false; // justo después de "### Scene I", donde va la lista de personajes
+  // Las acotaciones que ocupan su propia línea, en su propio bloque
+  // Algunas no llevan el corchete final: acaban con su línea
+  const cerrado = texto
+    .split(/(\n[ \t]*\n)/)
+    .map((trozo) => trozo.split('\n').map((linea, i, lineas) => (/^\[[^\]]*$/.test(linea) && !lineas.slice(i + 1).some((otra) => /^[^[]*\]/.test(otra)) ? `${linea}]` : linea)).join('\n'))
+    .join('');
+  const bloques = cerrado.replace(/^(\[[^\]]+\])$/gm, '\n$1\n').split(/\n[ \t]*\n/).map((bloque) => bloque.replace(/^\n+|\s+$/g, ''));
+  return bloques
+    .filter(Boolean)
+    .map((bloque) => {
+      const eraPrimero = primero;
+      primero = bloque.startsWith('### ');
+      if (bloque.startsWith('#')) {
+        hablan = false;
+        return bloque;
+      }
+      if (/^ /.test(bloque) || (eraPrimero && bloque.length < 120)) return bloque;
+      if (/^\[[^\]]+\]$/.test(bloque)) return `_${bloque}_`;
+      const versos = (lineas) => lineas.map((linea) => `    ${linea.replace(/\[[^\]]+\]/g, '_$&_')}`).join('\n');
+      const [inicio, nombre, aparte = '', hueco] = bloque.match(NOMBRE) ?? [];
+      if (nombre) {
+        hablan = true;
+        const [linea, ...resto] = bloque.slice(inicio.length).split('\n');
+        const comienzo = hueco.length > 2 ? ' '.repeat(hueco.length + 4) + linea : linea;
+        return `${nombre}${aparte && ` _${aparte.trim()}_`}\n\n${versos([comienzo, ...resto])}`;
+      }
+      if (hablan) return versos(bloque.split('\n'));
+      return `_${esMayusculas(bloque) ? aMinusculas(bloque) : bloque}_`;
+    })
+    .join('\n\n');
 }
 
 /**

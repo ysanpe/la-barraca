@@ -4,10 +4,10 @@
 // Qué hace:
 //   1. Lee datos/catalogo.json y los libros de datos/libros/
 //   2. Elige las obras que se pueden publicar (ver esPublicable)
-//   3. Crea la página de inicio, una ficha y un lector por obra, y "Sobre el proyecto"
+//   3. Crea la página de inicio, una ficha por obra, un lector por cada idioma en que está, y "Sobre el proyecto"
 //   4. Copia los estilos, el JavaScript, la tipografía y las portadas
 //
-// Cada página se crea en los dos idiomas: en español en web/ y en inglés en web/en/
+// Cada página se crea en los dos idiomas de la web: en español en web/ y en inglés en web/en/
 //
 // Uso:  node scripts/web.js   (después, abre web/index.html)
 //
@@ -18,10 +18,10 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { calcularDerechos } = require('./derechos.js');
+const { calcularDerechos, calcularDerechosTraduccion } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
 const { nombreParaPortada } = require('./portadas.js');
-const { leerLibro, pintarLibro } = require('./libros.js');
+const { edicionesDe, leerLibro, pintarLibro } = require('./libros.js');
 const { escaparHtml } = require('./marcas.js');
 
 const RAIZ = path.join(__dirname, '..');
@@ -57,8 +57,11 @@ function esPublicable(derechos) {
   return !derechos.revisarAMano && [derechos.ue, derechos.espana, derechos.eeuu].every(({ libre }) => libre === true);
 }
 
-/** Nombre del archivo de la obra: "68283-the-call-of-cthulhu.html" */
-function nombreArchivo(obra) {
+/**
+ * Nombre del archivo de la obra: "68283-the-call-of-cthulhu.html".
+ * El de una traducción acaba en su idioma: "43-strange-case-of-dr-jekyll-and-mr-hyde-es.html"
+ */
+function nombreArchivo(obra, idiomaTraduccion = null) {
   const titulo = obra.titulo
     .normalize('NFD')
     .replace(/[̀-ͯ'’]/g, '') // tildes y apóstrofos
@@ -66,7 +69,7 @@ function nombreArchivo(obra) {
     .replace(/[^a-z0-9]+/g, '-')
     .slice(0, 60)
     .replace(/^-|-$/g, '');
-  return `${[obra.id, titulo].filter(Boolean).join('-')}.html`;
+  return `${[obra.id, titulo, idiomaTraduccion].filter(Boolean).join('-')}.html`;
 }
 
 /** Nombre de un idioma escrito en otro: ("en", "es") → "Inglés" */
@@ -165,15 +168,19 @@ function paginaInicio(obras, idioma = 'es') {
     .map((tematica) => `<option value="${escaparHtml(tematica)}">${escaparHtml(tematica)}</option>`)
     .join('');
   // "Idiomas: alemán, español e inglés". Al filtrar, sitio.js lo vuelve a escribir
-  const idiomasDe = (obra) => obra.idiomas.map((codigo) => idiomaEnFrase(codigo, idioma));
+  const idiomasDe = (obra) => edicionesDe(obra).flatMap(({ idiomas }) => idiomas).map((codigo) => idiomaEnFrase(codigo, idioma));
   const idiomas = ordenar(obras.flatMap(idiomasDe), idioma);
   const textoIdiomas = (idiomas.length === 1 ? t.unIdioma : t.variosIdiomas).replace('{idiomas}', new Intl.ListFormat(idioma).format(idiomas));
+
+  const opcionesIdioma = idiomas.map((nombre) => `<option value="${escaparHtml(nombre)}">${escaparHtml(nombre[0].toUpperCase() + nombre.slice(1))}</option>`).join('');
 
   const tarjetas = obras.map((obra) => {
     const titulo = escaparHtml(obra.titulo);
     const autores = escaparHtml(autoresDe(obra, idioma));
     const imagen = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900" loading="lazy">` : '';
-    return `<li data-texto="${titulo} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
+    // También se encuentra por el título de sus traducciones
+    const titulos = escaparHtml([...new Set(edicionesDe(obra).map((edicion) => edicion.titulo))].join(' '));
+    return `<li data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
 <a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(obra.idiomas[0])}">${titulo}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
@@ -194,6 +201,7 @@ ${ESCENARIO}
 <form class="filtros" role="search" data-ninguna="${t.ningunaObra}" data-un-idioma="${t.unIdioma}" data-varios-idiomas="${t.variosIdiomas}" hidden>
 <label>${t.buscar}<input type="search" id="buscar" autocomplete="off"></label>
 <label>${t.tematica}<select id="tematica"><option value="">${t.todas}</option>${tematicas}</select></label>
+<label>${t.idioma}<select id="idioma"><option value="">${t.todosIdiomas}</option>${opcionesIdioma}</select></label>
 </form>
 <p class="idiomas" role="status">${escaparHtml(textoIdiomas)}</p>
 <ul class="obras">
@@ -202,6 +210,24 @@ ${tarjetas.join('\n')}
 </div>
 </main>`,
   });
+}
+
+/**
+ * Para elegir en qué idioma leer, si la obra tiene traducciones. sitio.js lo
+ * muestra y cambia el enlace del botón; sin JavaScript quedan los enlaces.
+ */
+function selectorIdioma(obra, base, idioma) {
+  const t = IDIOMAS[idioma];
+  const [original, ...traducciones] = edicionesDe(obra);
+  if (traducciones.length === 0) return '';
+  const opciones = traducciones
+    .map(({ idiomas: [codigo] }) => ({ codigo, nombre: nombreIdioma(codigo, idioma), enlace: `${base}leer/${nombreArchivo(obra, codigo)}`, libro: `${obra.id}-${codigo}` }))
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, idioma));
+  const [codigo] = original.idiomas;
+  const todas = [{ codigo, nombre: t.idiomaOriginal(nombreIdioma(codigo, idioma)), enlace: `${base}leer/${nombreArchivo(obra)}`, libro: obra.id }, ...opciones];
+  return `<select class="elegir-idioma" aria-label="${t.idiomaLectura}" autocomplete="off" hidden>${todas
+    .map((opcion) => `<option value="${opcion.codigo}" data-enlace="${opcion.enlace}" data-libro="${opcion.libro}">${escaparHtml(opcion.nombre)}</option>`)
+    .join('')}</select><noscript>${opciones.map((opcion) => `<a class="boton" href="${opcion.enlace}">${escaparHtml(opcion.nombre)}</a>`).join('')}</noscript>`;
 }
 
 function paginaFicha(obra, derechos, idioma = 'es') {
@@ -234,7 +260,7 @@ ${portada}
 <div class="presentacion">
 ${resumen}
 ${notaPrejuicios}
-<p class="acciones"><a class="boton principal" href="${base}leer/${nombreArchivo(obra)}" data-leer="${obra.id}" data-seguir="${t.seguirLeyendo}">${t.leer}</a>${escuchar}</p>
+<p class="acciones"><a class="boton principal" href="${base}leer/${nombreArchivo(obra)}" data-leer="${obra.id}" data-seguir="${t.seguirLeyendo}">${t.leer}</a>${selectorIdioma(obra, base, idioma)}${escuchar}</p>
 </div>
 <div class="detalles">
 <h2>${t.derechos}</h2>
@@ -256,14 +282,19 @@ ${temas ? `<dt>${t.temas}</dt><dd lang="en">${escaparHtml(temas)}</dd>` : ''}
   });
 }
 
-function paginaLector(obra, libro, idioma = 'es') {
+/** Lector de una obra. "traduccion" es la edición que se lee (ver edicionesDe), si no es la original. */
+function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
   const t = IDIOMAS[idioma];
-  const ruta = `leer/${nombreArchivo(obra)}`;
+  const edicion = traduccion ?? obra;
+  const ruta = `leer/${nombreArchivo(obra, traduccion?.idiomas[0])}`;
   const { base } = caminos(ruta, idioma);
   const { capitulos, notas } = pintarLibro(libro);
-  const idiomaObra = escaparHtml(obra.idiomas[0]);
-  const titulo = escaparHtml(obra.titulo);
+  const idiomaObra = escaparHtml(edicion.idiomas[0]);
+  const titulo = escaparHtml(edicion.titulo);
   const autores = autoresDe(obra, idioma);
+  const traductor = traduccion ? escaparHtml(nombreParaPortada(traduccion.traductor)) : null;
+  // Algunas traducciones vienen en varios tomos, cada uno en su página
+  const tomos = (traduccion?.textos ?? []).slice(1).map((id, i) => `, <a href="https://www.gutenberg.org/ebooks/${id}">${t.tomo(i + 2)}</a>`).join('');
   const ficha = `${base}obras/${nombreArchivo(obra)}`;
 
   // Cada capítulo va en su propia sección. Puede tener número, nombre ("Acto
@@ -297,8 +328,8 @@ function paginaLector(obra, libro, idioma = 'es') {
   return pagina({
     idioma,
     ruta,
-    titulo: t.tituloLector(obra.titulo),
-    descripcion: t.descripcionLector(obra.titulo, autores),
+    titulo: t.tituloLector(edicion.titulo),
+    descripcion: t.descripcionLector(edicion.titulo, autores),
     // Aplicamos los ajustes antes de pintar la página, para que no parpadee
     // En el móvil, lo normal es pasar páginas; en el ordenador, desplazarse
     enHead: "<script>try{for(const a of ['tema','fuente','lineas','letras','modo']){const v=localStorage.getItem('barraca-'+a);if(v)document.documentElement.dataset[a]=v}}catch{}" +
@@ -314,9 +345,9 @@ ${lista('modo', t.modoLectura, t.nombresModos, 'desplazar')}
 <fieldset><legend>${t.tema}</legend><div class="temas">${temas.join('')}</div></fieldset>
 </div>
 </div>`,
-    contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}">
+    contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}${traduccion ? `-${idiomaObra}` : ''}">
 <div class="texto">
-<header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p></header>
+<header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p>${traductor ? `<p class="traductor">${t.traduccionDe(traductor)}${traduccion.incompleta ? `. ${t.traduccionIncompleta}` : ''}</p>` : ''}</header>
 <p class="seguir" hidden><a class="boton" href="#">${t.seguirDondeLoDejaste}</a></p>
 ${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
 <article lang="${idiomaObra}" class="${escaparHtml(obra.formato ?? 'prosa')}">
@@ -324,7 +355,7 @@ ${secciones.join('\n')}
 </article>
 <div class="final">
 ${notas.map((nota) => `<p lang="${idiomaObra}">${nota}</p>`).join('\n')}
-<p>${t.procedencia} <a href="${escaparHtml(obra.fuente)}">Project Gutenberg</a>. <a href="${ficha}">${t.volverALaFicha}</a></p>
+${traductor ? `<p>${t.derechosTraduccion(traductor)}</p>\n` : ''}<p>${t.procedencia} <a href="${escaparHtml(edicion.fuente)}">Project Gutenberg</a>${tomos}. <a href="${ficha}">${t.volverALaFicha}</a></p>
 </div>
 </div>
 </main>
@@ -364,7 +395,13 @@ function main() {
     } else if (!libro) {
       console.warn(`⚠ No se publica "${obra.titulo}": falta su texto, datos/libros/${obra.id}.${obra.idiomas[0]}.json`);
     } else {
-      publicadas.push({ obra, derechos, libro });
+      // Cada traducción se publica solo si también es libre en los tres territorios
+      const traducciones = (obra.traducciones ?? []).filter((traduccion) => {
+        const libre = esPublicable(calcularDerechosTraduccion(obra, traduccion));
+        if (!libre) console.warn(`⚠ No se publica la traducción "${traduccion.titulo}" (${traduccion.idioma}): no consta como libre en la UE, España y EE. UU.`);
+        return libre;
+      });
+      publicadas.push({ obra: { ...obra, traducciones }, derechos, libro });
     }
   }
 
@@ -381,6 +418,10 @@ function main() {
     for (const { obra, derechos, libro } of publicadas) {
       escribir(`${carpeta}obras/${nombreArchivo(obra)}`, paginaFicha(obra, derechos, idioma));
       escribir(`${carpeta}leer/${nombreArchivo(obra)}`, paginaLector(obra, libro, idioma));
+      for (const traduccion of edicionesDe(obra).slice(1)) {
+        const [codigo] = traduccion.idiomas;
+        escribir(`${carpeta}leer/${nombreArchivo(obra, codigo)}`, paginaLector(obra, leerLibro(obra.id, codigo), idioma, traduccion));
+      }
     }
     escribir(`${carpeta}index.html`, paginaInicio(publicadas.map(({ obra }) => obra), idioma));
     escribir(`${carpeta}acerca.html`, paginaAcerca(idioma));
@@ -397,7 +438,8 @@ function main() {
     }
   }
 
-  console.log(`✓ Web creada con ${publicadas.length} obras, en español e inglés. Ábrela en web/index.html`);
+  const traducciones = publicadas.flatMap(({ obra }) => obra.traducciones).length;
+  console.log(`✓ Web creada con ${publicadas.length} obras y ${traducciones} traducciones, en español e inglés. Ábrela en web/index.html`);
 }
 
 if (require.main === module) {

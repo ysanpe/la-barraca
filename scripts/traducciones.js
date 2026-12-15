@@ -1,0 +1,84 @@
+// =============================================================================
+// traducciones.js — Importa las traducciones de las obras del catálogo
+//
+// Qué hace:
+//   1. Lee colecciones/traducciones.json: para cada obra, sus traducciones
+//   2. Descarga de Project Gutenberg los originales que falten
+//   3. Los convierte a nuestro formato: datos/libros/<obra>.<idioma>.json
+//   4. Las añade al catálogo, en el campo "traducciones" de cada obra
+//
+// La lista se escribe a mano, después de comprobar quién tradujo cada edición y cuándo
+// murió. Sin esos datos no se puede saber si es libre, y no se añade.
+//
+// "textos" son los números de Project Gutenberg: más de uno, si va en varios tomos. Los
+// recortes y correcciones de cada uno están en colecciones/recortes.json.
+// "incompleta" es para las que se saltan pasajes del original: el lector lo avisa.
+//
+// Uso:  node scripts/traducciones.js   (después de importar.js y antes de derechos.js)
+// =============================================================================
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { esperar, leerCopyrightRdf, pedirConReintentos } = require('./importar.js');
+const { convertirObra, edicionesDe, guardarLibro, guardarOriginal, leerOriginal } = require('./libros.js');
+
+const RAIZ = path.join(__dirname, '..');
+const RUTA_CATALOGO = path.join(RAIZ, 'datos', 'catalogo.json');
+const RUTA_TRADUCCIONES = path.join(RAIZ, 'colecciones', 'traducciones.json');
+const GUTENBERG = 'https://www.gutenberg.org/ebooks';
+const ESPERA_MS = 2000; // entre descargas, para no saturar el servidor
+
+async function descargar(url, descripcion) {
+  const respuesta = await pedirConReintentos(url, descripcion);
+  await esperar(ESPERA_MS);
+  return Buffer.from(await respuesta.arrayBuffer());
+}
+
+/** Prepara una traducción para el catálogo, y descarga lo que falte. */
+async function importarTraduccion({ idioma, titulo, traductor, textos, incompleta = false }, anterior) {
+  for (const id of textos) {
+    if (!leerOriginal(id)) guardarOriginal(id, await descargar(`${GUTENBERG}/${id}.txt.utf-8`, `el texto ${id}`));
+  }
+  // Derechos en EE. UU., como en importar.js: false = dominio público, null = no se sabe
+  let copyright = anterior?.copyright ?? null;
+  if (copyright === null) {
+    const derechos = [];
+    for (const id of textos) derechos.push(leerCopyrightRdf((await descargar(`${GUTENBERG}/${id}.rdf`, `la ficha ${id}`)).toString('utf-8')));
+    if (derechos.includes(true)) copyright = true;
+    else if (!derechos.includes(null)) copyright = false;
+  }
+  return { idioma, titulo, traductor, textos, incompleta, fuente: `${GUTENBERG}/${textos[0]}`, copyright, derechos: anterior?.derechos };
+}
+
+async function main() {
+  const catalogo = JSON.parse(fs.readFileSync(RUTA_CATALOGO, 'utf-8'));
+  const lista = JSON.parse(fs.readFileSync(RUTA_TRADUCCIONES, 'utf-8'));
+  const desconocidas = Object.keys(lista).filter((id) => !catalogo.obras.some((obra) => obra.id === Number(id)));
+  if (desconocidas.length > 0) throw new Error(`estas obras no están en el catálogo: ${desconocidas.join(', ')}`);
+
+  let total = 0;
+  for (const obra of catalogo.obras) {
+    const anteriores = obra.traducciones ?? [];
+    delete obra.traducciones;
+    if (!lista[obra.id]) continue;
+    obra.traducciones = [];
+    for (const traduccion of lista[obra.id]) {
+      const anterior = anteriores.find(({ idioma, textos }) => idioma === traduccion.idioma && String(textos) === String(traduccion.textos));
+      obra.traducciones.push(await importarTraduccion(traduccion, anterior));
+    }
+    for (const edicion of edicionesDe(obra).slice(1)) {
+      guardarLibro(convertirObra(edicion));
+      console.log(`✓ ${obra.titulo} → ${edicion.titulo} (${edicion.idiomas[0]})`);
+      total++;
+    }
+  }
+  fs.writeFileSync(RUTA_CATALOGO, JSON.stringify(catalogo, null, 2) + '\n', 'utf-8');
+  console.log(`\n${total} traducciones en el catálogo. Siguiente paso: node scripts/derechos.js`);
+}
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(`✗ No se han podido importar las traducciones: ${error.message}`);
+    process.exit(1);
+  });
+}

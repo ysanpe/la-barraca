@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { calcularDerechos } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
-const { crearLibro } = require('./libros.js');
+const { crearLibro, edicionesDe } = require('./libros.js');
 const { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca } = require('./web.js');
 
 const LOVECRAFT = { nombre: 'Lovecraft, H. P.', nacimiento: 1890, muerte: 1937 };
@@ -92,12 +92,52 @@ test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idiom
 test('El inicio presenta el proyecto y ofrece cada temática una sola vez y dice los idiomas', () => {
   const obras = [crearObra(), crearObra({ id: 2, idiomas: ['es'], tematicas: ['Teatro'] }), crearObra({ id: 3 })];
   const html = paginaInicio(obras);
-  assert.match(html, /La Barraca reúne clásicos originales de dominio público/);
-  const opciones = [...html.matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
+  assert.match(html, /La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres/);
+  const opciones = [...html.split('id="idioma"')[0].matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
   assert.deepEqual(opciones, ['Literatura estadounidense:Literatura estadounidense', 'Teatro:Teatro']);
   assert.match(html, />Idiomas: español e inglés</);
   assert.match(paginaInicio(obras, 'en'), />Languages: English and Spanish</);
   assert.match(paginaInicio([crearObra()]), />Idioma: inglés</);
+});
+
+const TRADUCIDA = crearObra({
+  traducciones: [
+    { idioma: 'fr', titulo: 'Épreuve', traductor: { nombre: 'Dupont, Anne', nacimiento: 1800, muerte: 1870 }, textos: [2, 3], fuente: 'https://www.gutenberg.org/ebooks/2', copyright: false },
+    { idioma: 'es', titulo: 'Ensayo', traductor: { nombre: 'Pérez, Ana', nacimiento: 1850, muerte: 1920 }, textos: [4], fuente: 'https://www.gutenberg.org/ebooks/4', copyright: false },
+  ],
+});
+
+test('La ficha deja elegir idioma solo si hay traducciones, con el original primero', () => {
+  const ficha = (obra, idioma) => paginaFicha(obra, calcularDerechos(obra, 2026), idioma);
+  assert.doesNotMatch(ficha(crearObra()), /elegir-idioma/);
+  const opciones = (html) => [...html.matchAll(/<option value="(..)" data-enlace="([^"]+)" data-libro="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(' '));
+  assert.deepEqual(opciones(ficha(TRADUCIDA)), [
+    'en ../leer/1-prueba.html 1 Inglés (original)', 'es ../leer/1-prueba-es.html 1-es Español', 'fr ../leer/1-prueba-fr.html 1-fr Francés',
+  ]);
+  assert.match(ficha(TRADUCIDA, 'en'), />English \(original\)</);
+});
+
+test('El lector de una traducción dice quién la hizo, de dónde sale y guarda su propio punto', () => {
+  const [original, francesa] = edicionesDe(TRADUCIDA);
+  const html = paginaLector(TRADUCIDA, crearLibro(francesa, 'Un.'), 'es', francesa);
+  assert.match(html, /data-obra="1-fr"/);
+  assert.match(html, /<article lang="fr"/);
+  assert.match(html, /<h1 lang="fr">Épreuve<\/h1><p>H\. P\. Lovecraft<\/p><p class="traductor">Traducción de Anne Dupont<\/p>/);
+  assert.match(html, /ebooks\/2">Project Gutenberg<\/a>, <a href="[^"]+ebooks\/3">tomo 2</);
+  assert.match(html, /Traducción de Anne Dupont, de dominio público/);
+  assert.match(html, /href="\.\.\/en\/leer\/1-prueba-fr\.html" lang="en"/);
+  assert.doesNotMatch(html, /Se salta/);
+  const incompleta = { ...francesa, incompleta: true };
+  assert.match(paginaLector(TRADUCIDA, crearLibro(incompleta, 'Un.'), 'es', incompleta), /Traducción de Anne Dupont\. Se salta algunos pasajes/);
+  // El original sigue como siempre: los puntos ya guardados valen
+  assert.match(paginaLector(TRADUCIDA, crearLibro(original, 'One.')), /data-obra="1">/);
+});
+
+test('En el inicio, una obra traducida sale una vez y se encuentra por todos sus idiomas y títulos', () => {
+  const html = paginaInicio([TRADUCIDA, crearObra({ id: 2 })]);
+  assert.equal(html.match(/<li data-texto/g).length, 2);
+  assert.match(html, /data-texto="Prueba Épreuve Ensayo H\. P\. Lovecraft"[^>]* data-idiomas="inglés\|francés\|español"/);
+  assert.match(html, /id="idioma"><option value="">Todos<\/option><option value="español">Español<\/option><option value="francés">Francés<\/option><option value="inglés">Inglés</);
 });
 
 test('Los dos idiomas tienen los mismos textos, y ninguno está vacío', () => {

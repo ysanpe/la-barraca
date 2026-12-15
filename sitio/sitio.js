@@ -23,11 +23,12 @@
 
   const $ = (selector) => document.querySelector(selector);
 
-  // --- Inicio: buscador y filtro por temática ---
+  // --- Inicio: buscador y filtros por temática e idioma ---
   const filtros = $('.filtros');
   if (filtros) {
     const buscador = $('#buscar');
     const tematica = $('#tematica');
+    const idioma = $('#idioma');
     const obras = [...document.querySelectorAll('.obras > li')];
     // "Pickman's" y "pickmans" deben encontrar lo mismo: sin tildes ni signos
     const simplificar = (texto) =>
@@ -41,11 +42,12 @@
         const texto = simplificar(obra.dataset.texto);
         const coincide =
           palabras.every((palabra) => texto.includes(palabra)) &&
-          (!tematica.value || obra.dataset.tematicas.split('|').includes(tematica.value));
+          (!tematica.value || obra.dataset.tematicas.split('|').includes(tematica.value)) &&
+          (!idioma.value || obra.dataset.idiomas.split('|').includes(idioma.value));
         obra.hidden = !coincide;
         if (!coincide) continue;
         visibles++;
-        obra.dataset.idiomas.split('|').forEach((idioma) => idiomas.add(idioma));
+        (idioma.value ? [idioma.value] : obra.dataset.idiomas.split('|')).forEach((nombre) => idiomas.add(nombre));
       }
       // Con todas a la vista, la primera sale en grande; al filtrar, todas iguales
       $('.obras').classList.toggle('filtradas', visibles < obras.length);
@@ -66,10 +68,27 @@
   // --- Ficha: si la obra está empezada, el botón lleva a ese punto ---
   const botonLeer = $('[data-leer]');
   if (botonLeer) {
-    const punto = leer('punto-' + botonLeer.dataset.leer);
-    if (punto) {
-      botonLeer.textContent = botonLeer.dataset.seguir;
-      botonLeer.href += '#' + punto;
+    const textoLeer = botonLeer.textContent;
+    const prepararBoton = (libro, enlace) => {
+      const punto = leer('punto-' + libro);
+      botonLeer.textContent = punto ? botonLeer.dataset.seguir : textoLeer;
+      botonLeer.href = enlace + (punto ? '#' + punto : '');
+    };
+
+    // Cada idioma tiene su propio punto. Se propone el último que se ha leído
+    const selector = $('.elegir-idioma');
+    if (selector) {
+      const elegir = () => {
+        const { libro, enlace } = selector.selectedOptions[0].dataset;
+        prepararBoton(libro, enlace);
+      };
+      const ultimo = leer('idioma-' + botonLeer.dataset.leer);
+      if ([...selector.options].some(({ value }) => value === ultimo)) selector.value = ultimo;
+      selector.hidden = false;
+      selector.addEventListener('change', elegir);
+      elegir();
+    } else {
+      prepararBoton(botonLeer.dataset.leer, botonLeer.getAttribute('href'));
     }
   }
 
@@ -77,7 +96,8 @@
   const lectura = $('.lectura');
   if (!lectura) return;
   const raiz = document.documentElement;
-  const id = lectura.dataset.obra;
+  const id = lectura.dataset.obra; // "43" en el idioma original y "43-es" en una traducción
+  guardar('idioma-' + id.split('-')[0], $('article').lang);
 
   const botonAjustes = $('#abrir-ajustes');
   const ajustes = $('#ajustes');
