@@ -51,7 +51,7 @@ test('Cada opción de los ajustes tiene su regla en los estilos, y la normal sal
         else assert.ok(CSS.includes(`[data-${ajuste}='${valor}']`), `falta [data-${ajuste}='${valor}']`);
       }
     }
-    assert.deepEqual(normales, { fuente: 'atkinson', lineas: 'normal', letras: 'normal' });
+    assert.deepEqual(normales, { fuente: 'atkinson', lineas: 'normal', letras: 'normal', modo: 'desplazar' });
   }
 });
 

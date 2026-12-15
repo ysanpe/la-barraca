@@ -97,23 +97,56 @@
     });
   }
 
-  // Primer párrafo que se ve debajo de la barra
+  const enPaginas = () => raiz.dataset.modo === 'paginas';
+
+  // Primer párrafo que se ve: debajo de la barra o, en páginas, en la pantalla actual
   const parrafos = [...lectura.querySelectorAll('article [id^="p-"]')];
   function parrafoActual() {
-    const limite = $('.barra').getBoundingClientRect().bottom + 4;
+    const limite = enPaginas() ? 1 : $('.barra').getBoundingClientRect().bottom + 4;
+    const lado = enPaginas() ? 'right' : 'bottom';
     // Búsqueda binaria: en las obras largas hay cientos de párrafos
     let desde = 0;
     let hasta = parrafos.length - 1;
     while (desde < hasta) {
       const medio = (desde + hasta) >> 1;
-      if (parrafos[medio].getBoundingClientRect().bottom > limite) hasta = medio;
+      if (parrafos[medio].getBoundingClientRect()[lado] > limite) hasta = medio;
       else desde = medio + 1;
     }
     return parrafos[desde];
   }
 
-  // Páginas: cada una son 1500 letras. No dependen de la pantalla ni del tamaño
-  // de letra, para que la página 34 sea la misma en cualquier aparato
+  // Parte del párrafo que ya se ha leído, de 0 a 1
+  function parteLeida(parrafo) {
+    let leido;
+    if (enPaginas()) {
+      // Un párrafo repartido en varias pantallas tiene un trozo en cada una
+      const trozos = [...parrafo.getClientRects()];
+      const altura = (lista) => lista.reduce((suma, { height }) => suma + height, 0);
+      leido = altura(trozos.filter(({ right }) => right <= 1)) / altura(trozos);
+    } else {
+      const { top, height } = parrafo.getBoundingClientRect();
+      leido = ($('.barra').getBoundingClientRect().bottom + 12 - top) / height;
+    }
+    return Math.min(1, Math.max(0, leido || 0));
+  }
+
+  // Estado del lector en páginas (las funciones están al final)
+  const texto = $('.texto');
+  const marcas = document.createElement('div');
+  marcas.className = 'marcas';
+  marcas.setAttribute('aria-hidden', 'true');
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let listo = false; // hasta preparar todo lo demás no se reparte el texto
+  let pantallas = 1; // cuántas ocupa el libro
+  let ancho = 1; // el de cada pantalla
+  let paso = 1; // de una pantalla a la siguiente: el ancho y la franja que las separa
+  const FRANJA = 16;
+  let punto = null; // { parrafo, parte }: lo que se está leyendo, para volver tras un cambio
+  let asentada = 0; // pantalla a la que corresponde ese punto
+  let objetivo = null; // pantalla a la que vamos, mientras dura el movimiento
+
+  // Números de página. En páginas, cada pantalla es una, y el total depende del aparato
+  // y de la letra. Al desplazarse no hay pantallas: cada página son 1500 letras
   const LETRAS_POR_PAGINA = 1500;
   const inicios = []; // letras que hay antes de cada párrafo
   let letras = 0;
@@ -121,40 +154,46 @@
     inicios.push(letras);
     letras += parrafo.textContent.length;
   }
-  const totalPaginas = Math.max(1, Math.ceil(letras / LETRAS_POR_PAGINA));
+  const totalPaginas = () => (enPaginas() ? pantallas : Math.max(1, Math.ceil(letras / LETRAS_POR_PAGINA)));
   const casilla = $('#pagina');
+  const numero = document.createElement('p'); // en páginas, se ve cuando las barras están escondidas
+  numero.className = 'numero';
+  numero.setAttribute('aria-hidden', 'true');
+  document.body.append(numero);
 
   function paginaActual() {
-    if (raiz.scrollHeight - window.innerHeight - window.scrollY < 2) return totalPaginas;
+    if (enPaginas()) return pantalla() + 1;
+    if (raiz.scrollHeight - window.innerHeight - window.scrollY < 2) return totalPaginas();
     const parrafo = parrafoActual();
-    const { top, height } = parrafo.getBoundingClientRect();
     // Si el párrafo está a medias, contamos solo la parte ya leída
-    const leido = Math.min(1, Math.max(0, ($('.barra').getBoundingClientRect().bottom + 12 - top) / height));
-    const posicion = inicios[parrafos.indexOf(parrafo)] + leido * parrafo.textContent.length;
-    return Math.min(totalPaginas, Math.floor(posicion / LETRAS_POR_PAGINA) + 1);
+    const posicion = inicios[parrafos.indexOf(parrafo)] + parteLeida(parrafo) * parrafo.textContent.length;
+    return Math.min(totalPaginas(), Math.floor(posicion / LETRAS_POR_PAGINA) + 1);
   }
   function mostrarPagina() {
+    if (!parrafos.length) return;
+    $('#total-paginas').textContent = totalPaginas();
+    numero.textContent = paginaActual() + ' / ' + totalPaginas();
     // Mientras se escribe en la casilla, no la cambiamos
-    if (parrafos.length && document.activeElement !== casilla) casilla.value = paginaActual();
+    if (document.activeElement !== casilla) casilla.value = paginaActual();
   }
   function irAPagina(pagina) {
+    if (enPaginas()) return irAPantalla(pagina - 1);
     const destino = (pagina - 1) * LETRAS_POR_PAGINA;
     let i = inicios.length - 1;
     while (inicios[i] > destino) i--;
-    const { top, height } = parrafos[i].getBoundingClientRect();
     const parte = (destino - inicios[i]) / parrafos[i].textContent.length;
+    const { top, height } = parrafos[i].getBoundingClientRect();
     const barra = $('.barra').getBoundingClientRect().height;
     window.scrollTo({ top: pagina === 1 ? 0 : window.scrollY + top + parte * height - barra - 10, behavior: 'instant' });
   }
   if (parrafos.length) {
     const formulario = $('.paginas');
     formulario.hidden = false;
-    $('#total-paginas').textContent = totalPaginas;
     casilla.addEventListener('focus', () => casilla.select());
     casilla.addEventListener('blur', mostrarPagina);
     const irALaEscrita = () => {
       const pagina = Math.round(Number(casilla.value));
-      if (pagina > 0) irAPagina(Math.min(pagina, totalPaginas));
+      if (pagina > 0) irAPagina(Math.min(pagina, totalPaginas()));
     };
     // El teclado numérico del iPhone no tiene Intro: basta con salir de la casilla
     casilla.addEventListener('change', irALaEscrita);
@@ -162,6 +201,7 @@
       evento.preventDefault();
       irALaEscrita();
       casilla.blur(); // en el móvil, cierra el teclado
+      if (enPaginas()) esconderBarras(true); // para que no tapen la primera línea
       mostrarPagina();
     });
 
@@ -180,6 +220,10 @@
 
   // Hace un cambio que mueve el texto, sin perder el punto de lectura
   function sinPerderElPunto(cambiar) {
+    if (enPaginas()) {
+      cambiar();
+      return repartir();
+    }
     const ancla = window.scrollY > 200 ? parrafoActual() : null;
     // Parte del párrafo que ya ha pasado por debajo de la barra
     const limite = $('.barra').getBoundingClientRect().bottom + 12;
@@ -212,6 +256,7 @@
     lista.addEventListener('change', async () => {
       const valor = lista.value;
       guardar(ajuste, valor);
+      if (ajuste === 'modo') return cambiarModo(valor);
       if (ajuste === 'fuente') await descargarFuente(valor);
       // Mientras se descargaba, puede que se haya elegido otra
       if (lista.value === valor) sinPerderElPunto(() => (raiz.dataset[ajuste] = valor));
@@ -230,7 +275,7 @@
 
   // Al entrar por un enlace a un párrafo, la fuente puede llegar después y moverlo
   const destino = location.hash && document.getElementById(location.hash.slice(1));
-  if (destino && document.fonts) {
+  if (destino && document.fonts && !enPaginas()) {
     let haTocado = false;
     const alTocar = () => (haTocado = true);
     for (const gesto of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(gesto, alTocar, { once: true, passive: true });
@@ -249,12 +294,17 @@
   let pendiente = false;
   function alDesplazarse() {
     pendiente = false;
+    if (enPaginas()) return;
     const total = raiz.scrollHeight - window.innerHeight;
     const avance = total > 0 ? Math.min(1, window.scrollY / total) : 0;
     $('.avance').style.transform = 'scaleX(' + avance + ')';
     mostrarPagina();
     // Al principio no guardamos nada, para no borrar el punto anterior
-    if (window.scrollY > window.innerHeight) guardar('punto-' + id, parrafoActual().id);
+    if (window.scrollY > window.innerHeight) guardarPunto({ parrafo: parrafoActual(), parte: parteLeida(parrafoActual()) });
+  }
+  function guardarPunto({ parrafo, parte }) {
+    guardar('punto-' + id, parrafo.id);
+    guardar('parte-' + id, parte.toFixed(5));
   }
   window.addEventListener(
     'scroll',
@@ -265,4 +315,190 @@
     },
     { passive: true }
   );
+
+  // --- Lector en páginas ---
+  // El texto va en columnas del ancho de la pantalla (ver estilos.css). Aquí medimos
+  // cuántas hay, ponemos las marcas donde encajan y vamos a la que toque.
+  function pantalla() {
+    return Math.round(lectura.scrollLeft / paso);
+  }
+  /** Pantalla donde está un elemento; si ocupa varias, la de la parte indicada (de 0 a 1). */
+  function pantallaDe(elemento, parte = 0) {
+    const trozos = [...elemento.getClientRects()];
+    if (trozos.length === 0) return 0;
+    let falta = parte * trozos.reduce((suma, { height }) => suma + height, 0) + 1; // 1 px de margen, por los redondeos
+    const trozo = trozos.find(({ height }) => (falta -= height) < 0) || trozos.at(-1);
+    return Math.floor((trozo.left + lectura.scrollLeft) / paso);
+  }
+  function irAPantalla(cual, suave = false) {
+    const destino = Math.min(pantallas - 1, Math.max(0, cual));
+    objetivo = destino;
+    lectura.scrollTo({ left: destino * paso, behavior: suave && !sinMovimiento.matches ? 'smooth' : 'instant' });
+    if (!suave) alParar();
+  }
+  function pasar(cuantas) {
+    esconderBarras(true);
+    irAPantalla((objetivo ?? pantalla()) + cuantas, true);
+  }
+  function esconderBarras(si) {
+    if (si && !ajustes.hidden) botonAjustes.click();
+    raiz.classList.toggle('sin-barras', si);
+  }
+
+  /** Reparte el texto en pantallas y vuelve a lo que se estaba leyendo. */
+  function repartir() {
+    if (!listo || !enPaginas()) return;
+    ancho = Math.floor(raiz.clientWidth);
+    const margen = Math.max(20, Math.round((ancho - 680) / 2));
+    paso = ancho + FRANJA;
+    raiz.style.setProperty('--ancho', ancho + 'px');
+    raiz.style.setProperty('--franja', FRANJA + 'px');
+    raiz.style.setProperty('--margen', margen + 'px');
+    pantallas = Math.max(1, Math.ceil((texto.scrollWidth - 1) / paso));
+    while (marcas.childElementCount > pantallas) marcas.lastChild.remove();
+    for (let i = marcas.childElementCount; i < pantallas; i++) marcas.append(document.createElement('i'));
+    [...marcas.children].forEach((marca, i) => (marca.style.left = i * paso + 'px'));
+    // Mientras no se pase página, el punto es el mismo aunque caiga a media pantalla:
+    // si no, cada cambio de letra retrocedería un poco
+    asentada = punto ? Math.min(pantallas - 1, pantallaDe(punto.parrafo, punto.parte)) : 0;
+    irAPantalla(asentada);
+  }
+
+  /** Al terminar de moverse: número de página, avance y punto de lectura. */
+  function alParar() {
+    objetivo = null;
+    if (!parrafos.length) return;
+    const actual = pantalla();
+    if (actual !== asentada) {
+      const parrafo = parrafoActual();
+      punto = actual === 0 ? null : { parrafo, parte: parteLeida(parrafo) };
+      asentada = actual;
+      // Al pasar página, quitamos de la dirección el punto por el que se entró: si el
+      // navegador recarga (en el iPhone, a menudo), debe seguir por la página actual
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    }
+    $('.avance').style.transform = 'scaleX(' + (pantallas > 1 ? actual / (pantallas - 1) : 0) + ')';
+    mostrarPagina();
+    if (punto) guardarPunto(punto);
+  }
+
+  function cambiarModo(modo) {
+    // Leemos el punto antes de cambiar, y después vamos a él
+    const parrafo = parrafoActual();
+    const aqui = enPaginas() ? punto : window.scrollY < 200 || !parrafo ? null : { parrafo, parte: parteLeida(parrafo) };
+    raiz.dataset.modo = modo;
+    punto = aqui;
+    if (modo === 'paginas') return repartir();
+    raiz.classList.remove('sin-barras');
+    requestAnimationFrame(mostrarPagina); // los números se cuentan de otra manera
+    if (!aqui) return window.scrollTo(0, 0);
+    const { top, height } = aqui.parrafo.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + top + aqui.parte * height - $('.barra').getBoundingClientRect().height - 10, behavior: 'instant' });
+  }
+
+  lectura.append(marcas);
+  let parada;
+  lectura.addEventListener(
+    'scroll',
+    () => {
+      if (!enPaginas()) return;
+      // Aquí, lo mínimo: si durante el gesto cambia algo más que el número, a veces no pasa
+      const texto = pantalla() + 1 + ' / ' + pantallas;
+      if (numero.textContent !== texto) numero.textContent = texto;
+      clearTimeout(parada);
+      parada = setTimeout(alParar, objetivo === null || enObjetivo() ? 120 : 600);
+    },
+    { passive: true }
+  );
+  const enObjetivo = () => Math.abs(lectura.scrollLeft - objetivo * paso) < 2;
+  // Al arrastrar manda el dedo, y se esconden las barras
+  lectura.addEventListener(
+    'touchmove',
+    () => {
+      if (!enPaginas()) return;
+      objetivo = null;
+      esconderBarras(true);
+    },
+    { passive: true }
+  );
+
+  // Tocar a los lados pasa página; en el centro, muestra o esconde las barras
+  lectura.addEventListener('click', (evento) => {
+    if (!enPaginas() || evento.target.closest('a, button, summary, input, select')) return;
+    if (!window.getSelection().isCollapsed) return;
+    if (evento.clientX < ancho * 0.25) pasar(-1);
+    else if (evento.clientX > ancho * 0.75) pasar(1);
+    else esconderBarras(!raiz.classList.contains('sin-barras'));
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (!enPaginas() || evento.ctrlKey || evento.altKey || evento.metaKey) return;
+    if (evento.key === 'Tab' || evento.key === 'Escape') return esconderBarras(false);
+    if (evento.target.closest('a, button, summary, input, select')) return;
+    const atras = evento.key === ' ' && evento.shiftKey;
+    const cuantas = { ArrowRight: 1, PageDown: 1, ' ': atras ? -1 : 1, ArrowLeft: -1, PageUp: -1, Home: -Infinity, End: Infinity }[evento.key];
+    if (!cuantas) return;
+    evento.preventDefault();
+    if (Number.isFinite(cuantas)) pasar(cuantas);
+    else irAPantalla(cuantas > 0 ? pantallas - 1 : 0);
+  });
+  // La rueda del ratón también pasa página, de una en una
+  let ultimaRueda = 0;
+  lectura.addEventListener(
+    'wheel',
+    (evento) => {
+      if (!enPaginas() || evento.ctrlKey || Math.abs(evento.deltaX) > Math.abs(evento.deltaY)) return;
+      evento.preventDefault();
+      if (Math.abs(evento.deltaY) < 4 || evento.timeStamp - ultimaRueda < 350) return;
+      ultimaRueda = evento.timeStamp;
+      pasar(Math.sign(evento.deltaY));
+    },
+    { passive: false }
+  );
+
+  /** Va a lo que señala la dirección: un capítulo del índice o el punto guardado. */
+  function irAlEnlace() {
+    const elemento = enPaginas() && location.hash && document.getElementById(location.hash.slice(1));
+    if (!elemento || !texto.contains(elemento)) return false;
+    const parrafo = elemento.matches('[id^="p-"]') ? elemento : elemento.querySelector('[id^="p-"]');
+    if (parrafo) irAlParrafo(parrafo);
+    else irAPantalla(pantallaDe(elemento.firstElementChild || elemento)); // un título suelto
+    esconderBarras(true);
+    return true;
+  }
+  /** Va a un párrafo; si es el punto guardado, a la parte exacta. */
+  function irAlParrafo(parrafo) {
+    const parte = parrafo.id === leer('punto-' + id) ? Number(leer('parte-' + id)) || 0 : 0;
+    punto = { parrafo, parte }; // se fija antes, para que no lo mueva la fuente al llegar
+    asentada = pantallaDe(parrafo, parte);
+    irAPantalla(asentada);
+  }
+  texto.addEventListener('click', (evento) => {
+    const enlace = evento.target.closest('a[href^="#"]');
+    if (!enPaginas() || !enlace) return;
+    evento.preventDefault();
+    history.pushState(null, '', enlace.hash);
+    irAlEnlace();
+  });
+  window.addEventListener('popstate', () => enPaginas() && (irAlEnlace() || irAPantalla(0)));
+
+  // Al girar el móvil, abrir el índice o llegar la fuente, hay que volver a repartir
+  let espera;
+  new ResizeObserver(() => {
+    clearTimeout(espera);
+    espera = setTimeout(repartir, 80);
+  }).observe(document.body);
+  for (const detalles of texto.querySelectorAll('details')) detalles.addEventListener('toggle', repartir);
+
+  listo = true;
+  if (enPaginas()) {
+    repartir();
+    const [visita] = performance.getEntriesByType('navigation');
+    // Al recargar, seguimos en la misma pantalla
+    const parrafo = guardado && visita && visita.type !== 'navigate' && !location.hash && document.getElementById(guardado);
+    if (!irAlEnlace() && parrafo) {
+      irAlParrafo(parrafo);
+      esconderBarras(pantalla() > 0);
+    }
+    if (document.fonts) document.fonts.ready.then(repartir);
+  }
 })();
