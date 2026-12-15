@@ -14,6 +14,17 @@
 @font-face { font-family: 'Atkinson'; src: url('fuentes/Atkinson-cursiva.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Atkinson'; src: url('fuentes/Atkinson-negrita-cursiva.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
 
+/* Otras letras que se pueden elegir en el lector. Solo se descargan si se usan */
+@font-face { font-family: 'Literata'; src: url('fuentes/Literata-normal.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('fuentes/Literata-cursiva.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Source Serif'; src: url('fuentes/SourceSerif-normal.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Source Serif'; src: url('fuentes/SourceSerif-cursiva.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+/* Pensada para personas con dislexia. Es muy ancha: la reducimos para que ocupe como las demás */
+@font-face { font-family: 'OpenDyslexic'; src: url('fuentes/OpenDyslexic-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; size-adjust: 88%; }
+@font-face { font-family: 'OpenDyslexic'; src: url('fuentes/OpenDyslexic-negrita.woff2') format('woff2'); font-weight: 700; font-display: swap; size-adjust: 88%; }
+@font-face { font-family: 'OpenDyslexic'; src: url('fuentes/OpenDyslexic-cursiva.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; size-adjust: 88%; }
+@font-face { font-family: 'OpenDyslexic'; src: url('fuentes/OpenDyslexic-negrita-cursiva.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; size-adjust: 88%; }
+
 :root {
   --fondo: #fbf4e2; /* crema */
   --superficie: #f1e7cd;
@@ -23,6 +34,9 @@
   --linea: #b9ad8e;
   --titulos: 'Cinzel', Georgia, serif;
   --cuerpo: 'Atkinson', Verdana, system-ui, sans-serif;
+  --lectura: var(--cuerpo); /* la letra de los libros */
+  --lineas: 1.7; /* espacio entre líneas */
+  --letras: 0em; /* espacio entre letras */
   color-scheme: light;
 }
 
@@ -41,6 +55,32 @@
   --linea: #4a5a54;
   color-scheme: dark;
 }
+[data-tema='sepia'] {
+  --fondo: #f0e0c0;
+  --superficie: #e5d1a9;
+  --texto: #3a2a1a;
+  --suave: #664f38;
+  --acento: #6b3f14;
+  --linea: #a8906a;
+}
+[data-tema='negro'] {
+  --fondo: #000000;
+  --superficie: #1c1c1a;
+  --texto: #c9c5bb; /* no es blanco, para que no deslumbre a oscuras */
+  --suave: #9c988f;
+  --acento: #9acbb1;
+  --linea: #45443f;
+  color-scheme: dark;
+}
+
+/* Letra y espacios del lector (lo normal es lo de :root) */
+[data-fuente='literata'] { --lectura: 'Literata', Georgia, serif; }
+[data-fuente='source-serif'] { --lectura: 'Source Serif', Georgia, serif; }
+[data-fuente='opendyslexic'] { --lectura: 'OpenDyslexic', var(--cuerpo); }
+[data-lineas='compacto'] { --lineas: 1.45; }
+[data-lineas='amplio'] { --lineas: 2; }
+[data-letras='compacto'] { --letras: -0.02em; }
+[data-letras='amplio'] { --letras: 0.05em; }
 
 /* Cabecera, cartel del inicio, barra del lector y pie: colores invertidos */
 .cabecera, .cartel, .barra, .pie, .pie-lector {
@@ -55,6 +95,7 @@
   color-scheme: dark;
 }
 .cabecera a, .barra a, .pie a { color: var(--texto); }
+[data-tema='negro'] :is(.barra, .pie, .pie-lector) { --texto: #c9c5bb; --suave: #9c988f; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding: 5rem 0 4rem; -webkit-text-size-adjust: 100%; }
@@ -230,23 +271,42 @@ th { font-weight: 700; }
 .avance { display: block; height: 3px; background: var(--acento); transform-origin: left; transform: scaleX(0); }
 .paginas { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.3rem 1.25rem; font-variant-numeric: tabular-nums; }
 .paginas input { width: 4rem; min-height: 2.25rem; padding: 0.25rem; border: 1px solid var(--linea); border-radius: 0; background: var(--superficie); color: var(--texto); font: inherit; text-align: center; }
-.barra > .ajustes { border-top: 1px solid var(--linea); flex-wrap: wrap; justify-content: flex-start; gap: 0.25rem 2rem; }
+.barra > .ajustes { border-top: 1px solid var(--linea); flex-wrap: wrap; justify-content: flex-start; gap: 0.25rem 2rem; max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; }
 .ajustes fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-.ajustes legend { float: left; padding: 0 0.5rem 0 0; color: var(--suave); font-size: 0.9rem; }
+.ajustes legend { float: left; padding: 0 0.5rem 0 0; }
+.ajustes legend, .ajustes .lista span { color: var(--suave); font-size: 0.9rem; }
+.ajustes .lista { gap: 0.75rem; padding: 0; }
+.ajustes .temas { display: flex; flex-wrap: wrap; flex: 1; gap: 0 0.5rem; }
 .ajustes label { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding-right: 0.6rem; }
 .ajustes input { accent-color: var(--acento); width: 1.1rem; height: 1.1rem; margin: 0; }
+.ajustes select { min-height: 2.75rem; padding: 0.25rem 0.5rem; border: 1px solid var(--linea); border-radius: 0; background: var(--superficie); color: var(--texto); font: inherit; }
 #tamano { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 44rem) {
+  /* En el móvil, un ajuste por fila y los nombres en columna */
+  .barra > .ajustes { display: grid; gap: 0.5rem; }
+  .ajustes fieldset, .ajustes .lista { flex-wrap: nowrap; gap: 0.75rem; }
+  .ajustes legend, .ajustes .lista span { flex: 0 0 5.75rem; padding: 0; }
+  .ajustes select { flex: 1; max-width: 14rem; }
+}
 
 .lectura { max-width: 42.5rem; }
 .lectura h1 { font-size: clamp(2.1rem, 6.5vw, 3.5rem); }
 .lectura header { padding: 1rem 0 1.25rem; margin-bottom: 2rem; border-bottom: 3px solid var(--texto); }
 .lectura header p { font-size: 1.15rem; margin: 0.75rem 0 0; }
-article { font-size: calc(1.15rem * var(--escala, 1)); line-height: 1.7; }
+article {
+  font-family: var(--lectura);
+  font-size: calc(1.15rem * var(--escala, 1));
+  line-height: var(--lineas);
+  letter-spacing: var(--letras);
+  word-spacing: calc(var(--letras) * 2); /* si las letras se separan, las palabras también */
+  overflow-wrap: break-word; /* con letra muy grande, una palabra puede no caber */
+}
+article h2, article pre { letter-spacing: normal; word-spacing: normal; }
 article h2 { font-size: 1.35em; margin: 4rem 0 2rem; }
-article p { margin: 0 0 1em; overflow-wrap: break-word; }
+article p { margin: 0 0 1em; }
 article .cita { margin-left: 1.5em; margin-right: 0.5em; font-size: 0.95em; }
 article .verso { white-space: pre-wrap; margin: 1.5em 0 1.5em 1.5em; }
-article h3 { font: 700 1.1em var(--cuerpo); margin: 3em 0 1em; }
+article h3 { font: 700 1.1em var(--lectura); margin: 3em 0 1em; }
 article h2 + h3 { margin-top: 0; }
 article .firma { text-align: right; }
 article .centrado { text-align: center; margin: 1.5em 0; }
@@ -260,7 +320,7 @@ article .reparto { list-style: none; margin: 0 0 1.5em; padding: 0; }
 article .presentes, article .acotacion { color: var(--suave); }
 article .presentes { margin-bottom: 1.5em; }
 article .nombre, article .personaje { font-weight: 700; }
-article .personaje { margin: 1.25em 0 0; font-size: 0.85em; letter-spacing: 0.03em; break-after: avoid; }
+article .personaje { margin: 1.25em 0 0; font-size: 0.85em; letter-spacing: calc(var(--letras) + 0.03em); break-after: avoid; }
 article.teatro .verso { margin: 0 0 0.5em 1.25em; }
 article.teatro .acotacion { margin: 0.75em 0; }
 /* Verso que empezó otro personaje: entra a la altura donde aquel lo dejó */
@@ -268,7 +328,7 @@ article .partido { margin-left: min(var(--hueco) * 0.37em, 50%); }
 
 /* Lector: poesía */
 article.poesia .verso { position: relative; margin-left: 2em; }
-article .estrofa { position: absolute; right: 100%; margin-right: 0.9em; color: var(--suave); font-size: 0.7em; line-height: 2.4; user-select: none; }
+article .estrofa { position: absolute; right: 100%; margin-right: 0.9em; color: var(--suave); font-size: 0.7em; line-height: calc(var(--lineas) * 1.41); user-select: none; }
 article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
 
 .indice { border-bottom: 1px solid var(--texto); margin: -2rem 0 2.5rem; padding: 0.5rem 0; }

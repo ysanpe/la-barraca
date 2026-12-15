@@ -288,18 +288,27 @@ function paginaLector(obra, libro, idioma = 'es') {
     ([tema, nombre]) => `<label><input type="radio" name="tema" value="${tema}">${nombre}</label>`
   );
 
+  // Listas desplegables de los ajustes
+  const lista = (ajuste, nombre, opciones, elegida) =>
+    `<label class="lista"><span>${nombre}</span><select name="${ajuste}" autocomplete="off">${Object.entries(opciones)
+      .map(([valor, texto]) => `<option value="${valor}"${valor === elegida ? ' selected' : ''}>${texto}</option>`)
+      .join('')}</select></label>`;
+
   return pagina({
     idioma,
     ruta,
     titulo: t.tituloLector(obra.titulo),
     descripcion: t.descripcionLector(obra.titulo, autores),
-    // Aplicamos el tema antes de pintar la página, para que no parpadee
-    enHead: `<script>try{document.documentElement.dataset.tema=localStorage.getItem('barraca-tema')||'crema'}catch{}</script>\n`,
+    // Aplicamos los ajustes antes de pintar la página, para que no parpadee
+    enHead: `<script>try{for(const a of ['tema','fuente','lineas','letras']){const v=localStorage.getItem('barraca-'+a);if(v)document.documentElement.dataset[a]=v}}catch{}</script>\n`,
     barra: (cambiarIdioma) => `<div class="barra">
 <div><a class="boton" href="${ficha}"><span class="largo">${t.volverALaFicha}</span><span class="corto">${t.volverCorto}</span></a><span class="obra" lang="${idiomaObra}">${titulo}</span><span class="derecha">${cambiarIdioma}<button class="boton relleno" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden><span class="largo">${t.ajustes}</span><span class="corto">${t.ajustesCorto}</span></button></span></div>
 <div class="ajustes" id="ajustes" hidden>
 <fieldset><legend>${t.letra}</legend><button class="boton" id="menor" type="button" aria-label="${t.letraMenor}">A−</button><span id="tamano" role="status">100 %</span><button class="boton" id="mayor" type="button" aria-label="${t.letraMayor}">A+</button></fieldset>
-<fieldset><legend>${t.tema}</legend>${temas.join('')}</fieldset>
+${lista('fuente', t.fuenteLetra, t.nombresFuentes, 'atkinson')}
+${lista('lineas', t.entreLineas, t.nombresEspacios, 'normal')}
+${lista('letras', t.entreLetras, t.nombresEspacios, 'normal')}
+<fieldset><legend>${t.tema}</legend><div class="temas">${temas.join('')}</div></fieldset>
 </div>
 </div>`,
     contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}">
@@ -377,7 +386,7 @@ function main() {
     if (obra.portada) copiar(obra.portada, `portadas/${obra.id}.svg`);
   }
   for (const archivo of ['estilos.css', 'sitio.js', 'icono.svg', 'icono.png']) copiar(`sitio/${archivo}`, archivo);
-  for (const familia of ['cinzel', 'atkinson']) {
+  for (const familia of ['cinzel', 'atkinson', 'literata', 'source-serif', 'opendyslexic']) {
     for (const archivo of fs.readdirSync(path.join(RAIZ, 'fuentes', familia))) {
       copiar(`fuentes/${familia}/${archivo}`, `fuentes/${archivo === 'OFL.txt' ? `licencia-${familia}.txt` : archivo}`);
     }
