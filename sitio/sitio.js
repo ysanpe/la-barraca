@@ -457,6 +457,20 @@
     raiz.classList.toggle('sin-barras', si);
   }
 
+  // Con las barras escondidas, los ajustes siguen a mano junto al número de página.
+  // Los lectores de pantalla y el teclado ya llegan al botón de la barra
+  const ajustesAbajo = document.createElement('button');
+  ajustesAbajo.type = 'button';
+  ajustesAbajo.className = 'ajustes-abajo';
+  ajustesAbajo.textContent = $('#abrir-ajustes .corto').textContent;
+  ajustesAbajo.tabIndex = -1;
+  ajustesAbajo.setAttribute('aria-hidden', 'true');
+  ajustesAbajo.addEventListener('click', () => {
+    esconderBarras(false);
+    if (ajustes.hidden) botonAjustes.click();
+  });
+  document.body.append(ajustesAbajo);
+
   /** Reparte el texto en pantallas y vuelve a lo que se estaba leyendo. */
   function repartir() {
     if (!listo || !enPaginas()) return;

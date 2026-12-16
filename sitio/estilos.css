@@ -413,12 +413,16 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
   [data-modo='paginas'].sin-barras .pie-lector:not(:focus-within) { transform: translateY(100%); }
   .numero { display: none; }
   [data-modo='paginas'] .numero { display: block; position: fixed; bottom: 0.6rem; left: 0; right: 0; text-align: center; font-size: 0.85rem; color: var(--suave); font-variant-numeric: tabular-nums; pointer-events: none; contain: layout paint; }
+  /* Ocupa el margen de debajo del texto (2.75rem), sin taparlo */
+  .ajustes-abajo { display: none; }
+  [data-modo='paginas'].sin-barras .ajustes-abajo { display: block; position: fixed; bottom: 0; right: calc(var(--margen, 1.25rem) - 0.75rem); height: 2.75rem; padding: 0 0.75rem 1.4rem; border: 0; background: none; color: var(--suave); font: inherit; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  [data-modo='paginas'].sin-barras .ajustes-abajo:hover { color: var(--texto); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-modo='paginas'] :is(.barra, .pie-lector) { transition: none; }
 }
 
 @media print {
-  .cabecera, .pie, .pie-lector, .barra, .indice, .seguir { display: none; }
+  .cabecera, .pie, .pie-lector, .barra, .indice, .seguir, .numero, .ajustes-abajo { display: none; }
   body { background: #fff; color: #000; }
 }
