@@ -25,7 +25,7 @@
       "descripcion": "Los grandes clásicos en italiano, empezando por Dante."
     }
   ],
-  "actualizado": "2026-12-16T09:39:15.316Z",
+  "actualizado": "2026-12-16T12:33:22.937Z",
   "obras": [
     {
       "id": 1342,
@@ -1957,6 +1957,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/17489",
       "copyright": false,
       "fechaImportacion": "2026-12-16T09:34:37.206Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1956
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1966
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "es",
@@ -2021,22 +2036,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1956
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1966
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     },
     {
       "id": 37106,
@@ -4057,6 +4057,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/2000",
       "copyright": false,
       "fechaImportacion": "2026-12-16T09:34:40.095Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1687
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "en",
@@ -4121,22 +4136,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1687
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1697
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     },
     {
       "id": 320,
@@ -4167,6 +4167,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/320",
       "copyright": false,
       "fechaImportacion": "2026-12-16T09:34:42.985Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1705
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1715
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "en",
@@ -4231,16 +4246,327 @@
             }
           }
         }
+      ]
+    },
+    {
+      "id": 64465,
+      "titulo": "Novelas ejemplares y amorosas",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Zayas y Sotomayor, María de",
+          "nacimiento": 1590,
+          "muerte": 1650
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish fiction -- Classical period, 1500-1700"
+      ],
+      "estanterias": [
+        "Category: Short Stories",
+        "Category: Romance"
+      ],
+      "resumen": "Lisis está enferma y sus amigos se reúnen en su casa de Madrid para entretenerla. Cada noche cuentan historias de amor, celos, engaños y venganzas. En la primera parte hablan hombres y mujeres. En la segunda solo cuentan ellas y lo hacen para avisar a las demás de lo que pueden esperar de los hombres. María de Zayas publicó las dos colecciones en 1637 y 1647. Fue una de las autoras más leídas de su siglo y defendió que las mujeres tenían el mismo talento que los hombres, aunque no las dejaran estudiar. Algunas historias son muy violentas.",
+      "portada": "datos/portadas/64465.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/64465",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T12:31:28.733Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1721
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1731
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 61202,
+      "titulo": "Novelas ejemplares",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Cervantes Saavedra, Miguel de",
+          "nacimiento": 1547,
+          "muerte": 1616
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish fiction -- Classical period, 1500-1700"
+      ],
+      "estanterias": [
+        "Category: Short Stories"
+      ],
+      "resumen": "Doce novelas cortas del autor del Quijote. Un caballero lo deja todo por seguir a una joven gitana. Dos muchachos entran en la cofradía de ladrones de Sevilla. Un estudiante se vuelve loco y cree que es de vidrio. Dos perros descubren una noche que saben hablar y aprovechan para contarse la vida. Miguel de Cervantes las publicó en 1613 y presumía de ser el primero que escribía novelas cortas en español. Unas son historias de amor con final feliz y otras miran de cerca a los pícaros, los soldados y la gente de la calle.",
+      "portada": "datos/portadas/61202.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/61202",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T12:31:35.349Z",
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "The Exemplary Novels",
+          "traductor": {
+            "nombre": "Kelly, Walter Keating",
+            "nacimiento": null,
+            "muerte": 1867
+          },
+          "resumen": "Twelve short novels by the author of Don Quixote. A young nobleman gives up everything to follow a gipsy girl. Two boys join a guild of thieves in Seville that keeps accounts like a shop. A scholar believes he is made of glass and tells everyone the truth. Two dogs discover one night that they can talk, and use the time to go over all the masters they have served. Miguel de Cervantes published them in 1613 and boasted that he was the first to write short novels in Spanish. Some are love stories full of adventure and others are sharp, funny portraits of the Spain of his time.",
+          "textos": [
+            14420
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/14420",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1938
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1948
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
       ],
       "derechos": {
         "revisarAMano": false,
         "ue": {
           "libre": true,
-          "desde": 1705
+          "desde": 1687
         },
         "espana": {
           "libre": true,
-          "desde": 1715
+          "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 32315,
+      "titulo": "El Buscón",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Quevedo, Francisco de",
+          "nacimiento": 1580,
+          "muerte": 1645
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Picaresque literature, Spanish",
+        "Spanish fiction -- Classical period, 1500-1700"
+      ],
+      "estanterias": [
+        "6 Best Loved Spanish Literary Classics",
+        "Category: Novels",
+        "Category: Classics of Literature"
+      ],
+      "resumen": "Pablos es hijo de un barbero ladrón y de una mujer con fama de bruja. Quiere llegar a ser un caballero. Pasa hambre en casa del licenciado Cabra, aguanta las bromas de los estudiantes de Alcalá y aprende a vivir del engaño en Madrid y en Sevilla. Cada vez que intenta subir, vuelve a caer. Francisco de Quevedo escribió esta novela de joven y se publicó en 1626. Es una de las grandes novelas picarescas, llena de juegos de palabras. El humor es cruel y se ríe de todos, sobre todo de los pobres.",
+      "portada": "datos/portadas/32315.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://www.gutenberg.org/ebooks/32315",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T12:31:40.890Z",
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Pablo de Segovia, the Spanish Sharper",
+          "traductor": {
+            "nombre": "Stevens, John",
+            "nacimiento": null,
+            "muerte": 1726
+          },
+          "resumen": "Pablo is the son of a thieving barber and a woman with a name for witchcraft, and he wants to be a gentleman. He goes hungry at a boarding school, is tormented at the university of Alcalá and learns to live by his wits among beggars, card-sharpers, actors and false nobles. Every time he is about to rise in the world, something drags him down again. Francisco de Quevedo published the book in 1626. It is one of the great Spanish picaresque novels: cruel, very funny and full of wordplay. This is the old translation by John Stevens, revised in the eighteenth century and again in 1892, when some coarse passages were cut.",
+          "textos": [
+            46125
+          ],
+          "incompleta": true,
+          "fuente": "https://www.gutenberg.org/ebooks/46125",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1797
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1807
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "fr",
+          "titulo": "Don Pablo de Ségovie",
+          "traductor": {
+            "nombre": "Restif de La Bretonne, Nicolas Edme",
+            "nacimiento": 1734,
+            "muerte": 1806
+          },
+          "resumen": "Pablo est le fils d'un barbier voleur et d'une femme qui passe pour sorcière, et il veut devenir un gentilhomme. Il meurt de faim dans une pension, subit les brimades des étudiants d'Alcalá et apprend à vivre d'expédients parmi les mendiants, les tricheurs, les comédiens et les faux nobles. Chaque fois qu'il va s'élever, quelque chose le fait retomber. Francisco de Quevedo publia le livre en 1626. C'est l'un des grands romans picaresques espagnols : cruel, très drôle et plein de jeux de mots. Cette traduction est celle de Restif de La Bretonne, écrivain du XVIIIe siècle.",
+          "textos": [
+            "wikisource-32315-fr"
+          ],
+          "publicada": 1929,
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/Don_Pablo_de_S%C3%A9govie",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1877
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1887
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1716
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1726
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 1619,
+      "titulo": "La Celestina",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "teatro",
+      "textos": [
+        "wikisource-1619-es"
+      ],
+      "publicada": 1913,
+      "autores": [
+        {
+          "nombre": "Rojas, Fernando de",
+          "nacimiento": null,
+          "muerte": 1541
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish fiction"
+      ],
+      "estanterias": [
+        "6 Best Loved Spanish Literary Classics",
+        "Category: Plays/Films/Dramas",
+        "Category: Classics of Literature"
+      ],
+      "resumen": "Calisto se enamora de Melibea y ella lo rechaza. Su criado le aconseja que busque a Celestina, una vieja alcahueta que conoce los secretos de toda la ciudad y sabe convencer a cualquiera. Lo consigue, pero la codicia y el deseo arrastran a señores y criados. Fernando de Rojas publicó la obra hacia 1499. Está escrita toda en diálogo y todavía se discute si es teatro o novela. Celestina, lista, tragona y habladora, es uno de los grandes personajes de la literatura española. El texto conserva el español de la época.",
+      "portada": "datos/portadas/1619.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://es.wikisource.org/wiki/La_Celestina_(1913)",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T12:33:22.933Z",
+      "traducciones": [
+        {
+          "idioma": "fr",
+          "titulo": "La Célestine",
+          "traductor": {
+            "nombre": "Germond de Lavigne, Alfred",
+            "nacimiento": 1812,
+            "muerte": 1896
+          },
+          "resumen": "Calixte tombe amoureux de Mélibée, qui le repousse. Son valet lui conseille d'aller trouver Célestine, une vieille entremetteuse qui connaît les secrets de toute la ville et sait faire céder n'importe qui. Elle y parvient, mais la cupidité et le désir emportent les maîtres comme les serviteurs. Fernando de Rojas publia l'œuvre vers 1499. Elle est écrite entièrement en dialogues, et l'on discute encore pour savoir si c'est du théâtre ou un roman. Célestine, rusée, gourmande et bavarde, est l'un des grands personnages de la littérature espagnole.",
+          "textos": [
+            "wikisource-1619-fr"
+          ],
+          "publicada": 1873,
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/La_C%C3%A9lestine",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1967
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1977
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1612
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1622
         },
         "eeuu": {
           "libre": true,
@@ -4284,6 +4610,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/1012",
       "copyright": false,
       "fechaImportacion": "2026-12-16T09:34:45.926Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1392
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1402
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "es",
@@ -4381,22 +4722,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1392
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1402
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     }
   ]
 }

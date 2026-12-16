@@ -80,6 +80,24 @@ function marcarVersos(texto) {
     .join('');
 }
 
+// Palabras donde la u que sigue a r, l o n es de verdad una u: "luego", "cruel", "continuo"…
+const U_DE_VERDAD = /^(?:c?r|tr|l|ll|n|fl|afl|superfl)u|^(?:estru|destru|continu|congru|menstru|sensual|manual|anual|genuit|denue|diminu)|[rln]uel[ao]s?$/;
+
+/** "Vn cauallo enuejece" → "Un cavallo envejece". Ver { "uveAntigua": true }. */
+function separarUves(texto) {
+  return texto.replace(/\p{L}+/gu, (palabra) => {
+    const uve = (u) => (u === 'U' ? 'V' : 'v');
+    let nueva = palabra
+      .replace(/^v(?=[^aeiouáéíóúy])/i, (v) => (v === 'V' ? 'U' : 'u'))
+      .replace(/(?<=^a)v(?=n)/i, 'u')
+      // Entre vocales, salvo en diminutivos: "neciuelo"
+      .replace(/(?<=[aeiouáéíóúy])u(?=[aeiouáéíóú])(?!el[ao]s?$)/gi, uve)
+      .replace(/(?<=^ad|^des)u(?=ers|ari|arí|entur|ergon|i[aoeó]|í[aoe])/gi, uve);
+    if (!U_DE_VERDAD.test(palabra.toLowerCase())) nueva = nueva.replace(/(?<=(?<!p)r|[ln])u(?=[aeiouáéíóú])/gi, uve);
+    return nueva;
+  });
+}
+
 /**
  * Quita del texto las presentaciones de la revista y otros añadidos ajenos.
  *
@@ -111,6 +129,8 @@ function marcarVersos(texto) {
  *   pone mayúscula en cada palabra importante, como se hace en inglés.
  * - { "versosSinSangria": true }: los versos empiezan en el margen, como la prosa. Se reconocen
  *   porque cambian de línea aunque todavía quepa otra palabra.
+ * - { "uveAntigua": true }: "vn cauallo" pasa a "un cavallo". Antes la u y la v eran una sola
+ *   letra; se deja cada una donde suena y no se toca nada más de la ortografía.
  * - { "teatroSeguido": true }: teatro en verso con el nombre delante (ver separarNombres).
  */
 function aplicarRecortes(texto, recortes = []) {
@@ -145,6 +165,7 @@ function aplicarRecortes(texto, recortes = []) {
     const pasar = mayusculas === 'en' ? tituloIngles : aMinusculas;
     texto = texto.replace(/^(#: ?[^|\n]*\| ?)([^\n]+)$/gm, (todo, marca, titulo) => (esMayusculas(titulo) ? marca + pasar(titulo.replace(/(?<!\.)\.$/, '')) : todo));
   }
+  if (recortes.some((recorte) => recorte.uveAntigua)) texto = separarUves(texto);
   if (recortes.some((recorte) => recorte.versosSinSangria)) texto = marcarVersos(texto);
   if (recortes.some((recorte) => recorte.renumerarNotas)) {
     const numeros = [...new Set([...texto.matchAll(/^ {0,8}\[(\d+)\] /gm)].map(([, numero]) => numero))];
@@ -238,4 +259,4 @@ function quitarNotas(texto, numeros) {
   );
 }
 
-module.exports = { limpiarTexto, vieneDeGutenbergDE, leerRecortes, aplicarRecortes };
+module.exports = { separarUves, limpiarTexto, vieneDeGutenbergDE, leerRecortes, aplicarRecortes };

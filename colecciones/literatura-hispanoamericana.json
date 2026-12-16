@@ -1,7 +1,7 @@
 {
   "nombre": "Literatura hispanoamericana",
   "descripcion": "Novela, relato, teatro y poesía en español, de España y América.",
-  "ids": [72665, 75703, 68525, 17340, 16961, 52597, 57781, 49836, 44358, 68154, 68745, 54436, 78160, 50027, 13507, 74087, 75126, 52894, 16082, 62564, 14765, 10825, 62952, 21282, 2000, 320],
+  "ids": [72665, 75703, 68525, 17340, 16961, 52597, 57781, 49836, 44358, 68154, 68745, 54436, 78160, 50027, 13507, 74087, 75126, 52894, 16082, 62564, 14765, 10825, 62952, 21282, 2000, 320, 64465, 61202, 32315, 1619],
   "ajustes": {
     "72665": { "formato": "poesia" },
     "75703": { "formato": "poesia" },
@@ -23,6 +23,21 @@
     "14765": { "formato": "poesia" },
     "10825": { "titulo": "La Navidad en las montañas" },
     "2000": { "titulo": "Don Quijote de la Mancha" },
-    "320": { "titulo": "Lazarillo de Tormes", "publicada": 1554 }
+    "320": { "titulo": "Lazarillo de Tormes", "publicada": 1554 },
+    "61202": { "titulo": "Novelas ejemplares" },
+    "32315": { "titulo": "El Buscón" },
+    "1619": {
+      "titulo": "La Celestina", "formato": "teatro", "publicada": 1913, "textos": ["wikisource-1619-es"],
+      "wikisource": { "idioma": "es", "obra": "La Celestina (1913)", "paginas": [
+        "La Celestina (1913)/Prólogo", "La Celestina (1913)/Argumento de toda la obra", "La Celestina (1913)/Aucto primero",
+        "La Celestina (1913)/El segundo aucto", "La Celestina (1913)/El tercer aucto", "La Celestina (1913)/El aucto quarto",
+        "La Celestina (1913)/El aucto quinto", "La Celestina (1913)/El aucto sesto", "La Celestina (1913)/El sétimo aucto",
+        "La Celestina (1913)/El octavo aucto", "La Celestina (1913)/El aucto noveno", "La Celestina (1913)/El décimo aucto",
+        "La Celestina (1913)/El aucto onzeno", "La Celestina (1913)/El aucto dozeno", "La Celestina (1913)/Aucto trezeno",
+        "La Celestina (1913)/Aucto quatorzeno", "La Celestina (1913)/Aucto dézimoquinto", "La Celestina (1913)/Aucto décimo sesto",
+        "La Celestina (1913)/Aucto décimo séptimo", "La Celestina (1913)/Aucto décimo octavo", "La Celestina (1913)/Aucto décimonono",
+        "La Celestina (1913)/El veyteno aucto", "La Celestina (1913)/Veynte e un aucto", "La Celestina (1913)/Concluye el autor"
+      ] }
+    }
   }
 }

@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { ampliarPaginas, enlaceWikisource, htmlATexto } = require('./wikisource.js');
+const { separarUves } = require('./limpiar.js');
 const { leerLibro, leerOriginal } = require('./libros.js');
 
 const pagina = (html, titulo = 'Prueba') => `<!-- ${titulo} | revisión 1 -->\n${html}\n`;
@@ -38,6 +39,21 @@ test('En el teatro, pone los nombres en mayúsculas y las acotaciones en cursiva
   );
 });
 
+test('En el teatro en prosa, el nombre va delante de lo que dice', () => {
+  assert.equal(convertir('<p><span class="personnage">Célestine</span>. Entre, ma fille.</p>'), 'CÉLESTINE. Entre, ma fille.');
+  // Un nombre suelto entre párrafos no convierte toda la página en un nombre
+  assert.equal(convertir('<div><p>Uno.</p><span class="personnage">Ana</span><p>Dos.</p></div>'), 'Uno.\n\nAna\n\nDos.');
+});
+
+test('Los versos de un <pre> conservan sus líneas', () => {
+  assert.equal(convertir('<pre>Uno\ndos\n\nTres</pre>'), '    Uno\n    dos\n\n    Tres');
+});
+
+test('Quita las notas del traductor que van al final de cada página, y sus llamadas', () => {
+  const html = '<p>Sí<a href="#ancrage_1"><sup>1</sup></a>.</p><hr/><span style="font-size:90%"><div class="prp-pages-output"><p><a href="#lien_1">1</a>, page 3. Nota.</p></div></span>';
+  assert.equal(htmlATexto(pagina(html) + pagina('<p>Otra.</p>')), 'Sí.\n\nOtra.\n');
+});
+
 test('Las direcciones y las series de páginas son correctas', () => {
   assert.deepEqual(ampliarPaginas(['Obra/{9-11}', 'Fin']), ['Obra/9', 'Obra/10', 'Obra/11', 'Fin']);
   assert.deepEqual(ampliarPaginas(['Obra/{R39-41}', 'Obra/{R4-4}']), ['Obra/XXXIX', 'Obra/XL', 'Obra/XLI', 'Obra/IV']);
@@ -49,13 +65,16 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
   const enUnaLinea = (texto) => texto.replace(/_/g, '').replace(/\s+/g, ' ');
   const traducciones = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'colecciones', 'traducciones.json'), 'utf-8'));
   const palabras = (texto) => ` ${(texto.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(' ')} `;
-  for (const [obra, lista] of Object.entries(traducciones)) {
+  const { obras } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'catalogo.json'), 'utf-8'));
+  const originales = obras.filter(({ textos }) => String(textos?.[0]).startsWith('wikisource-')).map(({ id, idiomas, textos, titulo }) => [id, [{ idioma: idiomas[0], textos, titulo, wikisource: true }]]);
+  for (const [obra, lista] of [...Object.entries(traducciones), ...originales]) {
     for (const { idioma, textos, titulo } of lista.filter(({ wikisource }) => wikisource)) {
       // Leemos el HTML de otra manera, sin usar el conversor
       let sinEtiquetas = enUnaLinea(
         leerOriginal(textos[0]).texto
           .replace(/<!--[\s\S]*?-->|<style[\s\S]*?<\/style>|<sup[^>]*class="reference"[\s\S]*?<\/sup>/g, '')
           .replace(/<span class="pagenum[^>]*>(?:[^<]|<(?!\/span))*<\/span>(<\/span>)?/g, '')
+          .replace(/<a [^>]*href="#ancrage_[\s\S]*?<\/a>/g, '') // llamadas a notas que no ponemos
           .replace(/<(br|p|div|h\d|li|dd|hr)\b[^>]*>|<\/(p|div|h\d|li|dd)>/g, ' ')
           .replace(/<[^>]+>/g, '')
           .replace(/&#(\d+);/g, (_, codigo) => String.fromCodePoint(codigo))
@@ -64,13 +83,14 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
       // Las erratas corregidas a mano y los patrones que no dependen de las líneas
       for (const { errata, correcta, patron, por } of recortes[textos[0]] ?? []) {
         if (errata) sinEtiquetas = sinEtiquetas.replace(new RegExp(enUnaLinea(errata).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), () => enUnaLinea(correcta));
-        else if (patron && !patron.startsWith('^')) sinEtiquetas = sinEtiquetas.replace(new RegExp(patron, 'gu'), por);
+        else if (patron && !/(^|[(|=])\^/.test(patron)) sinEtiquetas = sinEtiquetas.replace(new RegExp(patron, 'gu'), por);
       }
+      if ((recortes[textos[0]] ?? []).some(({ uveAntigua }) => uveAntigua)) sinEtiquetas = separarUves(sinEtiquetas);
       const original = palabras(sinEtiquetas);
       let fin = null;
       for (const { bloques } of leerLibro(obra, idioma).capitulos) {
-        bloques.filter(({ texto }) => texto).forEach(({ texto }, i) => {
-          const parrafo = palabras(texto.replace(/\[\d+\]/g, ''));
+        bloques.filter(({ texto }) => texto).forEach(({ nombre = '', texto }, i) => {
+          const parrafo = palabras(`${nombre} ${texto}`.replace(/\[\d+\]/g, ''));
           if (!parrafo.trim()) return;
           const lugar = original.indexOf(parrafo, fin ?? 0);
           assert.ok(lugar >= 0, `${titulo} (${idioma}): no está en el original "${texto.slice(0, 60)}"`);

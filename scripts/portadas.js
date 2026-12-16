@@ -139,6 +139,10 @@ const ADORNO_POR_OBRA = {
   2000: 'molino', // Don Quijote de la Mancha
   320: 'jarro', // Lazarillo de Tormes
   1012: 'circulos', // La Divina Commedia
+  64465: 'pluma', // Novelas ejemplares y amorosas
+  61202: 'naipes', // Novelas ejemplares
+  32315: 'dados', // El Buscón
+  1619: 'escala', // La Celestina
 };
 
 // Las obras que no estén en la lista reciben uno de estos, según su id
@@ -1007,6 +1011,100 @@ const ADORNOS = {
     // Gotas que caen por el agujero del fondo
     for (const [dx, dy, r] of [[-64, 92, 5], [-74, 110, 6]]) partes.push(`<path d="M${x + dx} ${y + dy - r * 2}Q${x + dx + r * 1.6} ${y + dy + r} ${x + dx} ${y + dy + r}Q${x + dx - r * 1.6} ${y + dy + r} ${x + dx} ${y + dy - r * 2}Z" class="lleno"/>`);
     for (const [ancho, dy] of [[176, 0], [140, 11], [92, 22]]) partes.push(`<path d="M${x - ancho} ${mesa + dy}H${x + ancho}"/>`);
+    return partes;
+  },
+
+  /** Pluma y tintero a la luz de una vela (Novelas ejemplares y amorosas, de María de Zayas). */
+  pluma() {
+    const { x, y } = CENTRO_ADORNO;
+    const mesa = y + 118;
+    const partes = [];
+    // Vela con su resplandor
+    const vela = x + 108;
+    for (let i = 0; i < 16; i++) {
+      const giro = (i * Math.PI) / 8;
+      const largo = i % 2 ? 48 : 60;
+      partes.push(`<path d="M${n(vela + 32 * Math.cos(giro))} ${n(y - 52 + 32 * Math.sin(giro))}L${n(vela + largo * Math.cos(giro))} ${n(y - 52 + largo * Math.sin(giro))}"/>`);
+    }
+    partes.push(`<path d="M${vela} ${y - 32}C${vela - 18} ${y - 46} ${vela - 8} ${y - 60} ${vela} ${y - 76}C${vela + 8} ${y - 60} ${vela + 18} ${y - 46} ${vela} ${y - 32}Z" class="lleno"/>`);
+    partes.push(`<path d="M${vela - 13} ${mesa - 18}V${y - 24}Q${vela} ${y - 32} ${vela + 13} ${y - 24}V${mesa - 18}Z" class="tapa"/><path d="M${vela + 5} ${y - 27}V${y + 12}"/><path d="M${vela - 46} ${mesa - 18}H${vela + 46}L${vela + 30} ${mesa}H${vela - 30}Z" class="lleno"/>`);
+    // Pluma, metida en el tintero
+    partes.push(`<path d="M${x - 46} ${y + 40}C${x - 70} ${y - 40} ${x - 40} ${y - 130} ${x + 34} ${y - 176}C${x + 48} ${y - 110} ${x + 20} ${y - 36} ${x - 38} ${y + 6}Z" class="tapa"/><path d="M${x - 46} ${y + 44}C${x - 40} ${y - 30} ${x - 14} ${y - 110} ${x + 34} ${y - 176}"/>`);
+    for (let i = 0; i < 8; i++) {
+      const t = i / 8;
+      const cx = x - 40 + 52 * t * t + 12 * t;
+      const cy = y - 10 - 128 * t;
+      partes.push(`<path d="M${n(cx)} ${n(cy)}L${n(cx + 26 - 12 * t)} ${n(cy - 22)}M${n(cx)} ${n(cy)}L${n(cx - 13 + 4 * t)} ${n(cy - 20)}" stroke-width="1.1"/>`);
+    }
+    partes.push(`<path d="M${x - 64} ${y + 38}H${x - 28}V${y + 52}H${x - 64}Z" class="lleno"/><path d="M${x - 62} ${y + 52}H${x - 30}L${x + 8} ${mesa - 12}V${mesa}H${x - 100}V${mesa - 12}Z" class="tapa"/><path d="M${x - 82} ${y + 84}H${x - 10}L${x + 8} ${mesa - 12}V${mesa}H${x - 100}V${mesa - 12}Z" class="lleno"/>`);
+    for (const [ancho, dy] of [[190, 0], [150, 11], [100, 22]]) partes.push(`<path d="M${x - ancho} ${mesa + dy}H${x + ancho}"/>`);
+    return partes;
+  },
+
+  /** Cartas de la baraja española, las de Rinconete y Cortadillo (Novelas ejemplares). */
+  naipes() {
+    const { x, y } = CENTRO_ADORNO;
+    const oro = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" class="lleno"/><circle cx="${cx}" cy="${cy}" r="${n(r * 0.62)}" class="tapa"/><circle cx="${cx}" cy="${cy}" r="${n(r * 0.28)}" class="lleno"/>`;
+    const copa = (cy) => `<path d="M-30 ${cy - 36}H30Q30 ${cy + 4} 5 ${cy + 8}V${cy + 28}H24V${cy + 36}H-24V${cy + 28}H-5V${cy + 8}Q-30 ${cy + 4} -30 ${cy - 36}Z" class="lleno"/><path d="M-22 ${cy - 24}H22" class="tapa"/>`;
+    const espada = `<path d="M0 -84L8 -68V34H-8V-68Z" class="tapa"/><path d="M0 -68V34"/><path d="M-28 34H28V44H-28Z" class="lleno"/><path d="M-5 44H5V68H-5Z" class="tapa"/><circle cx="0" cy="75" r="8" class="lleno"/>`;
+    const cartas = [
+      [-30, `<g transform="translate(0 -6)">${espada}</g>`],
+      [0, copa(-44) + copa(44)],
+      [30, oro(0, 0, 26) + oro(-28, -62, 15) + oro(28, -62, 15) + oro(-28, 62, 15) + oro(28, 62, 15)],
+    ];
+    const partes = cartas.map(([giro, dibujo]) => `<g transform="translate(${x} ${y + 190}) rotate(${giro}) translate(0 -212)"><rect x="-64" y="-104" width="128" height="208" rx="10" class="tapa"/><rect x="-55" y="-95" width="110" height="190" rx="5" stroke-width="1"/>${dibujo}</g>`);
+    return partes;
+  },
+
+  /** Cubilete y dados con los que Pablos hace trampas (El Buscón). */
+  dados() {
+    const { x, y } = CENTRO_ADORNO;
+    const mesa = y + 112;
+    const partes = [];
+    // Cubilete volcado, con la boca hacia la derecha
+    partes.push(`<g transform="translate(${x - 62} ${y - 24}) rotate(38)"><path d="M-96 -46C-104 -20 -104 20 -96 46L70 66C84 30 84 -30 70 -66Z" class="tapa"/><path d="M-72 -49C-80 -20 -80 20 -72 49L-52 51C-60 20 -60 -20 -52 -51Z" class="lleno"/><path d="M34 -62C46 -30 46 30 34 62L46 63C58 30 58 -30 46 -63Z" class="lleno"/><ellipse cx="70" cy="0" rx="17" ry="66" class="lleno"/><ellipse cx="72" cy="0" rx="10" ry="54" class="tapa"/></g>`);
+    // Dados: tres caras y sus puntos
+    const dado = (cx, cy, lado, giro, [arriba, izquierda, derecha]) => {
+      const PUNTOS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+      const cara = (numero, matriz) => `<g transform="matrix(${matriz.join(' ')})"><rect x="${-lado / 2}" y="${-lado / 2}" width="${lado}" height="${lado}" rx="4" class="tapa"/>${PUNTOS[numero].map(([a, b]) => `<circle cx="${n(a * lado * 0.27)}" cy="${n(b * lado * 0.27)}" r="${n(lado * 0.09)}" class="lleno"/>`).join('')}</g>`;
+      const l = lado / 2;
+      return `<g transform="translate(${cx} ${cy}) rotate(${giro})">${cara(arriba, [0.87, 0.5, -0.87, 0.5, 0, -l])}${cara(izquierda, [0.87, 0.5, 0, 1, n(-l * 0.87), n(l * 0.5)])}${cara(derecha, [0.87, -0.5, 0, 1, n(l * 0.87), n(l * 0.5)])}</g>`;
+    };
+    partes.push(dado(x + 56, mesa - 58, 58, 0, [6, 5, 3]), dado(x + 146, mesa - 44, 44, 0, [1, 2, 4]));
+    for (const [ancho, dy] of [[196, 4], [156, 15], [106, 26]]) partes.push(`<path d="M${x - ancho} ${mesa + dy}H${x + ancho}"/>`);
+    return partes;
+  },
+
+  /** La escala apoyada en la tapia del huerto de Melibea, de noche (La Celestina). */
+  escala() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 130;
+    const alto = y - 34;
+    const partes = [];
+    // Luna y cipreses que asoman por detrás
+    partes.push(`<path d="M${x - 92} ${y - 168}A44 44 0 1 0 ${x - 56} ${y - 98}A36 36 0 1 1 ${x - 92} ${y - 168}Z" class="lleno"/>`);
+    for (const [dx, punta, ancho] of [[70, -164, 24], [124, -126, 20]]) partes.push(`<path d="M${x + dx} ${y + punta}C${x + dx + ancho * 1.4} ${y - 90} ${x + dx + ancho} ${y - 50} ${x + dx + ancho * 0.7} ${alto}H${x + dx - ancho * 0.7}C${x + dx - ancho} ${y - 50} ${x + dx - ancho * 1.4} ${y - 90} ${x + dx} ${y + punta}Z" class="lleno"/>`);
+    for (const [dx, dy, r] of [[-150, -100, 3], [-14, -156, 3.5], [20, -104, 2.5], [160, -160, 3]]) partes.push(`<circle cx="${x + dx}" cy="${y + dy}" r="${r}" class="lleno"/>`);
+    // Tapia de sillares, con su albardilla
+    partes.push(`<rect x="${x - 176}" y="${alto}" width="352" height="${suelo - alto}" class="tapa"/>`);
+    const fila = (suelo - alto) / 5;
+    for (let i = 0; i < 5; i++) {
+      const arriba = alto + i * fila;
+      if (i) partes.push(`<path d="M${x - 176} ${n(arriba)}H${x + 176}" stroke-width="1"/>`);
+      for (let cx = x - 176 + (i % 2 ? 35 : 70); cx < x + 176; cx += 70) partes.push(`<path d="M${cx} ${n(arriba)}V${n(arriba + fila)}" stroke-width="1"/>`);
+    }
+    partes.push(`<rect x="${x - 188}" y="${alto - 14}" width="376" height="16" class="lleno"/>`);
+    // Escala
+    const [pie, cabeza] = [x - 84, x - 18];
+    const arribaEscala = alto - 46;
+    const enEscala = (t) => [pie + (cabeza - pie) * t, suelo + (arribaEscala - suelo) * t];
+    partes.push(`<path d="M${pie} ${suelo}L${cabeza} ${arribaEscala}H${cabeza + 46}L${pie + 46} ${suelo}Z" class="tapa" stroke="none"/>`);
+    for (let i = 1; i <= 8; i++) {
+      const [cx, cy] = enEscala(i / 9);
+      partes.push(`<path d="M${n(cx)} ${n(cy)}H${n(cx + 46)}" stroke-width="5"/>`);
+    }
+    for (const dx of [0, 46]) partes.push(`<path d="M${pie + dx} ${suelo}L${cabeza + dx} ${arribaEscala}" stroke-width="7"/>`);
+    for (const [ancho, dy] of [[196, 0], [156, 11], [106, 22]]) partes.push(`<path d="M${x - ancho} ${suelo + dy}H${x + ancho}"/>`);
     return partes;
   },
 

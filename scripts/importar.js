@@ -28,6 +28,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { convertirObra, guardarLibro, guardarOriginal, leerOriginal, rutaLibro } = require('./libros.js');
 const { vieneDeGutenbergDE } = require('./limpiar.js');
+const { descargarWikisource, enlaceWikisource } = require('./wikisource.js');
 
 // -----------------------------------------------------------------------------
 // Configuración
@@ -146,7 +147,9 @@ function leerColecciones() {
  *   - titulo: si el de Gutenberg no sirve (p. ej. si sacamos una obra de un tomo)
  *   - formato: "prosa" (si no se indica), "teatro" o "poesia"
  *   - textos: los números de todos sus tomos, si tiene varios (el primero es el de la obra)
- *   - publicada: el año, en las obras anónimas (ver derechos.js)
+ *   - publicada: el año, en las obras anónimas (ver derechos.js) y en las de Wikisource
+ *   - wikisource: las páginas (ver traducciones.js), si el texto de Gutenberg no sirve o no
+ *     es libre. Entonces "textos" es el nombre del original: ["wikisource-1619-es"]
  * Aquí añadimos "tematicas": los nombres de las colecciones donde está la obra.
  */
 function reunirObras(colecciones) {
@@ -438,6 +441,11 @@ async function importarTexto(libro, ajustes = {}) {
   }
 
   let descargado = false;
+  if (ajustes.wikisource && !leerOriginal(ajustes.textos[0])) {
+    console.log(`   ↓ Descargando de Wikisource "${ajustes.wikisource.obra}"`);
+    guardarOriginal(ajustes.textos[0], await descargarWikisource(ajustes.wikisource), undefined, enlaceWikisource(ajustes.wikisource));
+    descargado = true;
+  }
   for (const id of ajustes.textos ?? [libro.id]) {
     if (leerOriginal(id)) continue;
     const url = id === libro.id ? urlDelTexto(libro.formats) : `${WEB_GUTENBERG}/ebooks/${id}.txt.utf-8`;
@@ -451,7 +459,7 @@ async function importarTexto(libro, ajustes = {}) {
     guardarOriginal(id, Buffer.from(await respuesta.arrayBuffer()));
     descargado = true;
   }
-  if (vieneDeGutenbergDE(leerOriginal(libro.id).texto)) {
+  if (vieneDeGutenbergDE(leerOriginal(ajustes.textos?.[0] ?? libro.id).texto)) {
     console.warn('   ⚠ El texto procede de Projekt Gutenberg-DE, que tiene sus propias condiciones de uso. Busca otra edición.');
   }
   const obra = crearEntradaCatalogo(libro, undefined, ajustes);
@@ -501,7 +509,7 @@ function crearEntradaCatalogo(libro, anterior, ajustes = {}) {
     titulo: ajustes.titulo ?? libro.title,
     tematicas: ajustes.tematicas ?? [],
     formato: ajustes.formato ?? 'prosa',
-    // Solo en las obras en varios tomos y en las anónimas
+    // Solo en las obras en varios tomos, en las anónimas y en las de Wikisource
     ...(ajustes.textos && { textos: ajustes.textos }),
     ...(ajustes.publicada && { publicada: ajustes.publicada }),
     autores: libro.authors.filter(({ name }) => name !== 'Anonymous').map((autor) => ({
@@ -524,9 +532,10 @@ function crearEntradaCatalogo(libro, anterior, ajustes = {}) {
     // true si la ficha debe avisar de que la obra refleja prejuicios de su época.
     // Se decide al revisar la colección y se escribe a mano
     notaPrejuicios: anterior?.notaPrejuicios ?? false,
-    fuente: `https://www.gutenberg.org/ebooks/${libro.id}`,
+    fuente: ajustes.wikisource ? enlaceWikisource(ajustes.wikisource) : `https://www.gutenberg.org/ebooks/${libro.id}`,
     // Derechos en EE. UU.: false = dominio público, true = protegida, null = no se sabe
-    copyright: libro.copyright ?? anterior?.copyright ?? null,
+    // (lo de Wikisource es libre a los 95 años de publicarse)
+    copyright: ajustes.wikisource ? new Date().getFullYear() <= ajustes.publicada + 95 : libro.copyright ?? anterior?.copyright ?? null,
     // Si la obra ya estaba en el catálogo, mantenemos su fecha original
     fechaImportacion: anterior?.fechaImportacion ?? new Date().toISOString(),
     // Lo calcula derechos.js. Si aún no existe (undefined), no se escribe en el JSON
