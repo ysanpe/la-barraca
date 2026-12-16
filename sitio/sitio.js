@@ -249,6 +249,10 @@
   let ancho = 1; // el de cada pantalla
   let paso = 1; // de una pantalla a la siguiente: el ancho y la franja que las separa
   const FRANJA = 16;
+  // En el ordenador, si caben, cada pantalla son dos páginas abiertas como un libro
+  const conRaton = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let hojas = 1; // páginas por pantalla
+  let paginasEnTotal = 1;
   let punto = null; // { parrafo, parte }: lo que se está leyendo, para volver tras un cambio
   let asentada = 0; // pantalla a la que corresponde ese punto
   let objetivo = null; // pantalla a la que vamos, mientras dura el movimiento
@@ -262,7 +266,7 @@
     inicios.push(letras);
     letras += parrafo.textContent.length;
   }
-  const totalPaginas = () => (enPaginas() ? pantallas : Math.max(1, Math.ceil(letras / LETRAS_POR_PAGINA)));
+  const totalPaginas = () => (enPaginas() ? paginasEnTotal : Math.max(1, Math.ceil(letras / LETRAS_POR_PAGINA)));
   const casilla = $('#pagina');
   const numero = document.createElement('p'); // en páginas, se ve cuando las barras están escondidas
   numero.className = 'numero';
@@ -270,22 +274,26 @@
   document.body.append(numero);
 
   function paginaActual() {
-    if (enPaginas()) return pantalla() + 1;
+    if (enPaginas()) return pantalla() * hojas + 1;
     if (raiz.scrollHeight - window.innerHeight - window.scrollY < 2) return totalPaginas();
     const parrafo = parrafoActual();
     // Si el párrafo está a medias, contamos solo la parte ya leída
     const posicion = inicios[parrafos.indexOf(parrafo)] + parteLeida(parrafo) * parrafo.textContent.length;
     return Math.min(totalPaginas(), Math.floor(posicion / LETRAS_POR_PAGINA) + 1);
   }
+  function textoNumero() {
+    const ultima = Math.min(totalPaginas(), paginaActual() + hojas - 1);
+    return paginaActual() + (enPaginas() && ultima > paginaActual() ? '–' + ultima : '') + ' / ' + totalPaginas();
+  }
   function mostrarPagina() {
     if (!parrafos.length) return;
     $('#total-paginas').textContent = totalPaginas();
-    numero.textContent = paginaActual() + ' / ' + totalPaginas();
+    numero.textContent = textoNumero();
     // Mientras se escribe en la casilla, no la cambiamos
     if (document.activeElement !== casilla) casilla.value = paginaActual();
   }
   function irAPagina(pagina) {
-    if (enPaginas()) return irAPantalla(pagina - 1);
+    if (enPaginas()) return irAPantalla(Math.floor((pagina - 1) / hojas));
     const destino = (pagina - 1) * LETRAS_POR_PAGINA;
     let i = inicios.length - 1;
     while (inicios[i] > destino) i--;
@@ -422,7 +430,7 @@
     guardar('parte-' + id, parte.toFixed(5));
     // Para el inicio: este es el libro que se está leyendo, hasta llegar a la última página
     const [pagina, total] = [paginaActual(), totalPaginas()];
-    if (pagina < total) guardar('leyendo', JSON.stringify({ libro: id, titulo: $('h1').textContent, idioma: $('article').lang, pagina, total }));
+    if (pagina + (enPaginas() ? hojas - 1 : 0) < total) guardar('leyendo', JSON.stringify({ libro: id, titulo: $('h1').textContent, idioma: $('article').lang, pagina, total }));
     else if (leer('leyendo')?.includes('"libro":"' + id + '"')) borrar('leyendo');
   }
   window.addEventListener(
@@ -457,7 +465,102 @@
   }
   function pasar(cuantas) {
     esconderBarras(true);
+    if (hojas === 2 && Math.abs(cuantas) === 1 && !sinMovimiento.matches) return girarHoja(cuantas);
     irAPantalla((objetivo ?? pantalla()) + cuantas, true);
+  }
+
+  // Giro de la hoja, con dos páginas a la vista. El libro salta enseguida a las páginas
+  // nuevas y encima se ponen copias de las tres que hacen falta: la que aún no se ha
+  // tapado y las dos caras de la hoja. Solo se copia lo que se ve, no el libro entero
+  const bloques = [...texto.querySelectorAll('header, .indice, article section > *, .final')];
+  let acabarGiro = null;
+  /** Lo que se ve en la página izquierda (0) o derecha (1), con su sitio exacto. */
+  function mirarPagina(lado) {
+    const [desde, hasta] = [(lado * ancho) / 2, ((lado + 1) * ancho) / 2];
+    let i = 0;
+    for (let fin = bloques.length; i < fin; ) {
+      const medio = (i + fin) >> 1;
+      if (bloques[medio].getBoundingClientRect().right > desde) fin = medio;
+      else i = medio + 1;
+    }
+    const vistos = [];
+    for (; i < bloques.length; i++) {
+      const trozos = [...bloques[i].getClientRects()];
+      if (trozos.length && trozos[0].left >= hasta) break;
+      const trozo = trozos.find(({ left, width }) => left + width / 2 > desde && left + width / 2 < hasta);
+      if (!trozo) continue;
+      const visto = { bloque: bloques[i], x: trozo.left - desde, y: trozo.top, ancho: trozo.width, alto: trozo.height };
+      if (trozos.length > 1) {
+        // Está repartido entre páginas: anotamos qué renglones caen en esta
+        const renglones = renglonesDe(bloques[i]);
+        const aqui = renglones.filter(({ left, width }) => left + width / 2 > desde && left + width / 2 < hasta);
+        if (!aqui.length) continue;
+        visto.renglon = renglones.indexOf(aqui[0]);
+        visto.altura = aqui[0].top - trozo.top;
+        visto.alto = Math.max(...aqui.map(({ bottom }) => bottom)) - trozo.top + 1;
+      }
+      vistos.push(visto);
+    }
+    return vistos;
+  }
+  function renglonesDe(bloque) {
+    const rango = document.createRange();
+    rango.selectNodeContents(bloque);
+    return [...rango.getClientRects()];
+  }
+  function copiarPagina(vistos, clase) {
+    const cara = document.createElement('div');
+    cara.className = 'cara ' + clase;
+    const articulo = $('article').cloneNode(false);
+    cara.append(articulo);
+    for (const visto of vistos) {
+      const trozo = document.createElement('div');
+      trozo.className = 'trozo';
+      trozo.style.cssText = `left:${visto.x}px;top:${visto.y}px;width:${visto.ancho}px;height:${visto.alto}px`;
+      visto.copia = visto.bloque.cloneNode(true);
+      for (const conId of [visto.copia, ...visto.copia.querySelectorAll('[id]')]) conId.removeAttribute('id');
+      trozo.append(visto.copia);
+      (visto.bloque.closest('article') ? articulo : cara).append(trozo);
+    }
+    return cara;
+  }
+  function girarHoja(sentido) {
+    acabarGiro?.();
+    const hasta = pantalla() + sentido;
+    if (hasta < 0 || hasta >= pantallas) return;
+    const antes = [mirarPagina(0), mirarPagina(1)];
+    irAPantalla(hasta);
+    const adelante = sentido > 0;
+    const nueva = mirarPagina(adelante ? 0 : 1);
+    const [delante, detras, quieta] = adelante ? [antes[1], nueva, antes[0]] : [nueva, antes[0], antes[1]];
+
+    const giro = document.createElement('div');
+    giro.className = 'giro';
+    giro.setAttribute('aria-hidden', 'true');
+    giro.inert = true;
+    const hoja = document.createElement('div');
+    hoja.className = 'hoja';
+    hoja.append(copiarPagina(delante, 'derecha'), copiarPagina(detras, 'izquierda detras'));
+    giro.append(copiarPagina(quieta, adelante ? 'izquierda' : 'derecha'), hoja);
+    lectura.append(giro);
+    // Los párrafos que vienen de otra página se suben hasta su primer renglón de aquí.
+    // Medimos antes de girar nada, cuando las copias aún están planas
+    const partidos = [...delante, ...detras, ...quieta].filter(({ renglon }) => renglon > 0);
+    const subidas = partidos.map(({ copia, renglon, altura }) => altura - (renglonesDe(copia)[renglon].top - copia.getBoundingClientRect().top));
+    partidos.forEach(({ copia }, i) => (copia.style.setProperty('margin-top', subidas[i] + 'px', 'important')));
+    giro.classList.add('en-marcha');
+
+    const opciones = { duration: 850, easing: 'cubic-bezier(0.45, 0.05, 0.35, 1)', fill: 'both' };
+    const angulos = ['rotateY(0deg)', 'rotateY(-180deg)'];
+    const animacion = hoja.animate({ transform: adelante ? angulos : angulos.reverse() }, opciones);
+    for (const cara of hoja.children) cara.lastChild.after(Object.assign(document.createElement('div'), { className: 'sombra' }));
+    for (const sombra of hoja.querySelectorAll('.sombra')) sombra.animate({ opacity: [0, 1, 0] }, opciones);
+    acabarGiro = () => {
+      acabarGiro = null;
+      animacion.cancel();
+      giro.remove();
+    };
+    animacion.onfinish = () => acabarGiro?.();
   }
   function esconderBarras(si) {
     if (si && !ajustes.hidden) botonAjustes.click();
@@ -482,12 +585,20 @@
   function repartir() {
     if (!listo || !enPaginas()) return;
     ancho = Math.floor(raiz.clientWidth);
-    const margen = Math.max(20, Math.round((ancho - 680) / 2));
+    acabarGiro?.();
+    hojas = conRaton.matches && ancho >= 1100 ? 2 : 1;
+    raiz.classList.toggle('doble', hojas === 2);
+    // Con dos páginas, el hueco del medio mide dos márgenes y la franja (ver estilos.css)
+    const columna = Math.min(620, Math.floor((ancho - FRANJA) / 2) - 128);
+    const margen = hojas === 2 ? (ancho - FRANJA - 2 * columna) / 4 : Math.max(20, Math.round((ancho - 680) / 2));
+    if (hojas === 2) raiz.style.setProperty('--columna', columna + 'px');
+    else raiz.style.removeProperty('--columna');
     paso = ancho + FRANJA;
     raiz.style.setProperty('--ancho', ancho + 'px');
     raiz.style.setProperty('--franja', FRANJA + 'px');
     raiz.style.setProperty('--margen', margen + 'px');
     pantallas = Math.max(1, Math.ceil((texto.scrollWidth - 1) / paso));
+    paginasEnTotal = Math.max(1, Math.ceil((texto.scrollWidth - 1) / (paso / hojas)));
     while (marcas.childElementCount > pantallas) marcas.lastChild.remove();
     for (let i = marcas.childElementCount; i < pantallas; i++) marcas.append(document.createElement('i'));
     [...marcas.children].forEach((marca, i) => (marca.style.left = i * paso + 'px'));
@@ -536,7 +647,7 @@
     () => {
       if (!enPaginas()) return;
       // Aquí, lo mínimo: si durante el gesto cambia algo más que el número, a veces no pasa
-      const texto = pantalla() + 1 + ' / ' + pantallas;
+      const texto = textoNumero();
       if (numero.textContent !== texto) numero.textContent = texto;
       clearTimeout(parada);
       parada = setTimeout(alParar, objetivo === null || enObjetivo() ? 120 : 600);
@@ -576,10 +687,22 @@
   });
   // La rueda del ratón también pasa página, de una en una
   let ultimaRueda = 0;
+  let ultimoGesto = 0;
   lectura.addEventListener(
     'wheel',
     (evento) => {
-      if (!enPaginas() || evento.ctrlKey || Math.abs(evento.deltaX) > Math.abs(evento.deltaY)) return;
+      if (!enPaginas() || evento.ctrlKey) return;
+      if (hojas === 2) {
+        // El panel táctil sigue mandando avisos por inercia: una página por gesto
+        evento.preventDefault();
+        const cuanto = Math.abs(evento.deltaX) > Math.abs(evento.deltaY) ? evento.deltaX : evento.deltaY;
+        const seguido = evento.timeStamp - ultimoGesto < 120 && Math.abs(cuanto) < 100;
+        ultimoGesto = evento.timeStamp;
+        if (seguido || Math.abs(cuanto) < 4 || evento.timeStamp - ultimaRueda < 350) return;
+        ultimaRueda = evento.timeStamp;
+        return pasar(Math.sign(cuanto));
+      }
+      if (Math.abs(evento.deltaX) > Math.abs(evento.deltaY)) return;
       evento.preventDefault();
       if (Math.abs(evento.deltaY) < 4 || evento.timeStamp - ultimaRueda < 350) return;
       ultimaRueda = evento.timeStamp;

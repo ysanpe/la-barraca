@@ -389,7 +389,7 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
     height: 100%;
     margin: 0 var(--margen, 1.25rem);
     padding: 1.75rem 0 2.75rem;
-    columns: auto calc(var(--ancho, 100vw) - 2 * var(--margen, 1.25rem));
+    columns: auto var(--columna, calc(var(--ancho, 100vw) - 2 * var(--margen, 1.25rem)));
     column-gap: calc(2 * var(--margen, 1.25rem) + var(--franja, 0px));
     column-fill: auto;
     orphans: 2;
@@ -406,6 +406,30 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
   .marcas { position: absolute; top: 0; left: 0; height: 100%; pointer-events: none; }
   .marcas i { position: absolute; top: 0; width: var(--ancho); height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
   .marcas i + i::before { content: ''; position: absolute; top: 0; right: 100%; width: var(--franja); height: 100%; background: linear-gradient(to right, transparent, rgb(0 0 0 / 0.28)); border-right: 1px solid var(--linea); box-sizing: border-box; }
+
+  /* Dos páginas abiertas, en el ordenador: sombra del lomo y hoja que gira */
+  .doble[data-modo='paginas'] .lectura { overflow: hidden; }
+  /* Hay sitio de sobra: el texto deja hueco a las barras, que así nunca tapan un renglón */
+  .doble[data-modo='paginas'] .texto { padding: 4.75rem 0 4rem; }
+  .doble[data-modo='paginas'] .lectura header { padding-top: 0; }
+  .doble[data-modo='paginas'] .numero { z-index: 4; }
+  .doble .marcas i::after { content: ''; position: absolute; inset: 0 calc(50% - 2.5rem); background: linear-gradient(to right, transparent, rgb(0 0 0 / 0.08) 50%, transparent); }
+  .giro { position: fixed; inset: 0; z-index: 3; contain: strict; perspective: 2600px; pointer-events: none; }
+  .giro .cara { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; background: var(--fondo); }
+  .giro .izquierda { left: 0; }
+  .giro .derecha { left: 50%; }
+  .giro .cara::after { content: ''; position: absolute; top: 0; bottom: 0; width: 2.5rem; }
+  .giro .izquierda::after { right: 0; background: linear-gradient(to left, rgb(0 0 0 / 0.08), transparent); }
+  .giro .derecha::after { left: 0; background: linear-gradient(to right, rgb(0 0 0 / 0.08), transparent); }
+  .giro .hoja { position: absolute; inset: 0 0 0 50%; transform-origin: left; }
+  .giro .hoja .cara { left: 0; width: 100%; }
+  .giro.en-marcha .hoja { transform-style: preserve-3d; will-change: transform; }
+  .giro.en-marcha .hoja .cara { backface-visibility: hidden; }
+  .giro.en-marcha .detras { transform: rotateY(180deg); }
+  .giro .trozo { position: absolute; clip-path: inset(0 -4rem); }
+  .giro .trozo > * { width: 100%; max-width: none; margin: 0 !important; }
+  .giro .sombra { position: absolute; inset: 0; opacity: 0; background: linear-gradient(to right, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.04)); }
+  .giro .detras .sombra { background: linear-gradient(to left, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.04)); }
 
   /* Las barras van por encima del texto y se esconden al leer */
   [data-modo='paginas'] .barra { position: fixed; top: 0; left: 0; right: 0; }
