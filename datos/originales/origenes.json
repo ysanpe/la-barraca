@@ -139,6 +139,11 @@
     "descargado": "2026-12-15",
     "sha256": "5fa2d668df2ee2ea4f897a73580e977b841e96ea6922577a8b015e70c51e4968"
   },
+  "14420": {
+    "enlace": "https://www.gutenberg.org/ebooks/14420",
+    "descargado": "2026-12-16",
+    "sha256": "93d04ededed5863c482f5cf1e9d5a160a1a1530372c850ab206fc35510684d9c"
+  },
   "14765": {
     "enlace": "https://www.gutenberg.org/ebooks/14765",
     "descargado": "2026-12-15",
@@ -239,6 +244,11 @@
     "descargado": "2026-12-15",
     "sha256": "dc1baba6a1150390ad2e618877f6bee8f967f7c4234581a54ff87efc632289fb"
   },
+  "32315": {
+    "enlace": "https://www.gutenberg.org/ebooks/32315",
+    "descargado": "2026-12-16",
+    "sha256": "837881f437e0771af42379f7c92478f6f614869494fb00bfb5c4d5c60f21bd48"
+  },
   "34204": {
     "enlace": "https://www.gutenberg.org/ebooks/34204",
     "descargado": "2026-12-15",
@@ -273,6 +283,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/45798",
     "descargado": "2026-12-15",
     "sha256": "5e843254fef1cd7580f31003039557806abc22c72271662334a231c64fb48cf3"
+  },
+  "46125": {
+    "enlace": "https://www.gutenberg.org/ebooks/46125",
+    "descargado": "2026-12-16",
+    "sha256": "b71a9c2347ff970ae029cbc00038455f28cec813de23123f50ef887c4615ad71"
   },
   "46184": {
     "enlace": "https://www.gutenberg.org/ebooks/46184",
@@ -354,6 +369,11 @@
     "descargado": "2026-12-15",
     "sha256": "e342af7ea54fed1c8f7863afb7ec01d3bd8a3f7d07787fde7cdd2a333f05cced"
   },
+  "61202": {
+    "enlace": "https://www.gutenberg.org/ebooks/61202",
+    "descargado": "2026-12-16",
+    "sha256": "976f59072c3382bdc432ec840f33d507b12908dce06d051a5b92ce29fb9eaeaa"
+  },
   "62100": {
     "enlace": "https://www.gutenberg.org/ebooks/62100",
     "descargado": "2026-12-15",
@@ -388,6 +408,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/62952",
     "descargado": "2026-12-15",
     "sha256": "61e9e2e8aa9c399dd5d40762a027a9a350cfdbc5d840ab07d740cad7d475a7b9"
+  },
+  "64465": {
+    "enlace": "https://www.gutenberg.org/ebooks/64465",
+    "descargado": "2026-12-16",
+    "sha256": "3676c97acd2e73557c8474572864d2e2414334fc1fdd531f68bc703b729ac9f5"
   },
   "68154": {
     "enlace": "https://www.gutenberg.org/ebooks/68154",
@@ -523,5 +548,20 @@
     "enlace": "https://fr.wikisource.org/wiki/La_Divine_Com%C3%A9die_(traduction_Lamennais)",
     "descargado": "2026-12-16",
     "sha256": "ca165d395791e37fe73919b551b786cb3097efd6c0836e8d40bd5e23a12e0b05"
+  },
+  "wikisource-1619-es": {
+    "enlace": "https://es.wikisource.org/wiki/La_Celestina_(1913)",
+    "descargado": "2026-12-16",
+    "sha256": "61a39aeea92f327ba62733e4f60209bb1aaef7f812987e0cf869e213105bbd44"
+  },
+  "wikisource-32315-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/Don_Pablo_de_S%C3%A9govie",
+    "descargado": "2026-12-16",
+    "sha256": "fc35f2f2236d5de2e32f5bf10b0a73d69e042d3c4843bbf3406a573fbbf2e50c"
+  },
+  "wikisource-1619-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/La_C%C3%A9lestine",
+    "descargado": "2026-12-16",
+    "sha256": "5e5e991f4da285a657829dbfdaa676185ad71599a8840ffc44ccaf6a504aa0ed"
   }
 }

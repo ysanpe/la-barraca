@@ -103,6 +103,12 @@ test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idiom
   }
 });
 
+test('La ficha dice de dónde viene el texto: Project Gutenberg o Wikisource', () => {
+  const fuente = (obra) => paginaFicha(obra, calcularDerechos(obra, 2026), 'es').match(/<dt>Fuente<\/dt><dd>(.*?)<\/dd>/)[1];
+  assert.match(fuente(crearObra({ id: 5, fuente: 'https://www.gutenberg.org/ebooks/5' })), />Project Gutenberg, libro 5</);
+  assert.equal(fuente(crearObra({ fuente: 'https://es.wikisource.org/wiki/X' })), '<a href="https://es.wikisource.org/wiki/X">Wikisource</a>');
+});
+
 test('El inicio presenta el proyecto y ofrece cada temática una sola vez y dice los idiomas', () => {
   const obras = [crearObra(), crearObra({ id: 2, idiomas: ['es'], tematicas: ['Teatro'] }), crearObra({ id: 3 })];
   const html = paginaInicio(obras);

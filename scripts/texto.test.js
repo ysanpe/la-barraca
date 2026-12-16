@@ -160,6 +160,14 @@ test('Poesía: cantos con estrofas numeradas', () => {
   assert.match(html, /<span class="estrofa">1<\/span>Aquí me pongo\na cantar/);
 });
 
+test('La u y la v antiguas quedan cada una donde suena', () => {
+  const pasar = (texto) => aplicarRecortes(texto, [{ uveAntigua: true }]);
+  assert.equal(pasar('Vn cauallo enuejece avnque auía prueua'), 'Un cavallo envejece aunque avía prueva');
+  assert.equal(pasar('boluer, siruiente, aduersidad, desuentura, inuierno'), 'bolver, sirviente, adversidad, desventura, invierno');
+  const igual = 'luego cruel continuo nuestro ruega truenos abuelo neciuelo sensuales denuesto diminuyendo que guía llueve vuestra';
+  assert.equal(pasar(igual), igual);
+});
+
 // La prueba importante: en los libros reales no se pierde ni se añade nada
 /** En el Romancero gitano, cada título aparece dos veces, y solo mostramos uno. */
 function titulosRepetidos(original, obra) {
@@ -173,7 +181,8 @@ function titulosRepetidos(original, obra) {
 }
 
 const CATALOGO = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'catalogo.json'), 'utf-8'));
-for (const obra of CATALOGO.obras) {
+// Los originales de Wikisource se comprueban en wikisource.test.js
+for (const obra of CATALOGO.obras.filter(({ textos }) => !String(textos?.[0]).startsWith('wikisource-'))) {
   test(`No se pierde ninguna palabra: ${obra.titulo} (${obra.id})`, () => {
     const original = leerTextoLimpio(obra.id);
     const { capitulos, notas } = convertirTexto(original, obra.formato);

@@ -300,7 +300,7 @@ ${notaPrejuicios}
 <dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, idioma).join(', '))}</dd>
 <dt>${t.idioma}</dt><dd>${escaparHtml(obra.idiomas.map((codigo) => nombreIdioma(codigo, idioma)).join(', '))}</dd>
 ${temas ? `<dt>${t.temas}</dt><dd lang="en">${escaparHtml(temas)}</dd>` : ''}
-<dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${t.libroDeGutenberg(obra.id)}</a></dd>
+<dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${nombreFuente(obra.fuente) === 'Wikisource' ? 'Wikisource' : t.libroDeGutenberg(obra.id)}</a></dd>
 </dl>
 </div>
 </main>`,

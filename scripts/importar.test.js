@@ -129,3 +129,12 @@ test('Si la fuente retira una obra que ya teníamos, se conserva en su sitio', (
   const obras = conservarObras([{ id: 1, resumen: 'nuevo' }], anterior, ajustes);
   assert.deepEqual(obras, [{ id: 1, resumen: 'nuevo' }, { id: 2, resumen: 'mío', tematicas: ['Novela'] }]);
 });
+
+test('Un original de Wikisource enlaza a su página y es libre en EE. UU. a los 95 años', () => {
+  const libro = { ...libroCon('Rojas, Fernando de, -1541'), copyright: true };
+  const ajustes = { publicada: 1913, textos: ['wikisource-1-es'], wikisource: { idioma: 'es', obra: 'La Celestina (1913)', paginas: [] } };
+  const entrada = crearEntradaCatalogo(libro, undefined, ajustes);
+  assert.equal(entrada.fuente, 'https://es.wikisource.org/wiki/La_Celestina_(1913)');
+  assert.equal(entrada.copyright, false);
+  assert.equal(crearEntradaCatalogo(libro, undefined, { ...ajustes, publicada: new Date().getFullYear() - 10 }).copyright, true);
+});

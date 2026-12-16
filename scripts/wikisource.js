@@ -102,7 +102,11 @@ function leerEntidades(texto) {
 function leerArbol(html) {
   const raiz = { etiqueta: 'raiz', clase: '', estilo: '', hijos: [] };
   const abiertas = [raiz];
-  const limpio = html.replace(/<!--[\s\S]*?-->|<style[\s\S]*?<\/style>/g, '');
+  const limpio = html
+    // Notas del traductor en una página aparte: se quitan la lista y las llamadas a ella
+    .replace(/<hr[^>]*>\s*<span style="font-size:90%"><div class="prp-pages-output"(?:(?!<!-- )[\s\S])*?#lien_(?:(?!<!-- [^\n]*\| revisión)[\s\S])*/g, '')
+    .replace(/<a [^>]*href="#ancrage_[\s\S]*?<\/a>/g, '')
+    .replace(/<!--[\s\S]*?-->|<style[\s\S]*?<\/style>/g, '');
   for (const [, cierre, etiqueta, atributos, texto] of limpio.matchAll(/<(\/?)([a-z][a-z0-9]*)((?:[^>"]|"[^"]*")*)>|([^<]+)/gi)) {
     if (texto !== undefined) {
       abiertas.at(-1).hijos.push(leerEntidades(texto));
@@ -140,6 +144,8 @@ function leerTexto(nodo, notas, enCursiva = false) {
   return hueco + (cursiva ? dentro.replace(/^(\s*)([\s\S]*?)((?:\[\d+\]|\s)*)$/, (_, antes, texto, despues) => (texto ? `${antes}_${texto}_${despues}` : antes + despues)) : dentro);
 }
 
+const DE_BLOQUE = /^(p|div|h\d|hr|ul|ol|li|dl|dd|dt|table|tbody|tr|td|blockquote|section|center|pre)$/;
+
 /** Lista de bloques de texto plano de un elemento. */
 function leerBloques(nodo, notas) {
   const bloques = [];
@@ -154,7 +160,7 @@ function leerBloques(nodo, notas) {
     agregar(suelto.map((hijo) => leerTexto(hijo, notas)).join(''));
     suelto = [];
   };
-  const enLinea = (hijo) => typeof hijo === 'string' || !/^(p|div|h\d|hr|ul|ol|li|dl|dd|dt|table|tbody|tr|td|blockquote|section|center)$/.test(hijo.etiqueta);
+  const enLinea = (hijo) => typeof hijo === 'string' || !DE_BLOQUE.test(hijo.etiqueta);
 
   for (const hijo of nodo.hijos) {
     if (enLinea(hijo)) {
@@ -174,13 +180,21 @@ function leerBloques(nodo, notas) {
       if (unaLinea()) bloques.push(`${hijo.etiqueta === 'h3' ? '###' : '##'} ${unaLinea().replace(/_/g, '')}`);
     } else if (hijo.etiqueta === 'hr') {
       bloques.push('       *       *       *');
+    } else if (hijo.etiqueta === 'pre') {
+      // Versos con sus saltos de línea; una línea en blanco separa estrofas
+      const crudo = hijo.hijos.map((parte) => (typeof parte === 'string' ? parte : leerTexto(parte, notas))).join('');
+      for (const estrofa of crudo.split(/\n\s*\n/)) agregar(estrofa, 4);
     } else if (/\bpoem\b/.test(hijo.clase)) {
       // Cada párrafo es una estrofa
       for (const estrofa of hijo.hijos.filter((elemento) => elemento.etiqueta === 'p')) {
         const versos = lineasDe(leerTexto(estrofa, notas)).map((linea) => linea.replace(/^ (?! )/, ''));
         if (versos.length > 0) bloques.push(versos.map((verso) => (versos.some(({ length }) => length >= 52) ? '| ' : '    ') + verso).join('\n'));
       }
-    } else if (hijo.hijos.some(({ clase }) => /\bpersonnage\b/.test(clase ?? ''))) {
+    } else if (hijo.etiqueta === 'p' && hijo.hijos.some(({ clase }) => /\bpersonnage\b/.test(clase ?? '')) && hijo.hijos.some((parte) => typeof parte === 'string' && /\p{Ll}{2}/u.test(parte))) {
+      // Teatro en prosa: "Célestine. Ô cruelle inquiétude !" → "CÉLESTINE. Ô cruelle inquiétude !"
+      const partes = hijo.hijos.map((parte) => (/\bpersonnage\b/.test(parte.clase ?? '') ? leerTexto(parte, notas).toUpperCase() : leerTexto(parte, notas)));
+      agregar(partes.join(''));
+    } else if (hijo.hijos.some(({ clase }) => /\bpersonnage\b/.test(clase ?? '')) && !hijo.hijos.some(({ etiqueta }) => DE_BLOQUE.test(etiqueta ?? ''))) {
       // "clotaldo_, du dehors._" → "CLOTALDO _du dehors._"
       const [, nombre, modo] = unaLinea().match(/^([^_]*)(?:_,?\s*(.*))?$/);
       bloques.push(nombre.trim().toUpperCase() + (modo ? ` _${modo}` : ''));

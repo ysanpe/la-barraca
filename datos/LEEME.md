@@ -13,7 +13,8 @@ ni ninguna otra web.
 
 Las traducciones están junto a las demás: `43.es.json` es la obra 43 en español. Sus originales
 llevan el número que tienen en Project Gutenberg o, si son de Wikisource, un nombre como
-`wikisource-1342-fr`. Se indica en `colecciones/traducciones.json`.
+`wikisource-1342-fr`. Se indica en `colecciones/traducciones.json` o, si es una obra
+original, en los `ajustes` de su colección.
 
 Los originales no se modifican nunca. Los de Project Gutenberg incluyen su licencia, y los de
 Wikisource, el número de revisión de cada página.
