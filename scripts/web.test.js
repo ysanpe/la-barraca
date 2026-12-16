@@ -114,11 +114,21 @@ test('El inicio presenta el proyecto y ofrece cada temática una sola vez y dice
   const obras = [crearObra(), crearObra({ id: 2, idiomas: ['es'], tematicas: ['Teatro'] }), crearObra({ id: 3 })];
   const html = paginaInicio(obras);
   assert.match(html, /La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres/);
-  const opciones = [...html.split('id="idioma"')[0].matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
+  const opciones = [...html.split('id="genero"')[0].matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
   assert.deepEqual(opciones, ['Literatura estadounidense:Literatura estadounidense', 'Teatro:Teatro']);
   assert.match(html, />Idiomas: español e inglés</);
   assert.match(paginaInicio(obras, 'en'), />Languages: English and Spanish</);
   assert.match(paginaInicio([crearObra()]), />Idioma: inglés</);
+});
+
+test('Se puede filtrar por género, y solo se ofrecen los que hay', () => {
+  const obras = [crearObra(), crearObra({ id: 2, formato: 'teatro' }), crearObra({ id: 3, formato: 'prosa' })];
+  const generos = (html) => [...html.match(/<select id="genero">(.*?)<\/select>/)[1].matchAll(/<option value="([^"]*)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
+  assert.deepEqual(generos(paginaInicio(obras)), [':Todos', 'prosa:Prosa', 'teatro:Teatro']);
+  assert.deepEqual(generos(paginaInicio(obras, 'en')), [':All', 'prosa:Prose', 'teatro:Drama']);
+  assert.deepEqual([...paginaInicio(obras).matchAll(/data-genero="(\w+)"/g)].map((m) => m[1]), ['prosa', 'teatro', 'prosa']);
+  const ficha = paginaFicha(obras[1], calcularDerechos(obras[1], 2026));
+  assert.match(ficha, /<dt>Género<\/dt><dd>Teatro<\/dd>/);
 });
 
 const TRADUCIDA = crearObra({

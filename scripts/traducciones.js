@@ -26,7 +26,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { esperar, leerCopyrightRdf, pedirConReintentos } = require('./importar.js');
-const { convertirObra, edicionesDe, guardarLibro, guardarOriginal, leerOriginal } = require('./libros.js');
+const { convertirObra, edicionesDe, guardarLibro, guardarOriginal, leerOriginal, numeroOriginal } = require('./libros.js');
 const { descargarWikisource, enlaceWikisource } = require('./wikisource.js');
 
 const RAIZ = path.join(__dirname, '..');
@@ -51,17 +51,17 @@ async function importarTraduccion({ idioma, titulo, traductor, resumen, textos, 
     return { ...datos, fuente, copyright, derechos: anterior?.derechos };
   }
   for (const id of textos) {
-    if (!leerOriginal(id)) guardarOriginal(id, await descargar(`${GUTENBERG}/${id}.txt.utf-8`, `el texto ${id}`));
+    if (!leerOriginal(id)) guardarOriginal(id, await descargar(`${GUTENBERG}/${numeroOriginal(id)}.txt.utf-8`, `el texto ${id}`));
   }
   // Derechos en EE. UU., como en importar.js: false = dominio público, null = no se sabe
   let copyright = anterior?.copyright ?? null;
   if (copyright === null) {
     const derechos = [];
-    for (const id of textos) derechos.push(leerCopyrightRdf((await descargar(`${GUTENBERG}/${id}.rdf`, `la ficha ${id}`)).toString('utf-8')));
+    for (const id of textos) derechos.push(leerCopyrightRdf((await descargar(`${GUTENBERG}/${numeroOriginal(id)}.rdf`, `la ficha ${id}`)).toString('utf-8')));
     if (derechos.includes(true)) copyright = true;
     else if (!derechos.includes(null)) copyright = false;
   }
-  return { ...datos, fuente: `${GUTENBERG}/${textos[0]}`, copyright, derechos: anterior?.derechos };
+  return { ...datos, fuente: `${GUTENBERG}/${numeroOriginal(textos[0])}`, copyright, derechos: anterior?.derechos };
 }
 
 async function main() {

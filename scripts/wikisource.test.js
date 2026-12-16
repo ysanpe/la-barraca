@@ -84,6 +84,8 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
           .replace(/<!--[\s\S]*?-->|<style[\s\S]*?<\/style>|<sup[^>]*class="reference"[\s\S]*?<\/sup>/g, '')
           .replace(/<span class="pagenum[^>]*>(?:[^<]|<(?!\/span))*<\/span>(<\/span>)?/g, '')
           .replace(/<span class="numeropagina[\s\S]*?modifica<\/a><\/span>\]<\/span><\/span><\/span>/g, '') // en italiano
+          .replace(/<div id="toc"[\s\S]*?<\/ul>\s*<\/div>/g, '') // índice de la página
+          .replace(/<span class="mw-editsection">[\s\S]*?\]<\/span><\/span>/g, '') // «editar»
           .replace(/<a [^>]*href="#ancrage_[\s\S]*?<\/a>/g, '') // llamadas a notas que no ponemos
           .replace(/<(br|p|div|h\d|li|dd|hr)\b[^>]*>|<\/(p|div|h\d|li|dd)>/g, ' ')
           .replace(/<[^>]+>/g, '')

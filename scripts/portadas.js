@@ -162,6 +162,12 @@ const ADORNO_POR_OBRA = {
   59037: 'pandereta', // Cantares gallegos
   65703: 'ramallo', // Follas novas
   900006: 'helecho', // Garoa
+  1513: 'rosa', // Romeo and Juliet
+  1533: 'daga', // Macbeth
+  1531: 'panuelo', // Othello
+  1524: 'corona', // Hamlet
+  60198: 'aperos', // Fuente Ovejuna
+  900007: 'abanico', // Los empeños de una casa
 };
 
 // Las obras que no estén en la lista reciben uno de estos, según su id
@@ -706,7 +712,8 @@ const ADORNOS = {
 
   /** Rosa con su tallo: la canción que canta Jenny Treibel. */
   rosa() {
-    const { x, y } = CENTRO_ADORNO;
+    const { x } = CENTRO_ADORNO;
+    const y = CENTRO_ADORNO.y - 14;
     const cy = y - 62;
     const partes = [];
     // Tallo y hojas
@@ -1271,6 +1278,130 @@ const ADORNOS = {
     }
     // Brote
     partes.push(`<path d="M${x + 20} ${y + 176}Q${x + 60} ${y + 130} ${x + 104} ${y + 118}C${x + 160} ${y + 104} ${x + 158} ${y + 46} ${x + 118} ${y + 50}C${x + 88} ${y + 54} ${x + 94} ${y + 92} ${x + 118} ${y + 86}C${x + 132} ${y + 82} ${x + 128} ${y + 66} ${x + 118} ${y + 69}" stroke-width="5"/>`);
+    return partes;
+  },
+
+  /** Una rosa, que con otro nombre olería igual de bien (Romeo and Juliet). */
+  rosa() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [`<path d="M${x} ${y + 10}Q${x + 22} ${y + 90} ${x - 12} ${y + 186}" stroke-width="5"/>`];
+    const hoja = (hx, hy, giro, largo) => `<g transform="translate(${hx} ${hy}) rotate(${giro})"><path d="M0 0Q${largo * 0.4} ${-largo * 0.36} ${largo} 0Q${largo * 0.4} ${largo * 0.36} 0 0Z" class="lleno"/></g>`;
+    partes.push(hoja(x + 9, y + 92, -28, 108), hoja(x + 5, y + 124, 208, 100));
+    partes.push(`<path d="M${x + 9} ${y + 62}l15 -6l-13 18Z" class="lleno"/><path d="M${x - 1} ${y + 154}l-16 -5l12 17Z" class="lleno"/>`);
+    // Sépalos y pétalos, de fuera adentro
+    for (const giro of [-52, 0, 52]) partes.push(`<path d="M0 0Q-16 30 0 58Q16 30 0 0Z" transform="translate(${x} ${y - 2}) rotate(${giro})" class="lleno"/>`);
+    for (let i = 0; i < 5; i++) partes.push(`<path d="M0 12C-62 -12 -66 -92 0 -104C66 -92 62 -12 0 12Z" transform="translate(${x} ${y - 72}) rotate(${i * 72 + 36})" class="tapa"/>`);
+    for (let i = 0; i < 5; i++) partes.push(`<path d="M0 8C-46 -8 -48 -62 0 -72C48 -62 46 -8 0 8Z" transform="translate(${x} ${y - 72}) rotate(${i * 72})" class="tapa"/>`);
+    partes.push(`<circle cx="${x}" cy="${y - 72}" r="38" class="lleno"/>`);
+    partes.push(`<path d="M${x - 24} ${y - 72}A24 24 0 1 1 ${x + 4} ${y - 49}A17 17 0 1 1 ${x + 14} ${y - 76}A10 10 0 1 0 ${x - 2} ${y - 66}" class="tapa" fill="none" stroke-width="4"/>`);
+    return partes;
+  },
+
+  /** La daga que Macbeth cree ver en el aire, con sus gotas (Macbeth). */
+  daga() {
+    const { x } = CENTRO_ADORNO;
+    const y = CENTRO_ADORNO.y - 6;
+    const partes = [];
+    partes.push(`<path d="M${x - 24} ${y - 62}L${x - 17} ${y + 70}L${x} ${y + 132}L${x + 17} ${y + 70}L${x + 24} ${y - 62}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x} ${y - 62}L${x} ${y + 132}L${x + 17} ${y + 70}L${x + 24} ${y - 62}Z" class="lleno"/>`);
+    // Guarda, puño con su alambre y pomo
+    partes.push(`<path d="M${x - 92} ${y - 88}Q${x - 78} ${y - 64} ${x - 40} ${y - 70}H${x + 40}Q${x + 78} ${y - 64} ${x + 92} ${y - 88}Q${x + 84} ${y - 44} ${x + 36} ${y - 50}H${x - 36}Q${x - 84} ${y - 44} ${x - 92} ${y - 88}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 13} ${y - 70}L${x - 17} ${y - 146}H${x + 17}L${x + 13} ${y - 70}Z" class="tapa"/>`);
+    for (let i = 0; i < 5; i++) partes.push(`<path d="M${x - 15} ${y - 82 - i * 14}L${x + 15} ${y - 90 - i * 14}"/>`);
+    partes.push(`<circle cx="${x}" cy="${y - 164}" r="21" class="tapa"/><circle cx="${x}" cy="${y - 164}" r="9" class="lleno"/>`);
+    const gota = (gx, gy, alto) => `<path d="M${gx} ${gy}Q${gx + alto * 0.5} ${gy + alto * 0.7} ${gx} ${gy + alto}Q${gx - alto * 0.5} ${gy + alto * 0.7} ${gx} ${gy}Z" class="lleno"/>`;
+    partes.push(gota(x, y + 138, 26));
+    // Tres chispas: las tres brujas
+    for (const [dx, dy, r] of [[-124, 24, 17], [122, -4, 14], [104, 92, 11]]) partes.push(`<path d="M${x + dx} ${y + dy - r}Q${x + dx} ${y + dy} ${x + dx + r} ${y + dy}Q${x + dx} ${y + dy} ${x + dx} ${y + dy + r}Q${x + dx} ${y + dy} ${x + dx - r} ${y + dy}Q${x + dx} ${y + dy} ${x + dx} ${y + dy - r}Z" class="lleno"/>`);
+    return partes;
+  },
+
+  /** El pañuelo de Desdémona, bordado con fresas (Othello). */
+  panuelo() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    partes.push(`<g transform="rotate(45 ${x} ${y})"><rect x="${x - 116}" y="${y - 116}" width="232" height="232" class="tapa"/><rect x="${x - 98}" y="${y - 98}" width="196" height="196"/>`);
+    // Puntilla
+    for (let i = 0; i < 10; i++) {
+      const d = -104.4 + i * 23.2;
+      for (let lado = 0; lado < 4; lado++) partes.push(`<path d="M${n(x + d - 11.6)} ${y - 116}a11.6 11.6 0 0 1 23.2 0" transform="rotate(${lado * 90} ${x} ${y})" class="tapa"/>`);
+    }
+    partes.push('</g>');
+    const fresa = (fx, fy, escala) => `<g transform="translate(${fx} ${fy}) scale(${escala})"><path d="M0 34C-34 12 -32 -16 -14 -18Q0 -20 14 -18C32 -16 34 12 0 34Z" class="lleno"/><path d="M0 -16L-20 -24L-7 -27L0 -42L7 -27L20 -24Z" class="lleno"/>${[[-11, -4], [0, -7], [11, -4], [-6, 8], [6, 8], [0, 20]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.4" class="tapa" stroke="none"/>`).join('')}</g>`;
+    partes.push(fresa(x, y - 84, 0.95), fresa(x - 84, y + 4, 0.95), fresa(x + 84, y + 4, 0.95), fresa(x, y + 88, 0.95));
+    // Hojas en el centro
+    for (let i = 0; i < 4; i++) partes.push(`<path d="M${x} ${y}Q${x - 15} ${y - 24} ${x} ${y - 48}Q${x + 15} ${y - 24} ${x} ${y}Z" transform="rotate(${45 + i * 90} ${x} ${y})"/>`);
+    partes.push(`<circle cx="${x}" cy="${y}" r="7" class="lleno"/>`);
+    return partes;
+  },
+
+  /** La corona de Dinamarca, que se cae (Hamlet). */
+  corona() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 118;
+    const partes = [`<g transform="rotate(-13 ${x} ${y})">`];
+    partes.push(`<ellipse cx="${x}" cy="${y + 46}" rx="132" ry="30" class="lleno"/>`);
+    const puntas = [[-150, -62], [-82, -104], [0, -126], [82, -104], [150, -62]];
+    const valles = [[-104, -8], [-40, -26], [40, -26], [104, -8]];
+    partes.push(`<path d="M${x - 132} ${y + 46}L${puntas.map(([dx, dy], i) => `${x + dx} ${y + dy}${valles[i] ? `L${x + valles[i][0]} ${y + valles[i][1]}` : ''}`).join('L')}L${x + 132} ${y + 46}A132 30 0 0 1 ${x - 132} ${y + 46}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 132} ${y + 46}A132 30 0 0 0 ${x + 132} ${y + 46}L${x + 127} ${y + 84}A127 29 0 0 1 ${x - 127} ${y + 84}Z" class="tapa"/>`);
+    for (const [dx, dy] of puntas) partes.push(`<circle cx="${x + dx}" cy="${y + dy - 11}" r="12" class="lleno"/>`);
+    for (const [dx, dy] of [[-92, 85], [-34, 95], [34, 95], [92, 85]]) partes.push(`<path d="M${x + dx - 13} ${y + dy}L${x + dx} ${y + dy - 13}L${x + dx + 13} ${y + dy}L${x + dx} ${y + dy + 13}Z" class="lleno"/>`);
+    partes.push(`<circle cx="${x}" cy="${y + 12}" r="15" class="lleno"/></g>`);
+    for (const [ancho, dy] of [[190, 30], [146, 42], [96, 54]]) partes.push(`<path d="M${x - ancho} ${suelo + dy}H${x + ancho}"/>`);
+    return partes;
+  },
+
+  /** Las horcas y la guadaña del pueblo que se levanta (Fuente Ovejuna). */
+  aperos() {
+    const { x, y } = CENTRO_ADORNO;
+    const pie = y + 176;
+    const horca = (giro) => `<g transform="rotate(${giro} ${x} ${pie})"><path d="M${x} ${pie}V${y - 92}" stroke-width="8"/><path d="M${x - 30} ${y - 164}V${y - 104}Q${x - 30} ${y - 78} ${x} ${y - 78}Q${x + 30} ${y - 78} ${x + 30} ${y - 104}V${y - 164}M${x} ${y - 78}V${y - 170}" stroke-width="6"/></g>`;
+    const partes = [horca(-24)];
+    partes.push(`<g transform="rotate(24 ${x} ${pie})"><path d="M${x} ${pie}V${y - 150}" stroke-width="8"/><path d="M${x - 6} ${y - 158}Q${x + 60} ${y - 176} ${x + 112} ${y - 98}Q${x + 60} ${y - 140} ${x - 6} ${y - 130}Z" class="lleno"/></g>`);
+    partes.push(horca(0));
+    // Haz de trigo que los ata
+    for (let i = -4; i <= 4; i++) {
+      const giro = i * 11;
+      const granos = [0, 1, 2, 3].map((j) => `<ellipse cx="${x - 6}" cy="${y + 34 - j * 15}" rx="4" ry="9" transform="rotate(-24 ${x - 6} ${y + 34 - j * 15})" class="lleno"/><ellipse cx="${x + 6}" cy="${y + 34 - j * 15}" rx="4" ry="9" transform="rotate(24 ${x + 6} ${y + 34 - j * 15})" class="lleno"/>`).join('');
+      if (i % 2) partes.push(`<g transform="rotate(${giro * 1.5} ${x} ${y + 128})"><path d="M${x} ${y + 128}V${y + 30}"/>${granos}</g>`);
+    }
+    for (let i = -3; i <= 3; i++) partes.push(`<path d="M${x + i * 4} ${y + 132}L${x + i * 17} ${pie + 6}" stroke-width="3"/>`);
+    partes.push(`<rect x="${x - 26}" y="${y + 118}" width="52" height="20" rx="8" class="lleno"/>`);
+    return partes;
+  },
+
+  /** Un abanico, para el coqueteo y para esconderse (Los empeños de una casa). */
+  abanico() {
+    const { x } = CENTRO_ADORNO;
+    const eje = CENTRO_ADORNO.y + 128;
+    const partes = [];
+    const punto = (radio, grados) => `${n(x + radio * Math.sin((grados * Math.PI) / 180))} ${n(eje - radio * Math.cos((grados * Math.PI) / 180))}`;
+    const ABIERTO = 76;
+    const VARILLAS = 12;
+    const arco = (radio) => `M${punto(radio, -ABIERTO)}A${radio} ${radio} 0 0 1 ${punto(radio, ABIERTO)}`;
+    partes.push(`<path d="${arco(236)}L${punto(120, ABIERTO)}A120 120 0 0 0 ${punto(120, -ABIERTO)}Z" class="tapa"/>`);
+    for (let i = 0; i <= VARILLAS; i++) {
+      const grados = -ABIERTO + (i * 2 * ABIERTO) / VARILLAS;
+      partes.push(`<path d="M${x} ${eje}L${punto(120, grados)}" stroke-width="7"/><path d="M${punto(120, grados)}L${punto(236, grados)}" stroke-width="1"/>`);
+      if (i < VARILLAS) {
+        const medio = grados + ABIERTO / VARILLAS;
+        partes.push(`<circle cx="${punto(222, medio).split(' ')[0]}" cy="${punto(222, medio).split(' ')[1]}" r="5" class="lleno"/>`);
+      }
+    }
+    partes.push(`<path d="${arco(208)}"/><path d="${arco(134)}"/>`);
+    // Flores pintadas en el país
+    for (const [grados, radio, escala] of [[-50, 170, 0.8], [0, 172, 1.1], [50, 170, 0.8]]) {
+      const [fx, fy] = punto(radio, grados).split(' ');
+      partes.push(`<g transform="translate(${fx} ${fy}) rotate(${grados}) scale(${escala})">${[0, 72, 144, 216, 288].map((giro) => `<path d="M0 0Q-13 -14 0 -28Q13 -14 0 0Z" transform="rotate(${giro})" class="lleno"/>`).join('')}</g>`);
+    }
+    for (const [grados, giro] of [[-26, -60], [26, 60]]) {
+      const [hx, hy] = punto(170, grados).split(' ');
+      partes.push(`<path d="M-24 0Q0 -15 24 0Q0 15 -24 0Z" transform="translate(${hx} ${hy}) rotate(${grados + giro / 3})" class="lleno"/>`);
+    }
+    // Clavo y borla
+    partes.push(`<circle cx="${x}" cy="${eje}" r="13" class="tapa"/><circle cx="${x}" cy="${eje}" r="5" class="lleno"/>`);
+    partes.push(`<path d="M${x} ${eje + 13}Q${x + 18} ${eje + 28} ${x + 34} ${eje + 22}" stroke-width="3"/><path d="M${x + 30} ${eje + 15}L${x + 74} ${eje + 12}L${x + 74} ${eje + 36}L${x + 32} ${eje + 29}Z" class="lleno"/>`);
     return partes;
   },
 

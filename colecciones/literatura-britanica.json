@@ -1,6 +1,6 @@
 {
   "nombre": "Literatura británica",
-  "descripcion": "Novelas y relatos de Inglaterra y Escocia, de Jane Austen a Virginia Woolf.",
+  "descripcion": "Novelas, relatos y teatro de Inglaterra y Escocia, de Shakespeare a Virginia Woolf.",
   "ids": [
     1342,
     43,
@@ -10,7 +10,11 @@
     768,
     421,
     550,
-    10052
+    10052,
+    1513,
+    1533,
+    1531,
+    1524
   ],
   "ajustes": {
     "43": {
@@ -24,6 +28,22 @@
     },
     "10052": {
       "titulo": "The Open Door, and the Portrait"
+    },
+    "1513": {
+      "titulo": "Romeo and Juliet",
+      "formato": "teatro"
+    },
+    "1524": {
+      "titulo": "Hamlet",
+      "formato": "teatro"
+    },
+    "1531": {
+      "titulo": "Othello",
+      "formato": "teatro"
+    },
+    "1533": {
+      "titulo": "Macbeth",
+      "formato": "teatro"
     },
     "41445": {
       "titulo": "Frankenstein"

@@ -64,6 +64,26 @@
     "descargado": "2026-12-15",
     "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75"
   },
+  "1513": {
+    "enlace": "https://www.gutenberg.org/ebooks/1513",
+    "descargado": "2026-12-16",
+    "sha256": "5a2037a19e60cccb67b3f5fc93a12cb65c58694ce6a1dc61d0d67d0d2502b3b4"
+  },
+  "1524": {
+    "enlace": "https://www.gutenberg.org/ebooks/1524",
+    "descargado": "2026-12-16",
+    "sha256": "31584c19795779431b5933499a45b9cecb03e8c246b6ea7e245a2b6d65e8e784"
+  },
+  "1531": {
+    "enlace": "https://www.gutenberg.org/ebooks/1531",
+    "descargado": "2026-12-16",
+    "sha256": "340a08eb95d6404c0834906eb7b899ec6503c609ca76eb5b7430bb100cd1e462"
+  },
+  "1533": {
+    "enlace": "https://www.gutenberg.org/ebooks/1533",
+    "descargado": "2026-12-16",
+    "sha256": "1371a47e68246197f7f57017a83386fed75dbfebfd0ff51b4524921a3b38ff5e"
+  },
   "1952": {
     "enlace": "https://www.gutenberg.org/ebooks/1952",
     "descargado": "2026-12-15",
@@ -354,6 +374,11 @@
     "descargado": "2026-12-15",
     "sha256": "371cad9511400e9696fa85e1e27a0976d91cd41f7f2ff44bc0b2f3ce5c8340cf"
   },
+  "53207": {
+    "enlace": "https://www.gutenberg.org/ebooks/53207",
+    "descargado": "2026-12-16",
+    "sha256": "d42d066a0dc9ff1f162bed3192baaa369146ca0a0a5cb7ab53a6f42882988116"
+  },
   "53489": {
     "enlace": "https://www.gutenberg.org/ebooks/53489",
     "descargado": "2026-12-16",
@@ -388,6 +413,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/59037",
     "descargado": "2026-12-16",
     "sha256": "90d71dbdf42cb2b9721b2cfe512a4d7e3f88d7631e1eb09d559474a724bf00b5"
+  },
+  "60198": {
+    "enlace": "https://www.gutenberg.org/ebooks/60198",
+    "descargado": "2026-12-16",
+    "sha256": "ef00be27398a86e90f93f2f06172f893d7c2820eb649322def5dba682787e354"
   },
   "61202": {
     "enlace": "https://www.gutenberg.org/ebooks/61202",
@@ -638,5 +668,10 @@
     "enlace": "https://eu.wikisource.org/wiki/Garoa",
     "descargado": "2026-12-16",
     "sha256": "45fdfe92631efe6ccc9e05a08db5a7577740c236262913ef52a2adfe9be09337"
+  },
+  "wikisource-1524-es": {
+    "enlace": "https://es.wikisource.org/wiki/Hamlet_(Inarco_Celenio_trad.)",
+    "descargado": "2026-12-16",
+    "sha256": "899b3e5e2ec73f92e665c268f146159fc4c57e548de42f378fa9f083bd23c5f1"
   }
 }
