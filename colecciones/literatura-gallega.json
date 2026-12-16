@@ -1,0 +1,9 @@
+{
+  "nombre": "Literatura gallega",
+  "descripcion": "Clásicos en gallego, empezando por Rosalía de Castro.",
+  "ids": [59037, 65703],
+  "ajustes": {
+    "59037": { "titulo": "Cantares gallegos", "formato": "poesia" },
+    "65703": { "titulo": "Follas novas", "formato": "poesia" }
+  }
+}

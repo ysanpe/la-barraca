@@ -33,7 +33,7 @@ const es = {
   // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
   tematicas: { 'Literatura hispanoamericana': 'Literatura hispanoamericana', 'Literatura en alemán': 'Literatura germana', 'Literatura en francés': 'Literatura francesa',
     'Literatura estadounidense': 'Literatura estadounidense', 'Literatura británica': 'Literatura británica',
-    'Literatura italiana': 'Literatura italiana' },
+    'Literatura italiana': 'Literatura italiana', 'Literatura gallega': 'Literatura gallega', 'Literatura vasca': 'Literatura vasca' },
 
   // Ficha
   tituloFicha: (obra, autor) => `${obra}, de ${autor}`,
@@ -141,7 +141,7 @@ const en = {
   ningunaObra: 'No works match. Try another search or change the filters.',
   tematicas: { 'Literatura hispanoamericana': 'Hispanic literature', 'Literatura en alemán': 'German literature', 'Literatura en francés': 'French literature',
     'Literatura estadounidense': 'American literature', 'Literatura británica': 'British literature',
-    'Literatura italiana': 'Italian literature' },
+    'Literatura italiana': 'Italian literature', 'Literatura gallega': 'Galician literature', 'Literatura vasca': 'Basque literature' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
   descripcionFicha: (obra, autor) => `Read ${obra}, by ${autor}, for free.`,

@@ -17,15 +17,23 @@
       "descripcion": "Novelas y relatos de Estados Unidos, de Hawthorne y Louisa May Alcott a Lovecraft."
     },
     {
+      "nombre": "Literatura gallega",
+      "descripcion": "Clásicos en gallego, empezando por Rosalía de Castro."
+    },
+    {
       "nombre": "Literatura hispanoamericana",
       "descripcion": "Novela, relato, teatro y poesía en español, de España y América."
     },
     {
       "nombre": "Literatura italiana",
       "descripcion": "Los grandes clásicos en italiano, empezando por Dante."
+    },
+    {
+      "nombre": "Literatura vasca",
+      "descripcion": "Clásicos en euskera, empezando por Domingo Agirre."
     }
   ],
-  "actualizado": "2026-12-16T13:45:18.640Z",
+  "actualizado": "2026-12-16T15:17:50.935Z",
   "obras": [
     {
       "id": 1342,
@@ -2759,6 +2767,99 @@
       }
     },
     {
+      "id": 59037,
+      "titulo": "Cantares gallegos",
+      "tematicas": [
+        "Literatura gallega"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Castro, Rosalía de",
+          "nacimiento": 1837,
+          "muerte": 1885
+        }
+      ],
+      "idiomas": [
+        "gl"
+      ],
+      "temas": [
+        "Galician poetry"
+      ],
+      "estanterias": [
+        "6 Best Loved Spanish Literary Classics",
+        "Category: Poetry"
+      ],
+      "resumen": "Cantares gallegos, publicado en 1863, é o primeiro gran libro da literatura galega moderna. Rosalía de Castro parte de cantigas que escoitara na aldea e fai medrar cada unha ata convertela nun poema: hai romarías, gaiteiros, mozas namoradas, santos aos que se lles pide mozo e emigrantes que se despiden dos ríos e das fontes da súa terra. Xunto á festa aparecen a morriña e a denuncia do trato que recibían os segadores galegos en Castela. No prólogo, a autora defende a súa lingua e a súa terra fronte a quen as desprezaba.",
+      "portada": "datos/portadas/59037.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/59037",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T15:04:16.505Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1956
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1966
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 65703,
+      "titulo": "Follas novas",
+      "tematicas": [
+        "Literatura gallega"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Castro, Rosalía de",
+          "nacimiento": 1837,
+          "muerte": 1885
+        }
+      ],
+      "idiomas": [
+        "gl"
+      ],
+      "temas": [
+        "Galician poetry"
+      ],
+      "estanterias": [
+        "Category: Poetry"
+      ],
+      "resumen": "Follas novas, publicado en 1880, é o segundo libro en galego de Rosalía de Castro e o máis fondo. As dúas primeiras partes miran cara a dentro: a soidade, a saudade, a sombra que non marcha e a pregunta polo sentido da dor. As outras volven os ollos cara ao pobo, á pobreza e á inxustiza, e rematan coas «viúvas dos vivos», as mulleres que quedan soas cando os homes emigran a América. A autora presentouno como un libro nacido da tristura, escrito en boa parte lonxe de Galicia.",
+      "portada": "datos/portadas/65703.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/65703",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T15:04:22.283Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1956
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1966
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
       "id": 72665,
       "titulo": "Romancero gitano",
       "tematicas": [
@@ -2889,6 +2990,52 @@
         "espana": {
           "libre": true,
           "desde": 2020
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 70984,
+      "titulo": "En las orillas del Sar",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Castro, Rosalía de",
+          "nacimiento": 1837,
+          "muerte": 1885
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish poetry -- 19th century"
+      ],
+      "estanterias": [
+        "Category: Poetry"
+      ],
+      "resumen": "En las orillas del Sar es el último libro de poemas de Rosalía de Castro, publicado en 1884, un año antes de su muerte. Escrito en castellano, vuelve al paisaje de su infancia junto al río gallego que le da título: los robles que se talan, las campanas, los caminos y las estaciones que regresan cuando la juventud ya no puede hacerlo. Entre paseos y recuerdos, Rosalía habla sin adornos del dolor, la pérdida, la duda religiosa y la cercanía de la muerte. Sus versos de medidas poco habituales se adelantaron a la poesía de su tiempo.",
+      "portada": "datos/portadas/70984.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/70984",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T15:04:28.413Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1956
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1966
         },
         "eeuu": {
           "libre": true,
@@ -5128,6 +5275,55 @@
         "espana": {
           "libre": true,
           "desde": 2003
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 900006,
+      "titulo": "Garoa",
+      "tematicas": [
+        "Literatura vasca"
+      ],
+      "formato": "prosa",
+      "textos": [
+        "wikisource-900006-eu"
+      ],
+      "publicada": 1912,
+      "autores": [
+        {
+          "nombre": "Agirre, Domingo",
+          "nacimiento": 1864,
+          "muerte": 1920
+        }
+      ],
+      "idiomas": [
+        "eu"
+      ],
+      "temas": [
+        "Basque Country (Spain) -- Fiction",
+        "Shepherds -- Fiction"
+      ],
+      "estanterias": [],
+      "resumen": "Garoa, 1912an argitaratua, euskal eleberrigintzaren lehen klasikoetako bat da. Joanes artzain zaharra Zabaleta baserrian bizi da, Aloña mendiaren inguruan, eta haren etxekoen bidez baserriko urtea ezagutzen dugu: artaldea, azoka eta apustuak, erromeriak, Gabon gaua, ezkontzak eta heriotzak. Semeetako bat atzerrira joan da, gazteek beren bidea aukeratu behar dute eta mundu berria baserriaren atarira iristen ari da. Domingo Agirrek maitasunez eta umorez kontatzen du, Gipuzkoako euskara aberatsean, galtzeko beldur zen bizimodua.",
+      "portada": "datos/portadas/900006.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://eu.wikisource.org/wiki/Garoa",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T15:11:03.584Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1991
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2001
         },
         "eeuu": {
           "libre": true,

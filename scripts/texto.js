@@ -14,7 +14,7 @@
 // =============================================================================
 
 const { escaparHtml, formatear, unirLineas, sangria, aMinusculas, esMayusculas, tituloIngles } = require('./marcas.js');
-const { leerPoesia } = require('./poesia.js');
+const { leerPoesia, leerPoemasSenalados } = require('./poesia.js');
 const { leerTeatro } = require('./teatro.js');
 
 // -----------------------------------------------------------------------------
@@ -214,7 +214,14 @@ function leerTeatroConNotas(texto) {
   return { ...leerTeatro(resto), notas };
 }
 
-const LECTORES = { prosa: leerProsa, teatro: leerTeatroConNotas, poesia: leerPoesia };
+/** Libro de poemas. Si están señalados a mano ("#: "), puede llevar también notas. */
+function leerPoemas(texto) {
+  if (!/^#: /m.test(texto)) return leerPoesia(texto);
+  const { resto, notas } = separarNotas(texto);
+  return { ...leerPoemasSenalados(resto), notas };
+}
+
+const LECTORES = { prosa: leerProsa, teatro: leerTeatroConNotas, poesia: leerPoemas };
 
 /**
  * Convierte el texto de una obra.

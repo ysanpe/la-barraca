@@ -26,6 +26,15 @@ test('Distingue títulos, firmas, centrados, separadores y versos', () => {
   assert.equal(convertir('<div class="poem"><p>Uno<br/>\ndos</p><p>Tres</p></div>'), '    Uno\n    dos\n\n    Tres');
 });
 
+test('En euskera, cada hueco empieza un párrafo, y los anchos son versos', () => {
+  const hueco = (ancho) => `<span style="display:inline-block; inline-size:${ancho}em"></span>`;
+  assert.equal(
+    convertir(`<p>${hueco(2)}Bat.<br/>\n${hueco(2)}Bi:<br/>\n${hueco(6)}Uno<br/>\n${hueco(6)}dos<br/>\n<br/>\n${hueco(6)}tres<br/>\n${hueco(2)}Hiru.</p>`),
+    'Bat.\n\nBi:\n\n    Uno\n    dos\n\n    tres\n\nHiru.'
+  );
+  assert.equal(convertir(`<div class="poem"><p>${hueco(2)}Uno<br/>\ndos</p></div>`), '    Uno\n    dos');
+});
+
 test('Numera las notas seguidas aunque la obra tenga varias páginas', () => {
   const html =
     '<p>Sí<sup class="reference"><a>[1]</a></sup>.</p><ol class="references"><li><span class="mw-cite-backlink">↑</span><span class="reference-text">Nota.</span></li></ol>';
@@ -83,7 +92,7 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
       );
       // Las erratas corregidas a mano y los patrones que no dependen de las líneas
       for (const { errata, correcta, patron, por } of recortes[textos[0]] ?? []) {
-        if (errata) sinEtiquetas = sinEtiquetas.replace(new RegExp(enUnaLinea(errata).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), () => enUnaLinea(correcta));
+        if (errata) sinEtiquetas = sinEtiquetas.replace(new RegExp(enUnaLinea(errata).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), () => enUnaLinea(correcta).replace(/\[\d+\]/g, ''));
         else if (patron && !/(^|[(|=])\^/.test(patron)) sinEtiquetas = sinEtiquetas.replace(new RegExp(patron, 'gu'), por);
       }
       if ((recortes[textos[0]] ?? []).some(({ uveAntigua }) => uveAntigua)) sinEtiquetas = separarUves(sinEtiquetas);
