@@ -76,7 +76,9 @@ function leerOriginal(id) {
 function leerTextoLimpio(id) {
   const original = leerOriginal(id);
   if (!original) throw new Error(`falta el original, ${path.relative(path.dirname(DATOS), rutaOriginal(id))}`);
-  return aplicarRecortes(esDeWikisource(id) ? htmlATexto(original.texto) : limpiarTexto(original.texto), leerRecortes()[id]);
+  const recortes = leerRecortes()[id];
+  const conPaginas = recortes?.some((recorte) => recorte.paginas);
+  return aplicarRecortes(esDeWikisource(id) ? htmlATexto(original.texto, conPaginas) : limpiarTexto(original.texto), recortes);
 }
 
 // -----------------------------------------------------------------------------

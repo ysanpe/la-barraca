@@ -74,6 +74,7 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
         leerOriginal(textos[0]).texto
           .replace(/<!--[\s\S]*?-->|<style[\s\S]*?<\/style>|<sup[^>]*class="reference"[\s\S]*?<\/sup>/g, '')
           .replace(/<span class="pagenum[^>]*>(?:[^<]|<(?!\/span))*<\/span>(<\/span>)?/g, '')
+          .replace(/<span class="numeropagina[\s\S]*?modifica<\/a><\/span>\]<\/span><\/span><\/span>/g, '') // en italiano
           .replace(/<a [^>]*href="#ancrage_[\s\S]*?<\/a>/g, '') // llamadas a notas que no ponemos
           .replace(/<(br|p|div|h\d|li|dd|hr)\b[^>]*>|<\/(p|div|h\d|li|dd)>/g, ' ')
           .replace(/<[^>]+>/g, '')
@@ -95,7 +96,9 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
           const lugar = original.indexOf(parrafo, fin ?? 0);
           assert.ok(lugar >= 0, `${titulo} (${idioma}): no está en el original "${texto.slice(0, 60)}"`);
           // Entre un capítulo y otro sí hay algo más: el título y las cabeceras
-          if (i > 0) assert.equal(original.slice(fin, lugar).trim(), '', `${titulo} (${idioma}): falta texto antes de "${texto.slice(0, 60)}"`);
+          // Igual que entre dos páginas: el encabezado de una jornada va en la suya, seguido del índice
+          const otraPagina = i === 1 && recortes[textos[0]]?.some(({ paginas }) => paginas);
+          if (i > 0 && !otraPagina) assert.equal(original.slice(fin, lugar).trim(), '', `${titulo} (${idioma}): falta texto antes de "${texto.slice(0, 60)}"`);
           fin = lugar + parrafo.length - 1;
         });
       }

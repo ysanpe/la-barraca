@@ -147,6 +147,8 @@ test('El lector de una traducción dice quién la hizo, de dónde sale y guarda 
   assert.match(html, /Traducción de Anne Dupont, de dominio público/);
   assert.match(html, /href="\.\.\/en\/leer\/1-prueba-fr\.html" lang="en"/);
   assert.doesNotMatch(html, /Se salta/);
+  const anonima = { ...francesa, traductor: null };
+  assert.match(paginaLector(TRADUCIDA, crearLibro(anonima, 'Un.'), 'es', anonima), /<p class="traductor">Traducción anónima<\/p>/);
   const incompleta = { ...francesa, incompleta: true };
   assert.match(paginaLector(TRADUCIDA, crearLibro(incompleta, 'Un.'), 'es', incompleta), /Traducción de Anne Dupont\. Se salta algunos pasajes/);
   // El original sigue como siempre: los puntos ya guardados valen

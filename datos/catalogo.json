@@ -25,7 +25,7 @@
       "descripcion": "Los grandes clásicos en italiano, empezando por Dante."
     }
   ],
-  "actualizado": "2026-12-16T12:33:22.937Z",
+  "actualizado": "2026-12-16T13:45:18.640Z",
   "obras": [
     {
       "id": 1342,
@@ -4325,6 +4325,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/61202",
       "copyright": false,
       "fechaImportacion": "2026-12-16T12:31:35.349Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1687
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "en",
@@ -4357,22 +4372,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1687
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1697
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     },
     {
       "id": 32315,
@@ -4407,6 +4407,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/32315",
       "copyright": false,
       "fechaImportacion": "2026-12-16T12:31:40.890Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1716
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1726
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "en",
@@ -4471,22 +4486,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1716
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1726
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     },
     {
       "id": 1619,
@@ -4524,6 +4524,21 @@
       "fuente": "https://es.wikisource.org/wiki/La_Celestina_(1913)",
       "copyright": false,
       "fechaImportacion": "2026-12-16T12:33:22.933Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1612
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1622
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "fr",
@@ -4557,22 +4572,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1612
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1622
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     },
     {
       "id": 1012,
@@ -4723,6 +4723,417 @@
           }
         }
       ]
+    },
+    {
+      "id": 45334,
+      "titulo": "I promessi sposi",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Manzoni, Alessandro",
+          "nacimiento": 1785,
+          "muerte": 1873
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Historical fiction",
+        "Plague -- Fiction",
+        "Milan (Italy) -- Fiction",
+        "Italy -- History -- 1559-1789 -- Fiction"
+      ],
+      "estanterias": [
+        "IT Romanzi storici",
+        "Category: Historical Novels"
+      ],
+      "resumen": "Renzo e Lucia, due giovani di un paese sul lago di Como, stanno per sposarsi. Ma don Rodrigo, il signorotto del luogo, si è incapricciato di lei e minaccia il curato perché non celebri le nozze. I due promessi devono fuggire, ciascuno per la sua strada, nella Lombardia del 1628, tra i tumulti per il pane, la guerra e la peste di Milano. Lungo il cammino incontrano una monaca con un segreto, un bandito temuto da tutti e un curato che ha paura di tutto. Alessandro Manzoni pubblicò la versione definitiva nel 1840 e con essa fissò l'italiano moderno. È il grande romanzo d'Italia.",
+      "portada": "datos/portadas/45334.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/45334",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T13:24:16.282Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1944
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1954
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "Los novios",
+          "traductor": {
+            "nombre": null,
+            "nacimiento": null,
+            "muerte": null
+          },
+          "resumen": "Renzo y Lucía, dos jóvenes de un pueblo junto al lago de Como, van a casarse. Pero don Rodrigo, el señor del lugar, se ha encaprichado de ella y amenaza al párroco para que no celebre la boda. Los novios tienen que huir cada uno por su lado y atraviesan la Lombardía de 1628, con sus revueltas por el pan, la guerra y la peste de Milán. Por el camino encuentran a una monja con un secreto, a un bandido al que todos temen y a un cura que tiene miedo de todo. Alessandro Manzoni publicó la versión definitiva en 1840 y fijó con ella el italiano moderno. Es la gran novela de Italia. Esta traducción se publicó en México en 1858 con el título de Los desposados.",
+          "textos": [
+            66902,
+            67231
+          ],
+          "publicada": 1858,
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/66902",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 2009
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2019
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "en",
+          "titulo": "The Betrothed",
+          "traductor": {
+            "nombre": null,
+            "nacimiento": null,
+            "muerte": null
+          },
+          "resumen": "Renzo and Lucia, two young people from a village near Lake Como, are about to marry. But Don Rodrigo, the local lord, wants Lucia for himself and threatens the priest into calling off the wedding. The couple have to flee and are separated in the Lombardy of 1628, with its bread riots, its war and the plague that empties Milan. On the way they meet a nun with a secret, an outlaw everyone fears and a priest who is afraid of everything. Alessandro Manzoni first published it in 1827. It is the great novel of Italy and helped to shape the modern Italian language. This anonymous translation appeared in London in 1834.",
+          "textos": [
+            35155
+          ],
+          "publicada": 1834,
+          "incompleta": true,
+          "fuente": "https://www.gutenberg.org/ebooks/35155",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1985
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1995
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "fr",
+          "titulo": "Les Fiancés",
+          "traductor": {
+            "nombre": "Montgrand, Jean-Baptiste de",
+            "nacimiento": 1776,
+            "muerte": 1847
+          },
+          "resumen": "Renzo et Lucia, deux jeunes gens d'un village du lac de Côme, vont se marier. Mais don Rodrigo, le seigneur du lieu, convoite Lucia et menace le curé pour empêcher le mariage. Les fiancés doivent fuir chacun de son côté et traversent la Lombardie de 1628, avec ses émeutes du pain, la guerre et la peste de Milan. En chemin, ils croisent une religieuse qui cache un secret, un bandit que tout le monde redoute et un curé qui a peur de tout. Alessandro Manzoni a publié la version définitive en 1840 et a fixé avec elle l'italien moderne. C'est le grand roman de l'Italie.",
+          "textos": [
+            "wikisource-45334-fr"
+          ],
+          "publicada": 1877,
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/Les_Fianc%C3%A9s",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1944
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1954
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 900001,
+      "titulo": "Decameron",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "prosa",
+      "textos": [
+        "wikisource-900001-it"
+      ],
+      "publicada": 1927,
+      "autores": [
+        {
+          "nombre": "Boccaccio, Giovanni",
+          "nacimiento": 1313,
+          "muerte": 1375
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Italian fiction -- To 1400",
+        "Plague -- Fiction"
+      ],
+      "estanterias": [],
+      "resumen": "Nel 1348 la peste devasta Firenze. Sette ragazze e tre ragazzi lasciano la città e si rifugiano in una villa di campagna. Per passare il tempo, ognuno racconta una novella al giorno per dieci giorni. Sono cento in tutto. Ci sono mogli astute e mariti beffati, frati avidi, mercanti che perdono e riconquistano una fortuna e amanti che muoiono per amore. Giovanni Boccaccio finì il libro verso il 1353, in volgare e non in latino. Da queste storie presero spunto per secoli scrittori come Chaucer e Shakespeare.",
+      "portada": "datos/portadas/900001.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://it.wikisource.org/wiki/Decameron",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T13:36:06.588Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1446
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1456
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "The Decameron",
+          "traductor": {
+            "nombre": "Payne, John",
+            "nacimiento": 1842,
+            "muerte": 1916
+          },
+          "resumen": "In 1348 the plague is killing Florence. Seven young women and three young men leave the city and shut themselves away in a country house. To pass the time, each of them tells a story every day for ten days, a hundred in all. There are clever wives and fooled husbands, greedy friars, merchants who lose a fortune and win it back, and lovers who die for love. Giovanni Boccaccio finished the book around 1353, in Italian rather than Latin. Its stories were retold for centuries by writers such as Chaucer and Shakespeare. This is John Payne's translation of 1886, in a deliberately old-fashioned English.",
+          "textos": [
+            23700
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/23700",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1987
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1997
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 900003,
+      "titulo": "Il libro del Cortegiano",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "prosa",
+      "textos": [
+        "wikisource-900003-it"
+      ],
+      "publicada": 1854,
+      "autores": [
+        {
+          "nombre": "Castiglione, Baldassarre",
+          "nacimiento": 1478,
+          "muerte": 1529
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Courts and courtiers",
+        "Courtesy"
+      ],
+      "estanterias": [],
+      "resumen": "Per quattro sere, nel 1507, le dame e i gentiluomini della corte di Urbino fanno un gioco: descrivere il perfetto cortigiano. Parlano di armi e di lettere, di musica, di scherzi, di abiti, di come servire un principe e di come amare. Discutono anche se le donne sappiano fare tutto quello che fanno gli uomini. La risposta migliore alla prima domanda è una parola nuova, la sprezzatura, cioè l'arte di fare le cose difficili come se non costassero fatica. Baldassarre Castiglione pubblicò il libro nel 1528. Lo lesse tutta l'Europa e insegnò le buone maniere a intere generazioni.",
+      "portada": "datos/portadas/900003.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://it.wikisource.org/wiki/Il_libro_del_Cortegiano",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T13:45:18.489Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1600
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1610
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "The Book of the Courtier",
+          "traductor": {
+            "nombre": "Opdycke, Leonard Eckstein",
+            "nacimiento": 1858,
+            "muerte": 1914
+          },
+          "resumen": "Over four evenings in 1507, the ladies and gentlemen of the court of Urbino play a game: to describe the perfect courtier. They talk about arms and letters, music, jokes, dress, how to serve a prince and how to love. They also argue over whether women can do everything that men can. The best answer to the first question is a new word, sprezzatura, the art of doing difficult things as if they cost no effort. Baldassarre Castiglione published the book in 1528. All of Europe read it, and it taught several generations how to behave. This translation is from 1901.",
+          "textos": [
+            67799
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/67799",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1985
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1995
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 900004,
+      "titulo": "Il fu Mattia Pascal",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "prosa",
+      "textos": [
+        "wikisource-900004-it"
+      ],
+      "publicada": 1919,
+      "autores": [
+        {
+          "nombre": "Pirandello, Luigi",
+          "nacimiento": 1867,
+          "muerte": 1936
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Identity (Psychology) -- Fiction",
+        "Italian fiction"
+      ],
+      "estanterias": [],
+      "resumen": "Mattia Pascal è un bibliotecario di paese, pieno di debiti e infelice in casa. Un giorno scappa, vince una fortuna alla roulette di Montecarlo e, sulla via del ritorno, legge sul giornale che è morto. La moglie e la suocera lo hanno riconosciuto nel cadavere di un annegato. Mattia ne approfitta, si inventa un nuovo nome e si stabilisce a Roma. Ma presto scopre che un uomo senza documenti non può denunciare un furto, né sposarsi, né vivere davvero. Luigi Pirandello pubblicò il romanzo nel 1904. È una storia comica e amara su che cosa ci rende qualcuno.",
+      "portada": "datos/portadas/900004.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://it.wikisource.org/wiki/Il_fu_Mattia_Pascal",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T13:38:14.994Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2007
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2017
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 900005,
+      "titulo": "I Malavoglia",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "prosa",
+      "textos": [
+        "wikisource-900005-it"
+      ],
+      "publicada": 1881,
+      "autores": [
+        {
+          "nombre": "Verga, Giovanni",
+          "nacimiento": 1840,
+          "muerte": 1922
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Sicily (Italy) -- Fiction",
+        "Fishers -- Fiction"
+      ],
+      "estanterias": [],
+      "resumen": "I Toscano, che tutti chiamano Malavoglia, sono una famiglia di pescatori di Aci Trezza, in Sicilia. Hanno una barca, la Provvidenza, e una casa con un nespolo nel cortile. Padron 'Ntoni compra a credito un carico di lupini per rivenderlo, ma una tempesta si porta via la barca, il carico e suo figlio. Da quel giorno il nonno e i nipoti lavorano per pagare il debito e riscattare la casa, mentre il paese li guarda e mormora. Giovanni Verga pubblicò il romanzo nel 1881 e lo raccontò con la voce e i proverbi della gente del posto. È il capolavoro del verismo italiano.",
+      "portada": "datos/portadas/900005.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://it.wikisource.org/wiki/I_Malavoglia",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T13:40:04.160Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1993
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2003
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
     }
   ]
 }

@@ -317,7 +317,8 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
   const idiomaObra = escaparHtml(edicion.idiomas[0]);
   const titulo = escaparHtml(edicion.titulo);
   const autores = autoresDe(obra, idioma);
-  const traductor = traduccion ? escaparHtml(nombreParaPortada(traduccion.traductor)) : null;
+  // Sin nombre si la traducción es anónima
+  const traductor = traduccion?.traductor ? escaparHtml(nombreParaPortada(traduccion.traductor)) : null;
   // Algunas ediciones vienen en varios tomos, cada uno en su página
   const tomos = (edicion.textos ?? []).slice(1).map((id, i) => `, <a href="https://www.gutenberg.org/ebooks/${id}">${t.tomo(i + 2)}</a>`).join('');
   const ficha = `${base}obras/${nombreArchivo(obra)}`;
@@ -376,14 +377,14 @@ ${lista('modo', t.modoLectura, t.nombresModos, 'desplazar')}
 </div>`,
     contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}${traduccion ? `-${idiomaObra}` : ''}">
 <div class="texto">
-<header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p>${traductor ? `<p class="traductor">${t.traduccionDe(traductor)}${traduccion.incompleta ? `. ${t.traduccionIncompleta}` : ''}</p>` : ''}</header>
+<header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p>${traduccion ? `<p class="traductor">${t.traduccionDe(traductor)}${traduccion.incompleta ? `. ${t.traduccionIncompleta}` : ''}</p>` : ''}</header>
 ${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
 <article lang="${idiomaObra}" class="${escaparHtml(edicion.formato ?? 'prosa')}">
 ${secciones.join('\n')}
 </article>
 <div class="final">
 ${notas.map((nota) => `<p lang="${idiomaObra}">${nota}</p>`).join('\n')}
-${traductor ? `<p>${t.derechosTraduccion(traductor)}</p>\n` : ''}<p>${t.procedencia} <a href="${escaparHtml(edicion.fuente)}">${nombreFuente(edicion.fuente)}</a>${tomos}. <a href="${ficha}">${t.volverALaFicha}</a></p>
+${traduccion ? `<p>${t.derechosTraduccion(traductor)}</p>\n` : ''}<p>${t.procedencia} <a href="${escaparHtml(edicion.fuente)}">${nombreFuente(edicion.fuente)}</a>${tomos}. <a href="${ficha}">${t.volverALaFicha}</a></p>
 </div>
 </div>
 </main>
