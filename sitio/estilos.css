@@ -208,7 +208,7 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
   .filtros label:nth-child(-n + 2) { grid-column: auto; border-bottom: 0; }
   .filtros label + label { border-left: 1px solid var(--texto); padding-left: 1rem; }
 }
-.idiomas { margin: 1rem 0 1.5rem; font-size: 1.1rem; }
+.aviso-filtros { margin: 2rem 0 0; font-size: 1.1rem; }
 
 /* Inicio: portadas. La primera va al doble de tamaño, salvo al buscar o filtrar */
 .obras { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }

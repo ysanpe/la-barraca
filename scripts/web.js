@@ -216,11 +216,9 @@ function paginaInicio(obras, idioma = 'es') {
     .filter(([genero]) => obras.some((obra) => generoDe(obra) === genero))
     .map(([genero, nombre]) => `<option value="${genero}">${nombre}</option>`)
     .join('');
-  // "Idiomas: alemán, español e inglés". Al filtrar, sitio.js lo vuelve a escribir
   const idiomasDe = (obra) => edicionesDe(obra).flatMap(({ idiomas }) => idiomas).map((codigo) => idiomaEnFrase(codigo, idioma));
   const idiomas = ordenar(obras.flatMap(idiomasDe), idioma);
   const codigos = new Map(obras.flatMap((obra) => edicionesDe(obra).flatMap((edicion) => edicion.idiomas)).map((codigo) => [idiomaEnFrase(codigo, idioma), codigo]));
-  const textoIdiomas = (idiomas.length === 1 ? t.unIdioma : t.variosIdiomas).replace('{idiomas}', new Intl.ListFormat(idioma).format(idiomas));
 
   const opcionesIdioma = idiomas.map((nombre) => `<option value="${escaparHtml(nombre)}" data-codigo="${codigos.get(nombre)}">${escaparHtml(nombre[0].toUpperCase() + nombre.slice(1))}</option>`).join('');
 
@@ -251,13 +249,13 @@ function paginaInicio(obras, idioma = 'es') {
 ${ESCENARIO}
 </div></div>
 <div class="catalogo">
-<form class="filtros" role="search" data-ninguna="${t.ningunaObra}" data-un-idioma="${t.unIdioma}" data-varios-idiomas="${t.variosIdiomas}" hidden>
+<form class="filtros" role="search" data-ninguna="${t.ningunaObra}" hidden>
 <label>${t.buscar}<input type="search" id="buscar" autocomplete="off"></label>
 <label>${t.tematica}<select id="tematica"><option value="">${t.todas}</option>${tematicas}</select></label>
 <label>${t.genero}<select id="genero"><option value="">${t.todosIdiomas}</option>${generos}</select></label>
 <label>${t.idioma}<select id="idioma"><option value="">${t.todosIdiomas}</option>${opcionesIdioma}</select></label>
 </form>
-<p class="idiomas" role="status">${escaparHtml(textoIdiomas)}</p>
+<p class="aviso-filtros" role="status"></p>
 <ul class="obras" data-leyendo="${t.leyendo}">
 ${tarjetas.join('\n')}
 </ul>
