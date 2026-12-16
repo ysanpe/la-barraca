@@ -230,3 +230,35 @@ test('El inicio tiene modo noche, datos para el libro que se lee y abre el últi
     assert.ok(html.includes(`i==='${otro}'`) && html.includes(`location.replace('${destino}')`));
   }
 });
+
+test('Fuera del lector, cada obra lleva su título en el idioma de la web, y la portada conserva el original', () => {
+  const obra = crearObra({ id: 22367, titulo: 'Die Verwandlung', idiomas: ['de'], portada: 'x' });
+  for (const [idioma, titulo] of [['es', 'La metamorfosis'], ['en', 'The Metamorphosis']]) {
+    const inicio = paginaInicio([obra], idioma);
+    assert.ok(inicio.includes(`alt="Die Verwandlung" lang="de"`) && inicio.includes(`<span class="titulo" lang="${idioma}">${titulo}</span>`));
+    assert.match(inicio, /data-texto="Die Verwandlung La metamorfosis The Metamorphosis /); // se busca por todos
+    assert.ok(paginaFicha(obra, calcularDerechos(obra, 2026), idioma).includes(`<h1 lang="${idioma}">${titulo}</h1>`));
+    assert.match(lector(obra, 'I\n\nAls Gregor Samsa.', idioma), /<h1 lang="de">Die Verwandlung<\/h1>/);
+  }
+  // Sin título asentado en ese idioma se queda el original
+  assert.ok(paginaInicio([crearObra({ id: 0 })]).includes('<span class="titulo" lang="en">Prueba</span>'));
+});
+
+test('El selector de idioma marca el de la página y enlaza el otro', () => {
+  for (const [idioma, otro] of [['es', 'en'], ['en', 'es']]) {
+    const html = paginaInicio([crearObra()], idioma);
+    assert.match(html, new RegExp(`<span [^>]*aria-current="true" lang="${idioma}"[^>]*>${idioma.toUpperCase()}</span>`));
+    assert.match(html, new RegExp(`<a href="[^"]*index.html" lang="${otro}"`));
+  }
+});
+
+test('Los títulos traducidos son de obras del catálogo y solo a otro idioma', () => {
+  const titulos = require('../colecciones/titulos.json');
+  for (const [id, traducidos] of Object.entries(titulos)) {
+    const obra = require('../datos/catalogo.json').obras.find((una) => String(una.id) === id);
+    assert.ok(obra, id);
+    for (const [idioma, titulo] of Object.entries(traducidos)) {
+      assert.ok(['es', 'en'].includes(idioma) && idioma !== obra.idiomas[0] && titulo && titulo !== obra.titulo, titulo);
+    }
+  }
+});

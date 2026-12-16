@@ -129,7 +129,7 @@ async function pedirConReintentos(url, descripcion, tiempoMaximo = TIEMPO_MAXIMO
 function leerColecciones() {
   return fs
     .readdirSync(CARPETA_COLECCIONES)
-    .filter((archivo) => archivo.endsWith('.json') && !['recortes.json', 'traducciones.json'].includes(archivo))
+    .filter((archivo) => archivo.endsWith('.json') && !['recortes.json', 'titulos.json', 'traducciones.json'].includes(archivo))
     .sort()
     .map((archivo) => {
       const coleccion = JSON.parse(fs.readFileSync(path.join(CARPETA_COLECCIONES, archivo), 'utf-8'));

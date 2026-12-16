@@ -13,6 +13,7 @@
 //
 // La carpeta web/ se borra y se vuelve a crear cada vez: no la edites a mano.
 // El aspecto se cambia en sitio/estilos.css, y los textos, en scripts/idiomas.js.
+// Los títulos en español e inglés de las obras, en colecciones/titulos.json.
 // =============================================================================
 
 const crypto = require('node:crypto');
@@ -23,6 +24,7 @@ const IDIOMAS = require('./idiomas.js');
 const { nombreParaPortada } = require('./portadas.js');
 const { edicionesDe, leerLibro, nombreFuente, pintarLibro } = require('./libros.js');
 const { escaparHtml } = require('./marcas.js');
+const TITULOS = require('../colecciones/titulos.json');
 
 const RAIZ = path.join(__dirname, '..');
 const CARPETA_WEB = path.join(RAIZ, 'web');
@@ -75,6 +77,22 @@ function nombreArchivo(obra, idiomaTraduccion = null) {
     .slice(0, 60)
     .replace(/^-|-$/g, '');
   return `${[obra.id, titulo, idiomaTraduccion].filter(Boolean).join('-')}.html`;
+}
+
+/**
+ * Título con el que se conoce la obra en el idioma de la web, y el idioma en que está.
+ * Si no hay uno asentado, o es igual, el original, que siempre se ve en la portada.
+ */
+function tituloDe(obra, idioma) {
+  const traducido = TITULOS[obra.id]?.[idioma];
+  return traducido ? { titulo: traducido, lang: idioma } : { titulo: obra.titulo, lang: obra.idiomas[0] };
+}
+
+/** Portada. Si debajo va el título traducido, los lectores de pantalla también dicen el original. */
+function imagenPortada(obra, raiz, idioma, extra = '') {
+  if (!obra.portada) return '';
+  const alt = tituloDe(obra, idioma).titulo === obra.titulo ? 'alt=""' : `alt="${escaparHtml(obra.titulo)}" lang="${escaparHtml(obra.idiomas[0])}"`;
+  return `<img src="${raiz}portadas/${obra.id}.svg" ${alt} width="600" height="900"${extra}>`;
 }
 
 /** Aviso de la ficha en las obras con prejuicios, en cada idioma en que se puede leer. */
@@ -146,12 +164,19 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
   const t = IDIOMAS[idioma];
   const { base, raiz } = caminos(ruta, idioma);
 
-  // Enlace a esta misma página en el otro idioma: un símbolo con las siglas.
-  // El nombre completo lo leen los lectores de pantalla y sale al pasar el ratón
+  // Las siglas de los dos idiomas: el de esta página, subrayado, y el otro, con un enlace a
+  // ella. El nombre completo lo leen los lectores de pantalla y sale al pasar el ratón
   const otro = idioma === 'es' ? 'en' : 'es';
   const rutaOtro = idioma === 'es' ? `${base}en/${ruta}` : `${raiz}${ruta}`;
-  const cambiarIdioma = `<a href="${rutaOtro}" lang="${otro}" hreflang="${otro}" class="idioma" title="${IDIOMAS[otro].nombreIdioma}" aria-label="${IDIOMAS[otro].nombreIdioma} (${otro.toUpperCase()})">${GLOBO}${otro.toUpperCase()}</a>`;
-  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html">${t.acercaDe}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
+  const siglas = ['es', 'en'].map((codigo) => {
+    const nombre = IDIOMAS[codigo].nombreIdioma;
+    const datos = `lang="${codigo}" title="${nombre}" aria-label="${nombre} (${codigo.toUpperCase()})"`;
+    return codigo === otro
+      ? `<a href="${rutaOtro}" ${datos} hreflang="${codigo}">${codigo.toUpperCase()}</a>`
+      : `<span role="link" aria-disabled="true" aria-current="true" ${datos}>${codigo.toUpperCase()}</span>`;
+  });
+  const cambiarIdioma = `<span class="idioma" role="group" aria-label="${t.idiomaWeb}">${GLOBO}${siglas.join('')}</span>`;
+  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html"><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
 
   return `<!DOCTYPE html>
 <html lang="${idioma}">
@@ -192,14 +217,14 @@ function paginaInicio(obras, idioma = 'es') {
   const opcionesIdioma = idiomas.map((nombre) => `<option value="${escaparHtml(nombre)}" data-codigo="${codigos.get(nombre)}">${escaparHtml(nombre[0].toUpperCase() + nombre.slice(1))}</option>`).join('');
 
   const tarjetas = obras.map((obra) => {
-    const titulo = escaparHtml(obra.titulo);
+    const { titulo, lang } = tituloDe(obra, idioma);
     const autores = escaparHtml(autoresDe(obra, idioma));
-    const imagen = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900" loading="lazy">` : '';
-    // También se encuentra por el título de sus traducciones
-    const titulos = escaparHtml([...new Set(edicionesDe(obra).map((edicion) => edicion.titulo))].join(' '));
+    const imagen = imagenPortada(obra, raiz, idioma, ' loading="lazy"');
+    // Se encuentra por su título en cualquier idioma: el original, los traducidos y el de sus traducciones
+    const titulos = escaparHtml([...new Set([...edicionesDe(obra).map((edicion) => edicion.titulo), ...Object.values(TITULOS[obra.id] ?? {})])].join(' '));
     const traducciones = edicionesDe(obra).slice(1).map(({ idiomas: [codigo] }) => codigo).join(' ');
     return `<li data-obra="${obra.id}" data-traducciones="${escaparHtml(traducciones)}" data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
-<a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(obra.idiomas[0])}">${titulo}</span><span class="autor">${autores}</span></a>
+<a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
 
@@ -258,7 +283,8 @@ function paginaFicha(obra, derechos, idioma = 'es') {
   // En las obras muy antiguas el año no dice nada: aún no existían estas leyes
   const estado = ({ desde }) => (desde === null || desde < 1900 ? t.libre : t.libreDesde(desde));
   const temas = obra.temas.map((tema) => tema.replaceAll(' -- ', ' — ')).join(' · ');
-  const portada = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900">` : '';
+  const portada = imagenPortada(obra, raiz, idioma);
+  const { titulo, lang } = tituloDe(obra, idioma);
   // El resumen y el aviso de prejuicios van en cada idioma en que se puede leer. Se ve el
   // del original, y sitio.js enseña el elegido. "lang" se lo indica a los lectores de pantalla.
   const enCadaIdioma = (clase, textoDe) =>
@@ -274,11 +300,11 @@ function paginaFicha(obra, derechos, idioma = 'es') {
   return pagina({
     idioma,
     ruta,
-    titulo: `${t.tituloFicha(obra.titulo, autores)} — La Barraca`,
-    descripcion: t.descripcionFicha(obra.titulo, autores),
+    titulo: `${t.tituloFicha(titulo, autores)} — La Barraca`,
+    descripcion: t.descripcionFicha(titulo, autores),
     contenido: `<main id="contenido" class="ficha">
 <header>
-<h1 lang="${escaparHtml(obra.idiomas[0])}">${escaparHtml(obra.titulo)}</h1>
+<h1 lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</h1>
 <p>${escaparHtml(autoresConFechas(obra, idioma) || t.autorDesconocido)}</p>
 </header>
 ${portada}
