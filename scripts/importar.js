@@ -145,6 +145,8 @@ function leerColecciones() {
  * Los ajustes se escriben en el archivo de la colección, en "ajustes":
  *   - titulo: si el de Gutenberg no sirve (p. ej. si sacamos una obra de un tomo)
  *   - formato: "prosa" (si no se indica), "teatro" o "poesia"
+ *   - textos: los números de todos sus tomos, si tiene varios (el primero es el de la obra)
+ *   - publicada: el año, en las obras anónimas (ver derechos.js)
  * Aquí añadimos "tematicas": los nombres de las colecciones donde está la obra.
  */
 function reunirObras(colecciones) {
@@ -429,28 +431,30 @@ function urlDelTexto(formatos) {
  * lo tengamos. Los libros que ya están no se tocan nunca.
  * Devuelve true si ha descargado algo (para saber si hay que esperar luego).
  */
-async function importarTexto(libro, formato) {
+async function importarTexto(libro, ajustes = {}) {
   if (fs.existsSync(rutaLibro(libro.id, libro.languages[0]))) {
     console.log('   ✓ Ya lo teníamos, se omite.');
     return false;
   }
 
   let descargado = false;
-  if (!leerOriginal(libro.id)) {
-    const url = urlDelTexto(libro.formats);
+  for (const id of ajustes.textos ?? [libro.id]) {
+    if (leerOriginal(id)) continue;
+    const url = id === libro.id ? urlDelTexto(libro.formats) : `${WEB_GUTENBERG}/ebooks/${id}.txt.utf-8`;
     if (!url) {
       console.warn('   ⚠ Esta obra no tiene versión en texto plano; se omite el texto.');
       return false;
     }
+    if (descargado) await esperar(ESPERA_ENTRE_DESCARGAS_MS);
     console.log(`   ↓ Descargando ${url}`);
-    const respuesta = await pedirConReintentos(url, `el texto del libro ${libro.id}`);
-    guardarOriginal(libro.id, Buffer.from(await respuesta.arrayBuffer()));
+    const respuesta = await pedirConReintentos(url, `el texto del libro ${id}`);
+    guardarOriginal(id, Buffer.from(await respuesta.arrayBuffer()));
     descargado = true;
   }
   if (vieneDeGutenbergDE(leerOriginal(libro.id).texto)) {
     console.warn('   ⚠ El texto procede de Projekt Gutenberg-DE, que tiene sus propias condiciones de uso. Busca otra edición.');
   }
-  const obra = crearEntradaCatalogo(libro, undefined, { formato });
+  const obra = crearEntradaCatalogo(libro, undefined, ajustes);
   guardarLibro(convertirObra(obra));
   console.log(`   ✓ Guardado en datos/libros/${libro.id}.${libro.languages[0]}.json`);
   return descargado;
@@ -497,7 +501,10 @@ function crearEntradaCatalogo(libro, anterior, ajustes = {}) {
     titulo: ajustes.titulo ?? libro.title,
     tematicas: ajustes.tematicas ?? [],
     formato: ajustes.formato ?? 'prosa',
-    autores: libro.authors.map((autor) => ({
+    // Solo en las obras en varios tomos y en las anónimas
+    ...(ajustes.textos && { textos: ajustes.textos }),
+    ...(ajustes.publicada && { publicada: ajustes.publicada }),
+    autores: libro.authors.filter(({ name }) => name !== 'Anonymous').map((autor) => ({
       nombre: autor.name,
       nacimiento: autor.birth_year,
       muerte: autor.death_year,
@@ -578,7 +585,7 @@ async function main() {
       if (descargados > 0 && !leerOriginal(libro.id)) {
         await esperar(ESPERA_ENTRE_DESCARGAS_MS);
       }
-      if (await importarTexto(libro, ajustes.get(libro.id)?.formato)) descargados++;
+      if (await importarTexto(libro, ajustes.get(libro.id))) descargados++;
 
       const anterior = catalogoAnterior.get(libro.id);
       await completarConFicha(libro, anterior);

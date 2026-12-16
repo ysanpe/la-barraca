@@ -1,0 +1,8 @@
+{
+  "nombre": "Literatura italiana",
+  "descripcion": "Los grandes clásicos en italiano, empezando por Dante.",
+  "ids": [1012],
+  "ajustes": {
+    "1012": { "titulo": "La Divina Commedia", "formato": "poesia" }
+  }
+}

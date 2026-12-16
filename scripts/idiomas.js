@@ -30,12 +30,13 @@ const es = {
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
   // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
   tematicas: { 'Literatura hispanoamericana': 'Literatura hispanoamericana', 'Literatura en alemán': 'Literatura germana', 'Literatura en francés': 'Literatura francesa',
-    'Literatura estadounidense': 'Literatura estadounidense', 'Literatura británica': 'Literatura británica' },
+    'Literatura estadounidense': 'Literatura estadounidense', 'Literatura británica': 'Literatura británica',
+    'Literatura italiana': 'Literatura italiana' },
 
   // Ficha
   tituloFicha: (obra, autor) => `${obra}, de ${autor}`,
   descripcionFicha: (obra, autor) => `Lee gratis ${obra}, de ${autor}.`,
-  autorDesconocido: 'Autor desconocido',
+  autorDesconocido: 'Anónimo',
   antesDeCristo: 'a. C.',
   leer: 'Leer',
   seguirLeyendo: 'Seguir leyendo',
@@ -101,7 +102,7 @@ const es = {
 <li><strong>España:</strong> igual, salvo que el autor muriera antes del 7 de diciembre de 1987. En ese caso son 80 años.</li>
 <li><strong>Estados Unidos:</strong> según la información de Project Gutenberg. Las traducciones de Wikisource, a los 95 años de publicarse.</li>
 </ul>
-<p>Si una obra tiene varios autores, contamos desde la muerte del último. Si falta algún dato, no se publica. El traductor también tiene derechos: una traducción solo se publica si han pasado los mismos plazos desde su muerte. Son traducciones antiguas, hechas por personas, y alguna puede apartarse del original.</p>
+<p>Si una obra tiene varios autores, contamos desde la muerte del último. El traductor también tiene derechos: una traducción solo se publica si han pasado los mismos plazos desde su muerte. Si no sabemos quién escribió o tradujo un texto, o cuándo murió, solo lo publicamos si salió antes de 1860: para que siguiera protegido, esa persona tendría que haber vivido más de cien años. Son traducciones antiguas, hechas por personas, y alguna puede apartarse del original.</p>
 <p>En otros países los plazos pueden ser distintos. Esta información es orientativa y no es asesoramiento legal.</p>
 <h2>Portadas y resúmenes</h2>
 <p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y revisados por una persona. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto. Para leer también se pueden elegir <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> y <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, pensada para personas con dislexia.</p>
@@ -130,11 +131,12 @@ const en = {
   leyendo: 'Continue reading · Page {pagina} of {total}',
   ningunaObra: 'No works match. Try another search or change the filters.',
   tematicas: { 'Literatura hispanoamericana': 'Hispanic literature', 'Literatura en alemán': 'German literature', 'Literatura en francés': 'French literature',
-    'Literatura estadounidense': 'American literature', 'Literatura británica': 'British literature' },
+    'Literatura estadounidense': 'American literature', 'Literatura británica': 'British literature',
+    'Literatura italiana': 'Italian literature' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
   descripcionFicha: (obra, autor) => `Read ${obra}, by ${autor}, for free.`,
-  autorDesconocido: 'Unknown author',
+  autorDesconocido: 'Anonymous',
   antesDeCristo: 'BC',
   leer: 'Read',
   seguirLeyendo: 'Continue reading',
@@ -198,7 +200,7 @@ const en = {
 <li><strong>Spain:</strong> the same, unless the author died before 7 December 1987. In that case the term is 80 years.</li>
 <li><strong>United States:</strong> according to Project Gutenberg. For translations from Wikisource, 95 years after publication.</li>
 </ul>
-<p>When a work has several authors, we count from the death of the last one. If any detail is missing, the work is not published. Translators hold rights too: we only publish a translation when the same terms have passed since the translator’s death. These are old translations, made by people, and some may depart from the original.</p>
+<p>When a work has several authors, we count from the death of the last one. Translators hold rights too: we only publish a translation when the same terms have passed since the translator’s death. If we do not know who wrote or translated a text, or when they died, we only publish it if it came out before 1860: for it to be still protected, that person would have had to live for more than a hundred years. These are old translations, made by people, and some may depart from the original.</p>
 <p>Terms may differ in other countries. This information is for guidance only and is not legal advice.</p>
 <h2>Covers and summaries</h2>
 <p>The covers are our own and are drawn by code. The summaries were written with the help of artificial intelligence and reviewed by a person. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, designed for people with dyslexia.</p>

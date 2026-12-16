@@ -19,9 +19,13 @@
     {
       "nombre": "Literatura hispanoamericana",
       "descripcion": "Novela, relato, teatro y poesía en español, de España y América."
+    },
+    {
+      "nombre": "Literatura italiana",
+      "descripcion": "Los grandes clásicos en italiano, empezando por Dante."
     }
   ],
-  "actualizado": "2026-12-15T19:41:03.516Z",
+  "actualizado": "2026-12-16T09:39:15.316Z",
   "obras": [
     {
       "id": 1342,
@@ -92,6 +96,7 @@
           "textos": [
             "wikisource-1342-es"
           ],
+          "publicada": 1924,
           "incompleta": false,
           "fuente": "https://es.wikisource.org/wiki/Orgullo_y_prejuicio",
           "copyright": false,
@@ -123,6 +128,7 @@
           "textos": [
             "wikisource-1342-fr"
           ],
+          "publicada": 1822,
           "incompleta": true,
           "fuente": "https://fr.wikisource.org/wiki/Orgueil_et_Pr%C3%A9vention",
           "copyright": false,
@@ -576,6 +582,7 @@
           "textos": [
             "wikisource-768-fr"
           ],
+          "publicada": 1925,
           "incompleta": false,
           "fuente": "https://fr.wikisource.org/wiki/Les_Hauts_de_Hurlevent_(trad._Delebecque)",
           "copyright": false,
@@ -666,6 +673,7 @@
           "textos": [
             "wikisource-421-fr"
           ],
+          "publicada": 1905,
           "incompleta": false,
           "fuente": "https://fr.wikisource.org/wiki/Enlev%C3%A9_!_(traduction_Savine)",
           "copyright": false,
@@ -1182,6 +1190,7 @@
           "textos": [
             "wikisource-17362-fr"
           ],
+          "publicada": 1871,
           "incompleta": false,
           "fuente": "https://fr.wikisource.org/wiki/Le_Pot_d%E2%80%99or",
           "copyright": false,
@@ -1213,6 +1222,7 @@
           "textos": [
             "wikisource-17362-en"
           ],
+          "publicada": 1827,
           "incompleta": false,
           "fuente": "https://en.wikisource.org/wiki/The_Works_of_Thomas_Carlyle/Volume_22/The_Golden_Pot",
           "copyright": false,
@@ -1897,6 +1907,130 @@
         "espana": {
           "libre": true,
           "desde": 1774
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 17489,
+      "titulo": "Les Misérables",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "prosa",
+      "textos": [
+        17489,
+        17493,
+        17494,
+        17518,
+        17519
+      ],
+      "autores": [
+        {
+          "nombre": "Hugo, Victor",
+          "nacimiento": 1802,
+          "muerte": 1885
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "Historical fiction",
+        "Orphans -- Fiction",
+        "Paris (France) -- Fiction",
+        "Epic literature",
+        "Ex-convicts -- Fiction"
+      ],
+      "estanterias": [
+        "FR Littérature",
+        "Category: Novels",
+        "Category: French Literature"
+      ],
+      "resumen": "Jean Valjean a passé dix-neuf ans au bagne pour avoir volé un pain. À sa sortie, personne ne lui ouvre sa porte, sauf un évêque qui change sa vie. Dès lors il essaie d'être un homme juste, tandis que le poursuit l'inspecteur Javert, qui ne croit pas qu'on puisse changer. Victor Hugo publia le roman en 1862, depuis l'exil. Il est long et s'écarte souvent de son récit pour parler de Waterloo, des couvents ou des égouts de Paris, mais peu d'histoires ont défendu avec autant de force les pauvres, les femmes abandonnées et les enfants des rues.",
+      "portada": "datos/portadas/17489.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/17489",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T09:34:37.206Z",
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "Los miserables",
+          "traductor": {
+            "nombre": "Alonso del Real, Juan",
+            "nacimiento": 1839,
+            "muerte": 1888
+          },
+          "resumen": "Jean Valjean ha pasado diecinueve años en presidio por robar un pan. Al salir nadie le abre la puerta, salvo un obispo que cambia su vida. Desde entonces intenta ser un hombre justo mientras lo persigue el inspector Javert, que no cree que nadie pueda cambiar. Victor Hugo publicó la novela en 1862, desde el exilio. Es larga y se desvía a menudo para hablar de Waterloo, de los conventos o de las alcantarillas de París, pero pocas historias han defendido con tanta fuerza a los pobres, a las mujeres abandonadas y a los niños de la calle. En esta traducción el protagonista se llama Juan Valjean.",
+          "textos": [
+            75739,
+            78068
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/75739",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1959
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1969
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "en",
+          "titulo": "Les Misérables",
+          "traductor": {
+            "nombre": "Hapgood, Isabel Florence",
+            "nacimiento": 1850,
+            "muerte": 1928
+          },
+          "resumen": "Jean Valjean has spent nineteen years in the galleys for stealing a loaf of bread. When he is released, nobody will open a door to him except a bishop, who changes his life. From then on he tries to be a just man, while he is hunted by Inspector Javert, who does not believe that anyone can change. Victor Hugo published the novel in 1862, from exile. It is long and often turns aside to talk about Waterloo, convents or the sewers of Paris, but few stories have spoken up so powerfully for the poor, for abandoned women and for the children of the streets.",
+          "textos": [
+            135
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/135",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1999
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2009
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1956
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1966
         },
         "eeuu": {
           "libre": true,
@@ -3296,6 +3430,7 @@
           "textos": [
             "wikisource-54436-fr"
           ],
+          "publicada": 1891,
           "incompleta": false,
           "fuente": "https://fr.wikisource.org/wiki/La_vie_est_un_songe",
           "copyright": false,
@@ -3878,6 +4013,384 @@
         "espana": {
           "libre": true,
           "desde": 2000
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 2000,
+      "titulo": "Don Quijote de la Mancha",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "autores": [
+        {
+          "nombre": "Cervantes Saavedra, Miguel de",
+          "nacimiento": 1547,
+          "muerte": 1616
+        }
+      ],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spain -- Social life and customs -- 16th century -- Fiction",
+        "Knights and knighthood -- Spain -- Fiction",
+        "Picaresque literature",
+        "Romances"
+      ],
+      "estanterias": [
+        "Best Books Ever Listings",
+        "Harvard Classics",
+        "6 Best Loved Spanish Literary Classics",
+        "Category: Novels",
+        "Category: Classics of Literature"
+      ],
+      "resumen": "Un hidalgo de un pueblo de la Mancha ha leído tantos libros de caballerías que decide hacerse caballero andante. Con una armadura vieja, un caballo flaco y un labrador, Sancho Panza, como escudero, sale a arreglar las injusticias del mundo. Miguel de Cervantes publicó la primera parte en 1605 y la segunda en 1615. Lo que empieza como una burla se convierte en la historia de una amistad y de lo difícil que es separar lo que vemos de lo que queremos ver. Muchos la consideran la primera novela moderna y sigue siendo muy divertida.",
+      "portada": "datos/portadas/2000.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/2000",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T09:34:40.095Z",
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "Don Quixote",
+          "traductor": {
+            "nombre": "Ormsby, John",
+            "nacimiento": 1829,
+            "muerte": 1895
+          },
+          "resumen": "A gentleman from a village in La Mancha has read so many romances of chivalry that he decides to become a knight-errant himself. With an old suit of armour, a bony horse and a farm labourer called Sancho Panza as his squire, he sets out to right the wrongs of the world. Miguel de Cervantes published the first part in 1605 and the second in 1615. It begins as a joke and becomes the story of a friendship, and of how hard it is to tell what we see from what we want to see. It is often called the first modern novel, and it is still very funny.",
+          "textos": [
+            996
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/996",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1966
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1976
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "fr",
+          "titulo": "Don Quichotte",
+          "traductor": {
+            "nombre": "Viardot, Louis",
+            "nacimiento": 1800,
+            "muerte": 1883
+          },
+          "resumen": "Un gentilhomme d'un village de la Manche a lu tant de romans de chevalerie qu'il décide de se faire chevalier errant. Avec une vieille armure, un cheval efflanqué et un laboureur, Sancho Panza, pour écuyer, il part redresser les torts du monde. Miguel de Cervantès publia la première partie en 1605 et la seconde en 1615. Ce qui commence comme une plaisanterie devient l'histoire d'une amitié, et de la difficulté de distinguer ce que nous voyons de ce que nous voulons voir. On y voit souvent le premier roman moderne, et il est toujours très drôle.",
+          "textos": [
+            16066,
+            16067
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/16066",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1954
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1964
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1687
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 320,
+      "titulo": "Lazarillo de Tormes",
+      "tematicas": [
+        "Literatura hispanoamericana"
+      ],
+      "formato": "prosa",
+      "publicada": 1554,
+      "autores": [],
+      "idiomas": [
+        "es"
+      ],
+      "temas": [
+        "Spanish fiction",
+        "Spain -- Social conditions -- 16th century -- Fiction",
+        "Picaresque literature, Spanish"
+      ],
+      "estanterias": [
+        "6 Best Loved Spanish Literary Classics",
+        "Category: Novels",
+        "Category: Classics of Literature"
+      ],
+      "resumen": "Lázaro es un niño pobre de Salamanca que se va de casa para servir a un ciego. Después vienen un clérigo avaro, un escudero de buenos modales que no tiene qué comer y otros amos más. De cada uno aprende una maña nueva para sobrevivir. Ya adulto, cuenta él mismo su historia para explicar cómo ha llegado a donde está. Los ejemplares más antiguos que se conocen son de 1554 y no llevan nombre de autor. Cinco años después, la Inquisición prohibió el libro. Es corto, gracioso y amargo, y con él empieza la novela picaresca.",
+      "portada": "datos/portadas/320.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/320",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T09:34:42.985Z",
+      "traducciones": [
+        {
+          "idioma": "en",
+          "titulo": "The Life of Lazarillo de Tormes",
+          "traductor": {
+            "nombre": "Markham, Clements R.",
+            "nacimiento": 1830,
+            "muerte": 1916
+          },
+          "resumen": "Lázaro is a poor boy from Salamanca who leaves home to serve a blind man. After him come a stingy priest, a squire with fine manners and nothing to eat, and other masters, and from each of them he learns a new trick for staying alive. Now a grown man, he tells his own story to explain how he has come to his present position. The oldest copies we know are from 1554 and carry no author's name. Five years later the Inquisition banned the book. It is short, funny and bitter, and the picaresque novel begins with it.",
+          "textos": [
+            53489
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/53489",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1987
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1997
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "fr",
+          "titulo": "Vie de Lazarille de Tormès",
+          "traductor": {
+            "nombre": "Morel-Fatio, Alfred",
+            "nacimiento": 1850,
+            "muerte": 1924
+          },
+          "resumen": "Lazare est un garçon pauvre de Salamanque qui quitte sa mère pour servir un aveugle. Viennent ensuite un prêtre avare, un écuyer aux belles manières qui n'a rien à manger, et d'autres maîtres encore. De chacun il apprend une nouvelle ruse pour survivre. Devenu adulte, il raconte lui-même son histoire pour expliquer comment il en est arrivé là. Les plus anciens exemplaires connus datent de 1554 et ne portent pas de nom d'auteur. Cinq ans plus tard, l'Inquisition interdit le livre. Il est court, drôle et amer, et le roman picaresque commence avec lui.",
+          "textos": [
+            "wikisource-320-fr"
+          ],
+          "publicada": 1886,
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/Vie_de_Lazarille_de_Torm%C3%A8s",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1995
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2005
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1705
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1715
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 1012,
+      "titulo": "La Divina Commedia",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Dante Alighieri",
+          "nacimiento": 1265,
+          "muerte": 1321
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Italian poetry -- To 1400",
+        "Epic poetry, Italian"
+      ],
+      "estanterias": [
+        "Poetry",
+        "Harvard Classics",
+        "Banned Books from Anne Haight's list",
+        "IT Poesia",
+        "Category: Poetry",
+        "Category: Classics of Literature"
+      ],
+      "resumen": "A metà della vita Dante si perde in una selva oscura. Il poeta Virgilio viene in suo aiuto e lo guida attraverso i cerchi dell'Inferno e su per la montagna del Purgatorio. In Paradiso lo aspetta Beatrice, la donna che amò da giovane. Lungo il cammino parla con amanti, traditori, papi e poeti, e molti vengono dalla sua Firenze, la città che lo aveva esiliato. Dante Alighieri scrisse il poema all'inizio del Trecento nella lingua della strada, invece che in latino. Sono cento canti in terzine che hanno dato forma all'italiano.",
+      "portada": "datos/portadas/1012.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/1012",
+      "copyright": false,
+      "fechaImportacion": "2026-12-16T09:34:45.926Z",
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "La Divina Comedia",
+          "traductor": {
+            "nombre": "Aranda y Sanjuán, Manuel",
+            "nacimiento": 1845,
+            "muerte": 1900
+          },
+          "resumen": "A la mitad de su vida, Dante se pierde en una selva oscura. El poeta Virgilio acude a ayudarlo y lo guía por los círculos del Infierno y por la montaña del Purgatorio. En el Paraíso lo espera Beatriz, la mujer a la que amó de joven. Por el camino habla con amantes, traidores, papas y poetas, y muchos son gente de su propia Florencia, de la que fue desterrado. Dante Alighieri escribió el poema a principios del siglo XIV en la lengua de la calle, en vez de en latín. Esta traducción está en prosa y se puede leer como un relato.",
+          "textos": [
+            57303
+          ],
+          "formato": "prosa",
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/57303",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1971
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1981
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "en",
+          "titulo": "The Divine Comedy",
+          "traductor": {
+            "nombre": "Longfellow, Henry Wadsworth",
+            "nacimiento": 1807,
+            "muerte": 1882
+          },
+          "resumen": "Midway through his life, Dante loses his way in a dark wood. The poet Virgil comes to his aid and leads him down through the circles of Hell and up the mountain of Purgatory. In Paradise Beatrice is waiting, the woman he loved when he was young. On the way he talks to lovers, traitors, popes and poets, many of them from his own Florence, the city that had banished him. Dante Alighieri wrote the poem in the early fourteenth century in the language of the street instead of Latin. The American poet Longfellow translated it line by line, keeping close to the original.",
+          "textos": [
+            1004
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/1004",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1953
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1963
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
+          "idioma": "fr",
+          "titulo": "La Divine Comédie",
+          "traductor": {
+            "nombre": "Lamennais, Félicité Robert de",
+            "nacimiento": 1782,
+            "muerte": 1854
+          },
+          "resumen": "Au milieu de sa vie, Dante s'égare dans une forêt obscure. Le poète Virgile vient à son secours et le conduit à travers les cercles de l'Enfer, puis sur la montagne du Purgatoire. Au Paradis l'attend Béatrice, la femme qu'il aima dans sa jeunesse. En chemin il parle avec des amants, des traîtres, des papes et des poètes, dont beaucoup viennent de Florence, la ville qui l'avait banni. Dante Alighieri écrivit ce poème au début du XIVe siècle dans la langue de la rue, au lieu du latin. Cette traduction est en prose et suit le texte de très près.",
+          "textos": [
+            "wikisource-1012-fr"
+          ],
+          "formato": "prosa",
+          "publicada": 1855,
+          "incompleta": false,
+          "fuente": "https://fr.wikisource.org/wiki/La_Divine_Com%C3%A9die_(traduction_Lamennais)",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1925
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1935
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1392
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1402
         },
         "eeuu": {
           "libre": true,

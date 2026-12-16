@@ -17,6 +17,8 @@ const DATOS = path.join(__dirname, '..', 'datos');
 const EXCEPCIONES = {
   1260: ['Désordonnée'], // el cartel que le ponen a Hélène
   48359: ['»Von nem Hausierer'], // la carta del padre de Emma, con sus faltas
+  // Apellidos que Hugo oculta con asteriscos: "el marqués de Sass****"
+  17489: ['Á estos fantasmas', 'Respecto á los clérigos', 'El señor cardenal de la Luzerne', 'El cardenal arzobispo', 'With these phantoms'],
 };
 
 /** Frase cortada: el párrafo acaba sin puntuación y el siguiente sigue en minúscula. */

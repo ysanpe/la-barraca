@@ -7,7 +7,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { aMinusculas, esMayusculas } = require('./marcas.js');
+const { aMinusculas, esMayusculas, tituloIngles } = require('./marcas.js');
 
 const RUTA_RECORTES = path.join(__dirname, '..', 'colecciones', 'recortes.json');
 
@@ -64,6 +64,22 @@ function leerRecortes() {
   return JSON.parse(fs.readFileSync(RUTA_RECORTES, 'utf-8'));
 }
 
+/** Marca con "| " los versos que empiezan en el margen: cambian de línea aunque quepa otra palabra. */
+function marcarVersos(texto) {
+  const bloques = texto.split(/(\n[ \t]*\n(?:[ \t]*\n)*)/);
+  // Ancho habitual de las líneas de prosa, sin contar la última de cada párrafo
+  const anchos = bloques.flatMap((bloque) => bloque.split('\n').slice(0, -1)).map((linea) => linea.length).filter(Boolean).sort((a, b) => a - b);
+  const ancho = anchos[Math.floor(anchos.length / 2)] - 4;
+  return bloques
+    .map((bloque) => {
+      const lineas = bloque.split('\n');
+      if (bloque.trim().split('\n').length < 2 || !/^[^\s#|[]/.test(bloque) || lineas.some((linea) => linea.length > ancho)) return bloque;
+      const cabiaMas = lineas.slice(1).some((linea, i) => lineas[i].length + 1 + linea.trim().split(' ')[0].length <= ancho);
+      return cabiaMas ? lineas.map((linea) => `| ${linea}`).join('\n') : bloque;
+    })
+    .join('');
+}
+
 /**
  * Quita del texto las presentaciones de la revista y otros añadidos ajenos.
  *
@@ -91,6 +107,10 @@ function leerRecortes() {
  *   "#: II | Nombre" es la marca de un capítulo, con su número y su nombre (pueden faltar).
  * - { "titulosBajoNumero": true }: el título va en mayúsculas debajo del número romano.
  * - { "renumerarNotas": true }: si se han quitado notas, numera desde 1 las que quedan.
+ * - { "mayusculas": "es" }: pasa a minúsculas los títulos "#: " que van en mayúsculas. Con "en",
+ *   pone mayúscula en cada palabra importante, como se hace en inglés.
+ * - { "versosSinSangria": true }: los versos empiezan en el margen, como la prosa. Se reconocen
+ *   porque cambian de línea aunque todavía quepa otra palabra.
  * - { "teatroSeguido": true }: teatro en verso con el nombre delante (ver separarNombres).
  */
 function aplicarRecortes(texto, recortes = []) {
@@ -120,8 +140,14 @@ function aplicarRecortes(texto, recortes = []) {
       esMayusculas(titulo) ? `#: ${numero} | ${aMinusculas(titulo.replace(/\.$/, ''))}\n` : todo
     );
   }
+  const mayusculas = recortes.find((recorte) => recorte.mayusculas)?.mayusculas;
+  if (mayusculas) {
+    const pasar = mayusculas === 'en' ? tituloIngles : aMinusculas;
+    texto = texto.replace(/^(#: ?[^|\n]*\| ?)([^\n]+)$/gm, (todo, marca, titulo) => (esMayusculas(titulo) ? marca + pasar(titulo.replace(/(?<!\.)\.$/, '')) : todo));
+  }
+  if (recortes.some((recorte) => recorte.versosSinSangria)) texto = marcarVersos(texto);
   if (recortes.some((recorte) => recorte.renumerarNotas)) {
-    const numeros = [...new Set([...texto.matchAll(/^\[(\d+)\] /gm)].map(([, numero]) => numero))];
+    const numeros = [...new Set([...texto.matchAll(/^ {0,8}\[(\d+)\] /gm)].map(([, numero]) => numero))];
     texto = texto.replace(/\[(\d+)\]/g, (todo, numero) => (numeros.includes(numero) ? `[${numeros.indexOf(numero) + 1}]` : todo));
   }
   if (recortes.some((recorte) => recorte.teatroSeguido)) texto = separarNombres(texto);

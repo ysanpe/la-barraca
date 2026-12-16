@@ -10,7 +10,8 @@
     62100,
     11131,
     34204,
-    18797
+    18797,
+    17489
   ],
   "ajustes": {
     "48359": {
@@ -27,6 +28,10 @@
     },
     "34204": {
       "titulo": "La Petite Fadette"
+    },
+    "17489": {
+      "titulo": "Les Misérables",
+      "textos": [17489, 17493, 17494, 17518, 17519]
     },
     "18797": {
       "titulo": "La Princesse de Clèves"

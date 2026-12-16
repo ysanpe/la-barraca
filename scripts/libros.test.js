@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { convertirObra, crearLibro, edicionesDe, leerLibro, leerOrigenes, leerOriginal, pintarLibro, validarLibro } = require('./libros.js');
+const { convertirObra, crearLibro, edicionesDe, juntarTomos, leerLibro, leerOrigenes, leerOriginal, pintarLibro, validarLibro } = require('./libros.js');
 
 const DATOS = path.join(__dirname, '..', 'datos');
 const { obras } = JSON.parse(fs.readFileSync(path.join(DATOS, 'catalogo.json'), 'utf-8'));
@@ -69,3 +69,7 @@ for (const obra of obras.flatMap(edicionesDe)) {
     assert.ok(JSON.stringify(convertirObra(obra)) === JSON.stringify(libro), 'ejecuta "node scripts/libros.js" para actualizarlo');
   });
 }
+
+test('Al juntar varios tomos, las notas siguen la cuenta del anterior', () => {
+  assert.equal(juntarTomos(['Uno.[1]\n\n[1] Nota.', 'Dos.[1]\n\n[1] Otra.']).match(/\[\d+\]/g).join(''), '[1][1][2][2]');
+});

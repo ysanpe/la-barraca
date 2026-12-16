@@ -48,14 +48,25 @@ function plazoEspana(anioMuerte) {
   return anioMuerte <= ANIO_CAMBIO_ESPANA ? PLAZO_ESPANA_ANTIGUO : PLAZO_GENERAL;
 }
 
+// Si no se sabe quién escribió o tradujo algo, o cuándo murió, solo lo damos por libre si se
+// publicó antes de 1860. Suponemos que tenía al menos 20 años y que no pasó de los 100: es
+// decir, que murió como mucho 80 años después de publicarlo.
+const ANIO_ANTIGUO = 1860;
+const VIDA_TRAS_PUBLICAR = 80;
+
+/** Años de muerte de unas personas. null si no se sabe y la publicación no es lo bastante antigua. */
+function aniosDeMuerte(personas, publicada) {
+  const supuesta = publicada < ANIO_ANTIGUO ? publicada + VIDA_TRAS_PUBLICAR : null;
+  if (personas.length === 0) return [supuesta]; // anónimo
+  return personas.map(({ muerte }) => muerte ?? supuesta);
+}
+
 /**
- * Año de la última muerte entre los autores, o null si falta alguna
- * (o si la obra no tiene autores). Con varios autores, el plazo empieza
- * a contar cuando muere el último.
+ * Año de la última muerte, o null si falta alguna. Con varios autores, el plazo
+ * empieza a contar cuando muere el último.
  */
-function anioUltimaMuerte(autores) {
-  const muertes = autores.map((autor) => autor.muerte);
-  if (muertes.length === 0 || !muertes.every(Number.isInteger)) return null;
+function anioUltimaMuerte(muertes) {
+  if (!muertes.every(Number.isInteger)) return null;
   return Math.max(...muertes);
 }
 
@@ -70,11 +81,12 @@ function anioUltimaMuerte(autores) {
  *   - libre: true, false o null (no se sabe)
  *   - desde: año en que es (o será) libre, o null si no se sabe
  *
- * @param {object} obra - Obra del catálogo, con "autores" y "copyright"
+ * @param {object} obra - Obra del catálogo, con "autores", "copyright" y, si es anónima, "publicada"
  * @param {number} [anioActual] - Se puede fijar para las pruebas
+ * @param {number[]} [otrasMuertes] - Las de quienes la tradujeron
  */
-function calcularDerechos(obra, anioActual = new Date().getFullYear()) {
-  const muerte = anioUltimaMuerte(obra.autores ?? []);
+function calcularDerechos(obra, anioActual = new Date().getFullYear(), otrasMuertes = []) {
+  const muerte = anioUltimaMuerte([...aniosDeMuerte(obra.autores ?? [], obra.publicada), ...otrasMuertes]);
 
   const territorio = (plazo) => {
     if (muerte === null) return { libre: null, desde: null };
@@ -95,11 +107,11 @@ function calcularDerechos(obra, anioActual = new Date().getFullYear()) {
 }
 
 /** Derechos de una traducción: no es libre hasta que lo son la obra y el trabajo de quien traduce. */
-function calcularDerechosTraduccion(obra, { traductor, copyright }, anioActual) {
+function calcularDerechosTraduccion(obra, { traductor, copyright, publicada }, anioActual) {
   // En EE. UU. hace falta que lo sean las dos
   const protegida = obra.copyright === true || copyright === true;
   const conocido = typeof obra.copyright === 'boolean' && typeof copyright === 'boolean';
-  return calcularDerechos({ autores: [...obra.autores, traductor], copyright: protegida || (conocido ? false : null) }, anioActual);
+  return calcularDerechos({ ...obra, copyright: protegida || (conocido ? false : null) }, anioActual, aniosDeMuerte([traductor], publicada));
 }
 
 // -----------------------------------------------------------------------------

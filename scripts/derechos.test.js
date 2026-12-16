@@ -95,3 +95,16 @@ test('EE. UU. depende del campo "copyright" de Gutenberg', () => {
   assert.equal(sinDato.eeuu.libre, null);
   assert.equal(sinDato.revisarAMano, true);
 });
+
+test('Si no se sabe cuándo murió alguien, solo se acepta lo publicado antes de 1860', () => {
+  const desconocido = { nombre: 'Anónimo', nacimiento: null, muerte: null };
+  const traducir = (publicada) => calcularDerechosTraduccion(obra([LORCA]), { traductor: desconocido, copyright: false, publicada }, ANIO);
+  assert.equal(traducir(1858).revisarAMano, false);
+  assert.equal(traducir(1858).espana.libre, true);
+  assert.equal(traducir(1860).revisarAMano, true);
+  assert.equal(traducir(undefined).revisarAMano, true);
+
+  // Una obra anónima, como el Lazarillo
+  assert.equal(calcularDerechos({ ...obra([], false), publicada: 1554 }, ANIO).ue.libre, true);
+  assert.equal(calcularDerechos(obra([], false), ANIO).revisarAMano, true);
+});

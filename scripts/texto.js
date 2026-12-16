@@ -13,7 +13,7 @@
 // teatro.js y poesia.js; el formato de cada obra se indica en su colección.
 // =============================================================================
 
-const { escaparHtml, formatear, unirLineas, sangria, aMinusculas, esMayusculas } = require('./marcas.js');
+const { escaparHtml, formatear, unirLineas, sangria, aMinusculas, esMayusculas, tituloIngles } = require('./marcas.js');
 const { leerPoesia } = require('./poesia.js');
 const { leerTeatro } = require('./teatro.js');
 
@@ -107,21 +107,6 @@ function buscarTitulosSueltos(texto) {
 /** "LE BOHÉMIEN A L'ÉCOLE" → "Le bohémien à l'école" (antes no se ponían tildes a la A) */
 function tituloFrances(titulo) {
   return aMinusculas(titulo.replace(/_/g, '').replace(/(?<=^| )A(?= )/g, 'À').replace(/(?<!\.)\.$/, ''));
-}
-
-// Palabras que van en minúscula en los títulos en inglés
-const MENORES = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
-
-/** "THE SIEGE OF THE ROUND-HOUSE" → "The Siege of the Round-House" */
-function tituloIngles(titulo) {
-  return titulo
-    .replace(/_/g, '')
-    .replace(/(?<=\p{L}{2})\.$/u, '')
-    .toLowerCase()
-    .replace(/\p{L}[\p{L}'’]*/gu, (palabra, posicion, todo) => {
-      const esPrimera = /(^|: )\P{L}*$/u.test(todo.slice(0, posicion));
-      return MENORES.has(palabra) && !esPrimera ? palabra : palabra[0].toUpperCase() + palabra.slice(1);
-    });
 }
 
 /** Quita la sangría común a todas las líneas. */

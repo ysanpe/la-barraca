@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { aplicarRecortes } = require('./limpiar.js');
 const { crearLibro, leerTextoLimpio, pintarLibro } = require('./libros.js');
 
 /** Convierte un texto a nuestro formato y, de ahí, al HTML del lector. */
@@ -221,4 +222,18 @@ test('En los poemas y el teatro, los títulos también se pueden señalar a mano
   const escenas = convertirTexto('## Dramatis personæ\n\n  MAX ESTRELLA\n\n  UN PRESO\n\n## Escena primera\n\n_HORA CREPUSCULAR._\n\nMAX\n\nLee.', 'teatro').capitulos;
   assert.equal(escenas[0].html, '<ul class="reparto"><li>MAX ESTRELLA</li><li>UN PRESO</li></ul>');
   assert.match(escenas[1].html, /acotacion[\s\S]*personaje">MAX<\/p>\n<p id="p-3">Lee\./);
+});
+
+test('Los versos que empiezan en el margen se reconocen porque cambian de línea antes de tiempo', () => {
+  const prosa = 'Esta es una línea de prosa que ocupa todo el ancho de la página y sigue\nen la siguiente, que también es larga y llega casi hasta el mismo sitio,\ny acaba.';
+  const corta = 'Esto es prosa.';
+  const texto = `${prosa}\n\nNunca fuera caballero\nde damas tan bien servido\n\n${corta}\n\n${prosa}\n`;
+  assert.equal(aplicarRecortes(texto, [{ versosSinSangria: true }]), `${prosa}\n\n| Nunca fuera caballero\n| de damas tan bien servido\n\n${corta}\n\n${prosa}\n`);
+});
+
+test('Los títulos en mayúsculas pasan a minúsculas según el idioma', () => {
+  const pasar = (texto, mayusculas) => aplicarRecortes(texto, [{ mayusculas }]);
+  assert.equal(pasar('#: I | DE LO QUE LE PASÓ A DON JUAN', 'es'), '#: I | De lo que le pasó a Don Juan');
+  assert.equal(pasar('#: II | LOUIS XVIII AND THE RUE DE L’HOMME ARMÉ', 'en'), '#: II | Louis XVIII and the Rue De L’Homme Armé');
+  assert.equal(pasar('#: III | Ya estaba bien', 'es'), '#: III | Ya estaba bien');
 });

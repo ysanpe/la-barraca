@@ -359,6 +359,9 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
 .indice summary { line-height: 2.75rem; cursor: pointer; }
 .indice ul { list-style: none; margin: 0 0 0.75rem; padding: 0; }
 .indice li a { display: block; padding: 0.5rem 0; }
+/* Partes y libros que agrupan capítulos */
+.indice .grupo { margin-top: 0.75rem; font-weight: 700; }
+.indice .mayor { border-top: 1px solid var(--linea); margin-top: 1.25rem; padding-top: 0.75rem; font-size: 1.1em; }
 .seguir { margin: 0 0 2rem; }
 .final { border-top: 3px solid var(--texto); margin-top: 4rem; padding-top: 1rem; font-size: 0.92rem; color: var(--suave); }
 
