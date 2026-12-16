@@ -62,5 +62,9 @@
   "900001": { "es": "El Decamerón", "en": "The Decameron" },
   "900003": { "es": "El cortesano", "en": "The Book of the Courtier" },
   "900004": { "es": "El difunto Matías Pascal", "en": "The Late Mattia Pascal" },
-  "900005": { "es": "Los Malavoglia", "en": "The House by the Medlar Tree" }
+  "900005": { "es": "Los Malavoglia", "en": "The House by the Medlar Tree" },
+  "70984": { "en": "On the Banks of the Sar" },
+  "59037": { "en": "Galician Songs" },
+  "65703": { "es": "Hojas nuevas", "en": "New Leaves" },
+  "900006": { "buscar": "Helecho, de Txomin Aguirre" }
 }

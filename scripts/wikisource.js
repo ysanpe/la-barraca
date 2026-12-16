@@ -123,6 +123,24 @@ function leerArbol(html) {
   return raiz;
 }
 
+// La Wikisource en euskera no separa los párrafos: cada uno es una línea que empieza con un
+// hueco de 2em, y los versos, con uno de 6em. Los señalamos para separarlos después
+const HUECO_PARRAFO = '\u0002';
+const HUECO_VERSO = '\u0003';
+
+/** Separa los párrafos y las estrofas de un texto con huecos. Los versos llevan sangría. */
+function separarHuecos(texto) {
+  const bloques = [[]];
+  for (const linea of texto.split('\n')) {
+    const esVerso = linea.trimStart().startsWith(HUECO_VERSO);
+    const eraVerso = bloques.at(-1).at(-1)?.startsWith('    ');
+    const limpia = linea.replaceAll(HUECO_PARRAFO, '').replaceAll(HUECO_VERSO, '').trim();
+    if (linea.trimStart().startsWith(HUECO_PARRAFO) || esVerso !== Boolean(eraVerso) || !limpia) bloques.push([]);
+    if (limpia) bloques.at(-1).push((esVerso ? '    ' : '') + limpia);
+  }
+  return bloques.filter(({ length }) => length > 0).map((lineas) => lineas.join('\n'));
+}
+
 const esAjeno = ({ etiqueta, clase }) => etiqueta === 'link' || AJENO.test(clase);
 
 /** Texto de un elemento, en una o varias líneas (<br>), con las cursivas entre guiones bajos. */
@@ -134,6 +152,8 @@ function leerTexto(nodo, notas, enCursiva = false) {
     const numero = nodo.hijos.map((hijo) => leerTexto(hijo, notas)).join('').replace(/\D/g, '');
     return numero ? `[${Number(numero) + notas.anteriores}]` : '';
   }
+  const ancho = nodo.hijos.length === 0 && nodo.estilo.match(/inline-size:\s*(\d+)em/)?.[1];
+  if (ancho) return Number(ancho) > 3 ? HUECO_VERSO : HUECO_PARRAFO;
   // Un verso sangrado dentro de un poema
   const hueco = /mw-poem-indented/.test(nodo.clase) ? ' '.repeat(2 * parseInt(nodo.estilo.match(/margin-inline-start:\s*(\d+)/)?.[1] ?? 1, 10)) : '';
   const cursiva = !enCursiva && (nodo.etiqueta === 'i' || nodo.etiqueta === 'em' || /\bdidascalie\b/.test(nodo.clase));
@@ -153,6 +173,10 @@ function leerBloques(nodo, notas) {
   // Recorta solo espacios normales: los espacios duros de «…» no están en los extremos
   const lineasDe = (texto) => texto.split('\n').map((linea) => linea.replace(/\s+$/, '')).filter((linea) => linea.trim());
   const agregar = (texto, margen = 0) => {
+    if (texto.includes(HUECO_PARRAFO) || texto.includes(HUECO_VERSO)) {
+      bloques.push(...separarHuecos(texto));
+      return;
+    }
     const lineas = lineasDe(texto);
     if (lineas.length > 0) bloques.push(lineas.map((linea) => ' '.repeat(margen) + linea.trim()).join('\n'));
   };
@@ -228,7 +252,8 @@ function htmlATexto(html, conPaginas = false) {
     });
   // Dos separaciones seguidas son una sola
   const sinRepetir = bloques.filter((bloque, i) => !(/^[\s*]+$/.test(bloque) && /^[\s*]+$/.test(bloques[i - 1] ?? '')));
-  return [...sinRepetir, ...notas.textos].join('\n\n') + '\n';
+  // En los poemas ya separados en estrofas, los huecos no hacen falta
+  return ([...sinRepetir, ...notas.textos].join('\n\n') + '\n').replaceAll(HUECO_PARRAFO, '').replaceAll(HUECO_VERSO, '');
 }
 
 module.exports = { ampliarPaginas, descargarWikisource, enlaceWikisource, htmlATexto };

@@ -7,6 +7,7 @@
 //   - "Carta del Autor a...": texto en prosa antes del poema
 //   - "XIV" y "CANTE HONDO", centrados: número y título de un poema (Machado)
 //   - "## Veleta": título señalado a mano en colecciones/recortes.json (Libro de poemas)
+//   - "#: II | Adiós": número y título señalados a mano, que pueden faltar (Rosalía de Castro)
 //   - Estrofas con un número en la primera línea (Martín Fierro)
 //   - "•" o una línea en blanco entre estrofas
 // =============================================================================
@@ -150,4 +151,33 @@ function leerPoesia(texto) {
   return { capitulos, notas: [] };
 }
 
-module.exports = { leerPoesia };
+/**
+ * Libros con todos los poemas señalados en recortes.json ("#: II | Adiós" y "### " en sus
+ * partes). Lo que lleva sangría son versos, y lo demás, prosa. Los poemas sin título se
+ * nombran en el índice por su primer verso.
+ */
+function leerPoemasSenalados(texto) {
+  const bloques = separarBloques(texto);
+  const base = sangriaHabitual(bloques);
+  const capitulos = [{ numero: null, nombre: null, partes: [] }];
+  for (const bloque of bloques) {
+    const { partes } = capitulos.at(-1);
+    const poema = bloque.trim().match(/^#: ?([^|\n]*)\|([^|\n]*)$/);
+    const lineas = bloque.split('\n');
+    if (poema) capitulos.push({ numero: poema[1].trim() || null, nombre: poema[2].trim() || null, partes: [] });
+    else if (bloque.startsWith('### ')) partes.push({ tipo: 'subtitulo', html: formatear(bloque.slice(4)) });
+    else if (/^[\s*—]+$/.test(bloque)) partes.push({ tipo: 'separador' });
+    else if (/^[\s.·]+$/.test(bloque)) partes.push({ tipo: 'centrado', html: bloque.trim().split('\n')[0] });
+    else if (bloque.startsWith('> ')) partes.push({ tipo: 'dedicatoria', html: formatear(unirLineas(lineas.map((linea) => linea.replace(/^> /, '')))) });
+    else if (lineas.every((linea) => sangria(linea) >= 40)) partes.push({ tipo: 'firma', html: lineas.map((linea) => formatear(linea.trim())).join('<br>') });
+    else if (sangria(bloque) === 0) partes.push({ tipo: 'parrafo', html: formatear(unirLineas(lineas)) });
+    else partes.push({ tipo: 'verso', html: formatearVersos(bloque, base) });
+  }
+  for (const capitulo of capitulos.filter(({ nombre, partes }) => !nombre && partes.length > 0)) {
+    const verso = capitulo.partes.find(({ tipo }) => tipo === 'verso')?.html ?? '';
+    capitulo.entrada = verso.trim().split('\n')[0].replace(/<[^>]+>/g, '').replace(/(?<!\.)[.,;:]$/, '');
+  }
+  return { capitulos, notas: [] };
+}
+
+module.exports = { leerPoesia, leerPoemasSenalados };

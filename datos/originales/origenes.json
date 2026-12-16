@@ -384,6 +384,11 @@
     "descargado": "2026-12-15",
     "sha256": "e342af7ea54fed1c8f7863afb7ec01d3bd8a3f7d07787fde7cdd2a333f05cced"
   },
+  "59037": {
+    "enlace": "https://www.gutenberg.org/ebooks/59037",
+    "descargado": "2026-12-16",
+    "sha256": "90d71dbdf42cb2b9721b2cfe512a4d7e3f88d7631e1eb09d559474a724bf00b5"
+  },
   "61202": {
     "enlace": "https://www.gutenberg.org/ebooks/61202",
     "descargado": "2026-12-16",
@@ -428,6 +433,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/64465",
     "descargado": "2026-12-16",
     "sha256": "3676c97acd2e73557c8474572864d2e2414334fc1fdd531f68bc703b729ac9f5"
+  },
+  "65703": {
+    "enlace": "https://www.gutenberg.org/ebooks/65703",
+    "descargado": "2026-12-16",
+    "sha256": "6b7c9cd744e493916a94187a8485c5262a3ab3f201315e25a29ab9a77bc96c24"
   },
   "66902": {
     "enlace": "https://www.gutenberg.org/ebooks/66902",
@@ -483,6 +493,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/70652",
     "descargado": "2026-12-15",
     "sha256": "0e458499acb0e9c5915e634dcc5ba96d11cf45e19b9d3e9b2b8af75744ab3b44"
+  },
+  "70984": {
+    "enlace": "https://www.gutenberg.org/ebooks/70984",
+    "descargado": "2026-12-16",
+    "sha256": "5f48bcaaac687ac53d533dfce6cdff65b2cf42fb56e434f360ed66c70f28cdf3"
   },
   "71865": {
     "enlace": "https://www.gutenberg.org/ebooks/71865",
@@ -618,5 +633,10 @@
     "enlace": "https://fr.wikisource.org/wiki/Les_Fianc%C3%A9s",
     "descargado": "2026-12-16",
     "sha256": "18a32876df61eb717ab3dfcd629e6c5767e8c1005437b79e7ec5d425ef5abd8c"
+  },
+  "wikisource-900006-eu": {
+    "enlace": "https://eu.wikisource.org/wiki/Garoa",
+    "descargado": "2026-12-16",
+    "sha256": "45fdfe92631efe6ccc9e05a08db5a7577740c236262913ef52a2adfe9be09337"
   }
 }

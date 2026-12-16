@@ -1,0 +1,8 @@
+{
+  "nombre": "Literatura vasca",
+  "descripcion": "Clásicos en euskera, empezando por Domingo Agirre.",
+  "ids": [900006],
+  "ajustes": {
+    "900006": {"titulo": "Garoa", "publicada": 1912, "libro": {"autores": [{"nombre": "Agirre, Domingo", "nacimiento": 1864, "muerte": 1920}], "idiomas": ["eu"], "temas": ["Basque Country (Spain) -- Fiction", "Shepherds -- Fiction"]}, "textos": ["wikisource-900006-eu"], "wikisource": {"idioma": "eu", "obra": "Garoa", "paginas": ["Garoa/Irakurleari", "Garoa/Joanes artzaia", "Garoa/Baserria", "Garoa/Bakoitza bere aldetik", "Garoa/Landare berriak", "Garoa/Azoka ta dema", "Garoa/Erri ta erbestean", "Garoa/Loreak eta arantzak", "Garoa/Gaztekeriak", "Garoa/Itsaromendi", "Garoa/Auleria", "Garoa/Eguberri tsarrak", "Garoa/Usteak eta mintzoak", "Garoa/Pedro Migel Azkarraga", "Garoa/Nai ta ezin", "Garoa/Agerpenak", "Garoa/Ijiji ¡aiene!", "Garoa/Lasai ta larri", "Garoa/Bere kabira", "Garoa/Bi arpegiak", "Garoa/Azkenengo albisteak"]}}
+  }
+}

@@ -363,15 +363,16 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
   // niveles (partes y, dentro, libros) el de fuera es el que tiene otro grupo justo detrás
   const esGrupo = (i) => capitulos[i] !== undefined && capitulos[i].html === '';
   for (const [i, { numero, titulo: nombre, primerVerso, html }] of capitulos.entries()) {
-    if (numero === null && nombre === null) {
+    if (numero === null && nombre === null && !primerVerso) {
       secciones.push(`<section>\n${html}\n</section>`);
       continue;
     }
     const ancla = `capitulo-${indice.length + 1}`;
     const encabezado = escaparHtml([numero, nombre].filter(Boolean).join('. '));
-    secciones.push(`<section id="${ancla}">\n<h2>${encabezado}</h2>\n${html}\n</section>`);
+    // Un poema sin número ni título empieza tras una línea de asteriscos, como en el libro
+    secciones.push(`<section id="${ancla}">\n${encabezado ? `<h2>${encabezado}</h2>` : `<h2 class="sin-titulo" aria-label="${escaparHtml(primerVerso)}">* * *</h2>`}\n${html}\n</section>`);
     // En el índice, un poema sin título se reconoce por su primer verso
-    const enIndice = primerVerso ? escaparHtml(`${numero}. ${primerVerso}`) : encabezado;
+    const enIndice = primerVerso ? escaparHtml([numero, primerVerso].filter(Boolean).join('. ')) : encabezado;
     const clase = esGrupo(i) ? ` class="grupo${esGrupo(i + 1) ? ' mayor' : ''}"` : '';
     indice.push(`<li${clase}><a href="#${ancla}"${nombre || primerVerso ? ` lang="${idiomaObra}"` : ''}>${nombre || primerVerso ? enIndice : t.capitulo(numero)}</a></li>`);
   }

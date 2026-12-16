@@ -61,6 +61,16 @@ const COLORES = {
     texto: '#f3ead7', // marfil
     adorno: '#dc9468', // terracota
   },
+  'Literatura gallega': {
+    fondo: '#1f5a6b', // azul de ría
+    texto: '#f4efdf', // marfil
+    adorno: '#a5d3c8', // verde agua
+  },
+  'Literatura vasca': {
+    fondo: '#9c3f2a', // teja
+    texto: '#fbf0dc', // crema
+    adorno: '#f2c98e', // paja
+  },
 };
 
 // Los relatos de horror de Lovecraft tienen los suyos, aunque estén en la colección estadounidense
@@ -148,6 +158,10 @@ const ADORNO_POR_OBRA = {
   900003: 'palacio', // Il libro del Cortegiano
   900004: 'ruleta', // Il fu Mattia Pascal
   900005: 'provvidenza', // I Malavoglia
+  70984: 'ribera', // En las orillas del Sar
+  59037: 'pandereta', // Cantares gallegos
+  65703: 'ramallo', // Follas novas
+  900006: 'helecho', // Garoa
 };
 
 // Las obras que no estén en la lista reciben uno de estos, según su id
@@ -1180,6 +1194,83 @@ const ADORNOS = {
       partes.push(`<path d="M${x + inicio} ${agua + dy + 12}${ondas}${dy === 0 ? `V${agua + 40}H${x - 200}Z" class="tapa" stroke="none` : ''}"/>`);
       if (dy === 0) partes.push(`<path d="M${x + inicio} ${agua + 12}${ondas}"/>`);
     }
+    return partes;
+  },
+
+  /** El río entre dos robles, con un puente de piedra al fondo (En las orillas del Sar). */
+  ribera() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    // Puente de dos arcos
+    partes.push(`<path d="M${x - 130} ${y + 6}Q${x} ${y - 44} ${x + 130} ${y + 6}V${y + 34}H${x + 84}A40 40 0 0 0 ${x + 8} ${y + 34}H${x - 8}A40 40 0 0 0 ${x - 84} ${y + 34}H${x - 130}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 130} ${y - 8}Q${x} ${y - 58} ${x + 130} ${y - 8}"/>`);
+    // Orillas y corriente, que se ensancha hacia abajo
+    partes.push(`<path d="M${x - 88} ${y + 34}Q${x - 70} ${y + 90} ${x - 150} ${y + 176}M${x + 88} ${y + 34}Q${x + 80} ${y + 90} ${x + 150} ${y + 176}"/>`);
+    for (const [dx, dy, largo] of [[-46, 58, 40], [22, 72, 48], [-62, 98, 56], [30, 114, 60], [-84, 140, 70], [12, 156, 84]]) {
+      partes.push(`<path d="M${x + dx} ${y + dy}q${largo / 4} -9 ${largo / 2} 0t${largo / 2} 0"/>`);
+    }
+    // Un roble en cada orilla: tronco y copa de lóbulos
+    for (const lado of [-1, 1]) {
+      const a = x + lado * 152;
+      partes.push(`<path d="M${a - 9} ${y + 92}Q${a - 3} ${y + 40} ${a - 8} ${y - 30}H${a + 8}Q${a + 3} ${y + 40} ${a + 9} ${y + 92}Z" class="lleno"/>`);
+      partes.push(`<path d="M${a - 44} ${y - 22}a28 28 0 0 1 -6 -50a32 32 0 0 1 24 -48a34 34 0 0 1 52 0a32 32 0 0 1 24 48a28 28 0 0 1 -6 50q-22 14 -44 2q-22 12 -44 -2Z" class="tapa"/>`);
+      partes.push(`<path d="M${a} ${y - 30}V${y - 88}M${a} ${y - 46}l-20 -18M${a} ${y - 58}l20 -18"/>`);
+    }
+    return partes;
+  },
+
+  /** Pandereta con sonajas y cintas, como las que acompañan las coplas (Cantares gallegos). */
+  pandereta() {
+    const { x } = CENTRO_ADORNO;
+    const y = CENTRO_ADORNO.y - 22;
+    const partes = [];
+    // Cintas, por detrás del aro
+    for (const [dx, cae] of [[-34, 178], [-8, 196], [20, 172]]) {
+      partes.push(`<path d="M${x + dx} ${y + 96}q-18 ${(cae - 96) / 3} 0 ${(cae - 96) / 1.6}t-4 ${cae - 96 - (cae - 96) / 1.6}l18 -8q14 -${(cae - 96) / 4} 0 -${(cae - 96) / 2}t2 -${(cae - 96) / 2}Z" class="lleno"/>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${y - 20}" r="136" class="tapa"/><circle cx="${x}" cy="${y - 20}" r="102"/>`);
+    // Sonajas: dos platillos en cada hueco del aro
+    for (let i = 0; i < 8; i++) {
+      partes.push(`<g transform="rotate(${i * 45 + 22.5} ${x} ${y - 20})"><rect x="${x - 25}" y="${y - 150}" width="50" height="22" rx="4" class="tapa"/><ellipse cx="${x - 8}" cy="${y - 139}" rx="5" ry="15" class="lleno"/><ellipse cx="${x + 8}" cy="${y - 139}" rx="5" ry="15" class="lleno"/></g>`);
+    }
+    // Flor de seis pétalos pintada en el parche
+    for (let i = 0; i < 6; i++) {
+      partes.push(`<path d="M${x} ${y - 20}Q${x - 26} ${y - 56} ${x} ${y - 94}Q${x + 26} ${y - 56} ${x} ${y - 20}Z" transform="rotate(${i * 60} ${x} ${y - 20})"/>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${y - 20}" r="9" class="lleno"/>`);
+    return partes;
+  },
+
+  /** Una rama con hojas nuevas; algunas ya se caen (Follas novas). */
+  ramallo() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [`<path d="M${x - 70} ${y + 176}Q${x - 20} ${y + 60} ${x} ${y - 20}T${x + 46} ${y - 150}" stroke-width="5"/>`];
+    const hoja = (hx, hy, giro, largo, llena) =>
+      `<g transform="translate(${hx} ${hy}) rotate(${giro})"><path d="M0 0Q${largo * 0.36} ${-largo * 0.34} ${largo} 0Q${largo * 0.36} ${largo * 0.34} 0 0Z"${llena ? ' class="lleno"' : ''}/>${llena ? '' : `<path d="M0 0H${largo * 0.86}"/>`}</g>`;
+    const hojas = [[-48, 124, -158, 92, 0], [-36, 92, -18, 104, 1], [-22, 58, -164, 112, 1], [-10, 20, -24, 116, 0], [1, -22, -158, 108, 0], [12, -60, -30, 100, 1], [24, -98, -150, 84, 1], [36, -126, -34, 70, 0], [46, -150, -78, 56, 0]];
+    for (const [dx, dy, giro, largo, llena] of hojas) partes.push(hoja(x + dx, y + dy, giro, largo, llena));
+    partes.push(hoja(x + 74, y + 112, 38, 62, 0), hoja(x + 34, y + 160, 12, 54, 1));
+    return partes;
+  },
+
+  /** Hoja de helecho, «garo» en euskera, con un brote enrollado (Garoa). */
+  helecho() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    // Nervio central, algo curvado. Las pinnas menguan hacia la punta
+    const punto = (t) => ({ x: x + 46 * Math.sin(t * 1.9) - 30, y: y + 176 - 340 * t });
+    const nervio = Array.from({ length: 21 }, (_, i) => punto(i / 20)).map((p, i) => `${i ? 'L' : 'M'}${n(p.x)} ${n(p.y)}`).join('');
+    partes.push(`<path d="${nervio}" stroke-width="5"/>`);
+    for (let i = 0; i < 12; i++) {
+      const t = 0.2 + (i / 12) * 0.78;
+      const p = punto(t);
+      const largo = 128 * Math.pow(1 - (t - 0.2) / 0.86, 0.8) + 8;
+      for (const lado of [-1, 1]) {
+        partes.push(`<path d="M0 0Q${n(largo * 0.4)} ${n(-largo * 0.15)} ${n(largo)} ${n(-largo * 0.16)}Q${n(largo * 0.5)} ${n(largo * 0.05)} 0 0Z" transform="translate(${n(p.x)} ${n(p.y)}) scale(${lado} 1) rotate(-20)" class="lleno"/>`);
+      }
+    }
+    // Brote
+    partes.push(`<path d="M${x + 20} ${y + 176}Q${x + 60} ${y + 130} ${x + 104} ${y + 118}C${x + 160} ${y + 104} ${x + 158} ${y + 46} ${x + 118} ${y + 50}C${x + 88} ${y + 54} ${x + 94} ${y + 92} ${x + 118} ${y + 86}C${x + 132} ${y + 82} ${x + 128} ${y + 66} ${x + 118} ${y + 69}" stroke-width="5"/>`);
     return partes;
   },
 

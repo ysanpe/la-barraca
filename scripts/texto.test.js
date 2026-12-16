@@ -246,3 +246,13 @@ test('Los títulos en mayúsculas pasan a minúsculas según el idioma', () => {
   assert.equal(pasar('#: II | LOUIS XVIII AND THE RUE DE L’HOMME ARMÉ', 'en'), '#: II | Louis XVIII and the Rue De L’Homme Armé');
   assert.equal(pasar('#: III | Ya estaba bien', 'es'), '#: III | Ya estaba bien');
 });
+
+test('Los poemas señalados a mano pueden no tener título, y llevan prosa, partes y notas', () => {
+  const texto = '#: | Prólogo\n\nUna línea\nen prosa.\n\n#: |\n\n      Grilos e ralos,\n    sapos.[1]\n\n***\n\n    Outra.\n\n  [1] Nota.\n\n#: II | Adiós\n\n> A Ana.\n\n### I\n\n    Adiós, ríos.';
+  const { capitulos, notas } = convertirTexto(texto, 'poesia');
+  assert.deepEqual(capitulos.map(({ numero, nombre, entrada }) => [numero, nombre, entrada]), [[null, 'Prólogo', undefined], [null, null, 'Grilos e ralos'], ['II', 'Adiós', undefined]]);
+  assert.match(capitulos[0].html, /<p[^>]*>Una línea en prosa\.<\/p>/);
+  assert.match(capitulos[1].html, /class="verso"> {2}Grilos e ralos,\nsapos/);
+  assert.match(capitulos[2].html, /class="dedicatoria"[\s\S]*<h3[^>]*>I<\/h3>[\s\S]*class="verso"/);
+  assert.equal(notas.length, 1);
+});
