@@ -77,6 +77,14 @@ function nombreArchivo(obra, idiomaTraduccion = null) {
   return `${[obra.id, titulo, idiomaTraduccion].filter(Boolean).join('-')}.html`;
 }
 
+/** Aviso de la ficha en las obras con prejuicios, en cada idioma en que se puede leer. */
+const NOTA_PREJUICIOS = {
+  es: 'Esta obra refleja prejuicios de su época. Se publica íntegra por su valor histórico y literario.',
+  en: 'This work reflects prejudices of its time. It is published in full for its historical and literary value.',
+  fr: 'Cette œuvre reflète des préjugés de son époque. Elle est publiée dans son intégralité pour sa valeur historique et littéraire.',
+  de: 'Dieses Werk spiegelt Vorurteile seiner Zeit wider. Es wird wegen seines historischen und literarischen Wertes ungekürzt veröffentlicht.',
+};
+
 /** Nombre de un idioma escrito en otro: ("en", "es") → "Inglés" */
 function nombreIdioma(codigo, idioma) {
   const nombre = idiomaEnFrase(codigo, idioma);
@@ -177,9 +185,10 @@ function paginaInicio(obras, idioma = 'es') {
   // "Idiomas: alemán, español e inglés". Al filtrar, sitio.js lo vuelve a escribir
   const idiomasDe = (obra) => edicionesDe(obra).flatMap(({ idiomas }) => idiomas).map((codigo) => idiomaEnFrase(codigo, idioma));
   const idiomas = ordenar(obras.flatMap(idiomasDe), idioma);
+  const codigos = new Map(obras.flatMap((obra) => edicionesDe(obra).flatMap((edicion) => edicion.idiomas)).map((codigo) => [idiomaEnFrase(codigo, idioma), codigo]));
   const textoIdiomas = (idiomas.length === 1 ? t.unIdioma : t.variosIdiomas).replace('{idiomas}', new Intl.ListFormat(idioma).format(idiomas));
 
-  const opcionesIdioma = idiomas.map((nombre) => `<option value="${escaparHtml(nombre)}">${escaparHtml(nombre[0].toUpperCase() + nombre.slice(1))}</option>`).join('');
+  const opcionesIdioma = idiomas.map((nombre) => `<option value="${escaparHtml(nombre)}" data-codigo="${codigos.get(nombre)}">${escaparHtml(nombre[0].toUpperCase() + nombre.slice(1))}</option>`).join('');
 
   const tarjetas = obras.map((obra) => {
     const titulo = escaparHtml(obra.titulo);
@@ -249,11 +258,16 @@ function paginaFicha(obra, derechos, idioma = 'es') {
   const estado = ({ desde }) => (desde === null || desde < 1900 ? t.libre : t.libreDesde(desde));
   const temas = obra.temas.map((tema) => tema.replaceAll(' -- ', ' — ')).join(' · ');
   const portada = obra.portada ? `<img src="${raiz}portadas/${obra.id}.svg" alt="" width="600" height="900">` : '';
-  // El resumen va en el idioma de la obra, salvo que "idiomaResumen" diga otra
-  // cosa (los de las obras francesas, en español). Los temas de Gutenberg, en inglés.
-  // "lang" se lo indica a los lectores de pantalla.
-  const resumen = obra.resumen ? `<p class="resumen" lang="${escaparHtml(obra.idiomaResumen ?? obra.idiomas[0])}">${escaparHtml(obra.resumen)}</p>` : '';
-  const notaPrejuicios = obra.notaPrejuicios ? `<p class="prejuicios">${t.notaPrejuicios}</p>` : '';
+  // El resumen y el aviso de prejuicios van en cada idioma en que se puede leer. Se ve el
+  // del original, y sitio.js enseña el elegido. "lang" se lo indica a los lectores de pantalla.
+  const enCadaIdioma = (clase, textoDe) =>
+    edicionesDe(obra)
+      .map((edicion, i) => ({ codigo: edicion.idiomas[0], texto: textoDe(edicion), oculto: i > 0 ? ' hidden' : '' }))
+      .filter(({ texto }) => texto)
+      .map(({ codigo, texto, oculto }) => `<p class="${clase}" lang="${escaparHtml(codigo)}"${oculto}>${escaparHtml(texto)}</p>`)
+      .join('\n');
+  const resumen = enCadaIdioma('resumen', (edicion) => edicion.resumen);
+  const notaPrejuicios = enCadaIdioma('prejuicios', (edicion) => edicion.notaPrejuicios && NOTA_PREJUICIOS[edicion.idiomas[0]]);
   const escuchar = obra.audio ? `<a class="boton" href="${escaparHtml(obra.audio)}">${t.escuchar}</a>` : '';
 
   return pagina({

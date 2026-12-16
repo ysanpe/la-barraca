@@ -73,6 +73,7 @@
       // Dato estropeado: como si no hubiera ninguno
     }
     const [obra, idioma] = String(leyendo?.libro).split('-'); // "43" o "43-es"
+    for (const { dataset, firstElementChild } of listaObras.children) dataset.ficha = firstElementChild.getAttribute('href');
     const tarjeta = [...listaObras.children].find(({ dataset }) => dataset.obra === obra);
     if (tarjeta && (!idioma || tarjeta.dataset.traducciones.split(' ').includes(idioma))) {
       const enlace = tarjeta.querySelector('a');
@@ -83,8 +84,10 @@
       titulo.lang = leyendo.idioma;
       const aviso = document.createElement('span');
       aviso.className = 'por-donde';
+      tarjeta.dataset.lector = enlace.getAttribute('href');
       aviso.textContent = listaObras.dataset.leyendo.replace('{pagina}', leyendo.pagina).replace('{total}', leyendo.total);
       enlace.prepend(aviso); // encima de la portada, para que se vea al llegar
+      tarjeta.dataset.leyendo = leyendo.idioma;
       tarjeta.querySelector('img')?.setAttribute('loading', 'eager');
       listaObras.prepend(tarjeta);
     }
@@ -103,6 +106,7 @@
 
     const filtrar = () => {
       const palabras = simplificar(buscador.value).split(/\s+/);
+      const codigo = idioma.selectedOptions[0].dataset.codigo; // "de"; sin filtro, nada
       let visibles = 0;
       const idiomas = new Set(); // los de las obras que se ven
       for (const obra of obras) {
@@ -114,6 +118,12 @@
         obra.hidden = !coincide;
         if (!coincide) continue;
         visibles++;
+        // La ficha se abre en el idioma filtrado. El libro que se está leyendo
+        // sigue por su página, salvo que se filtre por otro idioma
+        const { ficha, lector, leyendo, traducciones } = obra.dataset;
+        const seguir = lector && (!codigo || codigo === leyendo);
+        obra.firstElementChild.href = seguir ? lector : ficha + (codigo && traducciones ? '?idioma=' + codigo : '');
+        if (lector) obra.querySelector('.por-donde').hidden = !seguir;
         (idioma.value ? [idioma.value] : obra.dataset.idiomas.split('|')).forEach((nombre) => idiomas.add(nombre));
       }
       // Con todas a la vista, la primera sale en grande; al filtrar, todas iguales
@@ -142,17 +152,28 @@
       botonLeer.href = enlace + (punto ? '#' + punto : '');
     };
 
-    // Cada idioma tiene su propio punto. Se propone el último que se ha leído
+    // Cada idioma tiene su propio punto, su resumen y su aviso de prejuicios. Se propone el que se ha
+    // filtrado en el inicio (viene en la dirección) y, si no, el último elegido
     const selector = $('.elegir-idioma');
     if (selector) {
       const elegir = () => {
         const { libro, enlace } = selector.selectedOptions[0].dataset;
         prepararBoton(libro, enlace);
+        for (const texto of document.querySelectorAll('.resumen, .prejuicios')) texto.hidden = texto.lang !== selector.value;
       };
-      const ultimo = leer('idioma-' + botonLeer.dataset.leer);
-      if ([...selector.options].some(({ value }) => value === ultimo)) selector.value = ultimo;
+      const clave = 'idioma-' + botonLeer.dataset.leer;
+      const filtrado = new URLSearchParams(location.search).get('idioma');
+      const propuesto = [filtrado, leer(clave)].find((codigo) => [...selector.options].some(({ value }) => value === codigo));
+      if (propuesto) selector.value = propuesto;
+      otroIdioma.href += location.search; // al cambiar el idioma de la web, sigue el mismo
       selector.hidden = false;
-      selector.addEventListener('change', elegir);
+      selector.addEventListener('change', () => {
+        guardar(clave, selector.value);
+        // Lo elegido a mano manda sobre el filtro, también al volver a esta página
+        otroIdioma.search = '';
+        if (filtrado) history.replaceState(null, '', location.pathname);
+        elegir();
+      });
       elegir();
     } else {
       prepararBoton(botonLeer.dataset.leer, botonLeer.getAttribute('href'));

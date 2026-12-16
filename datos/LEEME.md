@@ -68,7 +68,7 @@ Es JSON en UTF-8, igual para novela, teatro y poesía:
 ## Añadir una traducción
 
 1. Comprueba cuándo murió quien tradujo: sus derechos cuentan igual que los del autor.
-2. Añádela a `colecciones/traducciones.json` y ejecuta `node scripts/traducciones.js`, que la descarga.
+2. Añádela a `colecciones/traducciones.json`, con un `resumen` en su idioma, y ejecuta `node scripts/traducciones.js`, que la descarga.
    Si es de Wikisource, pon también `publicada` (el año) y `wikisource` (las páginas).
 3. Ejecuta `node scripts/derechos.js`. Si no es libre en los tres territorios, no se publicará.
 4. Corrige lo que haga falta, como se explica a continuación.

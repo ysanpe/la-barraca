@@ -75,18 +75,32 @@ test('El lector no comparte clase con la página "Sobre el proyecto", que va en 
   assert.notEqual(articulo, clase(paginaAcerca(), 'main'));
 });
 
-test('El resumen indica su idioma, aunque no sea el de la obra', () => {
-  const ficha = (obra) => paginaFicha(obra, calcularDerechos(obra, 2026));
-  assert.match(ficha(crearObra({ idiomas: ['fr'] })), /class="resumen" lang="fr"/);
-  assert.match(ficha(crearObra({ idiomas: ['fr'], idiomaResumen: 'es' })), /class="resumen" lang="es"/);
+test('Hay un resumen en cada idioma de lectura y al principio se ve el del original', () => {
+  const obra = crearObra({ idiomas: ['fr'], traducciones: [{ idioma: 'de', titulo: 'Probe', resumen: 'Inhalt', traductor: { nombre: 'X' }, textos: [2] }] });
+  const html = paginaFicha(obra, calcularDerechos(obra, 2026));
+  assert.match(html, /<p class="resumen" lang="fr">Resumen<\/p>/);
+  assert.match(html, /<p class="resumen" lang="de" hidden>Inhalt<\/p>/);
 });
 
-test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idioma', () => {
+test('Todas las obras y traducciones del catálogo tienen su propio resumen', () => {
+  for (const obra of require('../datos/catalogo.json').obras) {
+    const resumenes = [obra, ...(obra.traducciones ?? [])].map(({ resumen }) => resumen);
+    assert.ok(resumenes.every(Boolean), obra.titulo);
+    assert.equal(new Set(resumenes).size, resumenes.length, obra.titulo);
+  }
+});
+
+test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idioma de lectura', () => {
   const ficha = (obra, idioma) => paginaFicha(obra, calcularDerechos(obra, 2026), idioma);
-  const marcada = crearObra({ notaPrejuicios: true });
+  const marcada = crearObra({ notaPrejuicios: true, traducciones: [{ idioma: 'fr', titulo: 'Essai', traductor: { nombre: 'X' }, textos: [2] }] });
   assert.doesNotMatch(ficha(crearObra(), 'es'), /prejuicios/);
-  assert.match(ficha(marcada, 'es'), /refleja prejuicios de su época/);
-  assert.match(ficha(marcada, 'en'), /reflects prejudices of its time/);
+  assert.match(ficha(marcada, 'es'), /<p class="prejuicios" lang="en">This work reflects prejudices/);
+  assert.match(ficha(marcada, 'es'), /<p class="prejuicios" lang="fr" hidden>Cette œuvre reflète des préjugés/);
+  // Ninguna obra marcada se queda sin aviso en alguno de sus idiomas
+  for (const obra of require('../datos/catalogo.json').obras.filter(({ notaPrejuicios }) => notaPrejuicios)) {
+    const html = ficha(obra, 'es');
+    for (const { idiomas } of edicionesDe(obra)) assert.ok(html.includes(`class="prejuicios" lang="${idiomas[0]}"`), obra.titulo);
+  }
 });
 
 test('El inicio presenta el proyecto y ofrece cada temática una sola vez y dice los idiomas', () => {
@@ -137,7 +151,7 @@ test('En el inicio, una obra traducida sale una vez y se encuentra por todos sus
   const html = paginaInicio([TRADUCIDA, crearObra({ id: 2 })]);
   assert.equal(html.match(/<li [^>]*data-texto/g).length, 2);
   assert.match(html, /data-texto="Prueba Épreuve Ensayo H\. P\. Lovecraft"[^>]* data-idiomas="inglés\|francés\|español"/);
-  assert.match(html, /id="idioma"><option value="">Todos<\/option><option value="español">Español<\/option><option value="francés">Francés<\/option><option value="inglés">Inglés</);
+  assert.match(html, /id="idioma"><option value="">Todos<\/option><option value="español" data-codigo="es">Español<\/option><option value="francés" data-codigo="fr">Francés<\/option><option value="inglés" data-codigo="en">Inglés</);
 });
 
 test('Los dos idiomas tienen los mismos textos, y ninguno está vacío', () => {

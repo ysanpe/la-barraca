@@ -1,57 +1,99 @@
 {
   "25344": [
-    {"idioma": "es", "titulo": "La letra escarlata", "traductor": {"nombre": "Sellén, Francisco", "nacimiento": 1838, "muerte": 1907}, "textos": [36990]}
+    {"idioma": "es", "titulo": "La letra escarlata", "traductor": {"nombre": "Sellén, Francisco", "nacimiento": 1838, "muerte": 1907},
+     "resumen": "Boston, siglo XVII. Ester Prynne sale de la cárcel con una niña en brazos y una letra A de color escarlata cosida al vestido: la han condenado por adulterio y se niega a decir quién es el padre. Entre la gente que la mira está el marido al que todos daban por perdido. Nathaniel Hawthorne publicó la novela en 1850. Empieza con «La Aduana», una introducción larga e irónica sobre sus años de funcionario; quien quiera ir directo a la historia puede empezar por el capítulo I.",
+     "textos": [36990]}
   ],
   "43": [
-    {"idioma": "es", "titulo": "El caso extraño del Doctor Jekyll", "traductor": {"nombre": "Soulère, Emilio", "nacimiento": 1840, "muerte": 1915}, "textos": [62627]},
-    {"idioma": "fr", "titulo": "Le Cas étrange du docteur Jekyll", "traductor": {"nombre": "Lowe, Berthe Julienne", "nacimiento": 1853, "muerte": 1909}, "textos": [76412]}
+    {"idioma": "es", "titulo": "El caso extraño del Doctor Jekyll", "traductor": {"nombre": "Soulère, Emilio", "nacimiento": 1840, "muerte": 1915},
+     "resumen": "El señor Utterson, un abogado de Londres, está preocupado por un viejo amigo. El respetable doctor Jekyll se lo ha dejado todo en su testamento a un tal Edward Hyde, un hombre al que nadie sabe describir sin un escalofrío. Robert Louis Stevenson, nacido en Edimburgo, publicó esta novela corta en 1886. Está contada como un misterio, pieza a pieza, y trata de la parte de nosotros mismos que escondemos a los demás.",
+     "textos": [62627]},
+    {"idioma": "fr", "titulo": "Le Cas étrange du docteur Jekyll", "traductor": {"nombre": "Lowe, Berthe Julienne", "nacimiento": 1853, "muerte": 1909},
+     "resumen": "Mr. Utterson, notaire à Londres, s'inquiète pour un vieil ami. Le respectable docteur Jekyll a tout légué par testament à un certain Edward Hyde, un homme que personne ne peut décrire sans frémir. Robert Louis Stevenson, né à Édimbourg, publia ce court roman en 1886. Il est raconté comme une énigme, pièce par pièce, et son sujet est la part de nous-mêmes que nous cachons aux autres.",
+     "textos": [76412]}
   ],
   "1260": [
-    {"idioma": "fr", "titulo": "Jane Eyre, ou les Mémoires d'une institutrice", "traductor": {"nombre": "Lesbazeilles-Souvestre, Noémi", "nacimiento": null, "muerte": 1902}, "textos": [16235]}
+    {"idioma": "fr", "titulo": "Jane Eyre, ou les Mémoires d'une institutrice", "traductor": {"nombre": "Lesbazeilles-Souvestre, Noémi", "nacimiento": null, "muerte": 1902},
+     "resumen": "Jane Eyre est orpheline, pauvre et sans beauté, et dès l'enfance elle refuse de subir l'injustice en silence. Après des années dans une dure école de charité, elle devient institutrice au château de Thornfield, où elle rencontre le maître des lieux, le brusque M. Rochester, et entend la nuit un rire étrange dans les couloirs. Charlotte Brontë publia ce roman en 1847 sous le nom de Currer Bell. Jane raconte elle-même son histoire, et elle veut l'amour sans renoncer à sa liberté ni au respect d'elle-même.",
+     "textos": [16235]}
   ],
   "41445": [
-    {"idioma": "fr", "titulo": "Frankenstein, ou le Prométhée moderne", "traductor": {"nombre": "Saladin, Jules", "nacimiento": 1799, "muerte": 1899}, "textos": [62404, 62405, 62406]}
+    {"idioma": "fr", "titulo": "Frankenstein, ou le Prométhée moderne", "traductor": {"nombre": "Saladin, Jules", "nacimiento": 1799, "muerte": 1899},
+     "resumen": "Dans les glaces de l'Arctique, un explorateur recueille un homme épuisé qui poursuit quelqu'un sur la mer gelée. C'est Victor Frankenstein, et il a une histoire à raconter : celle de la créature à laquelle il a donné la vie avant de l'abandonner. Mary Shelley commença ce roman à dix-huit ans et le publia, sans le signer, en 1818. C'est cette première version qui est traduite ici, antérieure à celle qu'elle remania en 1831. On y voit souvent le début de la science-fiction, et il demande ce que nous devons à ceux que nous créons.",
+     "textos": [62404, 62405, 62406]}
   ],
   "48359": [
-    {"idioma": "en", "titulo": "Madame Bovary", "traductor": {"nombre": "Marx Aveling, Eleanor", "nacimiento": 1855, "muerte": 1898}, "textos": [2413]},
-    {"idioma": "de", "titulo": "Frau Bovary", "traductor": {"nombre": "Schurig, Arthur", "nacimiento": 1870, "muerte": 1929}, "textos": [15711]}
+    {"idioma": "en", "titulo": "Madame Bovary", "traductor": {"nombre": "Marx Aveling, Eleanor", "nacimiento": 1855, "muerte": 1898},
+     "resumen": "Emma Bovary has married a country doctor, kind and without ambition, and provincial life is nothing like the novels she read as a girl. She looks to lovers, dresses and debts for what marriage does not give her. Gustave Flaubert published this novel in 1857, after being tried, and acquitted, for offending public morals. Its portrait of boredom and desire, written with obsessive precision, changed the way novels are made.",
+     "textos": [2413]},
+    {"idioma": "de", "titulo": "Frau Bovary", "traductor": {"nombre": "Schurig, Arthur", "nacimiento": 1870, "muerte": 1929},
+     "resumen": "Emma Bovary hat einen gutmütigen Landarzt ohne Ehrgeiz geheiratet, und das Leben in der Provinz gleicht in nichts den Romanen, die sie als junges Mädchen gelesen hat. Bei Liebhabern, in Kleidern und in Schulden sucht sie, was die Ehe ihr nicht gibt. Gustave Flaubert veröffentlichte den Roman 1857, nachdem er wegen Verstoßes gegen die Moral angeklagt und freigesprochen worden war. Sein Bild der Langeweile und des Begehrens, mit besessener Genauigkeit geschrieben, hat die Kunst des Romans verändert.",
+     "textos": [15711]}
   ],
   "55860": [
-    {"idioma": "en", "titulo": "Father Goriot", "traductor": {"nombre": "Marriage, Ellen", "nacimiento": 1865, "muerte": 1946}, "textos": [1237]}
+    {"idioma": "en", "titulo": "Father Goriot", "traductor": {"nombre": "Marriage, Ellen", "nacimiento": 1865, "muerte": 1946},
+     "resumen": "In a shabby Paris boarding house, in 1819, live Eugène de Rastignac, a student who wants to make his way in high society; Vautrin, a lodger who offers him dangerous shortcuts; and Goriot, an old vermicelli maker who has ruined himself for his two daughters. Honoré de Balzac published the novel in 1834 and 1835. It is one of the ways into \"The Human Comedy\", his great portrait of a society where everything, even affection, has a price.",
+     "textos": [1237]}
   ],
   "11131": [
-    {"idioma": "en", "titulo": "Pierre and Jean", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927}, "textos": [3804]}
+    {"idioma": "en", "titulo": "Pierre and Jean", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927},
+     "resumen": "Pierre and Jean are brothers and live with their parents in Le Havre. A friend of the family dies and leaves his whole fortune to Jean, the younger one. Pierre begins to wonder why only to him, and the doubt slowly poisons the household. Guy de Maupassant published this short novel in 1888. It is about jealousy between brothers and the secrets of an ordinary family, with the harbour and the fog always in the background.",
+     "textos": [3804]}
   ],
   "62100": [
-    {"idioma": "en", "titulo": "Swann in Love", "traductor": {"nombre": "Scott Moncrieff, C. K.", "nacimiento": 1889, "muerte": 1930}, "textos": [7178]}
+    {"idioma": "en", "titulo": "Swann in Love", "traductor": {"nombre": "Scott Moncrieff, C. K.", "nacimiento": 1889, "muerte": 1930},
+     "resumen": "Charles Swann, an elegant and cultivated man, meets Odette de Crécy in the Paris of the late nineteenth century. At first he does not even find her attractive. Then a musical phrase and an increasingly absurd jealousy bind him to her. This story is the second part of \"Swann's Way\", the book with which Marcel Proust opened \"In Search of Lost Time\" in 1913, and it can be read on its own. It is a good way to start reading Proust.",
+     "textos": [7178]}
   ],
   "6838": [
-    {"idioma": "en", "titulo": "Under Sentence of Death", "traductor": {"nombre": "Campbell, Gilbert", "nacimiento": 1838, "muerte": 1899}, "textos": [50010], "incompleta": true}
+    {"idioma": "en", "titulo": "Under Sentence of Death", "traductor": {"nombre": "Campbell, Gilbert", "nacimiento": 1838, "muerte": 1899},
+     "resumen": "A man condemned to death writes down his thoughts in his cell while he waits for the execution. We do not know his name, and hardly what crime he committed: only that he is afraid, that he remembers his little daughter and that he is counting the hours. Victor Hugo published this story in 1829, unsigned, at the age of twenty-six, as a plea against the death penalty. It is told in the first person, almost like a diary, and can be read in one sitting.",
+     "textos": [50010], "incompleta": true}
   ],
   "35312": [
-    {"idioma": "en", "titulo": "From the Life of a Good-for-Nothing", "traductor": {"nombre": "Wister, A. L.", "nacimiento": 1830, "muerte": 1908}, "textos": [12888], "incompleta": true}
+    {"idioma": "en", "titulo": "From the Life of a Good-for-Nothing", "traductor": {"nombre": "Wister, A. L.", "nacimiento": 1830, "muerte": 1908},
+     "resumen": "A miller's son, whom his father calls a good-for-nothing, picks up his fiddle and sets out into the world. He becomes a gardener and then a toll-keeper, falls in love with a beautiful lady, travels to Italy and seldom understands what is going on around him. Even so, everything turns out well. Joseph von Eichendorff's novella of 1826 is one of the most cheerful books of German Romanticism, full of songs, mix-ups and wanderlust.",
+     "textos": [12888], "incompleta": true}
   ],
   "17340": [
-    {"idioma": "en", "titulo": "Marianela", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927}, "textos": [48818]}
+    {"idioma": "en", "titulo": "Marianela", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927},
+     "resumen": "In a mining town in the north of Spain, Marianela, an orphan nobody pays attention to, acts as guide to Pablo, a blind young man from a good family. He is convinced that she is beautiful, and she is happy at his side. Then Teodoro Golfín arrives, a doctor who may be able to give him his sight. Benito Pérez Galdós published this novel in 1878. It is about love, beauty and poverty, and about how hard it is to really look at other people.",
+     "textos": [48818]}
   ],
   "16961": [
-    {"idioma": "en", "titulo": "Trafalgar", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927}, "textos": [47980]}
+    {"idioma": "en", "titulo": "Trafalgar", "traductor": {"nombre": "Bell, Clara", "nacimiento": 1834, "muerte": 1927},
+     "resumen": "Gabriel, now an old man, remembers how, as a boy without a family in Cádiz, he ended up on board the Santísima Trinidad in October 1805. His master, a retired old sailor, was determined not to miss the battle, in spite of his wife's protests. With this novel of 1873, Benito Pérez Galdós opened his \"National Episodes\". It tells the battle of Trafalgar from the deck, with the fear, the noise and the doubts of someone who discovers war and the idea of a homeland at the same time.",
+     "textos": [47980]}
   ],
   "54436": [
-    {"idioma": "en", "titulo": "Life Is a Dream", "traductor": {"nombre": "MacCarthy, Denis Florence", "nacimiento": 1817, "muerte": 1882}, "textos": [6363]},
-    {"idioma": "fr", "titulo": "La vie est un songe", "traductor": {"nombre": "Damas-Hinard", "nacimiento": 1805, "muerte": 1891}, "publicada": 1891, "textos": ["wikisource-54436-fr"], "wikisource": {"idioma": "fr", "obra": "La vie est un songe", "paginas": ["La vie est un songe"]}}
+    {"idioma": "en", "titulo": "Life Is a Dream", "traductor": {"nombre": "MacCarthy, Denis Florence", "nacimiento": 1817, "muerte": 1882},
+     "resumen": "Sigismund has grown up in chains in a tower, without knowing who he is or why he is being punished. He is the prince of Poland: his father, King Basilius, locked him away at birth because the stars foretold that he would be a tyrant. One day the king decides to put him to the test and has him carried, asleep, to the palace. Pedro Calderón de la Barca wrote this verse drama in the seventeenth century. It is about freedom, fate and power, and nobody in it is quite sure of being awake.",
+     "textos": [6363]},
+    {"idioma": "fr", "titulo": "La vie est un songe", "traductor": {"nombre": "Damas-Hinard", "nacimiento": 1805, "muerte": 1891},
+     "resumen": "Sigismond a grandi enchaîné dans une tour, sans savoir qui il est ni pourquoi on le punit. Il est le prince de Pologne : son père, le roi, l'a enfermé à la naissance parce que les astres annonçaient qu'il serait un tyran. Un jour, il décide de le mettre à l'épreuve et le fait porter endormi au palais. Pedro Calderón de la Barca écrivit au XVIIe siècle ce drame sur la liberté, le destin et le pouvoir, où personne n'est tout à fait sûr d'être éveillé.",
+     "publicada": 1891, "textos": ["wikisource-54436-fr"], "wikisource": {"idioma": "fr", "obra": "La vie est un songe", "paginas": ["La vie est un songe"]}}
   ],
   "768": [
-    {"idioma": "fr", "titulo": "Les Hauts de Hurle-Vent", "traductor": {"nombre": "Delebecque, Frédéric", "nacimiento": 1870, "muerte": 1940}, "publicada": 1925, "textos": ["wikisource-768-fr"], "wikisource": {"idioma": "fr", "obra": "Les Hauts de Hurlevent (trad. Delebecque)", "paginas": ["Les Hauts de Hurlevent (trad. Delebecque)/Chapitre {1-34}"]}}
+    {"idioma": "fr", "titulo": "Les Hauts de Hurle-Vent", "traductor": {"nombre": "Delebecque, Frédéric", "nacimiento": 1870, "muerte": 1940},
+     "resumen": "Mr. Earnshaw revient de Liverpool avec un enfant sans foyer, Heathcliff, et l'élève avec les siens dans une ferme des landes du Yorkshire. Le lien entre le garçon et Catherine Earnshaw, et les humiliations qu'il subit, marqueront deux familles pendant deux générations. Emily Brontë publia ce livre en 1847 sous le nom d'Ellis Bell. Ce fut son seul roman : elle mourut l'année suivante, à trente ans. C'est une histoire farouche de passion et de vengeance, où personne n'est facile à aimer.",
+     "publicada": 1925, "textos": ["wikisource-768-fr"], "wikisource": {"idioma": "fr", "obra": "Les Hauts de Hurlevent (trad. Delebecque)", "paginas": ["Les Hauts de Hurlevent (trad. Delebecque)/Chapitre {1-34}"]}}
   ],
   "1342": [
-    {"idioma": "fr", "titulo": "Orgueil et Prévention", "traductor": {"nombre": "Perks, Eloïse", "nacimiento": 1790, "muerte": 1850}, "incompleta": true, "publicada": 1822, "textos": ["wikisource-1342-fr"], "wikisource": {"idioma": "fr", "obra": "Orgueil et Prévention", "paginas": ["Orgueil et Prévention/Texte entier"]}}
+    {"idioma": "fr", "titulo": "Orgueil et Prévention", "traductor": {"nombre": "Perks, Eloïse", "nacimiento": 1790, "muerte": 1850},
+     "resumen": "Mrs. Bennet a cinq filles à marier et une seule ambition : leur trouver un mari. Quand le riche Mr. Bingley loue une maison dans le voisinage, il amène son ami Mr. Darcy, qui réussit à froisser tout le monde en une seule soirée, et Élisabeth Bennet plus que les autres. Jane Austen publia ce roman en 1813, signé seulement « par l'auteur de Sense and Sensibility ». C'est une histoire d'amour entre deux personnes trop sûres de leurs premières impressions, et le portrait très drôle d'un monde où l'avenir d'une femme dépendait de son mariage.",
+     "incompleta": true, "publicada": 1822, "textos": ["wikisource-1342-fr"], "wikisource": {"idioma": "fr", "obra": "Orgueil et Prévention", "paginas": ["Orgueil et Prévention/Texte entier"]}}
   ],
   "421": [
-    {"idioma": "fr", "titulo": "Enlevé !", "traductor": {"nombre": "Savine, Albert", "nacimiento": 1859, "muerte": 1927}, "publicada": 1905, "textos": ["wikisource-421-fr"], "wikisource": {"idioma": "fr", "obra": "Enlevé ! (traduction Savine)", "paginas": ["Enlevé ! (traduction Savine)/Texte entier"]}}
+    {"idioma": "fr", "titulo": "Enlevé !", "traductor": {"nombre": "Savine, Albert", "nacimiento": 1859, "muerte": 1927},
+     "resumen": "Écosse, 1751. David Balfour, dix-sept ans, orphelin depuis peu, va réclamer son héritage à un oncle qu'il n'a jamais vu et se retrouve prisonnier sur un navire en route pour la Caroline. À bord, il rencontre Alan Breck Stewart, un fier jacobite dont la tête est mise à prix, et bientôt tous deux fuient ensemble à travers les Highlands. Robert Louis Stevenson publia ce roman en 1886 et emprunta son crime central à une affaire réelle, le meurtre d'Appin. C'est une aventure, et aussi l'histoire d'une amitié entre deux Écosses qui se méfient l'une de l'autre.",
+     "publicada": 1905, "textos": ["wikisource-421-fr"], "wikisource": {"idioma": "fr", "obra": "Enlevé ! (traduction Savine)", "paginas": ["Enlevé ! (traduction Savine)/Texte entier"]}}
   ],
   "17362": [
-    {"idioma": "fr", "titulo": "Le Pot d’or", "traductor": {"nombre": "La Bédollière, Émile de", "nacimiento": 1812, "muerte": 1883}, "publicada": 1871, "textos": ["wikisource-17362-fr"], "wikisource": {"idioma": "fr", "obra": "Le Pot d’or", "paginas": ["Le Pot d’or/Chapitre {1-12}"]}},
-    {"idioma": "en", "titulo": "The Golden Pot", "traductor": {"nombre": "Carlyle, Thomas", "nacimiento": 1795, "muerte": 1881}, "publicada": 1827, "textos": ["wikisource-17362-en"], "wikisource": {"idioma": "en", "obra": "The Works of Thomas Carlyle/Volume 22/The Golden Pot", "paginas": ["The Works of Thomas Carlyle/Volume 22/The Golden Pot"]}}
+    {"idioma": "fr", "titulo": "Le Pot d’or", "traductor": {"nombre": "La Bédollière, Émile de", "nacimiento": 1812, "muerte": 1883},
+     "resumen": "Le jour de l'Ascension, à Dresde, l'étudiant Anselme se jette en courant dans le panier d'une marchande de pommes. Peu après, sous un sureau, il entend chanter trois petits serpents d'un vert doré et tombe amoureux de l'un d'eux. Dès lors, il est partagé entre le monde bourgeois des fonctionnaires et le royaume merveilleux de l'archiviste Lindhorst, qui est en réalité une salamandre. E. T. A. Hoffmann appela son récit un conte des temps modernes. Il parut en 1814 et laisse ouverte la question de savoir où finit le rêve.",
+     "publicada": 1871, "textos": ["wikisource-17362-fr"], "wikisource": {"idioma": "fr", "obra": "Le Pot d’or", "paginas": ["Le Pot d’or/Chapitre {1-12}"]}},
+    {"idioma": "en", "titulo": "The Golden Pot", "traductor": {"nombre": "Carlyle, Thomas", "nacimiento": 1795, "muerte": 1881},
+     "resumen": "On Ascension Day in Dresden, the student Anselmus runs straight into an old woman's basket of apples. Shortly afterwards, under an elder tree, he hears three little green-gold snakes singing and falls in love with one of them. From then on he is caught between the respectable world of officials and the magic realm of Archivarius Lindhorst, who is really a Salamander. E. T. A. Hoffmann called his story a fairy tale of modern times. It appeared in 1814 and leaves open where the dream ends.",
+     "publicada": 1827, "textos": ["wikisource-17362-en"], "wikisource": {"idioma": "en", "obra": "The Works of Thomas Carlyle/Volume 22/The Golden Pot", "paginas": ["The Works of Thomas Carlyle/Volume 22/The Golden Pot"]}}
   ]
 }
