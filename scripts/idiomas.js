@@ -29,7 +29,7 @@ const es = {
   leyendo: 'Sigue leyendo · Página {pagina} de {total}',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
   // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
-  tematicas: { 'Literatura hispanoamericana': 'Literatura hispanoamericana', 'Literatura en alemán': 'Literatura en alemán', 'Literatura en francés': 'Literatura en francés',
+  tematicas: { 'Literatura hispanoamericana': 'Literatura hispanoamericana', 'Literatura en alemán': 'Literatura germana', 'Literatura en francés': 'Literatura francesa',
     'Literatura estadounidense': 'Literatura estadounidense', 'Literatura británica': 'Literatura británica' },
 
   // Ficha
@@ -129,7 +129,7 @@ const en = {
   variosIdiomas: 'Languages: {idiomas}',
   leyendo: 'Continue reading · Page {pagina} of {total}',
   ningunaObra: 'No works match. Try another search or change the filters.',
-  tematicas: { 'Literatura hispanoamericana': 'Hispanic literature', 'Literatura en alemán': 'German-language literature', 'Literatura en francés': 'French-language literature',
+  tematicas: { 'Literatura hispanoamericana': 'Hispanic literature', 'Literatura en alemán': 'German literature', 'Literatura en francés': 'French literature',
     'Literatura estadounidense': 'American literature', 'Literatura británica': 'British literature' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
