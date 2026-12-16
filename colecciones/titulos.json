@@ -55,7 +55,7 @@
   "61202": { "en": "Exemplary Novels" },
   "32315": { "en": "The Swindler" },
   "1012": { "es": "La divina comedia", "en": "The Divine Comedy" },
-  "45334": { "es": "Los novios", "en": "The Betrothed" },
+  "45334": { "es": "Los desposados", "en": "The Betrothed", "buscar": "Los novios" },
   "900001": { "es": "El Decamerón", "en": "The Decameron" },
   "900003": { "es": "El cortesano", "en": "The Book of the Courtier" },
   "900004": { "es": "El difunto Matías Pascal", "en": "The Late Mattia Pascal" },

@@ -13,7 +13,8 @@
 //
 // La carpeta web/ se borra y se vuelve a crear cada vez: no la edites a mano.
 // El aspecto se cambia en sitio/estilos.css, y los textos, en scripts/idiomas.js.
-// Los títulos en español e inglés de las obras, en colecciones/titulos.json.
+// Los títulos en español e inglés de las obras, en colecciones/titulos.json. "buscar" es
+// otro título por el que también se encuentran.
 // =============================================================================
 
 const crypto = require('node:crypto');
