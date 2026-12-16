@@ -9,9 +9,11 @@ const REPOSITORIO = 'https://github.com/ysanpe/la-barraca';
 
 const es = {
   nombreIdioma: 'Español',
+  idiomaWeb: 'Idioma de la web',
   lema: 'Clásicos libres para todos',
   saltar: 'Saltar al contenido',
   acercaDe: 'Sobre el proyecto',
+  acercaDeCorto: 'Proyecto',
   pieDerechos: 'Procedencia y derechos',
   modoNoche: 'Modo noche',
 
@@ -119,9 +121,11 @@ const es = {
 
 const en = {
   nombreIdioma: 'English',
+  idiomaWeb: 'Site language',
   lema: 'Free classics for everyone',
   saltar: 'Skip to content',
   acercaDe: 'About the project',
+  acercaDeCorto: 'About',
   pieDerechos: 'Sources and rights',
   modoNoche: 'Night mode',
 

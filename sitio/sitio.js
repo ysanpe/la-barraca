@@ -32,7 +32,7 @@
   const $ = (selector) => document.querySelector(selector);
 
   // --- Idioma de la web: al entrar por el inicio se abre en el último elegido (ver web.js) ---
-  const otroIdioma = $('a.idioma');
+  const otroIdioma = $('.idioma a');
   otroIdioma.addEventListener('click', () => guardar('web', otroIdioma.lang));
 
   // --- Modo noche. Es el mismo ajuste que el tema del lector: al quitarlo, vuelve el de antes ---

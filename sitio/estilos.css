@@ -142,11 +142,16 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
   .cabecera nav { gap: 0.6rem; }
   .cabecera .boton { padding: 0.25rem 0.5rem; font-size: 0.9rem; }
   .cabecera .marca { font-size: 1rem; }
-  .cabecera .idioma { gap: 0.25rem; }
+  .cabecera .largo { display: none; }
+  .cabecera .boton .corto { display: inline; }
+  .idioma > :not(svg) { padding: 0 0.3rem; }
 }
 .marca { font: 600 1.25rem var(--titulos); color: var(--texto); text-decoration: none; }
-.idioma { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
-.idioma:hover { text-decoration: underline; }
+.idioma, .idioma > :not(svg) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.idioma > :not(svg) { padding: 0 0.45rem; text-decoration: none; } /* que sea fácil acertar con el dedo */
+.idioma > :last-child { margin-right: -0.45rem; }
+.idioma [aria-current] { font-weight: 700; text-decoration: underline 3px var(--acento); text-underline-offset: 0.35em; } /* el idioma en que se está */
+.idioma a:hover { text-decoration: underline; }
 /* Modo noche: se ve la luna de día y el sol de noche */
 .noche { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: 0 -0.6rem; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
 .noche:hover { color: var(--acento); }
@@ -269,7 +274,7 @@ th { font-weight: 700; }
 .barra .obra { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--suave); }
 .barra .relleno { background: var(--texto); color: var(--fondo); }
 .barra .relleno:hover { border-color: var(--acento); background: var(--acento); }
-.barra .corto { display: none; }
+:is(.barra, .cabecera) .corto { display: none; }
 @media (min-width: 56.01rem) {
   /* Las columnas de los lados miden lo mismo: así el título queda centrado */
   .barra > div:first-child { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; }
