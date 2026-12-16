@@ -16,6 +16,7 @@
 // páginas que hay que descargar. Wikisource no dice si son libres en EE. UU., así que se
 // calcula con "publicada", el año en que salió la traducción: lo son a los 95 años.
 //
+// "resumen" es el de la ficha, escrito en el idioma de la traducción.
 // "incompleta" es para las que se saltan pasajes del original: el lector lo avisa.
 //
 // Uso:  node scripts/traducciones.js   (después de importar.js y antes de derechos.js)
@@ -40,12 +41,12 @@ async function descargar(url, descripcion) {
 }
 
 /** Prepara una traducción para el catálogo, y descarga lo que falte. */
-async function importarTraduccion({ idioma, titulo, traductor, textos, incompleta = false, publicada, wikisource }, anterior) {
+async function importarTraduccion({ idioma, titulo, traductor, resumen, textos, incompleta = false, publicada, wikisource }, anterior) {
   if (wikisource) {
     const fuente = enlaceWikisource(wikisource);
     if (!leerOriginal(textos[0])) guardarOriginal(textos[0], await descargarWikisource(wikisource), undefined, fuente);
     const copyright = new Date().getFullYear() <= publicada + 95;
-    return { idioma, titulo, traductor, textos, incompleta, fuente, copyright, derechos: anterior?.derechos };
+    return { idioma, titulo, traductor, resumen, textos, incompleta, fuente, copyright, derechos: anterior?.derechos };
   }
   for (const id of textos) {
     if (!leerOriginal(id)) guardarOriginal(id, await descargar(`${GUTENBERG}/${id}.txt.utf-8`, `el texto ${id}`));
@@ -58,7 +59,7 @@ async function importarTraduccion({ idioma, titulo, traductor, textos, incomplet
     if (derechos.includes(true)) copyright = true;
     else if (!derechos.includes(null)) copyright = false;
   }
-  return { idioma, titulo, traductor, textos, incompleta, fuente: `${GUTENBERG}/${textos[0]}`, copyright, derechos: anterior?.derechos };
+  return { idioma, titulo, traductor, resumen, textos, incompleta, fuente: `${GUTENBERG}/${textos[0]}`, copyright, derechos: anterior?.derechos };
 }
 
 async function main() {

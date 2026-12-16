@@ -508,8 +508,6 @@ function crearEntradaCatalogo(libro, anterior, ajustes = {}) {
     // Manda el resumen que ya hubiera en el catálogo, porque los reescribimos a
     // mano. Los de Gutenberg ("summaries") solo sirven para las obras nuevas
     resumen: anterior?.resumen ?? libro.summaries?.[0] ?? null,
-    // Solo si el resumen no está en el idioma de la obra. Se escribe a mano
-    idiomaResumen: anterior?.idiomaResumen,
     // No usamos las portadas de Gutenberg: suelen ser cubiertas de revista con
     // dibujos de otros artistas, que pueden seguir protegidos en la UE.
     // Las nuestras las crea portadas.js; aquí solo conservamos la que ya hubiera
