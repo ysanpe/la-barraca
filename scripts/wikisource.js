@@ -215,15 +215,16 @@ function leerBloques(nodo, notas) {
 }
 
 /** Convierte el HTML guardado (una o varias páginas) en texto plano. */
-function htmlATexto(html) {
+function htmlATexto(html, conPaginas = false) {
   // Las notas se numeran seguidas aunque la obra ocupe varias páginas
   const notas = { anteriores: 0, total: 0, textos: [] };
   const bloques = html
-    .split(/^<!-- .* \| revisión \d+ -->$/m)
-    .flatMap((pagina) => {
+    .split(/^(?=<!-- .* \| revisión \d+ -->$)/m)
+    .flatMap((conTitulo) => {
+      const [, titulo, pagina] = conTitulo.match(/^(?:<!-- (.*) \| revisión \d+ -->\n)?([^]*)$/);
       const deEstaPagina = leerBloques(leerArbol(pagina), notas);
       notas.anteriores = notas.total;
-      return deEstaPagina;
+      return conPaginas && titulo ? [`@@${titulo}`, ...deEstaPagina] : deEstaPagina;
     });
   // Dos separaciones seguidas son una sola
   const sinRepetir = bloques.filter((bloque, i) => !(/^[\s*]+$/.test(bloque) && /^[\s*]+$/.test(bloques[i - 1] ?? '')));

@@ -150,6 +150,8 @@ function leerColecciones() {
  *   - publicada: el año, en las obras anónimas (ver derechos.js) y en las de Wikisource
  *   - wikisource: las páginas (ver traducciones.js), si el texto de Gutenberg no sirve o no
  *     es libre. Entonces "textos" es el nombre del original: ["wikisource-1619-es"]
+ *   - libro: autores, idiomas y temas, en las obras que solo están en Wikisource. Su id es
+ *     nuestro y empieza en 900001, para no coincidir con ninguno de Gutenberg
  * Aquí añadimos "tematicas": los nombres de las colecciones donde está la obra.
  */
 function reunirObras(colecciones) {
@@ -327,6 +329,21 @@ async function obtenerMetadatosDelCsv(ids) {
     .map((fila) => libroDesdeCsv(Object.fromEntries(cabecera.map((nombre, i) => [nombre, fila[i] ?? '']))));
 }
 
+/** Una obra que no está en Gutenberg, con la misma forma que los libros de Gutendex. */
+function libroPropio(id, { titulo, libro }) {
+  return {
+    id,
+    propio: true,
+    title: titulo,
+    authors: libro.autores.map(({ nombre, nacimiento, muerte }) => ({ name: nombre, birth_year: nacimiento, death_year: muerte })),
+    translators: [],
+    languages: libro.idiomas,
+    subjects: libro.temas,
+    bookshelves: [],
+    formats: {},
+  };
+}
+
 /**
  * Pide los metadatos a Gutendex y, si falla, al catálogo oficial.
  * Devuelve también el nombre de la fuente, para los mensajes.
@@ -391,6 +408,7 @@ function leerResumenRdf(rdf) {
  * en gutenberg.org. Si la ficha falla, la obra se importa igual, con null.
  */
 async function completarConFicha(libro, anterior) {
+  if (libro.propio) return; // no está en Gutenberg
   libro.copyright ??= anterior?.copyright ?? null;
   if (!libro.summaries?.length) {
     libro.summaries = anterior?.resumen ? [anterior.resumen] : [];
@@ -560,7 +578,9 @@ async function main() {
   const ids = [...ajustes.keys()];
 
   // 2. Metadatos
-  const { fuente, libros: recibidos } = await obtenerMetadatosConPlanB(ids);
+  const propias = ids.filter((id) => ajustes.get(id).libro);
+  const { fuente, libros: recibidos } = await obtenerMetadatosConPlanB(ids.filter((id) => !propias.includes(id)));
+  recibidos.push(...propias.map((id) => libroPropio(id, ajustes.get(id))));
   console.log(`✓ Recibidos metadatos de ${recibidos.length} obras.\n`);
 
   // Avisamos si la fuente no conoce algún ID
@@ -591,7 +611,7 @@ async function main() {
 
     try {
       // Si la descarga anterior fue real, esperamos para no saturar el servidor
-      if (descargados > 0 && !leerOriginal(libro.id)) {
+      if (descargados > 0 && !leerOriginal(ajustes.get(libro.id).textos?.[0] ?? libro.id)) {
         await esperar(ESPERA_ENTRE_DESCARGAS_MS);
       }
       if (await importarTexto(libro, ajustes.get(libro.id))) descargados++;
@@ -657,4 +677,5 @@ module.exports = {
   reunirObras,
   conservarObras,
   crearEntradaCatalogo,
+  libroPropio,
 };

@@ -99,6 +99,25 @@ function separarUves(texto) {
 }
 
 /**
+ * Pasa a minúsculas los argumentos en mayúsculas que van, con sangría, al principio de
+ * cada cuento. Si el índice trae el mismo argumento en minúsculas y cursiva, se copia de
+ * ahí. Si no, solo llevan mayúscula la primera letra y los nombres indicados.
+ */
+function bajarArgumentos(texto, nombres) {
+  const letras = (cadena) => cadena.toUpperCase().replace(/[^\p{L}]/gu, '');
+  const delIndice = new Map([...texto.matchAll(/_([^_]+)_/g)].map(([, argumento]) => [letras(argumento), argumento.replace(/\s+/g, ' ')]));
+  return texto.replace(/(?<=\n\n)(?: {5}[^\n]*\n)+(?=\n)/g, (bloque) => {
+    if (/\p{Ll}/u.test(bloque)) return bloque;
+    let argumento = delIndice.get(letras(bloque));
+    if (!argumento) {
+      argumento = bloque.trim().replace(/\s+/g, ' ').toLowerCase().replace(/^./, (letra) => letra.toUpperCase());
+      for (const nombre of nombres) argumento = argumento.replace(new RegExp(`\\b${nombre}\\b`, 'gi'), nombre);
+    }
+    return `_${argumento.replace(/\.$/, '')}._\n`;
+  });
+}
+
+/**
  * Quita del texto las presentaciones de la revista y otros añadidos ajenos.
  *
  * Cada recorte tiene dos frases, "desde" y "hasta": se borra todo lo que hay
@@ -138,6 +157,8 @@ function aplicarRecortes(texto, recortes = []) {
     if (texto.split(errata).length !== 2) console.warn(`   ⚠ La errata "${errata}" no aparece exactamente una vez; no se corrige.`);
     else texto = texto.replace(errata, correcta);
   }
+  const argumentos = recortes.find((recorte) => recorte.argumentos);
+  if (argumentos) texto = bajarArgumentos(texto, argumentos.argumentos);
   for (const { desde = '', hasta } of recortes.filter((recorte) => recorte.desde || recorte.hasta)) {
     const inicio = texto.indexOf(desde);
     const finHasta = hasta === undefined ? texto.length : texto.indexOf(hasta, inicio);

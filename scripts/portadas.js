@@ -143,6 +143,11 @@ const ADORNO_POR_OBRA = {
   61202: 'naipes', // Novelas ejemplares
   32315: 'dados', // El Buscón
   1619: 'escala', // La Celestina
+  45334: 'lago', // I promessi sposi
+  900001: 'fuente', // Decameron
+  900003: 'palacio', // Il libro del Cortegiano
+  900004: 'ruleta', // Il fu Mattia Pascal
+  900005: 'provvidenza', // I Malavoglia
 };
 
 // Las obras que no estén en la lista reciben uno de estos, según su id
@@ -1053,6 +1058,128 @@ const ADORNOS = {
       [30, oro(0, 0, 26) + oro(-28, -62, 15) + oro(28, -62, 15) + oro(-28, 62, 15) + oro(28, 62, 15)],
     ];
     const partes = cartas.map(([giro, dibujo]) => `<g transform="translate(${x} ${y + 190}) rotate(${giro}) translate(0 -212)"><rect x="-64" y="-104" width="128" height="208" rx="10" class="tapa"/><rect x="-55" y="-95" width="110" height="190" rx="5" stroke-width="1"/>${dibujo}</g>`);
+    return partes;
+  },
+
+  /** La barca en la que huyen los novios, de noche, y los montes que dejan atrás (I promessi sposi). */
+  lago() {
+    const { x, y } = CENTRO_ADORNO;
+    const orilla = y + 34;
+    const partes = [];
+    // Los montes: detrás, uno liso; delante, el Resegone, con su cresta de sierra
+    partes.push(`<path d="M${x - 200} ${orilla}L${x - 150} ${y - 46}L${x - 112} ${y - 18}L${x - 58} ${y - 92}L${x} ${orilla}Z" class="tapa"/>`);
+    partes.push(`<path d="M${x - 70} ${orilla}L${x + 4} ${y - 66}L${x + 16} ${y - 56}L${x + 30} ${y - 104}L${x + 44} ${y - 84}L${x + 58} ${y - 128}L${x + 74} ${y - 98}L${x + 88} ${y - 120}L${x + 104} ${y - 82}L${x + 118} ${y - 94}L${x + 200} ${orilla}Z" class="lleno"/>`);
+    // Luna menguante
+    partes.push(`<path d="M${x - 118} ${y - 168}A30 30 0 1 0 ${x - 92} ${y - 120}A36 36 0 0 1 ${x - 118} ${y - 168}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 200} ${orilla}H${x + 200}"/>`);
+    // Ondas
+    for (const [cx, dy, largo] of [[-140, 26, 70], [120, 22, 90], [-60, 48, 60], [150, 66, 60], [-160, 92, 56], [-60, 128, 110], [80, 134, 80]]) {
+      partes.push(`<path d="M${x + cx - largo / 2} ${orilla + dy}q${largo / 8} -6 ${largo / 4} 0t${largo / 4} 0t${largo / 4} 0t${largo / 4} 0"/>`);
+    }
+    // Barca, con el barquero en la popa y tres pasajeros
+    const agua = y + 140;
+    partes.push(`<path d="M${x + 66} ${agua - 62}L${x + 138} ${agua + 22}" stroke-width="4"/>`);
+    partes.push(`<path d="M${x + 48} ${agua - 22}C${x + 48} ${agua - 58} ${x + 56} ${agua - 74} ${x + 68} ${agua - 74}C${x + 82} ${agua - 74} ${x + 88} ${agua - 54} ${x + 86} ${agua - 22}Z" class="lleno"/><circle cx="${x + 66}" cy="${agua - 86}" r="11" class="lleno"/>`);
+    for (const [cx, alto] of [[-66, 34], [-26, 40], [12, 32]]) {
+      partes.push(`<path d="M${x + cx - 16} ${agua - 20}C${x + cx - 16} ${agua - alto} ${x + cx - 10} ${agua - alto - 18} ${x + cx} ${agua - alto - 18}C${x + cx + 10} ${agua - alto - 18} ${x + cx + 16} ${agua - alto} ${x + cx + 16} ${agua - 20}Z" class="tapa"/><circle cx="${x + cx}" cy="${agua - alto - 26}" r="9" class="tapa"/>`);
+    }
+    partes.push(`<path d="M${x - 122} ${agua - 38}Q${x} ${agua - 12} ${x + 118} ${agua - 34}Q${x + 98} ${agua + 12} ${x + 66} ${agua + 14}H${x - 72}Q${x - 104} ${agua + 10} ${x - 122} ${agua - 38}Z" class="lleno"/>`);
+    return partes;
+  },
+
+  /** La fuente del jardín donde los diez jóvenes cuentan sus historias (Decameron). */
+  fuente() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 150;
+    const partes = [];
+    // Cipreses
+    for (const [cx, alto, ancho] of [[-168, 250, 26], [-118, 196, 22], [118, 196, 22], [168, 250, 26]]) {
+      partes.push(`<path d="M${x + cx} ${suelo - 14}V${suelo}" stroke-width="5"/><path d="M${x + cx} ${suelo - alto}C${x + cx + ancho} ${suelo - alto * 0.55} ${x + cx + ancho} ${suelo - 34} ${x + cx} ${suelo - 12}C${x + cx - ancho} ${suelo - 34} ${x + cx - ancho} ${suelo - alto * 0.55} ${x + cx} ${suelo - alto}Z" class="lleno"/>`);
+    }
+    // Agua que cae
+    for (const ancho of [22, 46, 70]) {
+      for (const lado of [-1, 1]) {
+        partes.push(`<path d="M${x} ${y - 96}C${x + lado * ancho * 0.4} ${y - 112 - ancho / 3} ${x + lado * ancho} ${y - 96} ${x + lado * ancho} ${y + (ancho > 50 ? 84 : -8)}"/>`);
+      }
+    }
+    // Tazas y pie
+    partes.push(`<path d="M${x - 7} ${y - 98}H${x + 7}V${y - 14}H${x - 7}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 56} ${y - 10}H${x + 56}Q${x + 46} ${y + 20} ${x + 12} ${y + 24}V${y + 90}H${x - 12}V${y + 24}Q${x - 46} ${y + 20} ${x - 56} ${y - 10}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 92} ${y + 84}H${x + 92}V${y + 98}H${x - 92}Z" class="lleno"/><path d="M${x - 84} ${y + 98}H${x + 84}L${x + 76} ${suelo}H${x - 76}Z" class="tapa"/>`);
+    for (const cx of [-50, -25, 0, 25, 50]) partes.push(`<path d="M${x + cx} ${y + 106}V${suelo - 8}"/>`);
+    partes.push(`<path d="M${x - 200} ${suelo}H${x + 200}"/>`);
+    return partes;
+  },
+
+  /** La fachada del palacio de Urbino, con sus dos torres (Il libro del Cortegiano). */
+  palacio() {
+    const { x, y } = CENTRO_ADORNO;
+    const suelo = y + 160;
+    const partes = [];
+    partes.push(`<path d="M${x - 186} ${suelo}V${y - 10}H${x + 186}V${suelo}Z" class="tapa"/>`);
+    for (const cx of [-158, -124, 124, 158]) {
+      for (const cy of [22, 84]) partes.push(`<path d="M${x + cx - 9} ${y + cy + 34}V${y + cy}A9 9 0 0 1 ${x + cx + 9} ${y + cy}V${y + cy + 34}Z" class="lleno"/>`);
+    }
+    // Torres
+    for (const cx of [-76, 76]) {
+      partes.push(`<path d="M${x + cx - 27} ${suelo}V${y - 84}H${x + cx + 27}V${suelo}Z" class="tapa"/>`);
+      partes.push(`<path d="M${x + cx - 34} ${y - 84}H${x + cx + 34}V${y - 96}H${x + cx - 34}Z" class="lleno"/><path d="M${x + cx - 20} ${y - 96}V${y - 124}H${x + cx + 20}V${y - 96}" class="tapa"/>`);
+      partes.push(`<path d="M${x + cx - 26} ${y - 124}H${x + cx + 26}L${x + cx} ${y - 198}Z" class="lleno"/><path d="M${x + cx} ${y - 198}V${y - 216}"/>`);
+      for (const cy of [-52, 6, 64, 122]) partes.push(`<path d="M${x + cx - 5} ${y + cy + 20}V${y + cy}H${x + cx + 5}V${y + cy + 20}Z" class="lleno"/>`);
+    }
+    // Entre las dos, los tres balcones con arco
+    partes.push(`<path d="M${x - 49} ${y - 60}H${x + 49}" stroke-width="5"/>`);
+    for (const cy of [-40, 28, 96]) {
+      partes.push(`<path d="M${x - 24} ${y + cy + 38}V${y + cy + 12}A24 24 0 0 1 ${x + 24} ${y + cy + 12}V${y + cy + 38}Z" class="lleno"/><path d="M${x - 40} ${y + cy + 44}H${x + 40}" stroke-width="5"/>`);
+    }
+    partes.push(`<path d="M${x - 200} ${suelo}H${x + 200}"/>`);
+    return partes;
+  },
+
+  /** La ruleta de Montecarlo, donde empieza su segunda vida (Il fu Mattia Pascal). */
+  ruleta() {
+    const { x, y } = CENTRO_ADORNO;
+    const CASILLAS = 37;
+    const punto = (radio, i) => {
+      const giro = (i * 2 * Math.PI) / CASILLAS - Math.PI / 2;
+      return `${n(x + radio * Math.cos(giro))} ${n(y + radio * Math.sin(giro))}`;
+    };
+    const partes = [`<circle cx="${x}" cy="${y}" r="182" class="tapa"/><circle cx="${x}" cy="${y}" r="168"/>`];
+    for (let i = 0; i < CASILLAS; i++) {
+      const casilla = `M${punto(168, i)}A168 168 0 0 1 ${punto(168, i + 1)}L${punto(118, i + 1)}A118 118 0 0 0 ${punto(118, i)}Z`;
+      partes.push(`<path d="${casilla}"${i % 2 ? ' class="lleno"' : ''}/>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${y}" r="118"/><circle cx="${x}" cy="${y}" r="78"/>`);
+    // Bola
+    partes.push(`<circle cx="${n(x + 98 * Math.cos(-0.7))}" cy="${n(y + 98 * Math.sin(-0.7))}" r="10" class="lleno"/>`);
+    // Cruceta
+    for (const giro of [0, 90, 180, 270]) {
+      partes.push(`<g transform="translate(${x} ${y}) rotate(${giro + 22})"><path d="M-6 0L-4 -56H4L6 0Z" class="lleno"/><circle cx="0" cy="-60" r="9" class="lleno"/></g>`);
+    }
+    partes.push(`<circle cx="${x}" cy="${y}" r="22" class="tapa"/><circle cx="${x}" cy="${y}" r="10" class="lleno"/>`);
+    return [`<g transform="translate(${x} ${y + 14}) scale(0.86) translate(${-x} ${-y})">${partes.join('')}</g>`];
+  },
+
+  /** La Provvidenza, la barca de la familia, con un ojo pintado en la proa (I Malavoglia). */
+  provvidenza() {
+    const { x, y } = CENTRO_ADORNO;
+    const agua = y + 120;
+    const partes = [];
+    // Farallones de Aci Trezza, al fondo
+    partes.push(`<path d="M${x - 196} ${agua - 6}L${x - 182} ${y + 18}L${x - 164} ${y - 22}L${x - 148} ${y + 30}L${x - 130} ${agua - 6}Z" class="tapa"/><path d="M${x + 138} ${agua - 6}L${x + 150} ${y + 44}L${x + 166} ${y + 14}L${x + 182} ${y + 52}L${x + 196} ${agua - 6}Z" class="tapa"/>`);
+    // Mástil, antena y vela latina
+    partes.push(`<path d="M${x - 10} ${y + 64}V${y - 148}" stroke-width="6"/>`);
+    partes.push(`<path d="M${x + 112} ${y - 190}C${x + 122} ${y - 100} ${x + 96} ${y - 10} ${x + 58} ${y + 46}Q${x - 40} ${y + 50} ${x - 112} ${y + 16}Z" class="lleno"/><path d="M${x - 124} ${y + 26}L${x + 122} ${y - 204}" stroke-width="6"/>`);
+    partes.push(`<path d="M${x + 58} ${y + 46}L${x + 104} ${y + 66}"/>`);
+    // Casco
+    partes.push(`<path d="M${x - 148} ${y + 46}Q${x} ${y + 92} ${x + 138} ${y + 54}Q${x + 124} ${y + 128} ${x + 84} ${y + 142}H${x - 84}Q${x - 132} ${y + 124} ${x - 148} ${y + 46}Z" class="tapa"/><path d="M${x - 148} ${y + 46}Q${x} ${y + 92} ${x + 138} ${y + 54}L${x + 134} ${y + 72}Q${x} ${y + 110} ${x - 143} ${y + 66}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 128} ${y + 94}Q${x - 108} ${y + 78} ${x - 84} ${y + 98}Q${x - 106} ${y + 110} ${x - 128} ${y + 94}Z"/><circle cx="${x - 106}" cy="${y + 95}" r="6" class="lleno"/>`);
+    // Olas, que tapan la parte de abajo del casco
+    for (const [dy, inicio] of [[0, -200], [22, -184], [44, -200]]) {
+      const ondas = Array.from({ length: dy === 22 ? 9 : 10 }, () => 'q10 -14 20 0t20 0').join('');
+      partes.push(`<path d="M${x + inicio} ${agua + dy + 12}${ondas}${dy === 0 ? `V${agua + 40}H${x - 200}Z" class="tapa" stroke="none` : ''}"/>`);
+      if (dy === 0) partes.push(`<path d="M${x + inicio} ${agua + 12}${ondas}"/>`);
+    }
     return partes;
   },
 

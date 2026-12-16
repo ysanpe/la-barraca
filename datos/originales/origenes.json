@@ -229,6 +229,11 @@
     "descargado": "2026-12-15",
     "sha256": "359d3f5983c812393f4bd7ee49a350ffffc7d476015e58d6b84b6c848dd2b0e9"
   },
+  "23700": {
+    "enlace": "https://www.gutenberg.org/ebooks/23700",
+    "descargado": "2026-12-16",
+    "sha256": "2d8d288e345a3b78465e9756863a3913c77732a05b313cdbd4aa8ac6c6d378e3"
+  },
   "24173": {
     "enlace": "https://www.gutenberg.org/ebooks/24173",
     "descargado": "2026-12-15",
@@ -254,6 +259,11 @@
     "descargado": "2026-12-15",
     "sha256": "9c87b99044607d9c8c50a29b4d06be2a7fb7f8566a2c35987c15547b7d8541a8"
   },
+  "35155": {
+    "enlace": "https://www.gutenberg.org/ebooks/35155",
+    "descargado": "2026-12-16",
+    "sha256": "8294b2a37ed541d3a2935d524e5b1aa89ee57270388c3aec29afeff04cc1440c"
+  },
   "35312": {
     "enlace": "https://www.gutenberg.org/ebooks/35312",
     "descargado": "2026-12-15",
@@ -278,6 +288,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/44358",
     "descargado": "2026-12-15",
     "sha256": "073266b6d999ac28e8155fd2fb637aa37764a24addcc6485025114f5f333051d"
+  },
+  "45334": {
+    "enlace": "https://www.gutenberg.org/ebooks/45334",
+    "descargado": "2026-12-16",
+    "sha256": "4cdd962f1910a49091b945eff4233798b8c13f74b011cee75a8cccc7467d3612"
   },
   "45798": {
     "enlace": "https://www.gutenberg.org/ebooks/45798",
@@ -413,6 +428,21 @@
     "enlace": "https://www.gutenberg.org/ebooks/64465",
     "descargado": "2026-12-16",
     "sha256": "3676c97acd2e73557c8474572864d2e2414334fc1fdd531f68bc703b729ac9f5"
+  },
+  "66902": {
+    "enlace": "https://www.gutenberg.org/ebooks/66902",
+    "descargado": "2026-12-16",
+    "sha256": "fb3c3b8e8398983ac9151e2a77364a2e4f6ab820bc1d7d866a45ec212e2ab0a5"
+  },
+  "67231": {
+    "enlace": "https://www.gutenberg.org/ebooks/67231",
+    "descargado": "2026-12-16",
+    "sha256": "a9635f9b4276f34e7fdc6886c826935406d52a602716c70b685e80a12e415bb2"
+  },
+  "67799": {
+    "enlace": "https://www.gutenberg.org/ebooks/67799",
+    "descargado": "2026-12-16",
+    "sha256": "1fcfcc5f5261e037c800bc929a9203e5541f11b68779e769a9dd7da6463cb5d5"
   },
   "68154": {
     "enlace": "https://www.gutenberg.org/ebooks/68154",
@@ -563,5 +593,30 @@
     "enlace": "https://fr.wikisource.org/wiki/La_C%C3%A9lestine",
     "descargado": "2026-12-16",
     "sha256": "5e5e991f4da285a657829dbfdaa676185ad71599a8840ffc44ccaf6a504aa0ed"
+  },
+  "wikisource-900001-it": {
+    "enlace": "https://it.wikisource.org/wiki/Decameron",
+    "descargado": "2026-12-16",
+    "sha256": "9b8d4944f880ce6a5f5b57072e552d419f5546d25dd4bd7387ab629e4b9005df"
+  },
+  "wikisource-900003-it": {
+    "enlace": "https://it.wikisource.org/wiki/Il_libro_del_Cortegiano",
+    "descargado": "2026-12-16",
+    "sha256": "b1c2c3a080ba1b92cda177f92ef95c1e3f30969df9bd28da19b4279950edeb57"
+  },
+  "wikisource-900004-it": {
+    "enlace": "https://it.wikisource.org/wiki/Il_fu_Mattia_Pascal",
+    "descargado": "2026-12-16",
+    "sha256": "5fef4b565e0b4c848d8dfa86139ceb0784ac899d8e1c702ceef8e61d2575b241"
+  },
+  "wikisource-900005-it": {
+    "enlace": "https://it.wikisource.org/wiki/I_Malavoglia",
+    "descargado": "2026-12-16",
+    "sha256": "0d29b42d9e68b909394c74c528edf826771a7637f7815cd2e9bdc98c4e4fbf89"
+  },
+  "wikisource-45334-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/Les_Fianc%C3%A9s",
+    "descargado": "2026-12-16",
+    "sha256": "18a32876df61eb717ab3dfcd629e6c5767e8c1005437b79e7ec5d425ef5abd8c"
   }
 }

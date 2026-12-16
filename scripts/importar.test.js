@@ -7,6 +7,7 @@ const {
   esTraduccion,
   leerCopyrightRdf,
   leerResumenRdf,
+  libroPropio,
   reunirObras,
   conservarObras,
   crearEntradaCatalogo,
@@ -49,6 +50,27 @@ test('Al reimportar se conservan "copyright" y "derechos"', () => {
 test('El resumen se lee de la ficha RDF y se decodifica', () => {
   assert.equal(leerResumenRdf('<pgterms:marc520>Terror &amp; misterio</pgterms:marc520>'), 'Terror & misterio');
   assert.equal(leerResumenRdf('<otra-cosa/>'), null);
+});
+
+test('Una obra que solo está en Wikisource lleva sus datos en la colección', () => {
+  const ajustes = {
+    titulo: 'Decameron', publicada: 1927, textos: ['wikisource-900001-it'],
+    libro: { autores: [{ nombre: 'Boccaccio, Giovanni', nacimiento: 1313, muerte: 1375 }], idiomas: ['it'], temas: [] },
+    wikisource: { idioma: 'it', obra: 'Decameron', paginas: ['Decameron/Proemio'] },
+  };
+  const entrada = crearEntradaCatalogo(libroPropio(900001, ajustes), undefined, ajustes);
+  assert.deepEqual(entrada.autores, ajustes.libro.autores);
+  assert.deepEqual(entrada.idiomas, ['it']);
+  assert.equal(entrada.copyright, false);
+  assert.equal(entrada.fuente, 'https://it.wikisource.org/wiki/Decameron');
+});
+
+test('Los argumentos en mayúsculas se copian del índice o se pasan a minúsculas', () => {
+  const texto = 'I. _Ana of York dieth_ 5\n\nI\n\n     ANA OF\n     YORK DIETH.\n\nOne.\n\n     HERE BEGINNETH THE DECAMERON\n\nTwo.\n';
+  assert.equal(
+    aplicarRecortes(texto, [{ argumentos: ['Decameron'] }]),
+    'I. _Ana of York dieth_ 5\n\nI\n\n_Ana of York dieth._\n\nOne.\n\n_Here beginneth the Decameron._\n\nTwo.\n'
+  );
 });
 
 test('Los recortes quitan la presentación y respetan el resto', () => {

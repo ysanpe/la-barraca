@@ -80,9 +80,10 @@ const es = {
   capitulo: (numero) => `Capítulo ${numero}`,
   procedencia: 'Texto procedente de',
   tomo: (numero) => `tomo ${numero}`,
-  traduccionDe: (nombre) => `Traducción de ${nombre}`,
+  // Sin nombre: no se sabe quién la tradujo
+  traduccionDe: (nombre) => (nombre ? `Traducción de ${nombre}` : 'Traducción anónima'),
   traduccionIncompleta: 'Se salta algunos pasajes del original.',
-  derechosTraduccion: (nombre) => `Traducción de ${nombre}, de dominio público en la Unión Europea, España y Estados Unidos.`,
+  derechosTraduccion: (nombre) => `${nombre ? `Traducción de ${nombre}` : 'Traducción anónima'}, de dominio público en la Unión Europea, España y Estados Unidos.`,
   volverALaFicha: 'Volver al resumen',
   volverCorto: 'Resumen', // en el móvil
 
@@ -183,9 +184,9 @@ const en = {
   capitulo: (numero) => `Chapter ${numero}`,
   procedencia: 'Text from',
   tomo: (numero) => `volume ${numero}`,
-  traduccionDe: (nombre) => `Translated by ${nombre}`,
+  traduccionDe: (nombre) => (nombre ? `Translated by ${nombre}` : 'Anonymous translation'),
   traduccionIncompleta: 'It leaves out some passages of the original.',
-  derechosTraduccion: (nombre) => `Translated by ${nombre}. This translation is in the public domain in the European Union, Spain and the United States.`,
+  derechosTraduccion: (nombre) => `${nombre ? `Translated by ${nombre}` : 'Anonymous translation'}. This translation is in the public domain in the European Union, Spain and the United States.`,
   volverALaFicha: 'Back to summary',
   volverCorto: 'Summary',
 
