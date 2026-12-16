@@ -49,8 +49,8 @@ const es = {
   eeuu: 'Estados Unidos',
   libre: 'Dominio público',
   libreDesde: (anio) => `Dominio público desde ${anio}`,
-  otrosPaises: 'En otros países los plazos pueden ser distintos. Si nos visitas desde fuera de estos territorios, comprueba la ley de tu país.',
-  comoLoCalculamos: 'Cómo lo calculamos',
+  otrosPaises: 'En otros países los plazos pueden ser distintos. Si entras desde fuera de estos territorios, comprueba la ley de tu país.',
+  comoLoCalculamos: 'Cómo se calcula',
   datos: 'Datos',
   temas: 'Temas',
   fuente: 'Fuente',
@@ -92,23 +92,28 @@ const es = {
 <h2>Por qué se llama así</h2>
 <p>El nombre es un homenaje a Federico García Lorca y a La Barraca, el grupo de teatro universitario que dirigió junto a Eduardo Ugarte durante la Segunda República. Desde 1932, sus estudiantes recorrieron España representando a Cervantes, Lope de Vega o Calderón en las plazas de los pueblos, para gente que apenas tenía acceso al teatro.</p>
 <p>Esta web comparte esa idea: que los clásicos estén al alcance de cualquiera.</p>
+<h2>Cómo surgió</h2>
+<p>La Barraca es un proyecto personal. Nace de mi pasión por la literatura y de mi vocación de seguir aprendiendo sobre desarrollo web e inteligencia artificial, la herramienta que he usado de apoyo para crearla.</p>
+<p>Entre las obras escogidas hay algunas que me apasionaron la primera vez que las leí y otras que siempre he querido leer y aún no he tenido la oportunidad.</p>
 <h2 id="textos">De dónde salen los textos</h2>
-<p>Los textos proceden de <a href="https://www.gutenberg.org/">Project Gutenberg</a>, y algunas obras y traducciones, de <a href="https://wikisource.org/">Wikisource</a>. Los preparan sus comunidades de voluntarios. Aquí los maquetamos para leerlos con comodidad: quitamos los pies de las ilustraciones y lo que añadieron otras personas, como presentaciones, prólogos, índices y notas de editores. No cambiamos las palabras del autor ni las del traductor. La ortografía es la de la edición que usaron: unas conservan la antigua y otras la modernizan. Solo en <cite>La Celestina</cite> separamos la u y la v, que entonces se usaban como una misma letra: donde ponía «vn cauallo», se lee «un cavallo». La Barraca es un proyecto independiente, sin relación con Project Gutenberg ni con Wikisource.</p>
-<h2 id="derechos">Cómo calculamos los derechos</h2>
-<p>Solo publicamos obras que, según nuestro cálculo, son de dominio público en estos tres territorios a la vez:</p>
+<p>Los textos proceden de <a href="https://www.gutenberg.org/">Project Gutenberg</a>, y algunas obras y traducciones, de <a href="https://wikisource.org/">Wikisource</a>. Los preparan sus comunidades de voluntarios. Aquí los maqueto para que se lean con comodidad y quito los pies de las ilustraciones y lo que añadieron otras personas, como presentaciones, prólogos, índices y notas de editores. No cambio las palabras del autor ni las del traductor. La ortografía es la de la edición que usaron: unas conservan la antigua y otras la modernizan. Solo en <cite>La Celestina</cite> separo la u y la v, que entonces se usaban como una misma letra: donde ponía «vn cauallo», se lee «un cavallo». La web no tiene relación con Project Gutenberg ni con Wikisource.</p>
+<h2 id="derechos">Cómo se calculan los derechos</h2>
+<p>Solo se publican obras que, según mis cálculos, son de dominio público en estos tres territorios a la vez:</p>
 <ul>
 <li><strong>Unión Europea:</strong> desde el 1 de enero siguiente a los 70 años de la muerte del autor.</li>
 <li><strong>España:</strong> igual, salvo que el autor muriera antes del 7 de diciembre de 1987. En ese caso son 80 años.</li>
 <li><strong>Estados Unidos:</strong> según la información de Project Gutenberg. Los textos de Wikisource, a los 95 años de publicarse.</li>
 </ul>
-<p>Si una obra tiene varios autores, contamos desde la muerte del último. El traductor también tiene derechos: una traducción solo se publica si han pasado los mismos plazos desde su muerte. Si no sabemos quién escribió o tradujo un texto, o cuándo murió, solo lo publicamos si salió antes de 1860: para que siguiera protegido, esa persona tendría que haber vivido más de cien años. Son traducciones antiguas, hechas por personas, y alguna puede apartarse del original.</p>
+<p>Si una obra tiene varios autores, se cuenta desde la muerte del último. El traductor también tiene derechos: una traducción solo se publica si han pasado los mismos plazos desde su muerte. Si no se sabe quién escribió o tradujo un texto, o cuándo murió, solo se publica si salió antes de 1860. Para que siguiera protegido, esa persona tendría que haber vivido más de cien años. Son traducciones antiguas, hechas por personas, y alguna puede apartarse del original.</p>
 <p>En otros países los plazos pueden ser distintos. Esta información es orientativa y no es asesoramiento legal.</p>
 <h2>Portadas y resúmenes</h2>
-<p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y revisados por una persona. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto. Para leer también se pueden elegir <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> y <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, pensada para personas con dislexia.</p>
+<p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y los reviso yo. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto. Para leer también se pueden elegir <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> y <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, pensada para personas con dislexia.</p>
 <h2>Privacidad</h2>
-<p>La web no usa cookies, anuncios ni estadísticas. El modo noche, el idioma, los ajustes de lectura y el libro y el punto por el que vas se guardan solo en tu navegador: si borras sus datos, se pierden. Al leer por páginas, cada pantalla es una página, así que los números cambian según el aparato y el tamaño de letra. Al desplazarte, son los mismos en todos los aparatos.</p>
+<p>La web no usa cookies, anuncios ni estadísticas. El modo noche, el idioma, los ajustes de lectura y el libro y el punto por el que vas se guardan solo en tu navegador. Si borras tus datos de navegación, se pierden.</p>
+<h2>Los números de página</h2>
+<p>Si lees por páginas, los números cambian según el tamaño de la pantalla y de la letra. Si lees desplazándote, son los mismos en todos los aparatos.</p>
 <h2>¿Has visto un error?</h2>
-<p>Si encuentras un fallo o crees que una obra no debería estar aquí, <a href="${REPOSITORIO}/issues">avísanos en GitHub</a>.</p>`,
+<p>Si encuentras un fallo o crees que una obra no debería estar aquí, <a href="${REPOSITORIO}/issues">avísame en GitHub</a>.</p>`,
 };
 
 const en = {
@@ -149,7 +154,7 @@ const en = {
   libre: 'Public domain',
   libreDesde: (anio) => `Public domain since ${anio}`,
   otrosPaises: 'Terms may differ in other countries. If you are visiting from outside these territories, check the law where you live.',
-  comoLoCalculamos: 'How we work this out',
+  comoLoCalculamos: 'How this is worked out',
   datos: 'Details',
   temas: 'Subjects',
   fuente: 'Source',
@@ -184,28 +189,33 @@ const en = {
   volverALaFicha: 'Back to summary',
   volverCorto: 'Summary',
 
-  descripcionAcerca: 'Where the texts on La Barraca come from and how we work out their copyright status.',
+  descripcionAcerca: 'Where the texts on La Barraca come from and how their copyright status is worked out.',
   acerca: (raiz) => `<h1>About the project</h1>
 <h2>Why the name</h2>
 <p>The name is a tribute to the Spanish poet and playwright Federico García Lorca and to La Barraca, the student theatre company he directed with Eduardo Ugarte during the Second Spanish Republic. From 1932, its students toured Spain performing Cervantes, Lope de Vega and Calderón in town squares, for people who had little access to theatre.</p>
 <p>This site shares that idea: classics within everyone’s reach.</p>
+<h2>How it came about</h2>
+<p>La Barraca is a personal project. It grew out of my passion for literature and my drive to keep learning about web development and artificial intelligence, the tool I have used for support in building it.</p>
+<p>Some of the works I have chosen thrilled me the first time I read them. Others I have always wanted to read and have not yet had the chance.</p>
 <h2 id="textos">Where the texts come from</h2>
-<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, and some works and translations from <a href="https://wikisource.org/">Wikisource</a>. Their volunteer communities prepare them. Here we lay them out for comfortable reading: we remove illustration captions and anything added by other people, such as introductions, prefaces, indexes and editors’ notes. We do not change the words of the author or the translator. Spelling follows the edition they used: some keep the old spelling and others modernise it. In <cite>La Celestina</cite> only, we separate u and v, which were then used as a single letter: where it said “vn cauallo”, you will read “un cavallo”. La Barraca is an independent project and is not affiliated with Project Gutenberg or Wikisource.</p>
-<h2 id="derechos">How we work out copyright</h2>
-<p>We only publish works that, by our calculation, are in the public domain in all three of these territories:</p>
+<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, and some works and translations from <a href="https://wikisource.org/">Wikisource</a>. Their volunteer communities prepare them. Here I lay them out for comfortable reading and remove illustration captions and anything added by other people, such as introductions, prefaces, indexes and editors’ notes. I do not change the words of the author or the translator. Spelling follows the edition they used: some keep the old spelling and others modernise it. In <cite>La Celestina</cite> only, I separate u and v, which were then used as a single letter: where it said “vn cauallo”, you will read “un cavallo”. The site is not affiliated with Project Gutenberg or Wikisource.</p>
+<h2 id="derechos">How copyright is worked out</h2>
+<p>Only works that, by my calculations, are in the public domain in all three of these territories are published here:</p>
 <ul>
 <li><strong>European Union:</strong> from 1 January after 70 years have passed since the author’s death.</li>
 <li><strong>Spain:</strong> the same, unless the author died before 7 December 1987. In that case the term is 80 years.</li>
 <li><strong>United States:</strong> according to Project Gutenberg. For texts from Wikisource, 95 years after publication.</li>
 </ul>
-<p>When a work has several authors, we count from the death of the last one. Translators hold rights too: we only publish a translation when the same terms have passed since the translator’s death. If we do not know who wrote or translated a text, or when they died, we only publish it if it came out before 1860: for it to be still protected, that person would have had to live for more than a hundred years. These are old translations, made by people, and some may depart from the original.</p>
+<p>When a work has several authors, the term runs from the death of the last one. Translators hold rights too: a translation is only published when the same terms have passed since the translator’s death. If it is not known who wrote or translated a text, or when they died, it is only published if it came out before 1860. For it to be still protected, that person would have had to live for more than a hundred years. These are old translations, made by people, and some may depart from the original.</p>
 <p>Terms may differ in other countries. This information is for guidance only and is not legal advice.</p>
 <h2>Covers and summaries</h2>
-<p>The covers are our own and are drawn by code. The summaries were written with the help of artificial intelligence and reviewed by a person. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, designed for people with dyslexia.</p>
+<p>The covers are original and drawn by code. The summaries are written with the help of artificial intelligence and I review them. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, designed for people with dyslexia.</p>
 <h2>Privacy</h2>
-<p>This site uses no cookies, ads or analytics. Night mode, your language, your reading settings, and the book you are reading and your place in it are stored only in your browser: if you clear its data, they are lost. When you read in pages, each screen is one page, so the numbers depend on your device and text size. When you scroll, they are the same on every device.</p>
+<p>This site uses no cookies, ads or analytics. Night mode, your language, your reading settings, and the book you are reading and your place in it are stored only in your browser. If you clear your browsing data, they are lost.</p>
+<h2>Page numbers</h2>
+<p>If you read in pages, the numbers depend on your screen and text size. If you scroll, they are the same on every device.</p>
 <h2>Found a mistake?</h2>
-<p>If you spot an error or think a work should not be here, <a href="${REPOSITORIO}/issues">let us know on GitHub</a>.</p>`,
+<p>If you spot an error or think a work should not be here, <a href="${REPOSITORIO}/issues">let me know on GitHub</a>.</p>`,
 };
 
 module.exports = { es, en };
