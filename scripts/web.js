@@ -83,6 +83,7 @@ const NOTA_PREJUICIOS = {
   en: 'This work reflects prejudices of its time. It is published in full for its historical and literary value.',
   fr: 'Cette œuvre reflète des préjugés de son époque. Elle est publiée dans son intégralité pour sa valeur historique et littéraire.',
   de: 'Dieses Werk spiegelt Vorurteile seiner Zeit wider. Es wird wegen seines historischen und literarischen Wertes ungekürzt veröffentlicht.',
+  it: 'Quest’opera riflette pregiudizi del suo tempo. È pubblicata integralmente per il suo valore storico e letterario.',
 };
 
 /** Nombre de un idioma escrito en otro: ("en", "es") → "Inglés" */
@@ -317,8 +318,8 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
   const titulo = escaparHtml(edicion.titulo);
   const autores = autoresDe(obra, idioma);
   const traductor = traduccion ? escaparHtml(nombreParaPortada(traduccion.traductor)) : null;
-  // Algunas traducciones vienen en varios tomos, cada uno en su página
-  const tomos = (traduccion?.textos ?? []).slice(1).map((id, i) => `, <a href="https://www.gutenberg.org/ebooks/${id}">${t.tomo(i + 2)}</a>`).join('');
+  // Algunas ediciones vienen en varios tomos, cada uno en su página
+  const tomos = (edicion.textos ?? []).slice(1).map((id, i) => `, <a href="https://www.gutenberg.org/ebooks/${id}">${t.tomo(i + 2)}</a>`).join('');
   const ficha = `${base}obras/${nombreArchivo(obra)}`;
 
   // Cada capítulo va en su propia sección. Puede tener número, nombre ("Acto
@@ -326,7 +327,10 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
   // inicial o si la obra no está dividida en capítulos.
   const secciones = [];
   const indice = [];
-  for (const { numero, titulo: nombre, primerVerso, html } of capitulos) {
+  // Las partes y libros que agrupan capítulos no tienen texto propio. En las obras con dos
+  // niveles (partes y, dentro, libros) el de fuera es el que tiene otro grupo justo detrás
+  const esGrupo = (i) => capitulos[i] !== undefined && capitulos[i].html === '';
+  for (const [i, { numero, titulo: nombre, primerVerso, html }] of capitulos.entries()) {
     if (numero === null && nombre === null) {
       secciones.push(`<section>\n${html}\n</section>`);
       continue;
@@ -336,7 +340,8 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
     secciones.push(`<section id="${ancla}">\n<h2>${encabezado}</h2>\n${html}\n</section>`);
     // En el índice, un poema sin título se reconoce por su primer verso
     const enIndice = primerVerso ? escaparHtml(`${numero}. ${primerVerso}`) : encabezado;
-    indice.push(`<li><a href="#${ancla}"${nombre || primerVerso ? ` lang="${idiomaObra}"` : ''}>${nombre || primerVerso ? enIndice : t.capitulo(numero)}</a></li>`);
+    const clase = esGrupo(i) ? ` class="grupo${esGrupo(i + 1) ? ' mayor' : ''}"` : '';
+    indice.push(`<li${clase}><a href="#${ancla}"${nombre || primerVerso ? ` lang="${idiomaObra}"` : ''}>${nombre || primerVerso ? enIndice : t.capitulo(numero)}</a></li>`);
   }
 
   const temas = Object.entries(t.nombresTemas).map(
@@ -372,9 +377,8 @@ ${lista('modo', t.modoLectura, t.nombresModos, 'desplazar')}
     contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}${traduccion ? `-${idiomaObra}` : ''}">
 <div class="texto">
 <header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p>${traductor ? `<p class="traductor">${t.traduccionDe(traductor)}${traduccion.incompleta ? `. ${t.traduccionIncompleta}` : ''}</p>` : ''}</header>
-<p class="seguir" hidden><a class="boton" href="#">${t.seguirDondeLoDejaste}</a></p>
 ${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
-<article lang="${idiomaObra}" class="${escaparHtml(obra.formato ?? 'prosa')}">
+<article lang="${idiomaObra}" class="${escaparHtml(edicion.formato ?? 'prosa')}">
 ${secciones.join('\n')}
 </article>
 <div class="final">

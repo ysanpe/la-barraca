@@ -63,7 +63,7 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
       );
       // Las erratas corregidas a mano y los patrones que no dependen de las líneas
       for (const { errata, correcta, patron, por } of recortes[textos[0]] ?? []) {
-        if (errata) sinEtiquetas = sinEtiquetas.replaceAll(enUnaLinea(errata), () => enUnaLinea(correcta));
+        if (errata) sinEtiquetas = sinEtiquetas.replace(new RegExp(enUnaLinea(errata).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), () => enUnaLinea(correcta));
         else if (patron && !patron.startsWith('^')) sinEtiquetas = sinEtiquetas.replace(new RegExp(patron, 'gu'), por);
       }
       const original = palabras(sinEtiquetas);

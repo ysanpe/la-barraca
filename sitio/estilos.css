@@ -359,7 +359,9 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
 .indice summary { line-height: 2.75rem; cursor: pointer; }
 .indice ul { list-style: none; margin: 0 0 0.75rem; padding: 0; }
 .indice li a { display: block; padding: 0.5rem 0; }
-.seguir { margin: 0 0 2rem; }
+/* Partes y libros que agrupan capítulos */
+.indice .grupo { margin-top: 0.75rem; font-weight: 700; }
+.indice .mayor { border-top: 1px solid var(--linea); margin-top: 1.25rem; padding-top: 0.75rem; font-size: 1.1em; }
 .final { border-top: 3px solid var(--texto); margin-top: 4rem; padding-top: 1rem; font-size: 0.92rem; color: var(--suave); }
 
 /* Lector en páginas. El texto se reparte en columnas tan anchas como la pantalla, y
@@ -423,6 +425,6 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
 }
 
 @media print {
-  .cabecera, .pie, .pie-lector, .barra, .indice, .seguir, .numero, .ajustes-abajo { display: none; }
+  .cabecera, .pie, .pie-lector, .barra, .indice, .numero, .ajustes-abajo { display: none; }
   body { background: #fff; color: #000; }
 }

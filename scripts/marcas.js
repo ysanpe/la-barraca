@@ -74,7 +74,7 @@ const PROPIOS = [
   'Jiménez', 'José', 'Juan', 'María', 'Mérida', 'Miguel', 'Narciso', 'Olalla', 'Ortega', 'Palacio', 'Pedro', 'Rafael',
   'Ramón', 'Ríos', 'Rubén', 'San', 'Santa', 'Sessa', 'Sevilla', 'Soria', 'Thamár', 'Unamuno', 'Valcarce', 'Xavier',
   // De los libros franceses
-  'Amazone', 'Florentin', 'Frantz', 'Galais', 'Gulf', 'Horn', 'Indien', 'Land', 'Meaulnes', 'Méditerranée', 'Nautilus',
+  'Amazone', 'Florentin', 'Frantz', 'Galais', 'Gulf', 'Horn', 'Indien', 'Land', 'Lazare', 'Meaulnes', 'Merci', 'Méditerranée', 'Nautilus',
   'Ned', 'Nemo', 'Pacifique', 'Rouge', 'Sargasses', 'Stream', 'Sud', 'Torrès', 'Vanikoro', 'Vigo', 'Wellington',
 ];
 
@@ -94,6 +94,22 @@ function esMayusculas(texto) {
   return /\p{Lu}/u.test(resto) && !/\p{Ll}/u.test(resto);
 }
 
+// Palabras que van en minúscula en los títulos en inglés
+const MENORES = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+
+/** "THE SIEGE OF THE ROUND-HOUSE" → "The Siege of the Round-House" */
+function tituloIngles(titulo) {
+  return titulo
+    .replace(/_/g, '')
+    .replace(/(?<=\p{L}{2})\.$/u, '')
+    .toLowerCase()
+    .replace(/\p{L}[\p{L}'’]*/gu, (palabra, posicion, todo) => {
+      if (/^(?=[ivxlc]{2})(x[cl]|l?x{0,3})(i[xv]|v?i{0,3})$/.test(palabra)) return palabra.toUpperCase(); // "Louis XVIII"
+      const esPrimera = /(^|: )\P{L}*$/u.test(todo.slice(0, posicion));
+      return MENORES.has(palabra) && !esPrimera ? palabra : palabra[0].toUpperCase() + palabra.slice(1).replace(/^['’]\p{L}/u, (letra) => (/[dlo]/.test(palabra[0]) ? letra.toUpperCase() : letra));
+    });
+}
+
 module.exports = {
-  escaparHtml, formatear, unirLineas, sangria, separarBloques, sangriaHabitual, formatearVersos, aMinusculas, esMayusculas,
+  escaparHtml, formatear, unirLineas, sangria, separarBloques, sangriaHabitual, formatearVersos, aMinusculas, esMayusculas, tituloIngles,
 };

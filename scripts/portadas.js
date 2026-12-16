@@ -56,6 +56,11 @@ const COLORES = {
     texto: '#16273f', // azul marino
     adorno: '#2b4a73', // azul vaquero
   },
+  'Literatura italiana': {
+    fondo: '#2f4a3c', // verde ciprés
+    texto: '#f3ead7', // marfil
+    adorno: '#dc9468', // terracota
+  },
 };
 
 // Los relatos de horror de Lovecraft tienen los suyos, aunque estén en la colección estadounidense
@@ -130,6 +135,10 @@ const ADORNO_POR_OBRA = {
   4517: 'copo', // Ethan Frome
   25344: 'letra', // The Scarlet Letter
   1952: 'papel', // The Yellow Wallpaper
+  17489: 'candelabros', // Les Misérables
+  2000: 'molino', // Don Quijote de la Mancha
+  320: 'jarro', // Lazarillo de Tormes
+  1012: 'circulos', // La Divina Commedia
 };
 
 // Las obras que no estén en la lista reciben uno de estos, según su id
@@ -932,6 +941,104 @@ const ADORNOS = {
     return partes;
   },
 
+  /** Los dos candelabros de plata que el obispo regala a Jean Valjean (Les Misérables). */
+  candelabros() {
+    const { x, y } = CENTRO_ADORNO;
+    const base = y + 136;
+    const partes = [];
+    for (const [cx, alto] of [[x - 78, 0], [x + 78, 0]]) {
+      const llama = y - 112 + alto;
+      for (let i = 0; i < 16; i++) {
+        const giro = (i * Math.PI) / 8;
+        const largo = i % 2 ? 50 : 62;
+        partes.push(`<path d="M${n(cx + 32 * Math.cos(giro))} ${n(llama + 32 * Math.sin(giro))}L${n(cx + largo * Math.cos(giro))} ${n(llama + largo * Math.sin(giro))}"/>`);
+      }
+      // Vela, llama y gota de cera
+      partes.push(`<path d="M${cx - 11} ${y - 2}V${llama + 24}Q${cx} ${llama + 18} ${cx + 11} ${llama + 24}V${y - 2}Z" class="tapa"/><path d="M${cx + 4} ${llama + 22}V${llama + 46}"/>`);
+      partes.push(`<path d="M${cx} ${llama + 18}C${cx - 18} ${llama + 4} ${cx - 8} ${llama - 10} ${cx} ${llama - 26}C${cx + 8} ${llama - 10} ${cx + 18} ${llama + 4} ${cx} ${llama + 18}Z" class="lleno"/>`);
+      // Candelabro: platillo, nudos, fuste y pie
+      partes.push(`<path d="M${cx - 34} ${y - 2}H${cx + 34}Q${cx + 28} ${y + 14} ${cx + 10} ${y + 16}H${cx - 10}Q${cx - 28} ${y + 14} ${cx - 34} ${y - 2}Z" class="lleno"/>`);
+      partes.push(`<path d="M${cx - 7} ${y + 16}Q${cx - 4} ${y + 50} ${cx - 12} ${y + 78}Q${cx - 14} ${y + 104} ${cx - 44} ${base - 10}V${base}H${cx + 44}V${base - 10}Q${cx + 14} ${y + 104} ${cx + 12} ${y + 78}Q${cx + 4} ${y + 50} ${cx + 7} ${y + 16}Z" class="tapa"/>`);
+      partes.push(`<ellipse cx="${cx}" cy="${y + 34}" rx="13" ry="7" class="lleno"/><ellipse cx="${cx}" cy="${y + 78}" rx="18" ry="8" class="lleno"/><path d="M${cx - 44} ${base - 10}H${cx + 44}"/>`);
+    }
+    for (const [ancho, dy] of [[170, 0], [130, 10], [84, 20]]) partes.push(`<path d="M${x - ancho} ${base + dy}H${x + ancho}"/>`);
+    return partes;
+  },
+
+  /** Molino de viento, con otros dos a lo lejos (Don Quijote). */
+  molino() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [`<circle cx="${x + 104}" cy="${y - 78}" r="34" class="lleno"/>`];
+    const dibujar = (cx, suelo, escala, giro) => {
+      const e = (valor) => valor * escala;
+      const eje = suelo - e(158);
+      partes.push(`<path d="M${n(cx - e(44))} ${suelo}L${n(cx - e(32))} ${n(eje)}H${n(cx + e(32))}L${n(cx + e(44))} ${suelo}Z" class="tapa"/><path d="M${n(cx - e(40))} ${n(eje)}L${cx} ${n(eje - e(46))}L${n(cx + e(40))} ${n(eje)}Z" class="lleno"/>`);
+      if (escala === 1) partes.push(`<path d="M${cx - 13} ${suelo}V${suelo - 34}Q${cx} ${suelo - 48} ${cx + 13} ${suelo - 34}V${suelo}Z" class="lleno"/><rect x="${cx - 7}" y="${suelo - 92}" width="14" height="16" class="lleno"/>`);
+      // Aspas: un brazo y una vela de rejilla a un lado
+      for (let aspa = 0; aspa < 4; aspa++) {
+        const rejilla = [0, 1, 2, 3, 4].map((i) => `M0 ${n(-e(36 + i * 20))}H${n(e(24))}`).join('');
+        partes.push(`<g transform="translate(${cx} ${n(eje + e(4))}) rotate(${giro + aspa * 90})"><path d="M0 ${n(-e(28))}H${n(e(24))}V${n(-e(128))}H0Z" class="tapa"/><path d="M0 0V${n(-e(134))}M${n(e(12))} ${n(-e(28))}V${n(-e(128))}${rejilla}"/></g>`);
+      }
+      partes.push(`<circle cx="${cx}" cy="${n(eje + e(4))}" r="${n(e(8))}" class="lleno"/>`);
+    };
+    dibujar(x - 142, y + 92, 0.3, 12);
+    dibujar(x + 146, y + 96, 0.38, 34);
+    dibujar(x - 10, y + 122, 1, 22);
+    // Lomas de la Mancha
+    partes.push(`<path d="M${x - 200} ${y + 98}Q${x - 130} ${y + 84} ${x - 60} ${y + 118}M${x + 40} ${y + 118}Q${x + 130} ${y + 86} ${x + 200} ${y + 104}"/>`);
+    for (const [ancho, dy] of [[200, 122], [164, 134], [118, 146]]) partes.push(`<path d="M${x - ancho} ${y + dy}Q${x} ${y + dy - 10} ${x + ancho} ${y + dy}"/>`);
+    return partes;
+  },
+
+  /** El jarro de vino del ciego, con la paja larga de Lázaro (Lazarillo de Tormes). */
+  jarro() {
+    const { x, y } = CENTRO_ADORNO;
+    const mesa = y + 118;
+    const partes = [];
+    // Paja de centeno que sale por la boca
+    partes.push(`<path d="M${x - 12} ${y - 60}L${x + 92} ${y - 168}L${x + 99} ${y - 162}L${x - 2} ${y - 56}Z" class="tapa"/><path d="M${x + 38} ${y - 112}L${x + 45} ${y - 106}M${x + 66} ${y - 141}L${x + 73} ${y - 135}"/>`);
+    // Asa, cuerpo y cuello
+    partes.push(`<path d="M${x + 40} ${y - 62}C${x + 128} ${y - 78} ${x + 132} ${y + 32} ${x + 72} ${y + 48}L${x + 76} ${y + 30}C${x + 108} ${y + 14} ${x + 104} ${y - 52} ${x + 42} ${y - 44}Z" class="lleno"/>`);
+    partes.push(`<path d="M${x - 44} ${y - 84}L${x - 38} ${y - 44}C${x - 104} ${y - 10} ${x - 96} ${y + 78} ${x - 48} ${mesa}H${x + 48}C${x + 96} ${y + 78} ${x + 104} ${y - 10} ${x + 38} ${y - 44}L${x + 44} ${y - 84}Z" class="tapa"/>`);
+    partes.push(`<ellipse cx="${x}" cy="${y - 84}" rx="44" ry="10" class="tapa"/><path d="M${x - 12} ${y - 82}L${x + 6} ${y - 100}L${x + 14} ${y - 94}L${x + 1} ${y - 81}Z" class="lleno"/><path d="M${x - 38} ${y - 44}Q${x} ${y - 32} ${x + 38} ${y - 44}"/>`);
+    // Franja de barro pintado
+    partes.push(`<path d="M${x - 82} ${y + 6}Q${x} ${y + 26} ${x + 82} ${y + 6}L${x + 84} ${y + 34}Q${x} ${y + 56} ${x - 84} ${y + 34}Z" class="lleno"/>`);
+    for (let i = -3; i <= 3; i++) partes.push(`<circle cx="${x + i * 22}" cy="${n(y + 31 - i * i * 1.2)}" r="5" class="tapa" stroke="none"/>`);
+    // Gotas que caen por el agujero del fondo
+    for (const [dx, dy, r] of [[-64, 92, 5], [-74, 110, 6]]) partes.push(`<path d="M${x + dx} ${y + dy - r * 2}Q${x + dx + r * 1.6} ${y + dy + r} ${x + dx} ${y + dy + r}Q${x + dx - r * 1.6} ${y + dy + r} ${x + dx} ${y + dy - r * 2}Z" class="lleno"/>`);
+    for (const [ancho, dy] of [[176, 0], [140, 11], [92, 22]]) partes.push(`<path d="M${x - ancho} ${mesa + dy}H${x + ancho}"/>`);
+    return partes;
+  },
+
+  /** Los nueve círculos del Infierno, y arriba las estrellas con que acaba cada parte (La Divina Commedia). */
+  circulos() {
+    const { x, y } = CENTRO_ADORNO;
+    const partes = [];
+    const anchos = [186, 162, 139, 117, 96, 76, 57, 39, 22];
+    const altura = (i) => y - 46 + i * 22;
+    // Pared del embudo, de un círculo al siguiente
+    anchos.forEach((ancho, i) => {
+      const siguiente = anchos[i + 1];
+      partes.push(`<ellipse cx="${x}" cy="${altura(i)}" rx="${ancho}" ry="${n(ancho * 0.2)}" class="${i % 2 ? 'lleno' : 'tapa'}"/>`);
+      if (i % 2 === 0 && siguiente) {
+        for (let k = 0; k < 24; k++) {
+          const giro = (k * Math.PI) / 12;
+          partes.push(`<path d="M${n(x + ancho * Math.cos(giro))} ${n(altura(i) + ancho * 0.2 * Math.sin(giro))}L${n(x + siguiente * Math.cos(giro))} ${n(altura(i + 1) + siguiente * 0.2 * Math.sin(giro))}" stroke-width="0.9"/>`);
+        }
+      }
+    });
+    // Estrellas
+    for (const [dx, dy, r] of [[0, -152, 20], [-84, -124, 11], [84, -124, 11], [-142, -148, 7], [142, -148, 7], [-40, -172, 5], [42, -176, 5]]) {
+      const puntas = [];
+      for (let k = 0; k < 16; k++) {
+        const radio = k % 2 ? r * 0.34 : k % 4 ? r * 0.62 : r;
+        puntas.push(`${n(x + dx + radio * Math.sin((k * Math.PI) / 8))} ${n(y + dy - radio * Math.cos((k * Math.PI) / 8))}`);
+      }
+      partes.push(`<path d="M${puntas.join('L')}Z" class="lleno"/>`);
+    }
+    return partes;
+  },
+
   /** Fuego fatuo sobre el agua, entre juncos (La Petite Fadette). */
   fuego() {
     const { x, y } = CENTRO_ADORNO;
@@ -1624,7 +1731,7 @@ function crearPortada(obra, fuenteBase64) {
     .map((linea, i) => `<text x="300" y="${n(primeraLinea + i * interlineado)}" font-size="${tamano}" font-weight="600">${escaparXml(linea)}</text>`)
     .join('\n    ');
 
-  const autores = obra.autores.map((autor) => nombreParaPortada(autor.nombre)).join(' · ').toUpperCase();
+  const autores = (obra.autores.map((autor) => nombreParaPortada(autor.nombre)).join(' · ') || 'Anónimo').toUpperCase();
   const tamanoAutor = n(Math.min(26, 420 / anchoAproximado(autores || ' ')));
 
   const adorno = ADORNO_POR_OBRA[obra.id] ?? ADORNOS_GENERICOS[obra.id % ADORNOS_GENERICOS.length];

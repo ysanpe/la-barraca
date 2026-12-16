@@ -4,10 +4,20 @@
     "descargado": "2026-12-15",
     "sha256": "b43448a88391591f9cf82b25553df00faf47a2752a873185fcdd1156eebdb990"
   },
+  "135": {
+    "enlace": "https://www.gutenberg.org/ebooks/135",
+    "descargado": "2026-12-16",
+    "sha256": "6cf3b9d6fc5e6f733737425267d3af296d7f99f9b9fd1d255a3ab7689a6346ab"
+  },
   "160": {
     "enlace": "https://www.gutenberg.org/ebooks/160",
     "descargado": "2026-12-15",
     "sha256": "31d4577d255806b92c6296419adddd5ca460bdb788743878a09ded1e19f4161a"
+  },
+  "320": {
+    "enlace": "https://www.gutenberg.org/ebooks/320",
+    "descargado": "2026-12-16",
+    "sha256": "0abbdbd87fa5abb4e570a34deae14a97c291a3229f079087f2fabf391be3cca7"
   },
   "421": {
     "enlace": "https://www.gutenberg.org/ebooks/421",
@@ -23,6 +33,21 @@
     "enlace": "https://www.gutenberg.org/ebooks/768",
     "descargado": "2026-12-15",
     "sha256": "e533fe750589f0421d5d744576315f5c2b9b0d69e981179ea0551bbf134c5e02"
+  },
+  "996": {
+    "enlace": "https://www.gutenberg.org/ebooks/996",
+    "descargado": "2026-12-16",
+    "sha256": "2864143e9addf498c1c5fd585db4a1ff3e06651c344cddf0931342f1a0ce24d4"
+  },
+  "1004": {
+    "enlace": "https://www.gutenberg.org/ebooks/1004",
+    "descargado": "2026-12-16",
+    "sha256": "c233a7ef9444890cb7f16071ff54d997307a3c60dcd6506cfd415bae2430eac2"
+  },
+  "1012": {
+    "enlace": "https://www.gutenberg.org/ebooks/1012",
+    "descargado": "2026-12-16",
+    "sha256": "568035b4af7bda4f69f8ed5dea160f59bcf5b9371c7f2a62a97f94b826c0c1c6"
   },
   "1237": {
     "enlace": "https://www.gutenberg.org/ebooks/1237",
@@ -43,6 +68,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/1952",
     "descargado": "2026-12-15",
     "sha256": "20c7788eeae2fe3a0efd51a1f08b6723366a4be0778d65db219149a3522651d4"
+  },
+  "2000": {
+    "enlace": "https://www.gutenberg.org/ebooks/2000",
+    "descargado": "2026-12-16",
+    "sha256": "8a3738c61aa507f2319fad526a886c2de74c17c7ba1d64726c53d3591fa62321"
   },
   "2413": {
     "enlace": "https://www.gutenberg.org/ebooks/2413",
@@ -119,6 +149,16 @@
     "descargado": "2026-12-15",
     "sha256": "58477bb238834048a14537ca0445430a5f6e5161583ec34ce01014982545f1cf"
   },
+  "16066": {
+    "enlace": "https://www.gutenberg.org/ebooks/16066",
+    "descargado": "2026-12-16",
+    "sha256": "2a46d29070dd74fa69b7ce2c0673765c2ffb7fce22547e2ddbb9229e7930191b"
+  },
+  "16067": {
+    "enlace": "https://www.gutenberg.org/ebooks/16067",
+    "descargado": "2026-12-16",
+    "sha256": "31d707c4138f53a35646b6f259bd75fad798c93f28cf6e3d1a1722762d71eae9"
+  },
   "16082": {
     "enlace": "https://www.gutenberg.org/ebooks/16082",
     "descargado": "2026-12-15",
@@ -143,6 +183,31 @@
     "enlace": "https://www.gutenberg.org/ebooks/17362",
     "descargado": "2026-12-15",
     "sha256": "b3298f3e1204ecc4d1bc849d0ddf046d26bcacab7dca563fd1c78cb54f770e14"
+  },
+  "17489": {
+    "enlace": "https://www.gutenberg.org/ebooks/17489",
+    "descargado": "2026-12-16",
+    "sha256": "a5de514ba7b9f2e1790e7e259c4e8b7a35ae1d29e4bf9a5f8767039c58b80503"
+  },
+  "17493": {
+    "enlace": "https://www.gutenberg.org/ebooks/17493",
+    "descargado": "2026-12-16",
+    "sha256": "ffddbcee83e3c537b5586bfbbaf97ea6fab2b04250b9efaa63c027ab20aaffd0"
+  },
+  "17494": {
+    "enlace": "https://www.gutenberg.org/ebooks/17494",
+    "descargado": "2026-12-16",
+    "sha256": "79894e327a20044dad5b93dd7d1fae0a8c06b74b86cd9f19d37bb54ffbacd44f"
+  },
+  "17518": {
+    "enlace": "https://www.gutenberg.org/ebooks/17518",
+    "descargado": "2026-12-16",
+    "sha256": "5ceb65a2be245776a61aaa15f311b9b31964c1826121a3ba65ddd3bfae7fa4af"
+  },
+  "17519": {
+    "enlace": "https://www.gutenberg.org/ebooks/17519",
+    "descargado": "2026-12-16",
+    "sha256": "d78e6ddc87cc5971b1a0107ae06f19b4cc63030553fcdfd94929c7472f0d470d"
   },
   "18797": {
     "enlace": "https://www.gutenberg.org/ebooks/18797",
@@ -259,6 +324,11 @@
     "descargado": "2026-12-15",
     "sha256": "371cad9511400e9696fa85e1e27a0976d91cd41f7f2ff44bc0b2f3ce5c8340cf"
   },
+  "53489": {
+    "enlace": "https://www.gutenberg.org/ebooks/53489",
+    "descargado": "2026-12-16",
+    "sha256": "33df6c04f83d3f772fcb85e6df323b0f7a9bfd5ddcd459845d0aa27447dd506e"
+  },
   "54436": {
     "enlace": "https://www.gutenberg.org/ebooks/54436",
     "descargado": "2026-12-15",
@@ -273,6 +343,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/55860",
     "descargado": "2026-12-15",
     "sha256": "df295f9b869683c98b2a87b8cf32c261cb97acdb1b102ccdd0ab741894d643a9"
+  },
+  "57303": {
+    "enlace": "https://www.gutenberg.org/ebooks/57303",
+    "descargado": "2026-12-16",
+    "sha256": "a0bd85f6721cd87d671bee63e44572287dedbdb90df593f6a05d3ce7431d6dd6"
   },
   "57781": {
     "enlace": "https://www.gutenberg.org/ebooks/57781",
@@ -384,10 +459,20 @@
     "descargado": "2026-12-15",
     "sha256": "0e5a83c8031416b1d61984d5626511f5febbd768bc71cd5e21c855ff1eb66348"
   },
+  "75739": {
+    "enlace": "https://www.gutenberg.org/ebooks/75739",
+    "descargado": "2026-12-16",
+    "sha256": "c35978b9411f6f9596161748635a387575c5164fbf0b391b5d8573a53576f644"
+  },
   "76412": {
     "enlace": "https://www.gutenberg.org/ebooks/76412",
     "descargado": "2026-12-15",
     "sha256": "f885e00a355b94c60aeaa8353cb9d3da5300feec78aad0565499590958a5ed63"
+  },
+  "78068": {
+    "enlace": "https://www.gutenberg.org/ebooks/78068",
+    "descargado": "2026-12-16",
+    "sha256": "fcaf264c3858a103b32d6ad30a3cb35493e552ac8c493b71c84910dbadcd2f70"
   },
   "78160": {
     "enlace": "https://www.gutenberg.org/ebooks/78160",
@@ -428,5 +513,15 @@
     "enlace": "https://es.wikisource.org/wiki/Orgullo_y_prejuicio",
     "descargado": "2026-12-16",
     "sha256": "53eaaf064bb923de2916ace99e1862242d02707f47f2293dd606ab3278a2525b"
+  },
+  "wikisource-320-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/Vie_de_Lazarille_de_Torm%C3%A8s",
+    "descargado": "2026-12-16",
+    "sha256": "e2103f906a16aa084ab3e0c578309656fbef3d946fe46545390d5491e69fe8ee"
+  },
+  "wikisource-1012-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/La_Divine_Com%C3%A9die_(traduction_Lamennais)",
+    "descargado": "2026-12-16",
+    "sha256": "ca165d395791e37fe73919b551b786cb3097efd6c0836e8d40bd5e23a12e0b05"
   }
 }

@@ -270,7 +270,7 @@ function guardarLibro(libro) {
 function edicionesDe(obra) {
   const { traducciones = [], ...original } = obra;
   return [
-    { ...original, textos: [obra.id] },
+    { ...original, textos: obra.textos ?? [obra.id] },
     ...traducciones.map(({ idioma, traductor, ...traduccion }) => ({
       ...original,
       ...traduccion,
@@ -285,10 +285,23 @@ function nombreFuente(enlace) {
   return /wikisource\.org/.test(enlace) ? 'Wikisource' : 'Project Gutenberg';
 }
 
+/** Junta los tomos de una obra. Si cada uno numera sus notas desde 1, las numera seguidas. */
+function juntarTomos(tomos) {
+  let anteriores = 0;
+  return tomos
+    .map((tomo) => {
+      const numeros = [...tomo.matchAll(/^ {0,8}\[(\d+)\] /gm)].map(([, numero]) => Number(numero));
+      const seguido = anteriores === 0 ? tomo : tomo.replace(/\[(\d+)\]/g, (todo, numero) => (numeros.includes(Number(numero)) ? `[${Number(numero) + anteriores}]` : todo));
+      anteriores += Math.max(0, ...numeros);
+      return seguido;
+    })
+    .join('\n\n');
+}
+
 /** Convierte una edición (ver edicionesDe) a partir de su original. */
 function convertirObra(edicion) {
   const textos = edicion.textos ?? [edicion.id];
-  return crearLibro(edicion, textos.map(leerTextoLimpio).join('\n\n'), leerLibro(edicion.id, edicion.idiomas[0]), leerOrigenes()[textos[0]]);
+  return crearLibro(edicion, juntarTomos(textos.map(leerTextoLimpio)), leerLibro(edicion.id, edicion.idiomas[0]), leerOrigenes()[textos[0]]);
 }
 
 // -----------------------------------------------------------------------------
@@ -362,6 +375,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  convertirObra, crearLibro, edicionesDe, emparejar, guardarLibro, guardarOriginal, leerLibro, leerOrigenes, leerOriginal, leerTextoLimpio,
+  convertirObra, crearLibro, edicionesDe, emparejar, juntarTomos, guardarLibro, guardarOriginal, leerLibro, leerOrigenes, leerOriginal, leerTextoLimpio,
   nombreFuente, pintarLibro, rutaLibro, validarLibro,
 };

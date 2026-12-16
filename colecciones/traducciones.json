@@ -98,5 +98,40 @@
     {"idioma": "en", "titulo": "The Golden Pot", "traductor": {"nombre": "Carlyle, Thomas", "nacimiento": 1795, "muerte": 1881},
      "resumen": "On Ascension Day in Dresden, the student Anselmus runs straight into an old woman's basket of apples. Shortly afterwards, under an elder tree, he hears three little green-gold snakes singing and falls in love with one of them. From then on he is caught between the respectable world of officials and the magic realm of Archivarius Lindhorst, who is really a Salamander. E. T. A. Hoffmann called his story a fairy tale of modern times. It appeared in 1814 and leaves open where the dream ends.",
      "publicada": 1827, "textos": ["wikisource-17362-en"], "wikisource": {"idioma": "en", "obra": "The Works of Thomas Carlyle/Volume 22/The Golden Pot", "paginas": ["The Works of Thomas Carlyle/Volume 22/The Golden Pot"]}}
+  ],
+  "320": [
+    {"idioma": "en", "titulo": "The Life of Lazarillo de Tormes", "traductor": {"nombre": "Markham, Clements R.", "nacimiento": 1830, "muerte": 1916},
+     "resumen": "Lázaro is a poor boy from Salamanca who leaves home to serve a blind man. After him come a stingy priest, a squire with fine manners and nothing to eat, and other masters, and from each of them he learns a new trick for staying alive. Now a grown man, he tells his own story to explain how he has come to his present position. The oldest copies we know are from 1554 and carry no author's name. Five years later the Inquisition banned the book. It is short, funny and bitter, and the picaresque novel begins with it.",
+     "textos": [53489]},
+    {"idioma": "fr", "titulo": "Vie de Lazarille de Tormès", "traductor": {"nombre": "Morel-Fatio, Alfred", "nacimiento": 1850, "muerte": 1924},
+     "resumen": "Lazare est un garçon pauvre de Salamanque qui quitte sa mère pour servir un aveugle. Viennent ensuite un prêtre avare, un écuyer aux belles manières qui n'a rien à manger, et d'autres maîtres encore. De chacun il apprend une nouvelle ruse pour survivre. Devenu adulte, il raconte lui-même son histoire pour expliquer comment il en est arrivé là. Les plus anciens exemplaires connus datent de 1554 et ne portent pas de nom d'auteur. Cinq ans plus tard, l'Inquisition interdit le livre. Il est court, drôle et amer, et le roman picaresque commence avec lui.",
+     "publicada": 1886, "textos": ["wikisource-320-fr"], "wikisource": {"idioma": "fr", "obra": "Vie de Lazarille de Tormès", "paginas": ["Vie de Lazarille de Tormès/Prologue", "Vie de Lazarille de Tormès/Chapitre {R1-9}"]}}
+  ],
+  "1012": [
+    {"idioma": "es", "titulo": "La Divina Comedia", "traductor": {"nombre": "Aranda y Sanjuán, Manuel", "nacimiento": 1845, "muerte": 1900},
+     "resumen": "A la mitad de su vida, Dante se pierde en una selva oscura. El poeta Virgilio acude a ayudarlo y lo guía por los círculos del Infierno y por la montaña del Purgatorio. En el Paraíso lo espera Beatriz, la mujer a la que amó de joven. Por el camino habla con amantes, traidores, papas y poetas, y muchos son gente de su propia Florencia, de la que fue desterrado. Dante Alighieri escribió el poema a principios del siglo XIV en la lengua de la calle, en vez de en latín. Esta traducción está en prosa y se puede leer como un relato.",
+     "formato": "prosa", "textos": [57303]},
+    {"idioma": "en", "titulo": "The Divine Comedy", "traductor": {"nombre": "Longfellow, Henry Wadsworth", "nacimiento": 1807, "muerte": 1882},
+     "resumen": "Midway through his life, Dante loses his way in a dark wood. The poet Virgil comes to his aid and leads him down through the circles of Hell and up the mountain of Purgatory. In Paradise Beatrice is waiting, the woman he loved when he was young. On the way he talks to lovers, traitors, popes and poets, many of them from his own Florence, the city that had banished him. Dante Alighieri wrote the poem in the early fourteenth century in the language of the street instead of Latin. The American poet Longfellow translated it line by line, keeping close to the original.",
+     "textos": [1004]},
+    {"idioma": "fr", "titulo": "La Divine Comédie", "traductor": {"nombre": "Lamennais, Félicité Robert de", "nacimiento": 1782, "muerte": 1854},
+     "resumen": "Au milieu de sa vie, Dante s'égare dans une forêt obscure. Le poète Virgile vient à son secours et le conduit à travers les cercles de l'Enfer, puis sur la montagne du Purgatoire. Au Paradis l'attend Béatrice, la femme qu'il aima dans sa jeunesse. En chemin il parle avec des amants, des traîtres, des papes et des poètes, dont beaucoup viennent de Florence, la ville qui l'avait banni. Dante Alighieri écrivit ce poème au début du XIVe siècle dans la langue de la rue, au lieu du latin. Cette traduction est en prose et suit le texte de très près.",
+     "formato": "prosa", "publicada": 1855, "textos": ["wikisource-1012-fr"], "wikisource": {"idioma": "fr", "obra": "La Divine Comédie (traduction Lamennais)", "paginas": ["La Divine Comédie (trad. Lamennais)/L’Enfer/Chant {R1-34}", "La Divine Comédie (trad. Lamennais)/Le Purgatoire/Chant {R1-33}", "La Divine Comédie (trad. Lamennais)/Le Paradis/Chant {R1-33}"]}}
+  ],
+  "2000": [
+    {"idioma": "en", "titulo": "Don Quixote", "traductor": {"nombre": "Ormsby, John", "nacimiento": 1829, "muerte": 1895},
+     "resumen": "A gentleman from a village in La Mancha has read so many romances of chivalry that he decides to become a knight-errant himself. With an old suit of armour, a bony horse and a farm labourer called Sancho Panza as his squire, he sets out to right the wrongs of the world. Miguel de Cervantes published the first part in 1605 and the second in 1615. It begins as a joke and becomes the story of a friendship, and of how hard it is to tell what we see from what we want to see. It is often called the first modern novel, and it is still very funny.",
+     "textos": [996]},
+    {"idioma": "fr", "titulo": "Don Quichotte", "traductor": {"nombre": "Viardot, Louis", "nacimiento": 1800, "muerte": 1883},
+     "resumen": "Un gentilhomme d'un village de la Manche a lu tant de romans de chevalerie qu'il décide de se faire chevalier errant. Avec une vieille armure, un cheval efflanqué et un laboureur, Sancho Panza, pour écuyer, il part redresser les torts du monde. Miguel de Cervantès publia la première partie en 1605 et la seconde en 1615. Ce qui commence comme une plaisanterie devient l'histoire d'une amitié, et de la difficulté de distinguer ce que nous voyons de ce que nous voulons voir. On y voit souvent le premier roman moderne, et il est toujours très drôle.",
+     "textos": [16066, 16067]}
+  ],
+  "17489": [
+    {"idioma": "es", "titulo": "Los miserables", "traductor": {"nombre": "Alonso del Real, Juan", "nacimiento": 1839, "muerte": 1888},
+     "resumen": "Jean Valjean ha pasado diecinueve años en presidio por robar un pan. Al salir nadie le abre la puerta, salvo un obispo que cambia su vida. Desde entonces intenta ser un hombre justo mientras lo persigue el inspector Javert, que no cree que nadie pueda cambiar. Victor Hugo publicó la novela en 1862, desde el exilio. Es larga y se desvía a menudo para hablar de Waterloo, de los conventos o de las alcantarillas de París, pero pocas historias han defendido con tanta fuerza a los pobres, a las mujeres abandonadas y a los niños de la calle. En esta traducción el protagonista se llama Juan Valjean.",
+     "textos": [75739, 78068]},
+    {"idioma": "en", "titulo": "Les Misérables", "traductor": {"nombre": "Hapgood, Isabel Florence", "nacimiento": 1850, "muerte": 1928},
+     "resumen": "Jean Valjean has spent nineteen years in the galleys for stealing a loaf of bread. When he is released, nobody will open a door to him except a bishop, who changes his life. From then on he tries to be a just man, while he is hunted by Inspector Javert, who does not believe that anyone can change. Victor Hugo published the novel in 1862, from exile. It is long and often turns aside to talk about Waterloo, convents or the sewers of Paris, but few stories have spoken up so powerfully for the poor, for abandoned women and for the children of the streets.",
+     "textos": [135]}
   ]
 }
