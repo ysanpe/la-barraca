@@ -377,7 +377,6 @@ ${lista('modo', t.modoLectura, t.nombresModos, 'desplazar')}
     contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}${traduccion ? `-${idiomaObra}` : ''}">
 <div class="texto">
 <header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p>${traductor ? `<p class="traductor">${t.traduccionDe(traductor)}${traduccion.incompleta ? `. ${t.traduccionIncompleta}` : ''}</p>` : ''}</header>
-<p class="seguir" hidden><a class="boton" href="#">${t.seguirDondeLoDejaste}</a></p>
 ${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
 <article lang="${idiomaObra}" class="${escaparHtml(edicion.formato ?? 'prosa')}">
 ${secciones.join('\n')}

@@ -381,20 +381,17 @@
     }
   }
 
-  // Al entrar por un enlace a un párrafo, la fuente puede llegar después y moverlo
-  const destino = location.hash && document.getElementById(location.hash.slice(1));
-  if (destino && document.fonts && !enPaginas()) {
+  // Al volver a abrir el libro se sigue donde se dejó, salvo que el enlace lleve a otro sitio
+  const guardado = !location.hash && document.getElementById(leer('punto-' + id) || '');
+  // La fuente puede llegar después y mover el texto: entonces volvemos a colocarlo
+  const destino = location.hash ? document.getElementById(location.hash.slice(1)) : guardado;
+  const irAlDestino = () => (guardado ? desplazarAlPunto({ parrafo: guardado, parte: Number(leer('parte-' + id)) || 0 }) : destino.scrollIntoView({ behavior: 'instant' }));
+  if (destino && !enPaginas()) {
+    if (guardado) irAlDestino();
     let haTocado = false;
     const alTocar = () => (haTocado = true);
     for (const gesto of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(gesto, alTocar, { once: true, passive: true });
-    document.fonts.ready.then(() => haTocado || destino.scrollIntoView({ behavior: 'instant' }));
-  }
-
-  // Aviso para seguir donde se dejó
-  const guardado = leer('punto-' + id);
-  if (guardado && !location.hash && document.getElementById(guardado)) {
-    $('.seguir').hidden = false;
-    $('.seguir a').href = '#' + guardado;
+    document.fonts?.ready.then(() => haTocado || irAlDestino());
   }
 
   // Al desplazarse: barra de avance y punto de lectura
@@ -407,8 +404,18 @@
     const avance = total > 0 ? Math.min(1, window.scrollY / total) : 0;
     $('.avance').style.transform = 'scaleX(' + avance + ')';
     mostrarPagina();
-    // Al principio no guardamos nada, para no borrar el punto anterior
+    // En la primera pantalla no hay punto que guardar: quien vuelve al principio, empieza de nuevo
     if (window.scrollY > window.innerHeight) guardarPunto({ parrafo: parrafoActual(), parte: parteLeida(parrafoActual()) });
+    else borrarPunto();
+  }
+  function borrarPunto() {
+    borrar('punto-' + id);
+    borrar('parte-' + id);
+    if (leer('leyendo')?.includes('"libro":"' + id + '"')) borrar('leyendo');
+  }
+  function desplazarAlPunto({ parrafo, parte }) {
+    const { top, height } = parrafo.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + top + parte * height - $('.barra').getBoundingClientRect().height - 10, behavior: 'instant' });
   }
   function guardarPunto({ parrafo, parte }) {
     guardar('punto-' + id, parrafo.id);
@@ -499,6 +506,7 @@
       const parrafo = parrafoActual();
       punto = actual === 0 ? null : { parrafo, parte: parteLeida(parrafo) };
       asentada = actual;
+      if (!punto) borrarPunto();
       // Al pasar página, quitamos de la dirección el punto por el que se entró: si el
       // navegador recarga (en el iPhone, a menudo), debe seguir por la página actual
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -518,8 +526,7 @@
     raiz.classList.remove('sin-barras');
     requestAnimationFrame(mostrarPagina); // los números se cuentan de otra manera
     if (!aqui) return window.scrollTo(0, 0);
-    const { top, height } = aqui.parrafo.getBoundingClientRect();
-    window.scrollTo({ top: window.scrollY + top + aqui.parte * height - $('.barra').getBoundingClientRect().height - 10, behavior: 'instant' });
+    desplazarAlPunto(aqui);
   }
 
   lectura.append(marcas);
@@ -615,14 +622,16 @@
   }).observe(document.body);
   for (const detalles of texto.querySelectorAll('details')) detalles.addEventListener('toggle', repartir);
 
+  // Si se cierra justo después de pasar página, guardamos sin esperar a que se pare
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && enPaginas() && pantalla() !== asentada) alParar();
+  });
+
   listo = true;
   if (enPaginas()) {
     repartir();
-    const [visita] = performance.getEntriesByType('navigation');
-    // Al recargar, seguimos en la misma pantalla
-    const parrafo = guardado && visita && visita.type !== 'navigate' && !location.hash && document.getElementById(guardado);
-    if (!irAlEnlace() && parrafo) {
-      irAlParrafo(parrafo);
+    if (!irAlEnlace() && guardado) {
+      irAlParrafo(guardado);
       esconderBarras(pantalla() > 0);
     }
     if (document.fonts) document.fonts.ready.then(repartir);
