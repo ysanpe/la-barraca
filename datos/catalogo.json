@@ -81,6 +81,37 @@
       },
       "traducciones": [
         {
+          "idioma": "es",
+          "titulo": "Orgullo y prejuicio",
+          "traductor": {
+            "nombre": "Jordán de Urríes y Azara, José",
+            "nacimiento": 1868,
+            "muerte": 1932
+          },
+          "resumen": "La señora Bennet tiene cinco hijas solteras y una sola ambición: encontrarles marido. Cuando el rico señor Bingley alquila una casa en la vecindad, trae consigo a su amigo el señor Darcy, que consigue ofender a todos en una sola noche y a Isabel Bennet más que a nadie. Jane Austen publicó la novela en 1813, firmada solo «por la autora de Sentido y sensibilidad». Es una historia de amor entre dos personas demasiado seguras de sus primeras impresiones y un retrato muy divertido de un mundo en el que el futuro de una mujer dependía de con quién se casaba.",
+          "textos": [
+            "wikisource-1342-es"
+          ],
+          "incompleta": false,
+          "fuente": "https://es.wikisource.org/wiki/Orgullo_y_prejuicio",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 2003
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2013
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        },
+        {
           "idioma": "fr",
           "titulo": "Orgueil et Prévention",
           "traductor": {

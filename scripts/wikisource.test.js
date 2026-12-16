@@ -40,16 +40,19 @@ test('En el teatro, pone los nombres en mayúsculas y las acotaciones en cursiva
 
 test('Las direcciones y las series de páginas son correctas', () => {
   assert.deepEqual(ampliarPaginas(['Obra/{9-11}', 'Fin']), ['Obra/9', 'Obra/10', 'Obra/11', 'Fin']);
+  assert.deepEqual(ampliarPaginas(['Obra/{R39-41}', 'Obra/{R4-4}']), ['Obra/XXXIX', 'Obra/XL', 'Obra/XLI', 'Obra/IV']);
   assert.equal(enlaceWikisource({ idioma: 'fr', obra: 'Le Pot d’or' }), 'https://fr.wikisource.org/wiki/Le_Pot_d%E2%80%99or');
 });
 
-test('En los libros de Wikisource no se pierde ni se añade ninguna palabra', () => {
+test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, salvo las erratas', () => {
+  const recortes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'colecciones', 'recortes.json'), 'utf-8'));
+  const enUnaLinea = (texto) => texto.replace(/_/g, '').replace(/\s+/g, ' ');
   const traducciones = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'colecciones', 'traducciones.json'), 'utf-8'));
   const palabras = (texto) => ` ${(texto.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(' ')} `;
   for (const [obra, lista] of Object.entries(traducciones)) {
     for (const { idioma, textos, titulo } of lista.filter(({ wikisource }) => wikisource)) {
       // Leemos el HTML de otra manera, sin usar el conversor
-      const original = palabras(
+      let sinEtiquetas = enUnaLinea(
         leerOriginal(textos[0]).texto
           .replace(/<!--[\s\S]*?-->|<style[\s\S]*?<\/style>|<sup[^>]*class="reference"[\s\S]*?<\/sup>/g, '')
           .replace(/<span class="pagenum[^>]*>(?:[^<]|<(?!\/span))*<\/span>(<\/span>)?/g, '')
@@ -58,6 +61,12 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra', ()
           .replace(/&#(\d+);/g, (_, codigo) => String.fromCodePoint(codigo))
           .replace(/&\w+;/g, ' ')
       );
+      // Las erratas corregidas a mano y los patrones que no dependen de las líneas
+      for (const { errata, correcta, patron, por } of recortes[textos[0]] ?? []) {
+        if (errata) sinEtiquetas = sinEtiquetas.replaceAll(enUnaLinea(errata), () => enUnaLinea(correcta));
+        else if (patron && !patron.startsWith('^')) sinEtiquetas = sinEtiquetas.replace(new RegExp(patron, 'gu'), por);
+      }
+      const original = palabras(sinEtiquetas);
       let fin = null;
       for (const { bloques } of leerLibro(obra, idioma).capitulos) {
         bloques.filter(({ texto }) => texto).forEach(({ texto }, i) => {

@@ -423,5 +423,10 @@
     "enlace": "https://fr.wikisource.org/wiki/La_vie_est_un_songe",
     "descargado": "2026-12-15",
     "sha256": "a4763e92d74fa883c867174cf8c9e9ab383b2915a9de9cf34261ba9e418b024e"
+  },
+  "wikisource-1342-es": {
+    "enlace": "https://es.wikisource.org/wiki/Orgullo_y_prejuicio",
+    "descargado": "2026-12-16",
+    "sha256": "53eaaf064bb923de2916ace99e1862242d02707f47f2293dd606ab3278a2525b"
   }
 }

@@ -17,12 +17,31 @@ const INTENTOS = 8;
 // Descarga
 // -----------------------------------------------------------------------------
 
-/** "Los miserables/Capítulo {1-3}" → las tres páginas. */
+/** 34 → "XXXIV" */
+function aRomano(numero) {
+  const valores = [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  let romano = '';
+  for (const [valor, letras] of valores) {
+    while (numero >= valor) {
+      romano += letras;
+      numero -= valor;
+    }
+  }
+  return romano;
+}
+
+/**
+ * "Los miserables/Capítulo {1-3}" → las tres páginas. Con una "R" delante, los
+ * números van en romanos: "Capítulo {R1-3}" → "Capítulo I", "Capítulo II"…
+ */
 function ampliarPaginas(paginas) {
   return paginas.flatMap((pagina) => {
-    const [serie, desde, hasta] = pagina.match(/\{(\d+)-(\d+)\}/) ?? [];
+    const [serie, romanos, desde, hasta] = pagina.match(/\{(R?)(\d+)-(\d+)\}/) ?? [];
     if (!serie) return [pagina];
-    return Array.from({ length: hasta - desde + 1 }, (_, i) => pagina.replace(serie, Number(desde) + i));
+    return Array.from({ length: hasta - desde + 1 }, (_, i) => {
+      const numero = Number(desde) + i;
+      return pagina.replace(serie, romanos ? aRomano(numero) : numero);
+    });
   });
 }
 
