@@ -106,7 +106,6 @@
       const palabras = simplificar(buscador.value).split(/\s+/);
       const codigo = idioma.selectedOptions[0].dataset.codigo; // "de"; sin filtro, nada
       let visibles = 0;
-      const idiomas = new Set(); // los de las obras que se ven
       for (const obra of obras) {
         const texto = simplificar(obra.dataset.texto);
         const coincide =
@@ -123,17 +122,11 @@
         const seguir = lector && (!codigo || codigo === leyendo);
         obra.firstElementChild.href = seguir ? lector : ficha + (codigo && traducciones ? '?idioma=' + codigo : '');
         if (lector) obra.querySelector('.por-donde').hidden = !seguir;
-        (idioma.value ? [idioma.value] : obra.dataset.idiomas.split('|')).forEach((nombre) => idiomas.add(nombre));
       }
       // Con todas a la vista, la primera sale en grande; al filtrar, todas iguales
       $('.obras').classList.toggle('filtradas', visibles < obras.length);
-      // Los mensajes vienen en la página, cada una en su idioma
-      const { ninguna, unIdioma, variosIdiomas } = filtros.dataset;
-      let mensaje = idiomas.size === 1 ? unIdioma : variosIdiomas;
-      if (visibles === 0) mensaje = ninguna;
-      const { lang } = document.documentElement;
-      const lista = [...idiomas].sort((a, b) => a.localeCompare(b, lang));
-      $('.idiomas').textContent = mensaje.replace('{idiomas}', new Intl.ListFormat(lang).format(lista));
+      // El aviso viene en la página, en el idioma de cada una
+      $('.aviso-filtros').textContent = visibles === 0 ? filtros.dataset.ninguna : '';
     };
     filtros.hidden = false;
     filtros.addEventListener('input', filtrar);

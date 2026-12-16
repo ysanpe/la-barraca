@@ -110,15 +110,12 @@ test('La ficha dice de dónde viene el texto: Project Gutenberg o Wikisource', (
   assert.equal(fuente(crearObra({ fuente: 'https://es.wikisource.org/wiki/X' })), '<a href="https://es.wikisource.org/wiki/X">Wikisource</a>');
 });
 
-test('El inicio presenta el proyecto y ofrece cada temática una sola vez y dice los idiomas', () => {
+test('El inicio presenta el proyecto y ofrece cada temática una sola vez', () => {
   const obras = [crearObra(), crearObra({ id: 2, idiomas: ['es'], tematicas: ['Teatro'] }), crearObra({ id: 3 })];
   const html = paginaInicio(obras);
   assert.match(html, /La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres/);
   const opciones = [...html.split('id="genero"')[0].matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
   assert.deepEqual(opciones, ['Literatura estadounidense:Literatura estadounidense', 'Teatro:Teatro']);
-  assert.match(html, />Idiomas: español e inglés</);
-  assert.match(paginaInicio(obras, 'en'), />Languages: English and Spanish</);
-  assert.match(paginaInicio([crearObra()]), />Idioma: inglés</);
 });
 
 test('Se puede filtrar por género, y solo se ofrecen los que hay', () => {

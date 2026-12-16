@@ -27,8 +27,6 @@ const es = {
   idioma: 'Idioma',
   todosIdiomas: 'Todos',
   // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
-  unIdioma: 'Idioma: {idiomas}',
-  variosIdiomas: 'Idiomas: {idiomas}',
   // Encima del título del libro que se está leyendo
   leyendo: 'Sigue leyendo · Página {pagina} de {total}',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
@@ -139,8 +137,6 @@ const en = {
   todas: 'All',
   idioma: 'Language',
   todosIdiomas: 'All',
-  unIdioma: 'Language: {idiomas}',
-  variosIdiomas: 'Languages: {idiomas}',
   leyendo: 'Continue reading · Page {pagina} of {total}',
   ningunaObra: 'No works match. Try another search or change the filters.',
   tematicas: { 'Literatura hispanoamericana': 'Hispanic literature', 'Literatura en alemán': 'German literature', 'Literatura en francés': 'French literature',
