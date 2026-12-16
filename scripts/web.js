@@ -360,9 +360,9 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
     titulo: t.tituloLector(edicion.titulo),
     descripcion: t.descripcionLector(edicion.titulo, autores),
     // Aplicamos los ajustes antes de pintar la página, para que no parpadee
-    // En el móvil, lo normal es pasar páginas; en el ordenador, desplazarse
+    // Lo normal es pasar páginas en el móvil y en las ventanas donde caben dos; si no, desplazarse
     enHead: "<script>try{for(const a of ['tema','fuente','lineas','letras','modo']){const v=localStorage.getItem('barraca-'+a);if(v)document.documentElement.dataset[a]=v}}catch{}" +
-      "document.documentElement.dataset.modo||=matchMedia('(pointer:coarse) and (max-width:56rem)').matches?'paginas':'desplazar'</script>\n",
+      "document.documentElement.dataset.modo||=matchMedia('(pointer:coarse) and (max-width:56rem),(hover:hover) and (pointer:fine) and (min-width:1100px)').matches?'paginas':'desplazar'</script>\n",
     barra: (cambiarIdioma) => `<div class="barra">
 <div><a class="boton" href="${ficha}"><span class="largo">${t.volverALaFicha}</span><span class="corto">${t.volverCorto}</span></a><span class="obra" lang="${idiomaObra}">${titulo}</span><span class="derecha">${cambiarIdioma}<button class="boton relleno" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden><span class="largo">${t.ajustes}</span><span class="corto">${t.ajustesCorto}</span></button></span></div>
 <div class="ajustes" id="ajustes" hidden>
