@@ -75,9 +75,10 @@ test('El lector no comparte clase con la página "Sobre el proyecto", que va en 
   assert.notEqual(articulo, clase(paginaAcerca(), 'main'));
 });
 
-test('Hay un resumen en cada idioma de lectura y al principio se ve el del original', () => {
+test('Hay un título y un resumen en cada idioma de lectura y al principio se ve el del original', () => {
   const obra = crearObra({ idiomas: ['fr'], traducciones: [{ idioma: 'de', titulo: 'Probe', resumen: 'Inhalt', traductor: { nombre: 'X' }, textos: [2] }] });
   const html = paginaFicha(obra, calcularDerechos(obra, 2026));
+  assert.match(html, /<h1 class="titulo" lang="fr">Prueba<\/h1>\n<h1 class="titulo" lang="de" hidden>Probe<\/h1>/);
   assert.match(html, /<p class="resumen" lang="fr">Resumen<\/p>/);
   assert.match(html, /<p class="resumen" lang="de" hidden>Inhalt<\/p>/);
 });

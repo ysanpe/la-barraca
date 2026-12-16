@@ -79,9 +79,6 @@
       const enlace = tarjeta.querySelector('a');
       const punto = leer('punto-' + leyendo.libro);
       enlace.href = enlace.getAttribute('href').replace('obras/', 'leer/').replace('.html', (idioma ? '-' + idioma : '') + '.html') + (punto ? '#' + punto : '');
-      const titulo = enlace.querySelector('.titulo');
-      titulo.textContent = leyendo.titulo;
-      titulo.lang = leyendo.idioma;
       const aviso = document.createElement('span');
       aviso.className = 'por-donde';
       tarjeta.dataset.lector = enlace.getAttribute('href');
@@ -152,18 +149,19 @@
       botonLeer.href = enlace + (punto ? '#' + punto : '');
     };
 
-    // Cada idioma tiene su propio punto, su resumen y su aviso de prejuicios. Se propone el que se ha
-    // filtrado en el inicio (viene en la dirección) y, si no, el último elegido
+    // Cada idioma tiene su propio punto, su título, su resumen y su aviso de prejuicios. Se propone el que se ha
+    // filtrado en el inicio (viene en la dirección); si no, el último elegido, y si tampoco, el
+    // de la web. Si no está en ninguno de ellos, el original
     const selector = $('.elegir-idioma');
     if (selector) {
       const elegir = () => {
         const { libro, enlace } = selector.selectedOptions[0].dataset;
         prepararBoton(libro, enlace);
-        for (const texto of document.querySelectorAll('.resumen, .prejuicios')) texto.hidden = texto.lang !== selector.value;
+        for (const texto of document.querySelectorAll('.ficha h1, .resumen, .prejuicios')) texto.hidden = texto.lang !== selector.value;
       };
       const clave = 'idioma-' + botonLeer.dataset.leer;
       const filtrado = new URLSearchParams(location.search).get('idioma');
-      const propuesto = [filtrado, leer(clave)].find((codigo) => [...selector.options].some(({ value }) => value === codigo));
+      const propuesto = [filtrado, leer(clave), document.documentElement.lang].find((codigo) => [...selector.options].some(({ value }) => value === codigo));
       if (propuesto) selector.value = propuesto;
       otroIdioma.href += location.search; // al cambiar el idioma de la web, sigue el mismo
       selector.hidden = false;
@@ -430,7 +428,7 @@
     guardar('parte-' + id, parte.toFixed(5));
     // Para el inicio: este es el libro que se está leyendo, hasta llegar a la última página
     const [pagina, total] = [paginaActual(), totalPaginas()];
-    if (pagina + (enPaginas() ? hojas - 1 : 0) < total) guardar('leyendo', JSON.stringify({ libro: id, titulo: $('h1').textContent, idioma: $('article').lang, pagina, total }));
+    if (pagina + (enPaginas() ? hojas - 1 : 0) < total) guardar('leyendo', JSON.stringify({ libro: id, idioma: $('article').lang, pagina, total }));
     else if (leer('leyendo')?.includes('"libro":"' + id + '"')) borrar('leyendo');
   }
   window.addEventListener(

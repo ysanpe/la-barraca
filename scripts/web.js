@@ -285,16 +285,20 @@ function paginaFicha(obra, derechos, idioma = 'es') {
   const temas = obra.temas.map((tema) => tema.replaceAll(' -- ', ' — ')).join(' · ');
   const portada = imagenPortada(obra, raiz, idioma);
   const { titulo, lang } = tituloDe(obra, idioma);
-  // El resumen y el aviso de prejuicios van en cada idioma en que se puede leer. Se ve el
+  // El título, el resumen y el aviso de prejuicios van en cada idioma en que se puede leer. Se ve el
   // del original, y sitio.js enseña el elegido. "lang" se lo indica a los lectores de pantalla.
-  const enCadaIdioma = (clase, textoDe) =>
+  const enCadaIdioma = (clase, textoDe, etiqueta = 'p') =>
     edicionesDe(obra)
       .map((edicion, i) => ({ codigo: edicion.idiomas[0], texto: textoDe(edicion), oculto: i > 0 ? ' hidden' : '' }))
       .filter(({ texto }) => texto)
-      .map(({ codigo, texto, oculto }) => `<p class="${clase}" lang="${escaparHtml(codigo)}"${oculto}>${escaparHtml(texto)}</p>`)
+      .map(({ codigo, texto, oculto }) => `<${etiqueta} class="${clase}" lang="${escaparHtml(codigo)}"${oculto}>${escaparHtml(texto)}</${etiqueta}>`)
       .join('\n');
   const resumen = enCadaIdioma('resumen', (edicion) => edicion.resumen);
   const notaPrejuicios = enCadaIdioma('prejuicios', (edicion) => edicion.notaPrejuicios && NOTA_PREJUICIOS[edicion.idiomas[0]]);
+  // Si no hay traducciones que elegir, el título va en el idioma de la web, como en el inicio
+  const encabezado = edicionesDe(obra).length > 1
+    ? enCadaIdioma('titulo', (edicion) => edicion.titulo, 'h1')
+    : `<h1 lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</h1>`;
   const escuchar = obra.audio ? `<a class="boton" href="${escaparHtml(obra.audio)}">${t.escuchar}</a>` : '';
 
   return pagina({
@@ -304,7 +308,7 @@ function paginaFicha(obra, derechos, idioma = 'es') {
     descripcion: t.descripcionFicha(titulo, autores),
     contenido: `<main id="contenido" class="ficha">
 <header>
-<h1 lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</h1>
+${encabezado}
 <p>${escaparHtml(autoresConFechas(obra, idioma) || t.autorDesconocido)}</p>
 </header>
 ${portada}
