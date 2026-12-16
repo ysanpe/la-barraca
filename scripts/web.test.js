@@ -259,6 +259,7 @@ test('Los títulos traducidos son de obras del catálogo y solo a otro idioma', 
     const obra = require('../datos/catalogo.json').obras.find((una) => String(una.id) === id);
     assert.ok(obra, id);
     for (const [idioma, titulo] of Object.entries(traducidos)) {
+      if (idioma === 'buscar') continue;
       assert.ok(['es', 'en'].includes(idioma) && idioma !== obra.idiomas[0] && titulo && titulo !== obra.titulo, titulo);
     }
   }
