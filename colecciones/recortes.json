@@ -2735,5 +2735,92 @@
     { "patron": "(?<=lenagotik eta|Mari Batista|egin arteraño,|ikusteko)\\n\\n", "por": " " },
     { "patron": "^ +Agirre-ren beste lan batzuk$[\\s\\S]*?(?=^\\[1\\] )", "por": "" },
     { "patron": "(?<=[^ \\n])  +(?=[^ \\n])", "por": " " }
+  ],
+  "1513": [
+    {"hasta":"in it a Monument belonging to the Capulets.\n"},
+    {"guion":"ingles"}
+  ],
+  "1524": [
+    {"hasta":" Scene II. A hall in the Castle\n\n\n\n\n"},
+    {"guion":"ingles"}
+  ],
+  "1531": [
+    {"hasta":" Scene II. Cyprus. A Bedchamber in the castle\n"},
+    {"guion":"ingles"}
+  ],
+  "1533": [
+    {"hasta":"Scene VIII. The same. Another part of the field.\n"},
+    {"guion":"ingles"}
+  ],
+  "60198": [
+    {"hasta":"FUENTE OVEJUNA\n\n\nHablan en ella"},
+    {"desde":"INDICE\n\n\n"},
+    {"errata":" las personas siguientes:\n","correcta":"## Personas\n"},
+    {"errata":"  ACTO PRIMERO\n\n\n\n\nACTO PRIMERO\n","correcta":"ACTO PRIMERO.\n"},
+    {"errata":"ACTO SEGUNDO DE FUENTE OVEJUNA\n","correcta":"ACTO SEGUNDO.\n"},
+    {"errata":"ACTO TERCERO DE FUENTE OVEJUNA\n","correcta":"ACTO TERCERO.\n"},
+    {"patron":"^  ACTO (SEGUNDO|TERCERO)\\n(?:\\s*DE FUENTE OVEJUNA\\n)?","por":""},
+    {"patron":"^\\[\\d+\\] [^\\n]*\\n(?:[^\\n]+\\n)*","por":""},
+    {"patron":"\\[\\d+\\]","por":""},
+    {"guion":"sangria"}
+  ],
+  "53207#macbeth": [
+    {"hasta":"grabados de _H. Thiele_.\n"},
+    {"desde":"  ROMEO Y JULIETA.\n\n\n  TRADUCCION"},
+    {"errata":"  MACBETH.   }\n  BANQUO.    }\n  MACDUFF.   }\n  LÉNNOX.    }\n  ROSS.      } señores escoceses.\n  ANGUSS.    }\n  MENTEITH.  }\n  CAITHNÉSS. }\n","correcta":"  MACBETH, BANQUO, MACDUFF, LÉNNOX, ROSS, ANGUSS, MENTEITH, CAITHNÉSS, señores escoceses.\n"},
+    {"ilustraciones":true},
+    {"patron":"^PERSONAJES\\.$","por":"## Personajes"},
+    {"patron":"^ACTO ([IVX]+)\\.$","por":"## Acto $1"},
+    {"patron":"^ESCENA PRIMERA\\.$","por":"### Escena I"},
+    {"patron":"^ESCENA ([IVX]+)\\.$","por":"### Escena $1"},
+    {"guion":"lineas"}
+  ],
+  "53207#romeo": [
+    {"hasta":"  Ilustracion de _Fernando Piloty_ y _Pablo Thuman_.\n  Grabados de _H. Käseberg_ y otros.\n"},
+    {"desde":"  OTELO.\n\n\n  TRADUCCION"},
+    {"errata":"  FR. LORENZO. }\n  FR. JUAN.    } de la Órden de S. Francisco.\n","correcta":"  FR. LORENZO, FR. JUAN, de la Órden de S. Francisco.\n"},
+    {"errata":"  SANSON.   }\n  GREGORIO. } criados de Capuleto.\n","correcta":"  SANSON, GREGORIO, criados de Capuleto.\n"},
+    {"errata":"  CIUDADANOS de Verona, ALGUACILES, GUARDIAS,\n  ENMASCARADOS, etc., CORO.\n\n\n  La escena","correcta":"  CIUDADANOS de Verona, ALGUACILES, GUARDIAS, ENMASCARADOS, etc., CORO.\n\nLa escena"},
+    {"patron":"^PRÓLOGO\\.$","por":"## Prólogo"},
+    {"ilustraciones":true},
+    {"patron":"^PERSONAJES\\.$","por":"## Personajes"},
+    {"patron":"^ACTO ([IVX]+)\\.$","por":"## Acto $1"},
+    {"patron":"^ESCENA PRIMERA\\.$","por":"### Escena I"},
+    {"patron":"^ESCENA ([IVX]+)\\.$","por":"### Escena $1"},
+    {"renumerarNotas":true},
+    {"guion":"lineas"}
+  ],
+  "53207#otelo": [
+    {"hasta":"  Grabados de _H. Käseberg_ y _G. Treibmann_.\n"},
+    {"desde":"ÍNDICE.\n"},
+    {"errata":"  UN MARINERO, UN NUNCIO, UN PREGONERO, ALGUACILES,\n  MÚSICOS, CRIADOS, etc.","correcta":"  UN MARINERO, UN NUNCIO, UN PREGONERO, ALGUACILES, MÚSICOS, CRIADOS, etc."},
+    {"ilustraciones":true},
+    {"patron":"^PERSONAJES\\.$","por":"## Personajes"},
+    {"patron":"^ACTO ([IVX]+)\\.$","por":"## Acto $1"},
+    {"patron":"^ESCENA PRIMERA\\.$","por":"### Escena I"},
+    {"patron":"^ESCENA ([IVX]+)\\.$","por":"### Escena $1"},
+    {"guion":"lineas"}
+  ],
+  "74087#empenos": [
+    {"hasta":"LOS EMPEÑOS DE UNA CASA.\n\nCOMEDIA FAMOSA.\n"},
+    {"desde":"_Carta de la muy ilustre señora Sor Filotea"},
+    {"errata":"_Interlocutores._\n\n\n      Don","correcta":"## Interlocutores\n\n    Don"},
+    {"patron":"^ +FIN DE LA COMEDIA\\.$","por":"FIN."},
+    {"guion":"rayas"}
+  ],
+  "wikisource-1524-es": [
+    {"errata":"i: i\n\n### PERSONAS.\n\n       *       *       *\n\nClaudio, _Rey_.\n\n} _de Dinamarca_.\n\nGetrudis, _Reyna_.\n\nHamlet, _Príncipe_\n\nFortinbrás, _Príncipe de Noruega_.\n\n_La sombra del_ Rey Hamlet.\n\nPolonio, _Sumiller de Corps_.\n\nOfelia, _hija_.\n\n} _de Polonio_.\n\nLarrtes, _hijo_.\n\nHoracio, _amigo de Hamlet_.\n\nVoltiman.\n\n} _Cortesanos_.\n\nCornelio.\n\nRicardo.\n\nGuillermo.\n\nHenrique.\n\nMarcelo.\n\n} _Soldados_.\n\nBernardo.\n\nFrancisco.\n\nReynaldo, _criado de Polonio_.\n\n_Dos_ Embaxadores _de Inglaterra_.\n\nUn Cura.\n\nUn Caballero.\n\nUn Capitan.\n\nUn Guardia.\n\nUn Criado.\n\nDos Marineros.\n\nDos Sepultureros.\n\nQuatro Cómicos.\n\n_Acompañamiento de Grandes, Caballeros, Damas,\nSoldados, Curas, Cómicos, Criados, &c._\n\n       *       *       *\n\n","correcta":"## Personas\n\n  Claudio, _Rey de Dinamarca_.\n  Gertrudis, _Reyna de Dinamarca_.\n  Hamlet, _Príncipe de Dinamarca_.\n  Fortinbrás, _Príncipe de Noruega_.\n  _La sombra del_ Rey Hamlet.\n  Polonio, _Sumiller de Corps_.\n  Ofelia, _hija de Polonio_.\n  Laertes, _hijo de Polonio_.\n  Horacio, _amigo de Hamlet_.\n  Voltiman, Cornelio, Ricardo, Guillermo, Henrique, _Cortesanos_.\n  Marcelo, Bernardo, Francisco, _Soldados_.\n  Reynaldo, _criado de Polonio_.\n  _Dos_ Embaxadores _de Inglaterra_.\n  Un Cura.\n  Un Caballero.\n  Un Capitan.\n  Un Guardia.\n  Un Criado.\n  Dos Marineros.\n  Dos Sepultureros.\n  Quatro Cómicos.\n  _Acompañamiento de Grandes, Caballeros, Damas, Soldados, Curas, Cómicos, Criados, &c._\n\n"},
+    {"errata":"Noche oscura. FRANCISCO, BERNARDO","correcta":"Noche oscura.\n\nFRANCISCO, BERNARDO"},
+    {"errata":"armas,negras","correcta":"armas,\n\nnegras"},
+    {"errata":"o CLAUDIO, POLONIO, OFELIA","correcta":"CLAUDIO, POLONIO, OFELIA"},
+    {"errata":"CÓMICO 1º.- Ya treinta","correcta":"Cómico 1º\n\nYa treinta"},
+    {"patron":"Escena XXIV(?=\\s+GERTRUDIS, CLAUDIO)","por":"Escena XXII"},
+    {"paginas":true},
+    {"patron":"^@@.*/Personajes$","por":""},
+    {"patron":"^## Acto I$","por":""},
+    {"patron":"^@@.*/(Acto [IV]+)$","por":"## $1"},
+    {"patron":"^## Escena ","por":"### Escena "},
+    {"patron":" ?\\(\\d{3}\\)","por":""},
+    {"guion":"lineas","nombres":["Hamlet","Horacio","Claudio","Polonio","Gertrudis","Laertes","Ofelia","Ricardo","Guillermo","Enrique","Marcelo","Bernardo","Francisco","Reynaldo","Voltiman","Fortimbrás","Capitán","Caballero","Criado","El cura","La sombra","Sepulturero 1º","Sepulturero 2º","Cómico 1º","Cómico 2º","Cómico 3º","Cómico 4º","Marinero 1º","Embajador 1º","Todos","Los dos","Voces"],"prosa":["Prosigue tú.","Adiós, querido mío. Adiós.","¿Eso decís?.... Atended a ésta.","Oíd, oíd.","Debéis cantar aquello de:","Mía, señor.","Pirro feroz como la Hyrcana tigre...","No es éste, pero empieza con Pirro... ¡ah!..."]}
   ]
 }

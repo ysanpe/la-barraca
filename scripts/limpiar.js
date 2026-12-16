@@ -7,6 +7,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { prepararGuion } = require('./guiones.js');
 const { aMinusculas, esMayusculas, tituloIngles } = require('./marcas.js');
 
 const RUTA_RECORTES = path.join(__dirname, '..', 'colecciones', 'recortes.json');
@@ -151,6 +152,7 @@ function bajarArgumentos(texto, nombres) {
  * - { "uveAntigua": true }: "vn cauallo" pasa a "un cavallo". Antes la u y la v eran una sola
  *   letra; se deja cada una donde suena y no se toca nada más de la ortografía.
  * - { "teatroSeguido": true }: teatro en verso con el nombre delante (ver separarNombres).
+ * - { "guion": "ingles" }: otras formas de marcar los personajes (ver guiones.js).
  */
 function aplicarRecortes(texto, recortes = []) {
   for (const { errata, correcta } of recortes.filter((recorte) => recorte.errata)) {
@@ -215,7 +217,9 @@ function aplicarRecortes(texto, recortes = []) {
   // "#así#" es negrita en algunos libros; la dejamos en cursiva, que el lector ya entiende
   if (recortes.some((recorte) => recorte.negritas)) texto = texto.replace(/#([^#\n]+)#/g, '_$1_');
   const notas = recortes.filter((recorte) => recorte.nota).map((recorte) => recorte.nota);
-  return notas.length > 0 ? quitarNotas(texto, notas) : texto;
+  if (notas.length > 0) texto = quitarNotas(texto, notas);
+  const guion = recortes.find((recorte) => recorte.guion);
+  return guion ? prepararGuion(texto, guion) : texto;
 }
 
 /**

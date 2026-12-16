@@ -8,6 +8,8 @@
 //   - "ROSAURA." en su línea y, debajo, sus versos con sangría
 //   - "D. DIE. ¿No han venido todavía?": nombre y texto seguidos (teatro en prosa)
 //   - "(_Vase._)": acotación, es decir, indicación para los actores
+//   - "@ HAMLET." y "@@ HORACIO y MARCELO.": quién habla y quiénes están en escena,
+//     señalados por guiones.js
 // =============================================================================
 
 const { formatear, unirLineas, sangria, separarBloques, sangriaHabitual, formatearVersos, aMinusculas, esMayusculas } = require('./marcas.js');
@@ -16,7 +18,7 @@ const ACTO = /^(ACTO|JORNADA) \p{Lu}+\.$/u;
 const ESCENA = /^ESCENA\.? \p{Lu}+\.$/u;
 const ACOTACION = /^(\(_[^_]*_\)|_\([^_]*\)_|_[^_]*_)\.?$/;
 // Nombre y texto en la misma línea: "RITA. Sí, señor." o "D.ª FCA. (_Aparte._) No."
-const REPARTO = /^(## )?(Personas|Personnages|.*personæ)/;
+const REPARTO = /^(## )?(Personas|Personajes|Personnages|Interlocutores|.*personæ)/i;
 const NOMBRE_SEGUIDO = /^(D\.ª? \p{Lu}{2,4}\.|\p{Lu}{3,}\.)(?=[ \n])/u;
 
 /** Títulos anteriores al primer acto: dedicatoria, prólogo y reparto. */
@@ -69,6 +71,10 @@ function leerTeatro(texto) {
       // Título señalado a mano en recortes.json: en "Luces de bohemia" no hay actos, solo escenas
       empezada = !REPARTO.test(bloque);
       capitulos.push({ numero: null, nombre: bloque.slice(3), partes: [] });
+    } else if (bloque.startsWith('@@ ')) {
+      partes.push({ tipo: 'presentes', html: formatear(seguido.slice(3)) });
+    } else if (bloque.startsWith('@ ')) {
+      partes.push({ tipo: 'personaje', html: formatear(seguido.slice(2)) });
     } else if (ACTO.test(bloque)) {
       empezada = true;
       capitulos.push({ numero: null, nombre: aMinusculas(bloque.slice(0, -1)), partes: [] });

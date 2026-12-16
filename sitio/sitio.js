@@ -90,11 +90,12 @@
     }
   }
 
-  // --- Inicio: buscador y filtros por temática e idioma ---
+  // --- Inicio: buscador y filtros por temática, género e idioma ---
   const filtros = $('.filtros');
   if (filtros) {
     const buscador = $('#buscar');
     const tematica = $('#tematica');
+    const genero = $('#genero');
     const idioma = $('#idioma');
     const obras = [...document.querySelectorAll('.obras > li')];
     // "Pickman's" y "pickmans" deben encontrar lo mismo: sin tildes ni signos
@@ -111,6 +112,7 @@
         const coincide =
           palabras.every((palabra) => texto.includes(palabra)) &&
           (!tematica.value || obra.dataset.tematicas.split('|').includes(tematica.value)) &&
+          (!genero.value || obra.dataset.genero === genero.value) &&
           (!idioma.value || obra.dataset.idiomas.split('|').includes(idioma.value));
         obra.hidden = !coincide;
         if (!coincide) continue;

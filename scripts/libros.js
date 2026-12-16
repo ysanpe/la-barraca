@@ -41,11 +41,17 @@ const OTROS = new Set(['subtitulo', 'separador', 'reparto', 'esquema']);
 
 const huella = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
 
+/**
+ * "53207#macbeth" es una de las obras que hay en el original 53207. Cada una tiene sus
+ * propios recortes, pero el archivo es el mismo.
+ */
+const numeroOriginal = (id) => String(id).split('#')[0];
+
 const esDeWikisource = (id) => String(id).startsWith('wikisource-');
 
 /** Los originales de Project Gutenberg son texto plano, y los de Wikisource, HTML. */
 function rutaOriginal(id) {
-  return path.join(DATOS, 'originales', `${id}.${esDeWikisource(id) ? 'html' : 'txt'}.gz`);
+  return path.join(DATOS, 'originales', `${numeroOriginal(id)}.${esDeWikisource(id) ? 'html' : 'txt'}.gz`);
 }
 
 /** De dónde y cuándo se descargó cada original: { "1342": { enlace, descargado, sha256 } } */
@@ -54,13 +60,13 @@ function leerOrigenes() {
 }
 
 /** Guarda un original sin cambiar nada. Si ya lo teníamos, no lo sustituye. */
-function guardarOriginal(id, bytes, descargado = new Date().toISOString().slice(0, 10), enlace = `https://www.gutenberg.org/ebooks/${id}`) {
+function guardarOriginal(id, bytes, descargado = new Date().toISOString().slice(0, 10), enlace = `https://www.gutenberg.org/ebooks/${numeroOriginal(id)}`) {
   const ruta = rutaOriginal(id);
   if (fs.existsSync(ruta)) return;
   fs.mkdirSync(path.dirname(ruta), { recursive: true });
   fs.writeFileSync(ruta, zlib.gzipSync(bytes, { level: 9 }));
   const origenes = leerOrigenes();
-  origenes[id] = { enlace, descargado, sha256: huella(bytes) };
+  origenes[numeroOriginal(id)] = { enlace, descargado, sha256: huella(bytes) };
   fs.writeFileSync(RUTA_ORIGENES, JSON.stringify(origenes, null, 2) + '\n', 'utf-8');
 }
 
@@ -303,7 +309,7 @@ function juntarTomos(tomos) {
 /** Convierte una edición (ver edicionesDe) a partir de su original. */
 function convertirObra(edicion) {
   const textos = edicion.textos ?? [edicion.id];
-  return crearLibro(edicion, juntarTomos(textos.map(leerTextoLimpio)), leerLibro(edicion.id, edicion.idiomas[0]), leerOrigenes()[textos[0]]);
+  return crearLibro(edicion, juntarTomos(textos.map(leerTextoLimpio)), leerLibro(edicion.id, edicion.idiomas[0]), leerOrigenes()[numeroOriginal(textos[0])]);
 }
 
 // -----------------------------------------------------------------------------
@@ -378,5 +384,5 @@ if (require.main === module) {
 
 module.exports = {
   convertirObra, crearLibro, edicionesDe, emparejar, juntarTomos, guardarLibro, guardarOriginal, leerLibro, leerOrigenes, leerOriginal, leerTextoLimpio,
-  nombreFuente, pintarLibro, rutaLibro, validarLibro,
+  nombreFuente, numeroOriginal, pintarLibro, rutaLibro, validarLibro,
 };

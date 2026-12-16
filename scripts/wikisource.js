@@ -86,8 +86,8 @@ function enlaceWikisource({ idioma, obra }) {
 // De HTML a texto plano
 // -----------------------------------------------------------------------------
 
-// Lo que añade Wikisource: cabeceras, navegación, números de página y estilos
-const AJENO = /\b(ws-noexport|noprint|headertemplate|pagenum|mw-editsection|mw-cite-backlink|mw-empty-elt|Z3988)\b/;
+// Lo que añade Wikisource: cabeceras, índices, navegación, números de página y estilos
+const AJENO = /\b(ws-noexport|noprint|headertemplate|pagenum|mw-editsection|mw-cite-backlink|mw-empty-elt|toc|Z3988)\b/;
 const SIN_CIERRE = new Set(['br', 'hr', 'img', 'link', 'meta', 'wbr', 'input']);
 const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: '\u00A0' };
 

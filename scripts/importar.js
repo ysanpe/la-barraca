@@ -26,7 +26,7 @@
 // Módulos que vienen con Node.js (no hace falta instalar nada)
 const fs = require('node:fs');
 const path = require('node:path');
-const { convertirObra, guardarLibro, guardarOriginal, leerOriginal, rutaLibro } = require('./libros.js');
+const { convertirObra, guardarLibro, guardarOriginal, leerOriginal, numeroOriginal, rutaLibro } = require('./libros.js');
 const { vieneDeGutenbergDE } = require('./limpiar.js');
 const { descargarWikisource, enlaceWikisource } = require('./wikisource.js');
 
@@ -151,7 +151,8 @@ function leerColecciones() {
  *   - wikisource: las páginas (ver traducciones.js), si el texto de Gutenberg no sirve o no
  *     es libre. Entonces "textos" es el nombre del original: ["wikisource-1619-es"]
  *   - libro: autores, idiomas y temas, en las obras que solo están en Wikisource. Su id es
- *     nuestro y empieza en 900001, para no coincidir con ninguno de Gutenberg
+ *     nuestro y empieza en 900001, para no coincidir con ninguno de Gutenberg. También en las
+ *     que comparten libro con otra obra: textos: ["74087#empenos"] (ver libros.js)
  * Aquí añadimos "tematicas": los nombres de las colecciones donde está la obra.
  */
 function reunirObras(colecciones) {
@@ -330,10 +331,12 @@ async function obtenerMetadatosDelCsv(ids) {
 }
 
 /** Una obra que no está en Gutenberg, con la misma forma que los libros de Gutendex. */
-function libroPropio(id, { titulo, libro }) {
+function libroPropio(id, { titulo, libro, textos, wikisource }) {
   return {
     id,
     propio: true,
+    // El libro de Gutenberg en el que está, si lo hay
+    ...(textos && !wikisource && { gutenberg: numeroOriginal(textos[0]) }),
     title: titulo,
     authors: libro.autores.map(({ nombre, nacimiento, muerte }) => ({ name: nombre, birth_year: nacimiento, death_year: muerte })),
     translators: [],
@@ -408,7 +411,7 @@ function leerResumenRdf(rdf) {
  * en gutenberg.org. Si la ficha falla, la obra se importa igual, con null.
  */
 async function completarConFicha(libro, anterior) {
-  if (libro.propio) return; // no está en Gutenberg
+  if (libro.propio && !libro.gutenberg) return; // no está en Gutenberg
   libro.copyright ??= anterior?.copyright ?? null;
   if (!libro.summaries?.length) {
     libro.summaries = anterior?.resumen ? [anterior.resumen] : [];
@@ -417,7 +420,7 @@ async function completarConFicha(libro, anterior) {
 
   try {
     const respuesta = await pedirConReintentos(
-      `${WEB_GUTENBERG}/ebooks/${libro.id}.rdf`,
+      `${WEB_GUTENBERG}/ebooks/${libro.gutenberg ?? libro.id}.rdf`,
       `la ficha del libro ${libro.id}`
     );
     const rdf = await respuesta.text();
@@ -466,7 +469,7 @@ async function importarTexto(libro, ajustes = {}) {
   }
   for (const id of ajustes.textos ?? [libro.id]) {
     if (leerOriginal(id)) continue;
-    const url = id === libro.id ? urlDelTexto(libro.formats) : `${WEB_GUTENBERG}/ebooks/${id}.txt.utf-8`;
+    const url = id === libro.id ? urlDelTexto(libro.formats) : `${WEB_GUTENBERG}/ebooks/${numeroOriginal(id)}.txt.utf-8`;
     if (!url) {
       console.warn('   ⚠ Esta obra no tiene versión en texto plano; se omite el texto.');
       return false;
@@ -550,7 +553,7 @@ function crearEntradaCatalogo(libro, anterior, ajustes = {}) {
     // true si la ficha debe avisar de que la obra refleja prejuicios de su época.
     // Se decide al revisar la colección y se escribe a mano
     notaPrejuicios: anterior?.notaPrejuicios ?? false,
-    fuente: ajustes.wikisource ? enlaceWikisource(ajustes.wikisource) : `https://www.gutenberg.org/ebooks/${libro.id}`,
+    fuente: ajustes.wikisource ? enlaceWikisource(ajustes.wikisource) : `https://www.gutenberg.org/ebooks/${libro.gutenberg ?? libro.id}`,
     // Derechos en EE. UU.: false = dominio público, true = protegida, null = no se sabe
     // (lo de Wikisource es libre a los 95 años de publicarse)
     copyright: ajustes.wikisource ? new Date().getFullYear() <= ajustes.publicada + 95 : libro.copyright ?? anterior?.copyright ?? null,

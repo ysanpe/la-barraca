@@ -184,7 +184,7 @@ const CATALOGO = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 
 // Los originales de Wikisource se comprueban en wikisource.test.js
 for (const obra of CATALOGO.obras.filter(({ textos }) => !String(textos?.[0]).startsWith('wikisource-'))) {
   test(`No se pierde ninguna palabra: ${obra.titulo} (${obra.id})`, () => {
-    const original = leerTextoLimpio(obra.id);
+    const original = leerTextoLimpio(String(obra.textos?.[0]).includes('#') ? obra.textos[0] : obra.id);
     const { capitulos, notas } = convertirTexto(original, obra.formato);
     // Sin distinguir mayúsculas: los títulos del teatro y la poesía pasan a minúsculas.
     // En los franceses, además, añadimos las tildes que faltan y quitamos "CHAPITRE"
@@ -255,4 +255,34 @@ test('Los poemas señalados a mano pueden no tener título, y llevan prosa, part
   assert.match(capitulos[1].html, /class="verso"> {2}Grilos e ralos,\nsapos/);
   assert.match(capitulos[2].html, /class="dedicatoria"[\s\S]*<h3[^>]*>I<\/h3>[\s\S]*class="verso"/);
   assert.equal(notas.length, 1);
+});
+
+test('Cada edición de teatro marca los personajes a su manera, y se leen todas', () => {
+  const tipos = (texto, recorte) =>
+    convertirTexto(aplicarRecortes(texto, [recorte]), 'teatro').capitulos.flatMap(({ html }) => [...html.matchAll(/(?:<p id="[^"]*"(?: class="(\w+)")?|<(h3))>([\s\S]*?)<\/(?:p|h3)>/g)].map(([, tipo, titulo, dentro]) => `${tipo ?? titulo ?? 'prosa'}: ${dentro}`));
+
+  const ingles = 'ACT I\n\nSCENE I. A street.\n\n Enter Romeo.\n\nROMEO.\nBut soft, what light through yonder window breaks?\nIt is the east, and Juliet is the sun!\n\n [_Exit._]\n\nGREGORY.\nTo move is to stir; and to be valiant is to stand: therefore, if thou\nart moved, thou runn’st away.\n';
+  assert.deepEqual(tipos(ingles, { guion: 'ingles' }), [
+    'h3: Scene I. A street', 'acotacion: <em>Enter Romeo.</em>', 'personaje: ROMEO.',
+    'verso: But soft, what light through yonder window breaks?\nIt is the east, and Juliet is the sun!',
+    'acotacion: <em>[Exit.]</em>', 'personaje: GREGORY.',
+    'prosa: To move is to stir; and to be valiant is to stand: therefore, if thou art moved, thou runn’st away.',
+  ]);
+
+  const lineas = '## Acto I\n\n### Escena I\n\n=Campamento.=\n\nMACBETH, ROSS.\n\nMACBETH.\n\n¿Quién va?\n\n### Escena II\n\nROSS.\n\nYo.\n\n  (_Vase._)\n';
+  assert.deepEqual(tipos(lineas, { guion: 'lineas' }), [
+    'h3: Escena I', 'acotacion: <em>Campamento.</em>', 'presentes: MACBETH, ROSS.', 'personaje: MACBETH.', 'prosa: ¿Quién va?',
+    'h3: Escena II', 'personaje: ROSS.', 'prosa: Yo.', 'acotacion: (<em>Vase.</em>)',
+  ]);
+  assert.deepEqual(tipos('## Acto I\n\n### Escena I\n\nOFELIA sola\n\nOfelia\n\nAbajito está\n\ncubierto de flores\n', { guion: 'lineas', nombres: ['Ofelia'] }).slice(1), [
+    'presentes: OFELIA sola', 'personaje: OFELIA', 'verso: Abajito está\ncubierto de flores',
+  ]);
+
+  const rayas = 'JORNADA PRIMERA.\n\n    _Celia._--[_Ap._] ¡Qué buenas\n    nuevas me dan!\n    _D. Cár._--Calla, necio.\n\n    [_Dent._]--La justicia.\n';
+  assert.deepEqual(tipos(rayas, { guion: 'rayas' }), [
+    'personaje: Celia. <em>[Ap.]</em>', 'verso: ¡Qué buenas\nnuevas me dan!', 'personaje: D. Cár.', 'verso: Calla, necio.', 'acotacion: <em>[Dent.]</em>', 'verso: La justicia.',
+  ]);
+
+  const sangria = 'ACTO PRIMERO.\n\n(_Sale_ FLORES.)\n\n  FLORES\n\n  Señor, tuyos ser queremos.\n  Rey nuestro eres natural.\n';
+  assert.deepEqual(tipos(sangria, { guion: 'sangria' }), ['acotacion: <em>(Sale FLORES.)</em>', 'personaje: FLORES', 'verso: Señor, tuyos ser queremos.\nRey nuestro eres natural.']);
 });

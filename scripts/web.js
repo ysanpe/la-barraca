@@ -117,6 +117,9 @@ function idiomaEnFrase(codigo, idioma) {
 }
 
 /** Temáticas de una obra (los nombres de sus colecciones), para el filtro del inicio. */
+/** El género de una obra es el formato de su texto: prosa, poesía o teatro. */
+const generoDe = (obra) => obra.formato ?? 'prosa';
+
 function tematicasDe(obra, idioma) {
   return obra.tematicas.map((tematica) => IDIOMAS[idioma].tematicas[tematica] ?? tematica);
 }
@@ -209,6 +212,10 @@ function paginaInicio(obras, idioma = 'es') {
   const tematicas = ordenar(obras.flatMap((obra) => tematicasDe(obra, idioma)), idioma)
     .map((tematica) => `<option value="${escaparHtml(tematica)}">${escaparHtml(tematica)}</option>`)
     .join('');
+  const generos = Object.entries(t.generos)
+    .filter(([genero]) => obras.some((obra) => generoDe(obra) === genero))
+    .map(([genero, nombre]) => `<option value="${genero}">${nombre}</option>`)
+    .join('');
   // "Idiomas: alemán, español e inglés". Al filtrar, sitio.js lo vuelve a escribir
   const idiomasDe = (obra) => edicionesDe(obra).flatMap(({ idiomas }) => idiomas).map((codigo) => idiomaEnFrase(codigo, idioma));
   const idiomas = ordenar(obras.flatMap(idiomasDe), idioma);
@@ -224,7 +231,7 @@ function paginaInicio(obras, idioma = 'es') {
     // Se encuentra por su título en cualquier idioma: el original, los traducidos y el de sus traducciones
     const titulos = escaparHtml([...new Set([...edicionesDe(obra).map((edicion) => edicion.titulo), ...Object.values(TITULOS[obra.id] ?? {})])].join(' '));
     const traducciones = edicionesDe(obra).slice(1).map(({ idiomas: [codigo] }) => codigo).join(' ');
-    return `<li data-obra="${obra.id}" data-traducciones="${escaparHtml(traducciones)}" data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
+    return `<li data-obra="${obra.id}" data-traducciones="${escaparHtml(traducciones)}" data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-genero="${generoDe(obra)}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
 <a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
@@ -247,6 +254,7 @@ ${ESCENARIO}
 <form class="filtros" role="search" data-ninguna="${t.ningunaObra}" data-un-idioma="${t.unIdioma}" data-varios-idiomas="${t.variosIdiomas}" hidden>
 <label>${t.buscar}<input type="search" id="buscar" autocomplete="off"></label>
 <label>${t.tematica}<select id="tematica"><option value="">${t.todas}</option>${tematicas}</select></label>
+<label>${t.genero}<select id="genero"><option value="">${t.todosIdiomas}</option>${generos}</select></label>
 <label>${t.idioma}<select id="idioma"><option value="">${t.todosIdiomas}</option>${opcionesIdioma}</select></label>
 </form>
 <p class="idiomas" role="status">${escaparHtml(textoIdiomas)}</p>
@@ -329,6 +337,7 @@ ${notaPrejuicios}
 <h2>${t.datos}</h2>
 <dl class="datos">
 <dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, idioma).join(', '))}</dd>
+<dt>${t.genero}</dt><dd>${t.generos[generoDe(obra)]}</dd>
 <dt>${t.idioma}</dt><dd>${escaparHtml(obra.idiomas.map((codigo) => nombreIdioma(codigo, idioma)).join(', '))}</dd>
 ${temas ? `<dt>${t.temas}</dt><dd lang="en">${escaparHtml(temas)}</dd>` : ''}
 <dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${nombreFuente(obra.fuente) === 'Wikisource' ? 'Wikisource' : t.libroDeGutenberg(obra.id)}</a></dd>

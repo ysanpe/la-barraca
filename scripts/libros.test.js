@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { convertirObra, crearLibro, edicionesDe, juntarTomos, leerLibro, leerOrigenes, leerOriginal, pintarLibro, validarLibro } = require('./libros.js');
+const { convertirObra, crearLibro, edicionesDe, juntarTomos, leerLibro, leerOrigenes, leerOriginal, numeroOriginal, pintarLibro, validarLibro } = require('./libros.js');
 
 const DATOS = path.join(__dirname, '..', 'datos');
 const { obras } = JSON.parse(fs.readFileSync(path.join(DATOS, 'catalogo.json'), 'utf-8'));
@@ -61,8 +61,9 @@ const origenes = leerOrigenes();
 for (const obra of obras.flatMap(edicionesDe)) {
   test(`Tenemos el original y el libro coincide con él: ${obra.titulo} (${obra.id}, ${obra.idiomas[0]})`, () => {
     for (const texto of obra.textos) {
-      assert.ok(origenes[texto], 'falta el original');
-      assert.equal(leerOriginal(texto)?.sha256, origenes[texto].sha256, 'el original se ha estropeado');
+      const numero = numeroOriginal(texto);
+      assert.ok(origenes[numero], 'falta el original');
+      assert.equal(leerOriginal(texto)?.sha256, origenes[numero].sha256, 'el original se ha estropeado');
     }
     const libro = leerLibro(obra.id, obra.idiomas[0]);
     assert.deepEqual(validarLibro(libro), []);
