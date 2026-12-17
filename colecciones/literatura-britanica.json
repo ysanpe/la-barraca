@@ -1,6 +1,6 @@
 {
   "nombre": "Literatura británica",
-  "descripcion": "Novelas, relatos y teatro de Inglaterra y Escocia, de Shakespeare a Virginia Woolf.",
+  "descripcion": "Novela, relato, teatro y poesía de Inglaterra y Escocia, de Shakespeare a Virginia Woolf.",
   "ids": [
     1342,
     43,
@@ -14,14 +14,29 @@
     1513,
     1533,
     1531,
-    1524
+    1524,
+    1041,
+    26,
+    16950
   ],
   "ajustes": {
     "43": {
       "titulo": "Strange Case of Dr Jekyll and Mr Hyde"
     },
+    "26": {
+      "titulo": "Paradise Lost",
+      "formato": "poesia"
+    },
+    "1041": {
+      "titulo": "Sonnets",
+      "formato": "poesia"
+    },
     "1260": {
       "titulo": "Jane Eyre"
+    },
+    "16950": {
+      "titulo": "Goblin Market and Other Poems",
+      "formato": "poesia"
     },
     "1342": {
       "titulo": "Pride and Prejudice"

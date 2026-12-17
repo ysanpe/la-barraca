@@ -13,7 +13,7 @@
     "enlace": "https://fr.wikisource.org/wiki/La_Divine_Com%C3%A9die_(traduction_Lamennais)",
     "descargado": "2026-12-16"
   },
-  "ultimoParrafo": 901,
+  "ultimoParrafo": 903,
   "capitulos": [
     {"numero":null,"titulo":"Enfer","bloques":[]},
     {"numero":null,"titulo":"Chant premier","bloques":[
@@ -727,7 +727,9 @@
       {"tipo":"parrafo","texto":"Tel que, dans la tristesse de Lycurgue, devinrent deux fils en revoyant leur mère, tel devins-je, mais avec moins de fruit, quand j’entendis se nommer lui-même mon père et celui des autres meilleurs que moi, qui jamais chantèrent de douces et gracieuses rimes d’amour : et sans écouter ni parler, pensif, longtemps j’allai le regardant, et à cause du feu je ne m’approchai pas plus. Quand de regarder je fus rassasié, je m’offris à le servir, avec cette affirmation qui fait croire. Et lui à moi : « Par ce que j’entends, tu laisses en moi un tel vestige et si éclatant, que le Léthé ne peut ni l’effacer, ni l’obscurcir. Mais si est vrai ce que viennent de jurer tes paroles, dis-moi quelle est la cause pourquoi, parce que montrent ton dire et ton regard, je te suis cher. » Et moi à lui : — Vos doux vers, qui, autant que durera la langue moderne, rendront chers vos écrits. « O frère, » dit-il, « celui que mon doigt t’indique, » (et devant il montra un esprit,) « fut meilleur artisan du parler maternel : en vers d’amour et proses de romans, il a surpassé tous ; et laisse dire les sots, qui croient que l’emporte celui de Limoges ! Au bruit plus qu’au vrai ils prêtent l’oreille, et ainsi arrêtent leur jugement avant d’avoir écouté l’art ou la raison. Ainsi pour Guittone firent beaucoup d’anciens, de voix en voix lui donnant le prix, jusqu’à ce que par plusieurs le vrai l’a vaincu. Maintenant si t’est accordé un si grand privilège, qu’il te soit permis d’aller au cloître dans lequel du collège le Christ est abbé, dis-lui pour moi des Pater, autant qu’en avons besoin, nous de ce monde où n’est plus nôtre le pouvoir de pécher. »","id":"p-589"},
       {"tipo":"parrafo","texto":"Puis, peut-être pour faire place à un autre qui était près de lui, il disparut à travers le feu, comme à travers l’eau le poisson qui descend au fond.","id":"p-590"},
       {"tipo":"parrafo","texto":"Je m’avançai un peu vers celui qu’il m’avait montré, et dis que mon désir préparait à son nom une gracieuse demeure. Il commença libéralement à dire :","id":"p-591"},
-      {"tipo":"verso","texto":"« _Tant m’abbellis vostre cortois deman_,\n_Chi eu no me puous_, _ne vueil à vos cobrire_ ;\n_Jeu sui Arnaut_, _che plor e vai cantan_ :\n_Con si tost vei la spassada folor_.\n_E vei jauzen lo joi_, _che sper denan_.\n_Ara os prec per aquella valor_,\n_Che os guida al som della scalina_,\n_Sovigna os a temps de ma dolor_. »","id":"p-592"},
+      {"tipo":"verso","texto":"« _Tant m’abbellis vostre cortois deman_,\n_Chi eu no me puous_, _ne vueil à vos cobrire_ ;","id":"p-592"},
+      {"tipo":"verso","texto":"_Jeu sui Arnaut_, _che plor e vai cantan_ :\n_Con si tost vei la spassada folor_.\n_E vei jauzen lo joi_, _che sper denan_.","id":"p-902"},
+      {"tipo":"verso","texto":"_Ara os prec per aquella valor_,\n_Che os guida al som della scalina_,\n_Sovigna os a temps de ma dolor_. »","id":"p-903"},
       {"tipo":"parrafo","texto":"Puis il se cacha dans le feu qui les épure.","id":"p-593"}
     ]},
     {"numero":null,"titulo":"Chant vingt-septième","bloques":[

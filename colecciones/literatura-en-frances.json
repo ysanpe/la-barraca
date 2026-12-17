@@ -1,6 +1,6 @@
 {
   "nombre": "Literatura en francés",
-  "descripcion": "Novelas francesas fundamentales, de «La Princesse de Clèves» a Proust.",
+  "descripcion": "Novela, poesía y teatro de Francia, de Molière a Proust.",
   "ids": [
     48359,
     6838,
@@ -11,9 +11,22 @@
     11131,
     34204,
     18797,
-    17489
+    17489,
+    6099,
+    20498
   ],
   "ajustes": {
+    "6099": {
+      "titulo": "Les Fleurs du mal",
+      "formato": "poesia",
+      "publicada": 1861,
+      "textos": ["wikisource-6099-fr"],
+      "wikisource": {"idioma": "fr", "obra": "Les Fleurs du mal (1861)", "paginas": ["Les Fleurs du mal (1861)/Texte entier"]}
+    },
+    "20498": {
+      "titulo": "Le Médecin malgré lui",
+      "formato": "teatro"
+    },
     "48359": {
       "titulo": "Madame Bovary"
     },

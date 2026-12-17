@@ -1,4 +1,9 @@
 {
+  "26": {
+    "enlace": "https://www.gutenberg.org/ebooks/26",
+    "descargado": "2026-12-17",
+    "sha256": "aeedc9f33e0c2a6422d2f557462fb87cd2430974c6aed30a26803be5394a741a"
+  },
   "43": {
     "enlace": "https://www.gutenberg.org/ebooks/43",
     "descargado": "2026-12-15",
@@ -48,6 +53,16 @@
     "enlace": "https://www.gutenberg.org/ebooks/1012",
     "descargado": "2026-12-16",
     "sha256": "568035b4af7bda4f69f8ed5dea160f59bcf5b9371c7f2a62a97f94b826c0c1c6"
+  },
+  "1041": {
+    "enlace": "https://www.gutenberg.org/ebooks/1041",
+    "descargado": "2026-12-17",
+    "sha256": "4a3a5466591e30ca93b2c19daeb24770bb08833b57b1616c972b97246e23580f"
+  },
+  "1065": {
+    "enlace": "https://www.gutenberg.org/ebooks/1065",
+    "descargado": "2026-12-17",
+    "sha256": "3ac57a5bb19230923d10acac3dfaccb605bb908dedca3606242fe0b69bec894b"
   },
   "1237": {
     "enlace": "https://www.gutenberg.org/ebooks/1237",
@@ -149,6 +164,11 @@
     "descargado": "2026-12-15",
     "sha256": "dea1f82d1c6b9b978a5d3f0d7afdef9759e7dc477fdbc4fc94158b3ee4392cff"
   },
+  "12242": {
+    "enlace": "https://www.gutenberg.org/ebooks/12242",
+    "descargado": "2026-12-17",
+    "sha256": "f4421418353de2737c9bfe3db1e4657534b6b8ae2a8603f31de2d77678d18791"
+  },
   "12888": {
     "enlace": "https://www.gutenberg.org/ebooks/12888",
     "descargado": "2026-12-15",
@@ -194,6 +214,11 @@
     "descargado": "2026-12-15",
     "sha256": "358c15319df5775b5e62b26da76b806ec886f0f95874be67703632b77e373332"
   },
+  "16950": {
+    "enlace": "https://www.gutenberg.org/ebooks/16950",
+    "descargado": "2026-12-17",
+    "sha256": "c7966d8c8997e51eccbcf1ec6c8709352cd73c2a70b2c3f44a893cb0fc871b26"
+  },
   "16961": {
     "enlace": "https://www.gutenberg.org/ebooks/16961",
     "descargado": "2026-12-15",
@@ -234,10 +259,20 @@
     "descargado": "2026-12-16",
     "sha256": "d78e6ddc87cc5971b1a0107ae06f19b4cc63030553fcdfd94929c7472f0d470d"
   },
+  "18457": {
+    "enlace": "https://www.gutenberg.org/ebooks/18457",
+    "descargado": "2026-12-17",
+    "sha256": "55438a28652a1c58875b60cd7f9520b7967b04407414ce5c01404403b40a35d4"
+  },
   "18797": {
     "enlace": "https://www.gutenberg.org/ebooks/18797",
     "descargado": "2026-12-15",
     "sha256": "05efcaad286c5d4b8a5b2c17833bfd79ea401b5ccd3064b5056c5dde913949f1"
+  },
+  "20498": {
+    "enlace": "https://www.gutenberg.org/ebooks/20498",
+    "descargado": "2026-12-17",
+    "sha256": "c230b5b860730a6adc529ed59445f14f3589ccd149fe5aaffc2f950dcaf71575"
   },
   "21282": {
     "enlace": "https://www.gutenberg.org/ebooks/21282",
@@ -394,6 +429,11 @@
     "descargado": "2026-12-15",
     "sha256": "b8d48b66fb989b37ba75b91f810e80a264e660c54fc264f1fe1806d841707132"
   },
+  "55236": {
+    "enlace": "https://www.gutenberg.org/ebooks/55236",
+    "descargado": "2026-12-17",
+    "sha256": "d0cd838fde6c6a36bc46a24ed3f14ad184b0270f855ed61db51ff88e6a1e0b98"
+  },
   "55860": {
     "enlace": "https://www.gutenberg.org/ebooks/55860",
     "descargado": "2026-12-15",
@@ -418,6 +458,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/60198",
     "descargado": "2026-12-16",
     "sha256": "ef00be27398a86e90f93f2f06172f893d7c2820eb649322def5dba682787e354"
+  },
+  "60927": {
+    "enlace": "https://www.gutenberg.org/ebooks/60927",
+    "descargado": "2026-12-17",
+    "sha256": "9486f2d5584a0d1e95d3d2ba6a2d0ce50bf9d94b77aff019aa492a7e73b1008f"
   },
   "61202": {
     "enlace": "https://www.gutenberg.org/ebooks/61202",
@@ -473,6 +518,11 @@
     "enlace": "https://www.gutenberg.org/ebooks/66902",
     "descargado": "2026-12-16",
     "sha256": "fb3c3b8e8398983ac9151e2a77364a2e4f6ab820bc1d7d866a45ec212e2ab0a5"
+  },
+  "67092": {
+    "enlace": "https://www.gutenberg.org/ebooks/67092",
+    "descargado": "2026-12-17",
+    "sha256": "a35c30b7492761fdf89b60a946e7f18e0290c3769fc93e51b857e669746d2f70"
   },
   "67231": {
     "enlace": "https://www.gutenberg.org/ebooks/67231",
@@ -673,5 +723,35 @@
     "enlace": "https://es.wikisource.org/wiki/Hamlet_(Inarco_Celenio_trad.)",
     "descargado": "2026-12-16",
     "sha256": "899b3e5e2ec73f92e665c268f146159fc4c57e548de42f378fa9f083bd23c5f1"
+  },
+  "wikisource-6099-fr": {
+    "enlace": "https://fr.wikisource.org/wiki/Les_Fleurs_du_mal_(1861)",
+    "descargado": "2026-12-17",
+    "sha256": "54f5d97afef9af2ccf28045fd95f13658ba51f651c193ebd29da3e12805e2eaf"
+  },
+  "wikisource-900008-en": {
+    "enlace": "https://en.wikisource.org/wiki/Miss_Lulu_Bett_(play)",
+    "descargado": "2026-12-17",
+    "sha256": "61e2cd90ec07b71ddd4d4b2fb03a659d31df6b71fb7a2fbcc4c93ae27688f136"
+  },
+  "wikisource-900009-it": {
+    "enlace": "https://it.wikisource.org/wiki/La_locandiera",
+    "descargado": "2026-12-17",
+    "sha256": "5bede2a4ee94a755b77e4d5492b295931fc9cd31b6f465dde7db658712cebba0"
+  },
+  "wikisource-1065-es": {
+    "enlace": "https://es.wikisource.org/wiki/El_cuervo_(P%C3%A9rez_Bonalde_tr.)",
+    "descargado": "2026-12-17",
+    "sha256": "aff0ae89dfe846db492c5fe6bba9f050b9be52c3131b7e9bc3d64e0f6cca22c1"
+  },
+  "wikisource-55236-es": {
+    "enlace": "https://es.wikisource.org/wiki/Cantos_de_Leopardi",
+    "descargado": "2026-12-17",
+    "sha256": "e5ee265bd1917fe2f32655e48f292dbe8e61bd94e2c746f9e18aad0e223b5291"
+  },
+  "wikisource-18457-es": {
+    "enlace": "https://es.wikisource.org/wiki/Seis_personajes_en_busca_de_autor_(Azzati_tr.)",
+    "descargado": "2026-12-17",
+    "sha256": "a2e7d7a4548cf7cf194a585d1ab1ff7a3122fa3b180da82128df3f52300caca4"
   }
 }

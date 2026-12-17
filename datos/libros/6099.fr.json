@@ -1,0 +1,1133 @@
+{
+  "version": 1,
+  "obra": 6099,
+  "idioma": "fr",
+  "titulo": "Les Fleurs du mal",
+  "autores": [
+    "Baudelaire, Charles"
+  ],
+  "traductor": null,
+  "formato": "poesia",
+  "fuente": {
+    "nombre": "Wikisource",
+    "enlace": "https://fr.wikisource.org/wiki/Les_Fleurs_du_mal_(1861)",
+    "descargado": "2026-12-17"
+  },
+  "ultimoParrafo": 1547,
+  "capitulos": [
+    {"numero":null,"titulo":"Dédicace","bloques":[
+      {"tipo":"verso","texto":"Au poëte impeccable\nAu parfait magicien ès lettres françaises\nÀ mon très-cher et très-vénéré\nMaître et ami\nThéophile Gautier\nAvec les sentiments\nDe la plus profonde humilité\nJe dédie\nCes fleurs maladives","id":"p-1337"},
+      {"tipo":"firma","texto":"C. B.","id":"p-1338"}
+    ]},
+    {"numero":null,"titulo":"Au lecteur","bloques":[
+      {"tipo":"verso","texto":"La sottise, l’erreur, le péché, la lésine,\nOccupent nos esprits et travaillent nos corps,\nEt nous alimentons nos aimables remords,\nComme les mendiants nourrissent leur vermine.","id":"p-7"},
+      {"tipo":"verso","texto":"Nos péchés sont têtus, nos repentirs sont lâches ;\nNous nous faisons payer grassement nos aveux,\nEt nous rentrons gaiement dans le chemin bourbeux,\nCroyant par de vils pleurs laver toutes nos taches.","id":"p-8"},
+      {"tipo":"verso","texto":"Sur l’oreiller du mal c’est Satan Trismégiste\nQui berce longuement notre esprit enchanté,\nEt le riche métal de notre volonté\nEst tout vaporisé par ce savant chimiste.","id":"p-9"},
+      {"tipo":"verso","texto":"C’est le Diable qui tient les fils qui nous remuent !\nAux objets répugnants nous trouvons des appas ;\nChaque jour vers l’Enfer nous descendons d’un pas,\nSans horreur, à travers des ténèbres qui puent.","id":"p-1339"},
+      {"tipo":"verso","texto":"Ainsi qu’un débauché pauvre qui baise et mange\nLe sein martyrisé d’une antique catin,\nNous volons au passage un plaisir clandestin\nQue nous pressons bien fort comme une vieille orange.","id":"p-1340"},
+      {"tipo":"verso","texto":"Serré, fourmillant, comme un million d’helminthes,\nDans nos cerveaux ribote un peuple de Démons,\nEt, quand nous respirons, la Mort dans nos poumons\nDescend, fleuve invisible, avec de sourdes plaintes.","id":"p-1341"},
+      {"tipo":"verso","texto":"Si le viol, le poison, le poignard, l’incendie,\nN’ont pas encor brodé de leurs plaisants dessins\nLe canevas banal de nos piteux destins,\nC’est que notre âme, hélas ! n’est pas assez hardie.","id":"p-1342"},
+      {"tipo":"verso","texto":"Mais parmi les chacals, les panthères, les lices,\nLes singes, les scorpions, les vautours, les serpents,\nLes monstres glapissants, hurlants, grognants, rampants,\nDans la ménagerie infâme de nos vices,","id":"p-1343"},
+      {"tipo":"verso","texto":"Il en est un plus laid, plus méchant, plus immonde !\nQuoiqu’il ne pousse ni grands gestes ni grands cris,\nIl ferait volontiers de la terre un débris\nEt dans un bâillement avalerait le monde ;","id":"p-1344"},
+      {"tipo":"verso","texto":"C’est l’Ennui ! — l’œil chargé d’un pleur involontaire,\nIl rêve d’échafauds en fumant son houka.\nTu le connais, lecteur, ce monstre délicat,\n— Hypocrite lecteur, — mon semblable, — mon frère !","id":"p-1345"}
+    ]},
+    {"numero":null,"titulo":"Spleen et idéal","bloques":[]},
+    {"numero":"I","titulo":"Bénédiction","bloques":[
+      {"tipo":"verso","texto":"Lorsque, par un décret des puissances supremes,\nLe Poëte apparaît en ce monde ennuyé,\nSa mère épouvantée et pleine de blasphèmes\nCrispe ses poings vers Dieu, qui la prend en pitié :","id":"p-1346"},
+      {"tipo":"verso","texto":"— « Ah ! que n’ai-je mis bas tout un nœud de vipères,\nPlutôt que de nourrir cette dérision !\nMaudite soit la nuit aux plaisirs éphémères\nOù mon ventre a conçu mon expiation !","id":"p-1347"},
+      {"tipo":"verso","texto":"Puisque tu m’as choisie entre toutes les femmes\nPour être le dégoût de mon triste mari,\nEt que je ne puis pas rejeter dans les flammes,\nComme un billet d’amour, ce monstre rabougri,","id":"p-21"},
+      {"tipo":"verso","texto":"Je ferai rejaillir ta haine qui m’accable\nSur l’instrument maudit de tes méchancetés,\nEt je tordrai si bien cet arbre misérable,\nQu’il ne pourra pousser ses boutons empestés ! »","id":"p-22"},
+      {"tipo":"verso","texto":"Elle ravale ainsi l’écume de sa haine,\nEt, ne comprenant pas les desseins éternels,\nElle-même prépare au fond de la Géhenne\nLes bûchers consacrés aux crimes maternels.","id":"p-23"},
+      {"tipo":"verso","texto":"Pourtant, sous la tutelle invisible d’un Ange,\nL’Enfant déshérité s’enivre de soleil,\nEt dans tout ce qu’il boit et dans tout ce qu’il mange\nRetrouve l’ambroisie et le nectar vermeil.","id":"p-1348"},
+      {"tipo":"verso","texto":"Il joue avec le vent, cause avec le nuage,\nEt s’enivre en chantant du chemin de la croix ;\nEt l’Esprit qui le suit dans son pèlerinage\nPleure de le voir gai comme un oiseau des bois.","id":"p-25"},
+      {"tipo":"verso","texto":"Tous ceux qu’il veut aimer l’observent avec crainte,\nOu bien, s’enhardissant de sa tranquillité,\nCherchent à qui saura lui tirer une plainte,\nEt font sur lui l’essai de leur férocité.","id":"p-1349"},
+      {"tipo":"verso","texto":"Dans le pain et le vin destinés à sa bouche\nIls mêlent de la cendre avec d’impurs crachats ;\nAvec hypocrisie ils jettent ce qu’il touche,\nEt s’accusent d’avoir mis leurs pieds dans ses pas.","id":"p-27"},
+      {"tipo":"verso","texto":"Sa femme va criant sur les places publiques :\n« Puisqu’il me trouve assez belle pour m’adorer,\nJe ferai le métier des idoles antiques,\nEt comme elles je veux me faire redorer ;","id":"p-28"},
+      {"tipo":"verso","texto":"Et je me soûlerai de nard, d’encens, de myrrhe,\nDe génuflexions, de viandes et de vins,\nPour savoir si je puis dans un cœur qui m’admire\nUsurper en riant les hommages divins !","id":"p-29"},
+      {"tipo":"verso","texto":"Et, quand je m’ennuierai de ces farces impies,\nJe poserai sur lui ma frêle et forte main ;\nEt mes ongles, pareils aux ongles des harpies,\nSauront jusqu’à son cœur se frayer un chemin.","id":"p-30"},
+      {"tipo":"verso","texto":"Comme un tout jeune oiseau qui tremble et qui palpite,\nJ’arracherai ce cœur tout rouge de son sein,\nEt, pour rassasier ma bête favorite,\nJe le lui jetterai par terre avec dédain ! »","id":"p-1350"},
+      {"tipo":"verso","texto":"Vers le Ciel, où son œil voit un trône splendide,\nLe Poëte serein lève ses bras pieux,\nEt les vastes éclairs de son esprit lucide\nLui dérobent l’aspect des peuples furieux :","id":"p-32"},
+      {"tipo":"verso","texto":"— « Soyez béni, mon Dieu, qui donnez la souffrance\nComme un divin remède à nos impuretés\nEt comme la meilleure et la plus pure essence\nQui prépare les forts aux saintes voluptés !","id":"p-33"},
+      {"tipo":"verso","texto":"Je sais que vous gardez une place au Poëte\nDans les rangs bienheureux des saintes Légions,\nEt que vous l’invitez à l’éternelle fête\nDes Trônes, des Vertus, des Dominations.","id":"p-34"},
+      {"tipo":"verso","texto":"Je sais que la douleur est la noblesse unique\nOù ne mordront jamais la terre et les enfers,\nEt qu’il faut pour tresser ma couronne mystique\nImposer tous les temps et tous les univers.","id":"p-35"},
+      {"tipo":"verso","texto":"Mais les bijoux perdus de l’antique Palmyre,\nLes métaux inconnus, les perles de la mer,\nPar votre main montés, ne pourraient pas suffire\nÀ ce beau diadème éblouissant et clair ;","id":"p-36"},
+      {"tipo":"verso","texto":"Car il ne sera fait que de pure lumière,\nPuisée au foyer saint des rayons primitifs,\nEt dont les yeux mortels, dans leur splendeur entière,\nNe sont que des miroirs obscurcis et plaintifs ! »","id":"p-1351"}
+    ]},
+    {"numero":"II","titulo":"L’albatros","bloques":[
+      {"tipo":"verso","texto":"Souvent, pour s’amuser, les hommes d’équipage\nPrennent des albatros, vastes oiseaux des mers,\nQui suivent, indolents compagnons de voyage,\nLe navire glissant sur les gouffres amers.","id":"p-40"},
+      {"tipo":"verso","texto":"À peine les ont-ils déposés sur les planches,\nQue ces rois de l’azur, maladroits et honteux,\nLaissent piteusement leurs grandes ailes blanches\nComme des avirons traîner à côté d’eux.","id":"p-41"},
+      {"tipo":"verso","texto":"Ce voyageur ailé, comme il est gauche et veule !\nLui, naguère si beau, qu’il est comique et laid !\nL’un agace son bec avec un brûle-gueule,\nL’autre mime, en boitant, l’infirme qui volait !","id":"p-42"},
+      {"tipo":"verso","texto":"Le Poëte est semblable au prince des nuées\nQui hante la tempête et se rit de l’archer ;\nExilé sur le sol au milieu des huées,\nSes ailes de géant l’empêchent de marcher.","id":"p-43"}
+    ]},
+    {"numero":"III","titulo":"Élévation","bloques":[
+      {"tipo":"verso","texto":"Au-dessus des étangs, au-dessus des vallées,\nDes montagnes, des bois, des nuages, des mers,\nPar delà le soleil, par delà les éthers,\nPar delà les confins des sphères étoilées,","id":"p-46"},
+      {"tipo":"verso","texto":"Mon esprit, tu te meus avec agilité,\nEt, comme un bon nageur qui se pâme dans l’onde,\nTu sillonnes gaiement l’immensité profonde\nAvec une indicible et mâle volupté.","id":"p-47"},
+      {"tipo":"verso","texto":"Envole-toi bien loin de ces miasmes morbides ;\nVa te purifier dans l’air supérieur,\nEt bois, comme une pure et divine liqueur,\nLe feu clair qui remplit les espaces limpides.","id":"p-48"},
+      {"tipo":"verso","texto":"Derrière les ennuis et les vastes chagrins\nQui chargent de leur poids l’existence brumeuse,\nHeureux celui qui peut d’une aile vigoureuse\nS’élancer vers les champs lumineux et sereins ;","id":"p-49"},
+      {"tipo":"verso","texto":"Celui dont les pensers, comme des alouettes,\nVers les cieux le matin prennent un libre essor,\n— Qui plane sur la vie, et comprend sans effort\nLe langage des fleurs et des choses muettes !","id":"p-50"}
+    ]},
+    {"numero":"IV","titulo":"Correspondances","bloques":[
+      {"tipo":"verso","texto":"La Nature est un temple où de vivants piliers\nLaissent parfois sortir de confuses paroles ;\nL’homme y passe à travers des forêts de symboles\nQui l’observent avec des regards familiers.","id":"p-53"},
+      {"tipo":"verso","texto":"Comme de longs échos qui de loin se confondent\nDans une ténébreuse et profonde unité,\nVaste comme la nuit et comme la clarté,\nLes parfums, les couleurs et les sons se répondent.","id":"p-54"},
+      {"tipo":"verso","texto":"Il est des parfums frais comme des chairs d’enfants,\nDoux comme les hautbois, verts comme les prairies,\n— Et d’autres, corrompus, riches et triomphants,","id":"p-1352"},
+      {"tipo":"verso","texto":"Ayant l’expansion des choses infinies,\nComme l’ambre, le musc, le benjoin et l’encens,\nQui chantent les transports de l’esprit et des sens.","id":"p-1353"}
+    ]},
+    {"numero":"V","titulo":null,"primerVerso":"J’aime le souvenir de ces époques nues","bloques":[
+      {"tipo":"verso","texto":"J’aime le souvenir de ces époques nues,\nDont Phœbus se plaisait à dorer les statues.\nAlors l’homme et la femme en leur agilité\nJouissaient sans mensonge et sans anxiété,\nEt, le ciel amoureux leur caressant l’échine,\nExerçaient la santé de leur noble machine.\nCybèle alors, fertile en produits généreux,\nNe trouvait point ses fils un poids trop onéreux,\nMais, louve au cœur gonflé de tendresses communes,\nAbreuvait l’univers à ses tetines brunes.\nL’homme, élégant, robuste et fort, avait le droit\nD’être fier des beautés qui le nommaient leur roi ;\nFruits purs de tout outrage et vierges de gerçures,\nDont la chair lisse et ferme appelait les morsures !","id":"p-1354"},
+      {"tipo":"verso","texto":"Le Poëte aujourd’hui, quand il veut concevoir\nCes natives grandeurs, aux lieux où se font voir\nLa nudité de l’homme et celle de la femme,\nSent un froid ténébreux envelopper son âme\nDevant ce noir tableau plein d’épouvantement.\nÔ monstruosités pleurant leur vêtement !\nÔ ridicules troncs ! torses dignes des masques !\nÔ pauvres corps tordus, maigres, ventrus ou flasques,\nQue le dieu de l’Utile, implacable et serein,\nEnfants, emmaillota dans ses langes d’airain !\nEt vous, femmes, hélas ! pâles comme des cierges,\nQue ronge et que nourrit la débauche, et vous, vierges,\nDu vice maternel traînant l’hérédité\nEt toutes les hideurs de la fécondité !","id":"p-1355"},
+      {"tipo":"verso","texto":"Nous avons, il est vrai, nations corrompues,\nAux peuples anciens des beautés inconnues :\nDes visages rongés par les chancres du cœur,\nEt comme qui dirait des beautés de langueur ;\nMais ces inventions de nos muses tardives\nN’empêcheront jamais les races maladives\nDe rendre à la jeunesse un hommage profond,\n— À la sainte jeunesse, à l’air simple, au doux front,\nÀ l’œil limpide et clair ainsi qu’une eau courante,\nEt qui va répandant sur tout, insouciante\nComme l’azur du ciel, les oiseaux et les fleurs,\nSes parfums, ses chansons et ses douces chaleurs !","id":"p-1356"}
+    ]},
+    {"numero":"VI","titulo":"Les phares","bloques":[
+      {"tipo":"verso","texto":"Rubens, fleuve d’oubli, jardin de la paresse,\nOreiller de chair fraîche où l’on ne peut aimer,\nMais où la vie afflue et s’agite sans cesse,\nComme l’air dans le ciel et la mer dans la mer ;","id":"p-63"},
+      {"tipo":"verso","texto":"Léonard de Vinci, miroir profond et sombre,\nOù des anges charmants, avec un doux souris\nTout chargé de mystère, apparaissent à l’ombre\nDes glaciers et des pins qui ferment leur pays ;","id":"p-64"},
+      {"tipo":"verso","texto":"Rembrandt, triste hôpital tout rempli de murmures,\nEt d’un grand crucifix décoré seulement,\nOù la prière en pleurs s’exhale des ordures,\nEt d’un rayon d’hiver traversé brusquement ;","id":"p-65"},
+      {"tipo":"verso","texto":"Michel-Ange, lieu vague où l’on voit des Hercules\nSe mêler à des Christs, et se lever tout droits\nDes fantômes puissants qui dans les crépuscules\nDéchirent leur suaire en étirant leurs doigts ;","id":"p-66"},
+      {"tipo":"verso","texto":"Colères de boxeur, impudences de faune,\nToi qui sus ramasser la beauté des goujats,\nGrand cœur gonflé d’orgueil, homme débile et jaune,\nPuget, mélancolique empereur des forçats ;","id":"p-67"},
+      {"tipo":"verso","texto":"Watteau, ce carnaval où bien des cœurs illustres,\nComme des papillons, errent en flamboyant,\nDécors frais et léger éclairés par des lustres\nQui versent la folie à ce bal tournoyant ;","id":"p-68"},
+      {"tipo":"verso","texto":"Goya, cauchemar plein de choses inconnues,\nDe fœtus qu’on fait cuire au milieu des sabbats,\nDe vieilles au miroir et d’enfants toutes nues,\nPour tenter les démons ajustant bien leurs bas ;","id":"p-69"},
+      {"tipo":"verso","texto":"Delacroix, lac de sang hanté des mauvais anges,\nOmbragé par un bois de sapins toujours vert,\nOù, sous un ciel chagrin, des fanfares étranges\nPassent, comme un soupir étouffé de Weber ;","id":"p-70"},
+      {"tipo":"verso","texto":"Ces malédictions, ces blasphèmes, ces plaintes,\nCes extases, ces cris, ces pleurs, ces _Te Deum,_\nSont un écho redit par mille labyrinthes ;\nC’est pour les cœurs mortels un divin opium !","id":"p-71"},
+      {"tipo":"verso","texto":"C’est un cri répété par mille sentinelles,\nUn ordre renvoyé par mille porte-voix ;\nC’est un phare allumé sur mille citadelles,\nUn appel de chasseurs perdus dans les grands bois !","id":"p-72"},
+      {"tipo":"verso","texto":"Car c’est vraiment, Seigneur, le meilleur témoignage\nQue nous puissions donner de notre dignité\nQue cet ardent sanglot qui roule d’âge en âge\nEt vient mourir au bord de votre éternité !","id":"p-1357"}
+    ]},
+    {"numero":"VII","titulo":"La muse malade","bloques":[
+      {"tipo":"verso","texto":"Ma pauvre muse, hélas ! qu’as-tu donc ce matin ?\nTes yeux creux sont peuplés de visions nocturnes,\nEt je vois tour à tour réfléchis sur ton teint\nLa folie et l’horreur, froides et taciturnes.","id":"p-76"},
+      {"tipo":"verso","texto":"Le succube verdâtre et le rose lutin\nT’ont-ils versé la peur et l’amour de leurs urnes ?\nLe cauchemar, d’un poing despotique et mutin,\nT’a-t-il noyée au fond d’un fabuleux Minturnes ?","id":"p-77"},
+      {"tipo":"verso","texto":"Je voudrais qu’exhalant l’odeur de la santé\nTon sein de pensers forts fût toujours fréquenté,\nEt que ton sang chrétien coulât à flots rhythmiques,","id":"p-1358"},
+      {"tipo":"verso","texto":"Comme les sons nombreux des syllabes antiques,\nOù règnent tour à tour le père des chansons,\nPhœbus, et le grand Pan, le seigneur des moissons.","id":"p-79"}
+    ]},
+    {"numero":"VIII","titulo":"La muse vénale","bloques":[
+      {"tipo":"verso","texto":"Ô muse de mon cœur, amante des palais,\nAuras-tu, quand Janvier lâchera ses Borées,\nDurant les noirs ennuis des neigeuses soirées,\nUn tison pour chauffer tes deux pieds violets ?","id":"p-82"},
+      {"tipo":"verso","texto":"Ranimeras-tu donc tes épaules marbrées\nAux nocturnes rayons qui percent les volets ?\nSentant ta bourse à sec autant que ton palais,\nRécolteras-tu l’or des voûtes azurées ?","id":"p-83"},
+      {"tipo":"verso","texto":"Il te faut, pour gagner ton pain de chaque soir,\nComme un enfant de chœur, jouer de l’encensoir,\nChanter des _Te Deum_ auxquels tu ne crois guère,","id":"p-84"},
+      {"tipo":"verso","texto":"Ou, saltimbanque à jeun, étaler tes appas\nEt ton rire trempé de pleurs qu’on ne voit pas,\nPour faire épanouir la rate du vulgaire.","id":"p-85"}
+    ]},
+    {"numero":"IX","titulo":"Le mauvais moine","bloques":[
+      {"tipo":"verso","texto":"Les cloîtres anciens sur leurs grandes murailles\nÉtalaient en tableaux la sainte Vérité,\nDont l’effet, réchauffant les pieuses entrailles,\nTempérait la froideur de leur austérité.","id":"p-88"},
+      {"tipo":"verso","texto":"En ces temps où du Christ florissaient les semailles,\nPlus d’un illustre moine, aujourd’hui peu cité,\nPrenant pour atelier le champ des funérailles,\nGlorifiait la Mort avec simplicité.","id":"p-1359"},
+      {"tipo":"verso","texto":"— Mon âme est un tombeau que, mauvais cénobite,\nDepuis l’éternité je parcours et j’habite ;\nRien n’embellit les murs de ce cloître odieux.","id":"p-90"},
+      {"tipo":"verso","texto":"Ô moine fainéant ! quand saurai-je donc faire\nDu spectacle vivant de ma triste misère\nLe travail de mes mains et l’amour de mes yeux ?","id":"p-91"}
+    ]},
+    {"numero":"X","titulo":"L’ennemi","bloques":[
+      {"tipo":"verso","texto":"Ma jeunesse ne fut qu’un ténébreux orage,\nTraversé çà et là par de brillants soleils ;\nLe tonnerre et la pluie ont fait un tel ravage,\nQu’il reste en mon jardin bien peu de fruits vermeils.","id":"p-1360"},
+      {"tipo":"verso","texto":"Voilà que j’ai touché l’automne des idées,\nEt qu’il faut employer la pelle et les râteaux\nPour rassembler à neuf les terres inondées,\nOù l’eau creuse des trous grands comme des tombeaux.","id":"p-1361"},
+      {"tipo":"verso","texto":"Et qui sait si les fleurs nouvelles que je rêve\nTrouveront dans ce sol lavé comme une grève\nLe mystique aliment qui ferait leur vigueur ?","id":"p-96"},
+      {"tipo":"verso","texto":"— Ô douleur ! ô douleur ! Le Temps mange la vie,\nEt l’obscur Ennemi qui nous ronge le cœur\nDu sang que nous perdons croît et se fortifie !","id":"p-97"}
+    ]},
+    {"numero":"XI","titulo":"Le guignon","bloques":[
+      {"tipo":"verso","texto":"Pour soulever un poids si lourd,\nSisyphe, il faudrait ton courage !\nBien qu’on ait du cœur à l’ouvrage,\nL’Art est long et le Temps est court.","id":"p-100"},
+      {"tipo":"verso","texto":"Loin des sépultures célèbres,\nVers un cimetière isolé,\nMon cœur, comme un tambour voilé,\nVa battant des marches funèbres.","id":"p-101"},
+      {"tipo":"verso","texto":"— Maint joyau dort enseveli\nDans les ténèbres et l’oubli,\nBien loin des pioches et des sondes ;","id":"p-102"},
+      {"tipo":"verso","texto":"Mainte fleur épanche à regret\nSon parfum doux comme un secret\nDans les solitudes profondes.","id":"p-103"}
+    ]},
+    {"numero":"XII","titulo":"La vie antérieure","bloques":[
+      {"tipo":"verso","texto":"J’ai longtemps habité sous de vastes portiques\nQue les soleils marins teignaient de mille feux,\nEt que leurs grands piliers, droits et majestueux,\nRendaient pareils, le soir, aux grottes basaltiques.","id":"p-1362"},
+      {"tipo":"verso","texto":"Les houles, en roulant les images des cieux,\nMêlaient d’une façon solennelle et mystique\nLes tout-puissants accords de leur riche musique\nAux couleurs du couchant reflété par mes yeux.","id":"p-107"},
+      {"tipo":"verso","texto":"C’est là que j’ai vécu dans les voluptés calmes,\nAu milieu de l’azur, des vagues, des splendeurs\nEt des esclaves nus, tout imprégnés d’odeurs,","id":"p-108"},
+      {"tipo":"verso","texto":"Qui me rafraîchissaient le front avec des palmes,\nEt dont l’unique soin était d’approfondir\nLe secret douloureux qui me faisait languir.","id":"p-109"}
+    ]},
+    {"numero":"XIII","titulo":"Bohémiens en voyage","bloques":[
+      {"tipo":"verso","texto":"La tribu prophétique aux prunelles ardentes\nHier s’est mise en route, emportant ses petits\nSur son dos, ou livrant à leurs fiers appétits\nLe trésor toujours prêt des mamelles pendantes.","id":"p-112"},
+      {"tipo":"verso","texto":"Les hommes vont à pied sous leurs armes luisantes\nLe long des chariots où les leurs sont blottis,\nPromenant sur le ciel des yeux appesantis\nPar le morne regret des chimères absentes.","id":"p-113"},
+      {"tipo":"verso","texto":"Du fond de son réduit sablonneux, le grillon,\nLes regardant passer, redouble sa chanson ;\nCybèle, qui les aime, augmente ses verdures,","id":"p-114"},
+      {"tipo":"verso","texto":"Fait couler le rocher et fleurir le désert\nDevant ces voyageurs, pour lesquels est ouvert\nL’empire familier des ténèbres futures.","id":"p-115"}
+    ]},
+    {"numero":"XIV","titulo":"L’homme et la mer","bloques":[
+      {"tipo":"verso","texto":"Homme libre, toujours tu chériras la mer !\nLa mer est ton miroir ; tu contemples ton âme\nDans le déroulement infini de sa lame,\nEt ton esprit n’est pas un gouffre moins amer.","id":"p-118"},
+      {"tipo":"verso","texto":"Tu te plais à plonger au sein de ton image ;\nTu l’embrasses des yeux et des bras, et ton cœur\nSe distrait quelquefois de sa propre rumeur\nAu bruit de cette plainte indomptable et sauvage.","id":"p-119"},
+      {"tipo":"verso","texto":"Vous êtes tous les deux ténébreux et discrets :\nHomme, nul n’a sondé le fond de tes abîmes ;\nÔ mer, nul ne connaît tes richesses intimes,\nTant vous êtes jaloux de garder vos secrets !","id":"p-120"},
+      {"tipo":"verso","texto":"Et cependant voilà des siècles innombrables\nQue vous vous combattez sans pitié ni remord,\nTellement vous aimez le carnage et la mort,\nÔ lutteurs éternels, ô frères implacables !","id":"p-121"}
+    ]},
+    {"numero":"XV","titulo":"Don Juan aux enfers","bloques":[
+      {"tipo":"verso","texto":"Quand Don Juan descendit vers l’onde souterraine\nEt lorsqu’il eut donné son obole à Charon,\nUn sombre mendiant, l’œil fier comme Antisthène,\nD’un bras vengeur et fort saisit chaque aviron.","id":"p-124"},
+      {"tipo":"verso","texto":"Montrant leurs seins pendants et leurs robes ouvertes,\nDes femmes se tordaient sous le noir firmament,\nEt, comme un grand troupeau de victimes offertes,\nDerrière lui traînaient un long mugissement.","id":"p-1363"},
+      {"tipo":"verso","texto":"Sganarelle en riant lui réclamait ses gages,\nTandis que Don Luis avec un doigt tremblant\nMontrait à tous les morts errant sur les rivages\nLe fils audacieux qui railla son front blanc.","id":"p-126"},
+      {"tipo":"verso","texto":"Frissonnant sous son deuil, la chaste et maigre Elvire,\nPrès de l’époux perfide et qui fut son amant,\nSemblait lui réclamer un suprême sourire\nOù brillât la douceur de son premier serment.","id":"p-1364"},
+      {"tipo":"verso","texto":"Tout droit dans son armure, un grand homme de pierre\nSe tenait à la barre et coupait le flot noir ;\nMais le calme héros, courbé sur sa rapière,\nRegardait le sillage et ne daignait rien voir.","id":"p-1365"}
+    ]},
+    {"numero":"XVI","titulo":"Châtiment de l’orgueil","bloques":[
+      {"tipo":"verso","texto":"En ces temps merveilleux où la Théologie\nFleurit avec le plus de séve et d’énergie,\nOn raconte qu’un jour un docteur des plus grands,\n— Après avoir forcé les cœurs indifférents ;\nLes avoir remués dans leurs profondeurs noires ;\nAprès avoir franchi vers les célestes gloires\nDes chemins singuliers à lui-même inconnus,\nOù les purs Esprits seuls peut-être étaient venus, —\nComme un homme monté trop haut, pris de panique,\nS’écria, transporté d’un orgueil satanique :\n« Jésus, petit Jésus ! je t’ai poussé bien haut !\nMais, si j’avais voulu t’attaquer au défaut\nDe l’armure, ta honte égalerait ta gloire,\nEt tu ne serais plus qu’un fœtus dérisoire ! »","id":"p-1366"},
+      {"tipo":"verso","texto":"Immédiatement sa raison s’en alla.\nL’éclat de ce soleil d’un crêpe se voila ;\nTout le chaos roula dans cette intelligence,\nTemple autrefois vivant, plein d’ordre et d’opulence,\nSous les plafonds duquel tant de pompe avait lui.\nLe silence et la nuit s’installèrent en lui,\nComme dans un caveau dont la clef est perdue.\nDès lors il fut semblable aux bêtes de la rue,\nEt, quand il s’en allait sans rien voir, à travers\nLes champs, sans distinguer les étés des hivers,\nSale, inutile et laid comme une chose usée,\nIl faisait des enfants la joie et la risée.","id":"p-1367"}
+    ]},
+    {"numero":"XVII","titulo":"La beauté","bloques":[
+      {"tipo":"verso","texto":"Je suis belle, ô mortels ! comme un rêve de pierre,\nEt mon sein, où chacun s’est meurtri tour à tour,\nEst fait pour inspirer au poëte un amour\nÉternel et muet ainsi que la matière.","id":"p-135"},
+      {"tipo":"verso","texto":"Je trône dans l’azur comme un sphinx incompris ;\nJ’unis un cœur de neige à la blancheur des cygnes ;\nJe hais le mouvement qui déplace les lignes,\nEt jamais je ne pleure et jamais je ne ris.","id":"p-136"},
+      {"tipo":"verso","texto":"Les poëtes, devant mes grandes attitudes,\nQue j’ai l’air d’emprunter aux plus fiers monuments,\nConsumeront leurs jours en d’austères études ;","id":"p-1368"},
+      {"tipo":"verso","texto":"Car j’ai, pour fasciner ces dociles amants,\nDe purs miroirs qui font toutes choses plus belles :\nMes yeux, mes larges yeux aux clartés éternelles !","id":"p-1369"}
+    ]},
+    {"numero":"XVIII","titulo":"L’idéal","bloques":[
+      {"tipo":"verso","texto":"Ce ne seront jamais ces beautés de vignettes,\nProduits avariés, nés d’un siècle vaurien,\nCes pieds à brodequins, ces doigts à castagnettes,\nQui sauront satisfaire un cœur comme le mien.","id":"p-141"},
+      {"tipo":"verso","texto":"Je laisse à Gavarni, poëte des chloroses,\nSon troupeau gazouillant de beautés d’hôpital,\nCar je ne puis trouver parmi ces pâles roses\nUne fleur qui ressemble à mon rouge idéal.","id":"p-142"},
+      {"tipo":"verso","texto":"Ce qu’il faut à ce cœur profond comme un abîme,\nC’est vous, Lady Macbeth, âme puissante au crime,\nRêve d’Eschyle éclos au climat des autans ;","id":"p-143"},
+      {"tipo":"verso","texto":"Ou bien toi, grande Nuit, fille de Michel-Ange,\nQui tors paisiblement dans une pose étrange\nTes appas façonnés aux bouches des Titans !","id":"p-144"}
+    ]},
+    {"numero":"XIX","titulo":"La géante","bloques":[
+      {"tipo":"verso","texto":"Du temps que la Nature en sa verve puissante\nConcevait chaque jour des enfants monstrueux,\nJ’eusse aimé vivre auprès d’une jeune géante,\nComme aux pieds d’une reine un chat voluptueux.","id":"p-147"},
+      {"tipo":"verso","texto":"J’eusse aimé voir son corps fleurir avec son âme\nEt grandir librement dans ses terribles jeux ;\nDeviner si son cœur couve une sombre flamme\nAux humides brouillards qui nagent dans ses yeux ;","id":"p-148"},
+      {"tipo":"verso","texto":"Parcourir à loisir ses magnifiques formes ;\nRamper sur le versant de ses genoux énormes,\nEt parfois en été, quand les soleils malsains,","id":"p-149"},
+      {"tipo":"verso","texto":"Lasse, la font s’étendre à travers la campagne,\nDormir nonchalamment à l’ombre de ses seins,\nComme un hameau paisible au pied d’une montagne.","id":"p-150"}
+    ]},
+    {"numero":"XX","titulo":"Le masque","bloques":[
+      {"tipo":"dedicatoria","texto":"Statue allégorique dans le goût de la Renaissance","id":"p-1370"},
+      {"tipo":"dedicatoria","texto":"À Ernest Christophe, statuaire","id":"p-1371"},
+      {"tipo":"verso","texto":"Contemplons ce trésor de grâces florentines ;\nDans l’ondulation de ce corps musculeux\nL’Élégance et la Force abondent, sœurs divines.\nCette femme, morceau vraiment miraculeux,\nDivinement robuste, adorablement mince,\nEst faite pour trôner sur des lits somptueux,\nEt charmer les loisirs d’un pontife ou d’un prince.","id":"p-156"},
+      {"tipo":"verso","texto":"— Aussi, vois ce souris fin et voluptueux\nOù la Fatuité promène son extase ;\nCe long regard sournois, langoureux et moqueur ;\nCe visage mignard, tout encadré de gaze,\nDont chaque trait nous dit avec un air vainqueur :\n« La Volupté m’appelle et l’amour me couronne ! »\nÀ cet être doué de tant de majesté\nVois quel charme excitant la gentillesse donne !\nApprochons, et tournons autour de sa beauté.","id":"p-157"},
+      {"tipo":"verso","texto":"Ô blasphème de l’art ! ô surprise fatale !\nLa femme au corps divin, promettant le bonheur,\nPar le haut se termine en monstre bicéphale !","id":"p-158"},
+      {"tipo":"verso","texto":"— Mais non ! ce n’est qu’un masque, un décor suborneur,\nCe visage éclairé d’une exquise grimace,\nEt, regarde, voici, crispée atrocement,\nLa véritable tête, et la sincère face\nRenversée à l’abri de la face qui ment.\nPauvre grande beauté ! le magnifique fleuve\nDe tes pleurs aboutit dans mon cœur soucieux ;\nTon mensonge m’enivre, et mon âme s’abreuve\nAux flots que la Douleur fait jaillir de tes yeux !","id":"p-1372"},
+      {"tipo":"verso","texto":"— Mais pourquoi pleure-t-elle ? Elle, beauté parfaite\nQui mettrait à ses pieds le genre humain vaincu,\nQuel mal mystérieux ronge son flanc d’athlète ?","id":"p-1373"},
+      {"tipo":"verso","texto":"— Elle pleure, insensé, parce qu’elle a vécu !\nEt parce qu’elle vit ! Mais ce qu’elle déplore\nSurtout, ce qui la fait frémir jusqu’aux genoux,\nC’est que demain, hélas ! il faudra vivre encore !\nDemain, après-demain et toujours ! — comme nous !","id":"p-161"}
+    ]},
+    {"numero":"XXI","titulo":"Hymne à la beauté","bloques":[
+      {"tipo":"verso","texto":"Viens-tu du ciel profond ou sors-tu de l’abîme,\nÔ Beauté ? ton regard, infernal et divin,\nVerse confusément le bienfait et le crime,\nEt l’on peut pour cela te comparer au vin.","id":"p-164"},
+      {"tipo":"verso","texto":"Tu contiens dans ton œil le couchant et l’aurore ;\nTu répands des parfums comme un soir orageux ;\nTes baisers sont un philtre et ta bouche une amphore\nQui font le héros lâche et l’enfant courageux.","id":"p-1374"},
+      {"tipo":"verso","texto":"Sors-tu du gouffre noir ou descends-tu des astres ?\nLe Destin charmé suit tes jupons comme un chien ;\nTu sèmes au hasard la joie et les désastres,\nEt tu gouvernes tout et ne réponds de rien.","id":"p-166"},
+      {"tipo":"verso","texto":"Tu marches sur des morts, Beauté, dont tu te moques ;\nDe tes bijoux l’Horreur n’est pas le moins charmant,\nEt le Meurtre, parmi tes plus chères breloques,\nSur ton ventre orgueilleux danse amoureusement.","id":"p-1375"},
+      {"tipo":"verso","texto":"L’éphémère ébloui vole vers toi, chandelle,\nCrépite, flambe et dit : Bénissons ce flambeau !\nL’amoureux pantelant incliné sur sa belle\nA l’air d’un moribond caressant son tombeau.","id":"p-168"},
+      {"tipo":"verso","texto":"Que tu viennes du ciel ou de l’enfer, qu’importe,\nÔ Beauté ! monstre énorme, effrayant, ingénu !\nSi ton œil, ton souris, ton pied, m’ouvrent la porte\nD’un Infini que j’aime et n’ai jamais connu ?","id":"p-1376"},
+      {"tipo":"verso","texto":"De Satan ou de Dieu, qu’importe ? Ange ou Sirène,\nQu’importe, si tu rends, — fée aux yeux de velours,\nRhythme, parfum, lueur, ô mon unique reine ! —\nL’univers moins hideux et les instants moins lourds ?","id":"p-1377"}
+    ]},
+    {"numero":"XXII","titulo":"Parfum exotique","bloques":[
+      {"tipo":"verso","texto":"Quand, les deux yeux fermés, en un soir chaud d’automne,\nJe respire l’odeur de ton sein chaleureux,\nJe vois se dérouler des rivages heureux\nQu’éblouissent les feux d’un soleil monotone ;","id":"p-1378"},
+      {"tipo":"verso","texto":"Une île paresseuse où la nature donne\nDes arbres singuliers et des fruits savoureux ;\nDes hommes dont le corps est mince et vigoureux,\nEt des femmes dont l’œil par sa franchise étonne.","id":"p-174"},
+      {"tipo":"verso","texto":"Guidé par ton odeur vers de charmants climats,\nJe vois un port rempli de voiles et de mâts\nEncor tout fatigués par la vague marine,","id":"p-175"},
+      {"tipo":"verso","texto":"Pendant que le parfum des verts tamariniers,\nQui circule dans l’air et m’enfle la narine,\nSe mêle dans mon âme au chant des mariniers.","id":"p-176"}
+    ]},
+    {"numero":"XXIII","titulo":"La chevelure","bloques":[
+      {"tipo":"verso","texto":"Ô toison, moutonnant jusque sur l’encolure !\nÔ boucles ! Ô parfum chargé de nonchaloir !\nExtase ! Pour peupler ce soir l’alcôve obscure\nDes souvenirs dormant dans cette chevelure,\nJe la veux agiter dans l’air comme un mouchoir !","id":"p-179"},
+      {"tipo":"verso","texto":"La langoureuse Asie et la brûlante Afrique,\nTout un monde lointain, absent, presque défunt,\nVit dans tes profondeurs, forêt aromatique !\nComme d’autres esprits voguent sur la musique,\nLe mien, ô mon amour ! nage sur ton parfum.","id":"p-180"},
+      {"tipo":"verso","texto":"J’irai là-bas où l’arbre et l’homme, pleins de sève,\nSe pâment longuement sous l’ardeur des climats ;\nFortes tresses, soyez la houle qui m’enlève !\nTu contiens, mer d’ébène, un éblouissant rêve\nDe voiles, de rameurs, de flammes et de mâts :","id":"p-1379"},
+      {"tipo":"verso","texto":"Un port retentissant où mon âme peut boire\nÀ grands flots le parfum, le son et la couleur ;\nOù les vaisseaux, glissant dans l’or et dans la moire,\nOuvrent leurs vastes bras pour embrasser la gloire\nD’un ciel pur où frémit l’éternelle chaleur.","id":"p-1380"},
+      {"tipo":"verso","texto":"Je plongerai ma tête amoureuse d’ivresse\nDans ce noir océan où l’autre est enfermé ;\nEt mon esprit subtil que le roulis caresse\nSaura vous retrouver, ô féconde paresse,\nInfinis bercements du loisir embaumé !","id":"p-183"},
+      {"tipo":"verso","texto":"Cheveux bleus, pavillon de ténèbres tendues,\nVous me rendez l’azur du ciel immense et rond ;\nSur les bords duvetés de vos mèches tordues\nJe m’enivre ardemment des senteurs confondues\nDe l’huile de coco, du musc et du goudron.","id":"p-184"},
+      {"tipo":"verso","texto":"Longtemps ! toujours ! ma main dans ta crinière lourde\nSèmera le rubis, la perle et le saphir,\nAfin qu’à mon désir tu ne sois jamais sourde !\nN’es-tu pas l’oasis où je rêve, et la gourde\nOù je hume à longs traits le vin du souvenir ?","id":"p-1381"}
+    ]},
+    {"numero":"XXIV","titulo":null,"primerVerso":"Je t’adore à l’égal de la voûte nocturne","bloques":[
+      {"tipo":"verso","texto":"Je t’adore à l’égal de la voûte nocturne,\nÔ vase de tristesse, ô grande taciturne,\nEt t’aime d’autant plus, belle, que tu me fuis,\nEt que tu me parais, ornement de mes nuits,\nPlus ironiquement accumuler les lieues\nQui séparent mes bras des immensités bleues.","id":"p-187"},
+      {"tipo":"verso","texto":"Je m’avance à l’attaque, et je grimpe aux assauts,\nComme après un cadavre un chœur de vermisseaux,\nEt je chéris, ô bête implacable et cruelle !\nJusqu’à cette froideur par où tu m’es plus belle !","id":"p-188"}
+    ]},
+    {"numero":"XXV","titulo":null,"primerVerso":"Tu mettrais l’univers entier dans ta ruelle","bloques":[
+      {"tipo":"verso","texto":"Tu mettrais l’univers entier dans ta ruelle,\nFemme impure ! L’ennui rend ton âme cruelle.\nPour exercer tes dents à ce jeu singulier,\nIl te faut chaque jour un cœur au râtelier.\nTes yeux, illuminés ainsi que des boutiques\nEt des ifs flamboyants dans les fêtes publiques,\nUsent insolemment d’un pouvoir emprunté,\nSans connaître jamais la loi de leur beauté.","id":"p-190"},
+      {"tipo":"verso","texto":"Machine aveugle et sourde, en cruautés féconde !\nSalutaire instrument, buveur du sang du monde,\nComment n’as-tu pas honte et comment n’as-tu pas\nDevant tous les miroirs vu pâlir tes appas ?\nLa grandeur de ce mal où tu te crois savante\nNe t’a donc jamais fait reculer d’épouvante,\nQuand la nature, grande en ses desseins cachés,\nDe toi se sert, ô femme, ô reine des péchés,\n— De toi, vil animal, — pour pétrir un génie ?","id":"p-191"},
+      {"tipo":"verso","texto":"Ô fangeuse grandeur ! sublime ignominie !","id":"p-1382"}
+    ]},
+    {"numero":"XXVI","titulo":"Sed non satiata","bloques":[
+      {"tipo":"verso","texto":"Bizarre déité, brune comme les nuits,\nAu parfum mélangé de musc et de havane,\nŒuvre de quelque obi, le Faust de la savane,\nSorcière au flanc d’ébène, enfant des noirs minuits,","id":"p-1383"},
+      {"tipo":"verso","texto":"Je préfère au constance, à l’opium, au nuits,\nL’élixir de ta bouche où l’amour se pavane ;\nQuand vers toi mes désirs partent en caravane,\nTes yeux sont la citerne où boivent mes ennuis.","id":"p-196"},
+      {"tipo":"verso","texto":"Par ces deux grands yeux noirs, soupiraux de ton âme,\nÔ démon sans pitié ! verse-moi moins de flamme ;\nJe ne suis pas le Styx pour t’embrasser neuf fois,","id":"p-1384"},
+      {"tipo":"verso","texto":"Hélas ! et je ne puis, Mégère libertine,\nPour briser ton courage et te mettre aux abois,\nDans l’enfer de ton lit devenir Proserpine !","id":"p-198"}
+    ]},
+    {"numero":"XXVII","titulo":null,"primerVerso":"Avec ses vêtements ondoyants et nacrés","bloques":[
+      {"tipo":"verso","texto":"Avec ses vêtements ondoyants et nacrés,\nMême quand elle marche on croirait qu’elle danse,\nComme ces longs serpents que les jongleurs sacrés\nAu bout de leurs bâtons agitent en cadence.","id":"p-201"},
+      {"tipo":"verso","texto":"Comme le sable morne et l’azur des déserts,\nInsensibles tous deux à l’humaine souffrance,\nComme les longs réseaux de la houle des mers,\nElle se développe avec indifférence.","id":"p-202"},
+      {"tipo":"verso","texto":"Ses yeux polis sont faits de minéraux charmants,\nEt dans cette nature étrange et symbolique\nOù l’ange inviolé se mêle au sphinx antique,","id":"p-203"},
+      {"tipo":"verso","texto":"Où tout n’est qu’or, acier, lumière et diamants,\nResplendit à jamais, comme un astre inutile,\nLa froide majesté de la femme stérile.","id":"p-204"}
+    ]},
+    {"numero":"XXVIII","titulo":"Le serpent qui danse","bloques":[
+      {"tipo":"verso","texto":"Que j’aime voir, chère indolente,\n       De ton corps si beau,\nComme une étoffe vacillante,\n       Miroiter la peau !","id":"p-207"},
+      {"tipo":"verso","texto":"Sur ta chevelure profonde\n       Aux âcres parfums,\nMer odorante et vagabonde\n       Aux flots bleus et bruns,","id":"p-208"},
+      {"tipo":"verso","texto":"Comme un navire qui s’éveille\n       Au vent du matin,\nMon âme rêveuse appareille\n       Pour un ciel lointain.","id":"p-209"},
+      {"tipo":"verso","texto":"Tes yeux, où rien ne se révèle\n       De doux ni d’amer,\nSont deux bijoux froids où se mêle\n       L’or avec le fer.","id":"p-210"},
+      {"tipo":"verso","texto":"À te voir marcher en cadence,\n       Belle d’abandon,\nOn dirait un serpent qui danse\n       Au bout d’un bâton.","id":"p-211"},
+      {"tipo":"verso","texto":"Sous le fardeau de ta paresse\n       Ta tête d’enfant\nSe balance avec la mollesse\n       D’un jeune éléphant,","id":"p-212"},
+      {"tipo":"verso","texto":"Et ton corps se penche et s’allonge\n       Comme un fin vaisseau\nQui roule bord sur bord et plonge\n       Ses vergues dans l’eau.","id":"p-213"},
+      {"tipo":"verso","texto":"Comme un flot grossi par la fonte\n       Des glaciers grondants,\nQuand l’eau de ta bouche remonte\n       Au bord de tes dents,","id":"p-214"},
+      {"tipo":"verso","texto":"Je crois boire un vin de Bohême,\n       Amer et vainqueur,\nUn ciel liquide qui parsème\n       D’étoiles mon cœur !","id":"p-215"}
+    ]},
+    {"numero":"XXIX","titulo":"Une charogne","bloques":[
+      {"tipo":"verso","texto":"Rappelez-vous l’objet que nous vîmes, mon âme,\n         Ce beau matin d’été si doux :\nAu détour d’un sentier une charogne infâme\n         Sur un lit semé de cailloux,","id":"p-218"},
+      {"tipo":"verso","texto":"Les jambes en l’air, comme une femme lubrique,\n         Brûlante et suant les poisons,\nOuvrait d’une façon nonchalante et cynique\n         Son ventre plein d’exhalaisons.","id":"p-219"},
+      {"tipo":"verso","texto":"Le soleil rayonnait sur cette pourriture,\n         Comme afin de la cuire à point,\nEt de rendre au centuple à la grande Nature\n         Tout ce qu’ensemble elle avait joint ;","id":"p-220"},
+      {"tipo":"verso","texto":"Et le ciel regardait la carcasse superbe\n         Comme une fleur s’épanouir.\nLa puanteur était si forte, que sur l’herbe\n         Vous crûtes vous évanouir.","id":"p-221"},
+      {"tipo":"verso","texto":"Les mouches bourdonnaient sur ce ventre putride,\n         D’où sortaient de noirs bataillons\nDe larves, qui coulaient comme un épais liquide\n         Le long de ces vivants haillons.","id":"p-222"},
+      {"tipo":"verso","texto":"Tout cela descendait, montait comme une vague,\n         Ou s’élançait en petillant ;\nOn eût dit que le corps, enflé d’un souffle vague,\n         Vivait en se multipliant.","id":"p-223"},
+      {"tipo":"verso","texto":"Et ce monde rendait une étrange musique,\n         Comme l’eau courante et le vent,\nOu le grain qu’un vanneur d’un mouvement rhythmique\n         Agite et tourne dans son van.","id":"p-224"},
+      {"tipo":"verso","texto":"Les formes s’effaçaient et n’étaient plus qu’un rêve,\n         Une ébauche lente à venir,\nSur la toile oubliée, et que l’artiste achève\n         Seulement par le souvenir.","id":"p-1385"},
+      {"tipo":"verso","texto":"Derrière les rochers une chienne inquiète\n         Nous regardait d’un œil fâché,\nÉpiant le moment de reprendre au squelette\n         Le morceau qu’elle avait lâché.","id":"p-226"},
+      {"tipo":"verso","texto":"— Et pourtant vous serez semblable à cette ordure,\n         À cette horrible infection,\nÉtoile de mes yeux, soleil de ma nature,\n         Vous, mon ange et ma passion !","id":"p-227"},
+      {"tipo":"verso","texto":"Oui ! telle vous serez, ô la reine des grâces,\n         Après les derniers sacrements,\nQuand vous irez, sous l’herbe et les floraisons grasses,\n         Moisir parmi les ossements.","id":"p-1386"},
+      {"tipo":"verso","texto":"Alors, ô ma beauté ! dites à la vermine\n         Qui vous mangera de baisers,\nQue j’ai gardé la forme et l’essence divine\n         De mes amours décomposés !","id":"p-229"}
+    ]},
+    {"numero":"XXX","titulo":"De profundis clamavi","bloques":[
+      {"tipo":"verso","texto":"J’implore ta pitié, Toi, l’unique que j’aime,\nDu fond du gouffre obscur où mon cœur est tombé.\nC’est un univers morne à l’horizon plombé,\nOù nagent dans la nuit l’horreur et le blasphème ;","id":"p-232"},
+      {"tipo":"verso","texto":"Un soleil sans chaleur plane au-dessus six mois,\nEt les six autres mois la nuit couvre la terre ;\nC’est un pays plus nu que la terre polaire ;\n— Ni bêtes, ni ruisseaux, ni verdure, ni bois !","id":"p-233"},
+      {"tipo":"verso","texto":"Or il n’est pas d’horreur au monde qui surpasse\nLa froide cruauté de ce soleil de glace\nEt cette immense nuit semblable au vieux Chaos ;","id":"p-234"},
+      {"tipo":"verso","texto":"Je jalouse le sort des plus vils animaux\nQui peuvent se plonger dans un sommeil stupide,\nTant l’écheveau du temps lentement se dévide !","id":"p-235"}
+    ]},
+    {"numero":"XXXI","titulo":"Le vampire","bloques":[
+      {"tipo":"verso","texto":"Toi qui, comme un coup de couteau,\nDans mon cœur plaintif es entrée ;\nToi qui, forte comme un troupeau\nDe démons, vins, folle et parée,","id":"p-238"},
+      {"tipo":"verso","texto":"De mon esprit humilié\nFaire ton lit et ton domaine ;\n— Infâme à qui je suis lié\nComme le forçat à la chaîne,","id":"p-239"},
+      {"tipo":"verso","texto":"Comme au jeu le joueur têtu,\nComme à la bouteille l’ivrogne,\nComme aux vermines la charogne,\n— Maudite, maudite sois-tu !","id":"p-240"},
+      {"tipo":"verso","texto":"J’ai prié le glaive rapide\nDe conquérir ma liberté,\nEt j’ai dit au poison perfide\nDe secourir ma lâcheté.","id":"p-241"},
+      {"tipo":"verso","texto":"Hélas ! le poison et le glaive\nM’ont pris en dédain et m’ont dit :\n« Tu n’es pas digne qu’on t’enlève\nÀ ton esclavage maudit,","id":"p-242"},
+      {"tipo":"verso","texto":"Imbécile ! — de son empire\nSi nos efforts te délivraient,\nTes baisers ressusciteraient\nLe cadavre de ton vampire ! »","id":"p-243"}
+    ]},
+    {"numero":"XXXII","titulo":null,"primerVerso":"Une nuit que j’étais près d’une affreuse Juive","bloques":[
+      {"tipo":"verso","texto":"Une nuit que j’étais près d’une affreuse Juive,\nComme au long d’un cadavre un cadavre étendu,\nJe me pris à songer près de ce corps vendu\nÀ la triste beauté dont mon désir se prive.","id":"p-245"},
+      {"tipo":"verso","texto":"Je me représentai sa majesté native,\nSon regard de vigueur et de grâces armé,\nSes cheveux qui lui font un casque parfumé,\nEt dont le souvenir pour l’amour me ravive.","id":"p-246"},
+      {"tipo":"verso","texto":"Car j’eusse avec ferveur baisé ton noble corps,\nEt depuis tes pieds frais jusqu’à tes noires tresses\nDéroulé le trésor des profondes caresses,","id":"p-1387"},
+      {"tipo":"verso","texto":"Si, quelque soir, d’un pleur obtenu sans effort\nTu pouvais seulement, ô reine des cruelles !\nObscurcir la splendeur de tes froides prunelles.","id":"p-248"}
+    ]},
+    {"numero":"XXXIII","titulo":"Remords posthume","bloques":[
+      {"tipo":"verso","texto":"Lorsque tu dormiras, ma belle ténébreuse,\nAu fond d’un monument construit en marbre noir,\nEt lorsque tu n’auras pour alcôve et manoir\nQu’un caveau pluvieux et qu’une fosse creuse ;","id":"p-251"},
+      {"tipo":"verso","texto":"Quand la pierre, opprimant ta poitrine peureuse\nEt tes flancs qu’assouplit un charmant nonchaloir,\nEmpêchera ton cœur de battre et de vouloir,\nEt tes pieds de courir leur course aventureuse,","id":"p-252"},
+      {"tipo":"verso","texto":"Le tombeau, confident de mon rêve infini\n(Car le tombeau toujours comprendra le poëte),\nDurant ces grandes nuits d’où le somme est banni,","id":"p-253"},
+      {"tipo":"verso","texto":"Te dira : « Que vous sert, courtisane imparfaite,\nDe n’avoir pas connu ce que pleurent les morts ? »\n— Et le ver rongera ta peau comme un remords.","id":"p-254"}
+    ]},
+    {"numero":"XXXIV","titulo":"Le chat","bloques":[
+      {"tipo":"verso","texto":"Viens, mon beau chat, sur mon cœur amoureux ;\n     Retiens les griffes de ta patte,\nEt laisse-moi plonger dans tes beaux yeux,\n     Mêlés de métal et d’agate.","id":"p-257"},
+      {"tipo":"verso","texto":"Lorsque mes doigts caressent à loisir\n     Ta tête et ton dos élastique,\nEt que ma main s’enivre du plaisir\n     De palper ton corps électrique,","id":"p-258"},
+      {"tipo":"verso","texto":"Je vois ma femme en esprit. Son regard,\n     Comme le tien, aimable bête,\nProfond et froid, coupe et fend comme un dard,","id":"p-259"},
+      {"tipo":"verso","texto":"     Et, des pieds jusques à la tête,\nUn air subtil, un dangereux parfum\n     Nagent autour de son corps brun.","id":"p-260"}
+    ]},
+    {"numero":"XXXV","titulo":"Duellum","bloques":[
+      {"tipo":"verso","texto":"Deux guerriers ont couru l’un sur l’autre ; leurs armes\nOnt éclaboussé l’air de lueurs et de sang.\nCes jeux, ces cliquetis du fer sont les vacarmes\nD’une jeunesse en proie à l’amour vagissant.","id":"p-1388"},
+      {"tipo":"verso","texto":"Les glaives sont brisés ! comme notre jeunesse,\nMa chère ! Mais les dents, les ongles acérés,\nVengent bientôt l’épée et la dague traîtresse.\n— Ô fureur des cœurs mûrs par l’amour ulcérés !","id":"p-264"},
+      {"tipo":"verso","texto":"Dans le ravin hanté des chats-pards et des onces\nNos héros, s’étreignant méchamment, ont roulé,\nEt leur peau fleurira l’aridité des ronces.","id":"p-265"},
+      {"tipo":"verso","texto":"— Ce gouffre, c’est l’enfer, de nos amis peuplé !\nRoulons-y sans remords, amazone inhumaine,\nAfin d’éterniser l’ardeur de notre haine !","id":"p-266"}
+    ]},
+    {"numero":"XXXVI","titulo":"Le balcon","bloques":[
+      {"tipo":"verso","texto":"Mère des souvenirs, maîtresse des maîtresses,\nÔ toi, tous mes plaisirs ! ô toi, tous mes devoirs !\nTu te rappelleras la beauté des caresses,\nLa douceur du foyer et le charme des soirs,\nMère des souvenirs, maîtresse des maîtresses !","id":"p-1389"},
+      {"tipo":"verso","texto":"Les soirs illuminés par l’ardeur du charbon,\nEt les soirs au balcon, voilés de vapeurs roses.\nQue ton sein m’était doux ! que ton cœur m’était bon !\nNous avons dit souvent d’impérissables choses\nLes soirs illuminés par l’ardeur du charbon.","id":"p-1390"},
+      {"tipo":"verso","texto":"Que les soleils sont beaux dans les chaudes soirées !\nQue l’espace est profond ! que le cœur est puissant !\nEn me penchant vers toi, reine des adorées,\nJe croyais respirer le parfum de ton sang.\nQue les soleils sont beaux dans les chaudes soirées !","id":"p-1391"},
+      {"tipo":"verso","texto":"La nuit s’épaississait ainsi qu’une cloison,\nEt mes yeux dans le noir devinaient tes prunelles,\nEt je buvais ton souffle, ô douceur ! ô poison !\nEt tes pieds s’endormaient dans mes mains fraternelles.\nLa nuit s’épaississait ainsi qu’une cloison.","id":"p-1392"},
+      {"tipo":"verso","texto":"Je sais l’art d’évoquer les minutes heureuses,\nEt revis mon passé blotti dans tes genoux.\nCar à quoi bon chercher tes beautés langoureuses\nAilleurs qu’en ton cher corps et qu’en ton cœur si doux ?\nJe sais l’art d’évoquer les minutes heureuses !","id":"p-1393"},
+      {"tipo":"verso","texto":"Ces serments, ces parfums, ces baisers infinis,\nRenaîtront-ils d’un gouffre interdit à nos sondes,\nComme montent au ciel les soleils rajeunis\nAprès s’être lavés au fond des mers profondes ?\n— Ô serments ! ô parfums ! ô baisers infinis !","id":"p-274"}
+    ]},
+    {"numero":"XXXVII","titulo":"Le possédé","bloques":[
+      {"tipo":"verso","texto":"Le soleil s’est couvert d’un crêpe. Comme lui,\nÔ Lune de ma vie ! emmitoufle-toi d’ombre ;\nDors ou fume à ton gré ; sois muette, sois sombre,\nEt plonge tout entière au gouffre de l’Ennui ;","id":"p-277"},
+      {"tipo":"verso","texto":"Je t’aime ainsi ! Pourtant, si tu veux aujourd’hui,\nComme un astre éclipsé qui sort de la pénombre,\nTe pavaner aux lieux que la Folie encombre,\nC’est bien ! Charmant poignard, jaillis de ton étui !","id":"p-1394"},
+      {"tipo":"verso","texto":"Allume ta prunelle à la flamme des lustres !\nAllume le désir dans les regards des rustres !\nTout de toi m’est plaisir, morbide ou pétulant ;","id":"p-279"},
+      {"tipo":"verso","texto":"Sois ce que tu voudras, nuit noire, rouge aurore ;\nIl n’est pas une fibre en tout mon corps tremblant\nQui ne crie : _Ô mon cher Belzébuth, je t’adore !_","id":"p-280"}
+    ]},
+    {"numero":"XXXVIII","titulo":"Un fantôme","bloques":[
+      {"tipo":"subtitulo","texto":"I. Les ténèbres"},
+      {"tipo":"verso","texto":"Dans les caveaux d’insondable tristesse\nOù le Destin m’a déjà relégué ;\nOù jamais n’entre un rayon rose et gai ;\nOù, seul avec la Nuit, maussade hôtesse,","id":"p-283"},
+      {"tipo":"verso","texto":"Je suis comme un peintre qu’un Dieu moqueur\nCondamne à peindre, hélas ! sur les ténèbres ;\nOù, cuisinier aux appétits funèbres,\nJe fais bouillir et je mange mon cœur,","id":"p-284"},
+      {"tipo":"verso","texto":"Par instants brille, et s’allonge, et s’étale\nUn spectre fait de grâce et de splendeur.\nÀ sa rêveuse allure orientale,","id":"p-285"},
+      {"tipo":"verso","texto":"Quand il atteint sa totale grandeur,\nJe reconnais ma belle visiteuse :\nC’est Elle ! noire et pourtant lumineuse.","id":"p-286"},
+      {"tipo":"subtitulo","texto":"II. Le parfum"},
+      {"tipo":"verso","texto":"Lecteur, as-tu quelquefois respiré\nAvec ivresse et lente gourmandise\nCe grain d’encens qui remplit une église,\nOu d’un sachet le musc invétéré ?","id":"p-287"},
+      {"tipo":"verso","texto":"Charme profond, magique, dont nous grise\nDans le présent le passé restauré !\nAinsi l’amant sur un corps adoré\nDu souvenir cueille la fleur exquise.","id":"p-288"},
+      {"tipo":"verso","texto":"De ses cheveux élastiques et lourds,\nVivant sachet, encensoir de l’alcôve,\nUne senteur montait, sauvage et fauve,","id":"p-289"},
+      {"tipo":"verso","texto":"Et des habits, mousseline ou velours,\nTout imprégnés de sa jeunesse pure,\nSe dégageait un parfum de fourrure.","id":"p-290"},
+      {"tipo":"subtitulo","texto":"III. Le cadre"},
+      {"tipo":"verso","texto":"Comme un beau cadre ajoute à la peinture,\nBien qu’elle soit d’un pinceau très-vanté,\nJe ne sais quoi d’étrange et d’enchanté\nEn l’isolant de l’immense nature,","id":"p-291"},
+      {"tipo":"verso","texto":"Ainsi bijoux, meubles, métaux, dorure,\nS’adaptaient juste à sa rare beauté ;\nRien n’offusquait sa parfaite clarté,\nEt tout semblait lui servir de bordure.","id":"p-292"},
+      {"tipo":"verso","texto":"Même on eût dit parfois qu’elle croyait\nQue tout voulait l’aimer ; elle noyait\nSa nudité voluptueusement","id":"p-293"},
+      {"tipo":"verso","texto":"Dans les baisers du satin et du linge,\nEt, lente ou brusque, à chaque mouvement\nMontrait la grâce enfantine du singe.","id":"p-294"},
+      {"tipo":"subtitulo","texto":"IV. Le portrait"},
+      {"tipo":"verso","texto":"La Maladie et la Mort font des cendres\nDe tout le feu qui pour nous flamboya.\nDe ces grands yeux si fervents et si tendres,\nDe cette bouche où mon cœur se noya,","id":"p-295"},
+      {"tipo":"verso","texto":"De ces baisers puissants comme un dictame,\nDe ces transports plus vifs que des rayons,\nQue reste-t-il ? C’est affreux, ô mon âme !\nRien qu’un dessin fort pâle, aux trois crayons,","id":"p-296"},
+      {"tipo":"verso","texto":"Qui, comme moi, meurt dans la solitude,\nEt que le Temps, injurieux vieillard,\nChaque jour frotte avec son aile rude…","id":"p-297"},
+      {"tipo":"verso","texto":"Noir assassin de la Vie et de l’Art,\nTu ne tueras jamais dans ma mémoire\nCelle qui fut mon plaisir et ma gloire !","id":"p-298"}
+    ]},
+    {"numero":"XXXIX","titulo":null,"primerVerso":"Je te donne ces vers afin que si mon nom","bloques":[
+      {"tipo":"verso","texto":"Je te donne ces vers afin que si mon nom\nAborde heureusement aux époques lointaines,\nEt fait rêver un soir les cervelles humaines,\nVaisseau favorisé par un grand aquilon,","id":"p-300"},
+      {"tipo":"verso","texto":"Ta mémoire, pareille aux fables incertaines,\nFatigue le lecteur ainsi qu’un tympanon,\nEt par un fraternel et mystique chaînon\nReste comme pendue à mes rimes hautaines ;","id":"p-301"},
+      {"tipo":"verso","texto":"Être maudit à qui, de l’abîme profond\nJusqu’au plus haut du ciel, rien, hors moi, ne répond !\n— Ô toi qui, comme une ombre à la trace éphémère,","id":"p-1395"},
+      {"tipo":"verso","texto":"Foules d’un pied léger et d’un regard serein\nLes stupides mortels qui t’ont jugée amère,\nStatue aux yeux de jais, grand ange au front d’airain !","id":"p-1396"}
+    ]},
+    {"numero":"XL","titulo":"Semper eadem","bloques":[
+      {"tipo":"verso","texto":"« D’où vous vient, disiez-vous, cette tristesse étrange,\nMontant comme la mer sur le roc noir et nu ? »\n— Quand notre cœur a fait une fois sa vendange,\nVivre est un mal. C’est un secret de tous connu,","id":"p-1397"},
+      {"tipo":"verso","texto":"Une douleur très-simple et non mystérieuse,\nEt, comme votre joie, éclatante pour tous.\nCessez donc de chercher, ô belle curieuse !\nEt, bien que votre voix soit douce, taisez-vous !","id":"p-307"},
+      {"tipo":"verso","texto":"Taisez-vous, ignorante ! âme toujours ravie !\nBouche au rire enfantin ! Plus encor que la Vie,\nLa Mort nous tient souvent par des liens subtils.","id":"p-308"},
+      {"tipo":"verso","texto":"Laissez, laissez mon cœur s’enivrer d’un _mensonge,_\nPlonger dans vos beaux yeux comme dans un beau songe,\nEt sommeiller longtemps à l’ombre de vos cils !","id":"p-1398"}
+    ]},
+    {"numero":"XLI","titulo":"Tout entière","bloques":[
+      {"tipo":"verso","texto":"Le Démon, dans ma chambre haute,\nCe matin est venu me voir,\nEt, tâchant à me prendre en faute,\nMe dit : « Je voudrais bien savoir,","id":"p-312"},
+      {"tipo":"verso","texto":"Parmi toutes les belles choses\nDont est fait son enchantement,\nParmi les objets noirs ou roses\nQui composent son corps charmant,","id":"p-313"},
+      {"tipo":"verso","texto":"Quel est le plus doux. » — Ô mon âme !\nTu répondis à l’Abhorré :\n« Puisqu’en Elle tout est dictame,\nRien ne peut être préféré.","id":"p-314"},
+      {"tipo":"verso","texto":"Lorsque tout me ravit, j’ignore\nSi quelque chose me séduit.\nElle éblouit comme l’Aurore\nEt console comme la Nuit ;","id":"p-315"},
+      {"tipo":"verso","texto":"Et l’harmonie est trop exquise,\nQui gouverne tout son beau corps,\nPour que l’impuissante analyse\nEn note les nombreux accords.","id":"p-316"},
+      {"tipo":"verso","texto":"Ô métamorphose mystique\nDe tous mes sens fondus en un !\nSon haleine fait la musique,\nComme sa voix fait le parfum ! »","id":"p-317"}
+    ]},
+    {"numero":"XLII","titulo":null,"primerVerso":"Que diras-tu ce soir, pauvre âme solitaire","bloques":[
+      {"tipo":"verso","texto":"Que diras-tu ce soir, pauvre âme solitaire,\nQue diras-tu, mon cœur, cœur autrefois flétri,\nÀ la très-belle, à la très-bonne, à la très-chère,\nDont le regard divin t’a soudain refleuri ?","id":"p-319"},
+      {"tipo":"verso","texto":"— Nous mettrons notre orgueil à chanter ses louanges :\nRien ne vaut la douceur de son autorité ;\nSa chair spirituelle a le parfum des Anges,\nEt son œil nous revêt d’un habit de clarté.","id":"p-1399"},
+      {"tipo":"verso","texto":"Que ce soit dans la nuit et dans la solitude,\nQue ce soit dans la rue et dans la multitude,\nSon fantôme dans l’air danse comme un flambeau.","id":"p-321"},
+      {"tipo":"verso","texto":"Parfois il parle et dit : « Je suis belle, et j’ordonne\nQue pour l’amour de moi vous n’aimiez que le Beau ;\nJe suis l’Ange gardien, la Muse et la Madone. »","id":"p-1400"}
+    ]},
+    {"numero":"XLIII","titulo":"Le flambeau vivant","bloques":[
+      {"tipo":"verso","texto":"Ils marchent devant moi, ces Yeux pleins de lumières,\nQu’un Ange très-savant a sans doute aimantés ;\nIls marchent, ces divins frères qui sont mes frères,\nSecouant dans mes yeux leurs feux diamantés.","id":"p-1401"},
+      {"tipo":"verso","texto":"Me sauvant de tout piége et de tout péché grave,\nIls conduisent mes pas dans la route du Beau ;\nIls sont mes serviteurs et je suis leur esclave ;\nTout mon être obéit à ce vivant flambeau.","id":"p-326"},
+      {"tipo":"verso","texto":"Charmants Yeux, vous brillez de la clarté mystique\nQu’ont les cierges brûlant en plein jour ; le soleil\nRougit, mais n’éteint pas leur flamme fantastique ;","id":"p-1402"},
+      {"tipo":"verso","texto":"Ils célèbrent la Mort, vous chantez le Réveil ;\nVous marchez en chantant le réveil de mon âme,\nAstres dont nul soleil ne peut flétrir la flamme !","id":"p-328"}
+    ]},
+    {"numero":"XLIV","titulo":"Réversibilité","bloques":[
+      {"tipo":"verso","texto":"Ange plein de gaieté, connaissez-vous l’angoisse,\nLa honte, les remords, les sanglots, les ennuis,\nEt les vagues terreurs de ces affreuses nuits\nQui compriment le cœur comme un papier qu’on froisse ?\nAnge plein de gaieté, connaissez-vous l’angoisse ?","id":"p-1403"},
+      {"tipo":"verso","texto":"Ange plein de bonté, connaissez-vous la haine,\nLes poings crispés dans l’ombre et les larmes de fiel,\nQuand la Vengeance bat son infernal rappel,\nEt de nos facultés se fait le capitaine ?\nAnge plein de bonté, connaissez-vous la haine ?","id":"p-1404"},
+      {"tipo":"verso","texto":"Ange plein de santé, connaissez-vous les Fièvres,\nQui, le long des grands murs de l’hospice blafard,\nComme des exilés, s’en vont d’un pied traînard,\nCherchant le soleil rare et remuant les lèvres ?\nAnge plein de santé, connaissez-vous les Fièvres ?","id":"p-333"},
+      {"tipo":"verso","texto":"Ange plein de beauté, connaissez-vous les rides,\nEt la peur de vieillir, et ce hideux tourment\nDe lire la secrète horreur du dévouement\nDans des yeux où longtemps burent nos yeux avides ?\nAnge plein de beauté, connaissez-vous les rides ?","id":"p-334"},
+      {"tipo":"verso","texto":"Ange plein de bonheur, de joie et de lumières,\nDavid mourant aurait demandé la santé\nAux émanations de ton corps enchanté ;\nMais de toi je n’implore, ange, que tes prières,\nAnge plein de bonheur, de joie et de lumières !","id":"p-335"}
+    ]},
+    {"numero":"XLV","titulo":"Confession","bloques":[
+      {"tipo":"verso","texto":"Une fois, une seule, aimable et douce femme,\n           À mon bras votre bras poli\nS’appuya (sur le fond ténébreux de mon âme\n           Ce souvenir n’est point pâli) ;","id":"p-338"},
+      {"tipo":"verso","texto":"Il était tard ; ainsi qu’une médaille neuve\n           La pleine lune s’étalait,\nEt la solennité de la nuit, comme un fleuve,\n           Sur Paris dormant ruisselait.","id":"p-339"},
+      {"tipo":"verso","texto":"Et le long des maisons, sous les portes cochères,\n           Des chats passaient furtivement,\nL’oreille au guet, ou bien, comme des ombres chères,\n           Nous accompagnaient lentement.","id":"p-1405"},
+      {"tipo":"verso","texto":"Tout à coup, au milieu de l’intimité libre\n           Éclose à la pâle clarté,\nDe vous, riche et sonore instrument où ne vibre\n           Que la radieuse gaieté,","id":"p-341"},
+      {"tipo":"verso","texto":"De vous, claire et joyeuse ainsi qu’une fanfare\n           Dans le matin étincelant,\nUne note plaintive, une note bizarre\n           S’échappa, tout en chancelant","id":"p-342"},
+      {"tipo":"verso","texto":"Comme une enfant chétive, horrible, sombre, immonde,\n           Dont sa famille rougirait,\nEt qu’elle aurait longtemps, pour la cacher au monde,\n           Dans un caveau mise au secret.","id":"p-1406"},
+      {"tipo":"verso","texto":"Pauvre ange, elle chantait, votre note criarde :\n           « Que rien ici-bas n’est certain,\nEt que toujours, avec quelque soin qu’il se farde,\n           Se trahit l’égoïsme humain ;","id":"p-344"},
+      {"tipo":"verso","texto":"Que c’est un dur métier que d’être belle femme,\n           Et que c’est le travail banal\nDe la danseuse folle et froide qui se pâme\n           Dans un sourire machinal ;","id":"p-345"},
+      {"tipo":"verso","texto":"Que bâtir sur les cœurs est une chose sotte ;\n           Que tout craque, amour et beauté,\nJusqu’à ce que l’Oubli les jette dans sa hotte\n           Pour les rendre à l’Éternité ! »","id":"p-346"},
+      {"tipo":"verso","texto":"J’ai souvent évoqué cette lune enchantée,\n           Ce silence et cette langueur,\nEt cette confidence horrible chuchotée\n           Au confessionnal du cœur.","id":"p-347"}
+    ]},
+    {"numero":"XLVI","titulo":"L’aube spirituelle","bloques":[
+      {"tipo":"verso","texto":"Quand chez les débauchés l’aube blanche et vermeille\nEntre en société de l’Idéal rongeur,\nPar l’opération d’un mystère vengeur\nDans la brute assoupie un ange se réveille.","id":"p-1407"},
+      {"tipo":"verso","texto":"Des Cieux Spirituels l’inaccessible azur,\nPour l’homme terrassé qui rêve encore et souffre,\nS’ouvre et s’enfonce avec l’attirance du gouffre.\nAinsi, chère Déesse, Être lucide et pur,","id":"p-351"},
+      {"tipo":"verso","texto":"Sur les débris fumeux des stupides orgies\nTon souvenir plus clair, plus rose, plus charmant,\nÀ mes yeux agrandis voltige incessamment.","id":"p-352"},
+      {"tipo":"verso","texto":"Le soleil a noirci la flamme des bougies ;\nAinsi, toujours vainqueur, ton fantôme est pareil,\nÂme resplendissante, à l’immortel soleil !","id":"p-353"}
+    ]},
+    {"numero":"XLVII","titulo":"Harmonie du soir","bloques":[
+      {"tipo":"verso","texto":"Voici venir les temps où vibrant sur sa tige\nChaque fleur s’évapore ainsi qu’un encensoir ;\nLes sons et les parfums tournent dans l’air du soir ;\nValse mélancolique et langoureux vertige !","id":"p-1408"},
+      {"tipo":"verso","texto":"Chaque fleur s’évapore ainsi qu’un encensoir ;\nLe violon frémit comme un cœur qu’on afflige ;\nValse mélancolique et langoureux vertige !\nLe ciel est triste et beau comme un grand reposoir.","id":"p-357"},
+      {"tipo":"verso","texto":"Le violon frémit comme un cœur qu’on afflige,\nUn cœur tendre, qui hait le néant vaste et noir !\nLe ciel est triste et beau comme un grand reposoir ;\nLe soleil s’est noyé dans son sang qui se fige.","id":"p-1409"},
+      {"tipo":"verso","texto":"Un cœur tendre, qui hait le néant vaste et noir,\nDu passé lumineux recueille tout vestige !\nLe soleil s’est noyé dans son sang qui se fige……\nTon souvenir en moi luit comme un ostensoir !","id":"p-359"}
+    ]},
+    {"numero":"XLVIII","titulo":"Le flacon","bloques":[
+      {"tipo":"verso","texto":"Il est de forts parfums pour qui toute matière\nEst poreuse. On dirait qu’ils pénètrent le verre.\nEn ouvrant un coffret venu de l’Orient\nDont la serrure grince et rechigne en criant,","id":"p-362"},
+      {"tipo":"verso","texto":"Ou dans une maison déserte quelque armoire\nPleine de l’âcre odeur des temps, poudreuse et noire,\nParfois on trouve un vieux flacon qui se souvient,\nD’où jaillit toute vive une âme qui revient.","id":"p-1410"},
+      {"tipo":"verso","texto":"Mille pensers dormaient, chrysalides funèbres,\nFrémissant doucement dans les lourdes ténèbres,\nQui dégagent leur aile et prennent leur essor,\nTeintés d’azur, glacés de rose, lamés d’or.","id":"p-364"},
+      {"tipo":"verso","texto":"Voilà le souvenir enivrant qui voltige\nDans l’air troublé ; les yeux se ferment ; le Vertige\nSaisit l’âme vaincue et la pousse à deux mains\nVers un gouffre obscurci de miasmes humains ;","id":"p-1411"},
+      {"tipo":"verso","texto":"Il la terrasse au bord d’un gouffre séculaire,\nOù, Lazare odorant déchirant son suaire,\nSe meut dans son réveil le cadavre spectral\nD’un vieil amour ranci, charmant et sépulcral.","id":"p-366"},
+      {"tipo":"verso","texto":"Ainsi, quand je serai perdu dans la mémoire\nDes hommes, dans le coin d’une sinistre armoire\nQuand on m’aura jeté, vieux flacon désolé,\nDécrépit, poudreux, sale, abject, visqueux, fêlé,","id":"p-367"},
+      {"tipo":"verso","texto":"Je serai ton cercueil, aimable pestilence !\nLe témoin de ta force et de ta virulence,\nCher poison préparé par les anges ! liqueur\nQui me ronge, ô la vie et la mort de mon cœur !","id":"p-368"}
+    ]},
+    {"numero":"XLIX","titulo":"Le poison","bloques":[
+      {"tipo":"verso","texto":"Le vin sait revêtir le plus sordide bouge\n           D’un luxe miraculeux,\nEt fait surgir plus d’un portique fabuleux\n           Dans l’or de sa vapeur rouge,\nComme un soleil couchant dans un ciel nébuleux.","id":"p-371"},
+      {"tipo":"verso","texto":"L’opium agrandit ce qui n’a pas de bornes,\n           Allonge l’illimité,\nApprofondit le temps, creuse la volupté,\n           Et de plaisirs noirs et mornes\nRemplit l’âme au delà de sa capacité.","id":"p-372"},
+      {"tipo":"verso","texto":"Tout cela ne vaut pas le poison qui découle\n           De tes yeux, de tes yeux verts,\nLacs où mon âme tremble et se voit à l’envers…\n           Mes songes viennent en foule\nPour se désaltérer à ces gouffres amers.","id":"p-373"},
+      {"tipo":"verso","texto":"Tout cela ne vaut pas le terrible prodige\n           De ta salive qui mord,\nQui plonge dans l’oubli mon âme sans remord,\n           Et, charriant le vertige,\nLa roule défaillante aux rives de la mort !","id":"p-374"}
+    ]},
+    {"numero":"L","titulo":"Ciel brouillé","bloques":[
+      {"tipo":"verso","texto":"On dirait ton regard d’une vapeur couvert ;\nTon œil mystérieux (est-il bleu, gris ou vert ?)\nAlternativement tendre, rêveur, cruel\nRéfléchit l’indolence et la pâleur du ciel.","id":"p-377"},
+      {"tipo":"verso","texto":"Tu rappelles ces jours blancs, tièdes et voilés,\nQui font se fondre en pleurs les cœurs ensorcelés,\nQuand, agités d’un mal inconnu qui les tord,\nLes nerfs trop éveillés raillent l’esprit qui dort.","id":"p-378"},
+      {"tipo":"verso","texto":"Tu ressembles parfois à ces beaux horizons\nQu’allument les soleils des brumeuses saisons……\nComme tu resplendis, paysage mouillé\nQu’enflamment les rayons tombant d’un ciel brouillé !","id":"p-1412"},
+      {"tipo":"verso","texto":"Ô femme dangereuse, ô séduisants climats !\nAdorerai-je aussi ta neige et vos frimas,\nEt saurai-je tirer de l’implacable hiver\nDes plaisirs plus aigus que la glace et le fer ?","id":"p-380"}
+    ]},
+    {"numero":"LI","titulo":"Le chat","bloques":[
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"Dans ma cervelle se promène,\nAinsi qu’en son appartement,\nUn beau chat, fort, doux et charmant.\nQuand il miaule, on l’entend à peine,","id":"p-383"},
+      {"tipo":"verso","texto":"Tant son timbre est tendre et discret ;\nMais que sa voix s’apaise ou gronde,\nElle est toujours riche et profonde.\nC’est là son charme et son secret.","id":"p-384"},
+      {"tipo":"verso","texto":"Cette voix, qui perle et qui filtre\nDans mon fonds le plus ténébreux,\nMe remplit comme un vers nombreux\nEt me réjouit comme un philtre.","id":"p-385"},
+      {"tipo":"verso","texto":"Elle endort les plus cruels maux\nEt contient toutes les extases ;\nPour dire les plus longues phrases,\nElle n’a pas besoin de mots.","id":"p-386"},
+      {"tipo":"verso","texto":"Non, il n’est pas d’archet qui morde\nSur mon cœur, parfait instrument,\nEt fasse plus royalement\nChanter sa plus vibrante corde,","id":"p-387"},
+      {"tipo":"verso","texto":"Que ta voix, chat mystérieux,\nChat séraphique, chat étrange,\nEn qui tout est, comme en un ange,\nAussi subtil qu’harmonieux !","id":"p-388"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"De sa fourrure blonde et brune\nSort un parfum si doux, qu’un soir\nJ’en fus embaumé, pour l’avoir\nCaressée une fois, rien qu’une.","id":"p-389"},
+      {"tipo":"verso","texto":"C’est l’esprit familier du lieu ;\nIl juge, il préside, il inspire\nToutes choses dans son empire ;\nPeut-être est-il fée, est-il dieu ?","id":"p-390"},
+      {"tipo":"verso","texto":"Quand mes yeux, vers ce chat que j’aime\nTirés comme par un aimant,\nSe retournent docilement\nEt que je regarde en moi-même,","id":"p-391"},
+      {"tipo":"verso","texto":"Je vois avec étonnement\nLe feu de ses prunelles pâles,\nClairs fanaux, vivantes opales,\nQui me contemplent fixement.","id":"p-392"}
+    ]},
+    {"numero":"LII","titulo":"Le beau navire","bloques":[
+      {"tipo":"verso","texto":"Je veux te raconter, ô molle enchanteresse !\nLes diverses beautés qui parent ta jeunesse ;\n         Je veux te peindre ta beauté,\nOù l’enfance s’allie à la maturité.","id":"p-395"},
+      {"tipo":"verso","texto":"Quand tu vas balayant l’air de ta jupe large,\nTu fais l’effet d’un beau vaisseau qui prend le large,\n         Chargé de toile, et va roulant\nSuivant un rhythme doux, et paresseux, et lent.","id":"p-1413"},
+      {"tipo":"verso","texto":"Sur ton cou large et rond, sur tes épaules grasses,\nTa tête se pavane avec d’étranges grâces ;\n         D’un air placide et triomphant\nTu passes ton chemin, majestueuse enfant.","id":"p-397"},
+      {"tipo":"verso","texto":"Je veux te raconter, ô molle enchanteresse !\nLes diverses beautés qui parent ta jeunesse ;\n         Je veux te peindre ta beauté,\nOù l’enfance s’allie à la maturité.","id":"p-398"},
+      {"tipo":"verso","texto":"Ta gorge qui s’avance et qui pousse la moire,\nTa gorge triomphante est une belle armoire\n         Dont les panneaux bombés et clairs\nComme les boucliers accrochent des éclairs ;","id":"p-399"},
+      {"tipo":"verso","texto":"Boucliers provoquants, armés de pointes roses !\nArmoire à doux secrets, pleine de bonnes choses,\n         De vins, de parfums, de liqueurs\nQui feraient délirer les cerveaux et les cœurs !","id":"p-400"},
+      {"tipo":"verso","texto":"Quand tu vas balayant l’air de ta jupe large,\nTu fais l’effet d’un beau vaisseau qui prend le large,\n         Chargé de toile, et va roulant\nSuivant un rhythme doux, et paresseux, et lent.","id":"p-1414"},
+      {"tipo":"verso","texto":"Tes nobles jambes, sous les volants qu’elles chassent,\nTourmentent les désirs obscurs et les agacent,\n         Comme deux sorcières qui font\nTourner un philtre noir dans un vase profond.","id":"p-1415"},
+      {"tipo":"verso","texto":"Tes bras, qui se joueraient des précoces hercules,\nSont des boas luisants les solides émules,\n         Faits pour serrer obstinément,\nComme pour l’imprimer dans ton cœur, ton amant.","id":"p-403"},
+      {"tipo":"verso","texto":"Sur ton cou large et rond, sur tes épaules grasses,\nTa tête se pavane avec d’étranges grâces ;\n         D’un air placide et triomphant\nTu passes ton chemin, majestueuse enfant.","id":"p-404"}
+    ]},
+    {"numero":"LIII","titulo":"L’invitation au voyage","bloques":[
+      {"tipo":"verso","texto":"     Mon enfant, ma sœur,\n     Songe à la douceur\nD’aller là-bas vivre ensemble !\n     Aimer à loisir,\n     Aimer et mourir\nAu pays qui te ressemble !\n     Les soleils mouillés\n     De ces ciels brouillés\nPour mon esprit ont les charmes\n     Si mystérieux\n     De tes traîtres yeux,\nBrillant à travers leurs larmes.","id":"p-407"},
+      {"tipo":"verso","texto":"Là, tout n’est qu’ordre et beauté,\nLuxe, calme et volupté.","id":"p-408"},
+      {"tipo":"verso","texto":"     Des meubles luisants,\n     Polis par les ans,\nDécoreraient notre chambre ;\n     Les plus rares fleurs\n     Mêlant leurs odeurs\nAux vagues senteurs de l’ambre,\n     Les riches plafonds,\n     Les miroirs profonds,\nLa splendeur orientale,\n     Tout y parlerait\n     À l’âme en secret\nSa douce langue natale.","id":"p-409"},
+      {"tipo":"verso","texto":"Là, tout n’est qu’ordre et beauté,\nLuxe, calme et volupté.","id":"p-410"},
+      {"tipo":"verso","texto":"     Vois sur ces canaux\n     Dormir ces vaisseaux\nDont l’humeur est vagabonde ;\n     C’est pour assouvir\n     Ton moindre désir\nQu’ils viennent du bout du monde.\n    — Les soleils couchants\n     Revêtent les champs,\nLes canaux, la ville entière,\n     D’hyacinthe et d’or ;\n     Le monde s’endort\nDans une chaude lumière.","id":"p-411"},
+      {"tipo":"verso","texto":"Là, tout n’est qu’ordre et beauté,\nLuxe, calme et volupté.","id":"p-412"}
+    ]},
+    {"numero":"LIV","titulo":"L’irréparable","bloques":[
+      {"tipo":"verso","texto":"Pouvons-nous étouffer le vieux, le long Remords,\n         Qui vit, s’agite et se tortille,\nEt se nourrit de nous comme le ver des morts,\n         Comme du chêne la chenille ?\nPouvons-nous étouffer l’implacable Remords ?","id":"p-415"},
+      {"tipo":"verso","texto":"Dans quel philtre, dans quel vin, dans quelle tisane,\n         Noierons-nous ce vieil ennemi,\nDestructeur et gourmand comme la courtisane,\n         Patient comme la fourmi ?\nDans quel philtre ? — dans quel vin ? — dans quelle tisane ?","id":"p-1416"},
+      {"tipo":"verso","texto":"Dis-le, belle sorcière, oh ! dis, si tu le sais,\n         À cet esprit comblé d’angoisse\nEt pareil au mourant qu’écrasent les blessés,\n         Que le sabot du cheval froisse,\nDis-le, belle sorcière, oh ! dis, si tu le sais,","id":"p-417"},
+      {"tipo":"verso","texto":"À cet agonisant que le loup déjà flaire\n         Et que surveille le corbeau,\nÀ ce soldat brisé ! s’il faut qu’il désespère\n         D’avoir sa croix et son tombeau ;\nCe pauvre agonisant que déjà le loup flaire !","id":"p-418"},
+      {"tipo":"verso","texto":"Peut-on illuminer un ciel bourbeux et noir ?\n         Peut-on déchirer des ténèbres\nPlus denses que la poix, sans matin et sans soir,\n         Sans astres, sans éclairs funèbres ?\nPeut-on illuminer un ciel bourbeux et noir ?","id":"p-419"},
+      {"tipo":"verso","texto":"L’Espérance qui brille aux carreaux de l’Auberge\n         Est soufflée, est morte à jamais !\nSans lune et sans rayons, trouver où l’on héberge\n         Les martyrs d’un chemin mauvais !\nLe Diable a tout éteint aux carreaux de l’Auberge !","id":"p-420"},
+      {"tipo":"verso","texto":"Adorable sorcière, aimes-tu les damnés ?\n         Dis, connais-tu l’irrémissible ?\nConnais-tu le Remords, aux traits empoisonnés,\n         À qui notre cœur sert de cible ?\nAdorable sorcière, aimes-tu les damnés ?","id":"p-421"},
+      {"tipo":"verso","texto":"L’Irréparable ronge avec sa dent maudite\n         Notre âme, piteux monument,\nEt souvent il attaque, ainsi que le termite,\n         Par la base le bâtiment.\nL’Irréparable ronge avec sa dent maudite !","id":"p-422"},
+      {"tipo":"verso","texto":"— J’ai vu parfois, au fond d’un théâtre banal\n         Qu’enflammait l’orchestre sonore,\nUne fée allumer dans un ciel infernal\n         Une miraculeuse aurore ;\nJ’ai vu parfois au fond d’un théâtre banal","id":"p-423"},
+      {"tipo":"verso","texto":"Un être, qui n’était que lumière, or et gaze,\n         Terrasser l’énorme Satan ;\nMais mon cœur, que jamais ne visite l’extase,\n         Est un théâtre où l’on attend\nToujours, toujours en vain, l’Être aux ailes de gaze !","id":"p-1417"}
+    ]},
+    {"numero":"LV","titulo":"Causerie","bloques":[
+      {"tipo":"verso","texto":"Vous êtes un beau ciel d’automne, clair et rose !\nMais la tristesse en moi monte comme la mer,\nEt laisse, en refluant, sur ma lèvre morose\nLe souvenir cuisant de son limon amer.","id":"p-427"},
+      {"tipo":"verso","texto":"— Ta main se glisse en vain sur mon sein qui se pâme ;\nCe qu’elle cherche, amie, est un lieu saccagé\nPar la griffe et la dent féroce de la femme.\nNe cherchez plus mon cœur ; les bêtes l’ont mangé.","id":"p-1418"},
+      {"tipo":"verso","texto":"Mon cœur est un palais flétri par la cohue ;\nOn s’y soûle, on s’y tue, on s’y prend aux cheveux !\n— Un parfum nage autour de votre gorge nue !…","id":"p-1419"},
+      {"tipo":"verso","texto":"Ô Beauté, dur fléau des âmes, tu le veux !\nAvec tes yeux de feu, brillants comme des fêtes,\nCalcine ces lambeaux qu’ont épargnés les bêtes !","id":"p-430"}
+    ]},
+    {"numero":"LVI","titulo":"Chant d’automne","bloques":[
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"Bientôt nous plongerons dans les froides ténèbres ;\nAdieu, vive clarté de nos étés trop courts !\nJ’entends déjà tomber avec des chocs funèbres\nLe bois retentissant sur le pavé des cours.","id":"p-433"},
+      {"tipo":"verso","texto":"Tout l’hiver va rentrer dans mon être : colère,\nHaine, frissons, horreur, labeur dur et forcé,\nEt, comme le soleil dans son enfer polaire,\nMon cœur ne sera plus qu’un bloc rouge et glacé.","id":"p-434"},
+      {"tipo":"verso","texto":"J’écoute en frémissant chaque bûche qui tombe ;\nL’échafaud qu’on bâtit n’a pas d’écho plus sourd.\nMon esprit est pareil à la tour qui succombe\nSous les coups du bélier infatigable et lourd.","id":"p-435"},
+      {"tipo":"verso","texto":"Il me semble, bercé par ce choc monotone,\nQu’on cloue en grande hâte un cercueil quelque part.\nPour qui ? — C’était hier l’été ; voici l’automne !\nCe bruit mystérieux sonne comme un départ.","id":"p-1420"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"J’aime de vos longs yeux la lumière verdâtre,\nDouce beauté, mais tout aujourd’hui m’est amer,\nEt rien, ni votre amour, ni le boudoir, ni l’âtre,\nNe me vaut le soleil rayonnant sur la mer.","id":"p-437"},
+      {"tipo":"verso","texto":"Et pourtant aimez-moi, tendre cœur ! soyez mère,\nMême pour un ingrat, même pour un méchant ;\nAmante ou sœur, soyez la douceur éphémère\nD’un glorieux automne ou d’un soleil couchant.","id":"p-438"},
+      {"tipo":"verso","texto":"Courte tâche ! La tombe attend ; elle est avide !\nAh ! laissez-moi, mon front posé sur vos genoux,\nGoûter, en regrettant l’été blanc et torride,\nDe l’arrière-saison le rayon jaune et doux !","id":"p-439"}
+    ]},
+    {"numero":"LVII","titulo":"À une madone","bloques":[
+      {"tipo":"dedicatoria","texto":"Ex-voto dans le goût espagnol","id":"p-1421"},
+      {"tipo":"verso","texto":"Je veux bâtir pour toi, Madone, ma maîtresse,\nUn autel souterrain au fond de ma détresse,\nEt creuser dans le coin le plus noir de mon cœur,\nLoin du désir mondain et du regard moqueur,\nUne niche, d’azur et d’or tout émaillée,\nOù tu te dresseras, Statue émerveillée.\nAvec mes Vers polis, treillis d’un pur métal\nSavamment constellé de rimes de cristal,\nJe ferai pour ta tête une énorme Couronne ;\nEt dans ma Jalousie, ô mortelle Madone,\nJe saurai te tailler un Manteau, de façon\nBarbare, roide et lourd, et doublé de soupçon,\nQui, comme une guérite, enfermera tes charmes ;\nNon de Perles brodé, mais de toutes mes Larmes !\nTa Robe, ce sera mon Désir, frémissant,\nOnduleux, mon Désir qui monte et qui descend,\nAux pointes se balance, aux vallons se repose,\nEt revêt d’un baiser tout ton corps blanc et rose.\nJe te ferai de mon Respect de beaux Souliers\nDe satin, par tes pieds divins humiliés,\nQui, les emprisonnant dans une molle étreinte,\nComme un moule fidèle en garderont l’empreinte.\nSi je ne puis, malgré tout mon art diligent,\nPour Marchepied tailler une Lune d’argent,\nJe mettrai le Serpent qui me mord les entrailles\nSous tes talons, afin que tu foules et railles,\nReine victorieuse et féconde en rachats,\nCe monstre tout gonflé de haine et de crachats.\nTu verras mes Pensers, rangés comme les Cierges\nDevant l’autel fleuri de la Reine des Vierges,\nÉtoilant de reflets le plafond peint en bleu,\nTe regarder toujours avec des yeux de feu ;\nEt comme tout en moi te chérit et t’admire,\nTout se fera Benjoin, Encens, Oliban, Myrrhe,\nEt sans cesse vers toi, sommet blanc et neigeux,\nEn Vapeurs montera mon Esprit orageux.\nEnfin, pour compléter ton rôle de Marie,\nEt pour mêler l’amour avec la barbarie,\nVolupté noire ! des sept Péchés capitaux,\nBourreau plein de remords, je ferai sept Couteaux\nBien affilés, et, comme un jongleur insensible,\nPrenant le plus profond de ton amour pour cible,\nJe les planterai tous dans ton Cœur pantelant,\nDans ton Cœur sanglotant, dans ton Cœur ruisselant !","id":"p-1422"}
+    ]},
+    {"numero":"LVIII","titulo":"Chanson d’après-midi","bloques":[
+      {"tipo":"verso","texto":"Quoique tes sourcils méchants\nTe donnent un air étrange\nQui n’est pas celui d’un ange,\nSorcière aux yeux alléchants,","id":"p-446"},
+      {"tipo":"verso","texto":"Je t’adore, ô ma frivole,\nMa terrible passion !\nAvec la dévotion\nDu prêtre pour son idole.","id":"p-447"},
+      {"tipo":"verso","texto":"Le désert et la forêt\nEmbaument tes tresses rudes,\nTa tête a les attitudes\nDe l’énigme et du secret.","id":"p-448"},
+      {"tipo":"verso","texto":"Sur ta chair le parfum rôde\nComme autour d’un encensoir ;\nTu charmes comme le soir,\nNymphe ténébreuse et chaude.","id":"p-449"},
+      {"tipo":"verso","texto":"Ah ! les philtres les plus forts\nNe valent pas ta paresse,\nEt tu connais la caresse\nQui fait revivre les morts !","id":"p-450"},
+      {"tipo":"verso","texto":"Tes hanches sont amoureuses\nDe ton dos et de tes seins,\nEt tu ravis les coussins\nPar tes poses langoureuses.","id":"p-451"},
+      {"tipo":"verso","texto":"Quelquefois, pour apaiser\nTa rage mystérieuse,\nTu prodigues, sérieuse,\nLa morsure et le baiser ;","id":"p-452"},
+      {"tipo":"verso","texto":"Tu me déchires, ma brune,\nAvec un rire moqueur,\nEt puis tu mets sur mon cœur\nTon œil doux comme la lune.","id":"p-453"},
+      {"tipo":"verso","texto":"Sous tes souliers de satin,\nSous tes charmants pieds de soie,\nMoi, je mets ma grande joie,\nMon génie et mon destin,","id":"p-454"},
+      {"tipo":"verso","texto":"Mon âme par toi guérie,\nPar toi, lumière et couleur !\nExplosion de chaleur\nDans ma noire Sibérie !","id":"p-455"}
+    ]},
+    {"numero":"LIX","titulo":"Sisina","bloques":[
+      {"tipo":"verso","texto":"Imaginez Diane en galant équipage,\nParcourant les forêts ou battant les halliers,\nCheveux et gorge au vent, s’enivrant de tapage,\nSuperbe et défiant les meilleurs cavaliers !","id":"p-458"},
+      {"tipo":"verso","texto":"Avez-vous vu Théroigne, amante du carnage,\nExcitant à l’assaut un peuple sans souliers,\nLa joue et l’œil en feu, jouant son personnage,\nEt montant, sabre au poing, les royaux escaliers ?","id":"p-459"},
+      {"tipo":"verso","texto":"Telle la Sisina ! Mais la douce guerrière\nA l’âme charitable autant que meurtrière ;\nSon courage, affolé de poudre et de tambours,","id":"p-460"},
+      {"tipo":"verso","texto":"Devant les suppliants sait mettre bas les armes,\nEt son cœur, ravagé par la flamme, a toujours,\nPour qui s’en montre digne, un réservoir de larmes.","id":"p-461"}
+    ]},
+    {"numero":"LX","titulo":"Franciscæ meæ laudes","bloques":[
+      {"tipo":"verso","texto":"Novis te cantabo chordis,\nO novelletum quod ludis\nIn solitudine cordis.","id":"p-464"},
+      {"tipo":"verso","texto":"Esto sertis implicata,\nO femina delicata\nPer quam solvuntur peccata !","id":"p-465"},
+      {"tipo":"verso","texto":"Sicut beneficum Lethe,\nHauriam oscula de te,\nQuæ imbuta es magnete.","id":"p-466"},
+      {"tipo":"verso","texto":"Quum vitiorum tempestas\nTurbabat omnes semitas,\nApparuisti, Deitas,","id":"p-467"},
+      {"tipo":"verso","texto":"Velut stella salutaris\nIn naufragiis amaris……\nSuspendam cor tuis aris !","id":"p-468"},
+      {"tipo":"verso","texto":"Piscina plena virtutis,\nFons æternæ juventutis,\nLabris vocem redde mutis !","id":"p-469"},
+      {"tipo":"verso","texto":"Quod erat spurcum, cremasti ;\nQuod rudius, exæquasti ;\nQuod debile, confirmasti.","id":"p-470"},
+      {"tipo":"verso","texto":"In fame mea taberna,\nIn nocte mea lucerna,\nRecte me semper guberna.","id":"p-471"},
+      {"tipo":"verso","texto":"Adde nunc vires viribus,\nDulce balneum suavibus\nUnguentatum odoribus !","id":"p-472"},
+      {"tipo":"verso","texto":"Meos circa lumbos mica,\nO castitatis lorica,\nAqua tincta seraphica ;","id":"p-473"},
+      {"tipo":"verso","texto":"Patera gemmis corusca,\nPanis salsus, mollis esca,\nDivinum vinum, Francisca !","id":"p-474"}
+    ]},
+    {"numero":"LXI","titulo":"À une dame créole","bloques":[
+      {"tipo":"verso","texto":"Au pays parfumé que le soleil caresse,\nJ’ai connu, sous un dais d’arbres tout empourprés\nEt de palmiers d’où pleut sur les yeux la paresse,\nUne dame créole aux charmes ignorés.","id":"p-477"},
+      {"tipo":"verso","texto":"Son teint est pâle et chaud ; la brune enchanteresse\nA dans le cou des airs noblement maniérés ;\nGrande et svelte en marchant comme une chasseresse,\nSon sourire est tranquille et ses yeux assurés.","id":"p-1423"},
+      {"tipo":"verso","texto":"Si vous alliez, Madame, au vrai pays de gloire,\nSur les bords de la Seine ou de la verte Loire,\nBelle digne d’orner les antiques manoirs,","id":"p-479"},
+      {"tipo":"verso","texto":"Vous feriez, à l’abri des ombreuses retraites,\nGermer mille sonnets dans le cœur des poëtes,\nQue vos grands yeux rendraient plus soumis que vos noirs.","id":"p-1424"}
+    ]},
+    {"numero":"LXII","titulo":"Mœsta et errabunda","bloques":[
+      {"tipo":"verso","texto":"Dis-moi, ton cœur parfois s’envole-t-il, Agathe,\nLoin du noir océan de l’immonde cité,\nVers un autre océan où la splendeur éclate,\nBleu, clair, profond, ainsi que la virginité ?\nDis-moi, ton cœur parfois s’envole-t-il, Agathe ?","id":"p-483"},
+      {"tipo":"verso","texto":"La mer, la vaste mer, console nos labeurs !\nQuel démon a doté la mer, rauque chanteuse\nQu’accompagne l’immense orgue des vents grondeurs,\nDe cette fonction sublime de berceuse ?\nLa mer, la vaste mer, console nos labeurs !","id":"p-484"},
+      {"tipo":"verso","texto":"Emporte-moi, wagon ! enlève-moi, frégate !\nLoin ! loin ! ici la boue est faite de nos pleurs !\n— Est-il vrai que parfois le triste cœur d’Agathe\nDise : Loin des remords, des crimes, des douleurs,\nEmporte-moi, wagon, enlève-moi, frégate ?","id":"p-485"},
+      {"tipo":"verso","texto":"Comme vous êtes loin, paradis parfumé,\nOù sous un clair azur tout n’est qu’amour et joie,\nOù tout ce que l’on aime est digne d’être aimé,\nOù dans la volupté pure le cœur se noie !\nComme vous êtes loin, paradis parfumé !","id":"p-486"},
+      {"tipo":"verso","texto":"Mais le vert paradis des amours enfantines,\nLes courses, les chansons, les baisers, les bouquets,\nLes violons vibrant derrière les collines,\nAvec les brocs de vin, le soir, dans les bosquets,\n— Mais le vert paradis des amours enfantines,","id":"p-1425"},
+      {"tipo":"verso","texto":"L’innocent paradis, plein de plaisirs furtifs,\nEst-il déjà plus loin que l’Inde et que la Chine ?\nPeut-on le rappeler avec des cris plaintifs,\nEt l’animer encor d’une voix argentine,\nL’innocent paradis plein de plaisirs furtifs ?","id":"p-488"}
+    ]},
+    {"numero":"LXIII","titulo":"Le revenant","bloques":[
+      {"tipo":"verso","texto":"Comme les anges à l’œil fauve,\nJe reviendrai dans ton alcôve\nEt vers toi glisserai sans bruit\nAvec les ombres de la nuit ;","id":"p-491"},
+      {"tipo":"verso","texto":"Et je te donnerai, ma brune,\nDes baisers froids comme la lune\nEt des caresses de serpent\nAutour d’une fosse rampant.","id":"p-492"},
+      {"tipo":"verso","texto":"Quand viendra le matin livide,\nTu trouveras ma place vide,\nOù jusqu’au soir il fera froid.","id":"p-493"},
+      {"tipo":"verso","texto":"Comme d’autres par la tendresse,\nSur ta vie et sur ta jeunesse,\nMoi, je veux régner par l’effroi.","id":"p-494"}
+    ]},
+    {"numero":"LXIV","titulo":"Sonnet d’automne","bloques":[
+      {"tipo":"verso","texto":"Ils me disent, tes yeux, clairs comme le cristal :\n« Pour toi, bizarre amant, quel est donc mon mérite ? »\n— Sois charmante et tais-toi ! Mon cœur, que tout irrite,\nExcepté la candeur de l’antique animal,","id":"p-1426"},
+      {"tipo":"verso","texto":"Ne veut pas te montrer son secret infernal,\nBerceuse dont la main aux longs sommeils m’invite,\nNi sa noire légende avec la flamme écrite.\nJe hais la passion et l’esprit me fait mal !","id":"p-498"},
+      {"tipo":"verso","texto":"Aimons-nous doucement. L’Amour dans sa guérite,\nTénébreux, embusqué, bande son arc fatal.\nJe connais les engins de son vieil arsenal :","id":"p-499"},
+      {"tipo":"verso","texto":"Crime, horreur et folie ! — Ô pâle marguerite !\nComme moi n’es-tu pas un soleil automnal,\nÔ ma si blanche, ô ma si froide Marguerite ?","id":"p-500"}
+    ]},
+    {"numero":"LXV","titulo":"Tristesses de la lune","bloques":[
+      {"tipo":"verso","texto":"Ce soir, la lune rêve avec plus de paresse ;\nAinsi qu’une beauté, sur de nombreux coussins,\nQui d’une main distraite et légère caresse\nAvant de s’endormir le contour de ses seins,","id":"p-503"},
+      {"tipo":"verso","texto":"Sur le dos satiné des molles avalanches,\nMourante, elle se livre aux longues pâmoisons,\nEt promène ses yeux sur les visions blanches\nQui montent dans l’azur comme des floraisons.","id":"p-504"},
+      {"tipo":"verso","texto":"Quand parfois sur ce globe, en sa langueur oisive,\nElle laisse filer une larme furtive,\nUn poëte pieux, ennemi du sommeil,","id":"p-505"},
+      {"tipo":"verso","texto":"Dans le creux de sa main prend cette larme pâle,\nAux reflets irisés comme un fragment d’opale,\nEt la met dans son cœur loin des yeux du soleil.","id":"p-506"}
+    ]},
+    {"numero":"LXVI","titulo":"Les chats","bloques":[
+      {"tipo":"verso","texto":"Les amoureux fervents et les savants austères\nAiment également, dans leur mûre saison,\nLes chats puissants et doux, orgueil de la maison,\nQui comme eux sont frileux et comme eux sédentaires.","id":"p-1427"},
+      {"tipo":"verso","texto":"Amis de la science et de la volupté,\nIls cherchent le silence et l’horreur des ténèbres ;\nL’Érèbe les eût pris pour ses coursiers funèbres,\nS’ils pouvaient au servage incliner leur fierté.","id":"p-1428"},
+      {"tipo":"verso","texto":"Ils prennent en songeant les nobles attitudes\nDes grands sphinx allongés au fond des solitudes,\nQui semblent s’endormir dans un rêve sans fin ;","id":"p-511"},
+      {"tipo":"verso","texto":"Leurs reins féconds sont pleins d’étincelles magiques,\nEt des parcelles d’or, ainsi qu’un sable fin,\nÉtoilent vaguement leurs prunelles mystiques.","id":"p-1429"}
+    ]},
+    {"numero":"LXVII","titulo":"Les hiboux","bloques":[
+      {"tipo":"verso","texto":"Sous les ifs noirs qui les abritent,\nLes hiboux se tiennent rangés,\nAinsi que des dieux étrangers,\nDardant leur œil rouge. Ils méditent.","id":"p-515"},
+      {"tipo":"verso","texto":"Sans remuer ils se tiendront\nJusqu’à l’heure mélancolique\nOù, poussant le soleil oblique,\nLes ténèbres s’établiront.","id":"p-516"},
+      {"tipo":"verso","texto":"Leur attitude au sage enseigne\nQu’il faut en ce monde qu’il craigne\nLe tumulte et le mouvement ;","id":"p-517"},
+      {"tipo":"verso","texto":"L’homme ivre d’une ombre qui passe\nPorte toujours le châtiment\nD’avoir voulu changer de place.","id":"p-518"}
+    ]},
+    {"numero":"LXVIII","titulo":"La pipe","bloques":[
+      {"tipo":"verso","texto":"Je suis la pipe d’un auteur ;\nOn voit, à contempler ma mine\nD’Abyssinienne ou de Cafrine,\nQue mon maître est un grand fumeur.","id":"p-521"},
+      {"tipo":"verso","texto":"Quand il est comblé de douleur,\nJe fume comme la chaumine\nOù se prépare la cuisine\nPour le retour du laboureur.","id":"p-522"},
+      {"tipo":"verso","texto":"J’enlace et je berce son âme\nDans le réseau mobile et bleu\nQui monte de ma bouche en feu,","id":"p-523"},
+      {"tipo":"verso","texto":"Et je roule un puissant dictame\nQui charme son cœur et guérit\nDe ses fatigues son esprit.","id":"p-524"}
+    ]},
+    {"numero":"LXIX","titulo":"La musique","bloques":[
+      {"tipo":"verso","texto":"La musique souvent me prend comme une mer !\n               Vers ma pâle étoile,\nSous un plafond de brume ou dans un vaste éther,\n               Je mets à la voile ;","id":"p-527"},
+      {"tipo":"verso","texto":"La poitrine en avant et les poumons gonflés\n               Comme de la toile,\nJ’escalade le dos des flots amoncelés\n               Que la nuit me voile ;","id":"p-528"},
+      {"tipo":"verso","texto":"Je sens vibrer en moi toutes les passions\n               D’un vaisseau qui souffre ;\nLe bon vent, la tempête et ses convulsions","id":"p-529"},
+      {"tipo":"verso","texto":"               Sur l’immense gouffre\nMe bercent. D’autre fois, calme plat, grand miroir\n               De mon désespoir !","id":"p-530"}
+    ]},
+    {"numero":"LXX","titulo":"Sépulture","bloques":[
+      {"tipo":"verso","texto":"Si par une nuit lourde et sombre\nUn bon chrétien, par charité,\nDerrière quelque vieux décombre\nEnterre votre corps vanté,","id":"p-533"},
+      {"tipo":"verso","texto":"À l’heure où les chastes étoiles\nFerment leurs yeux appesantis,\nL’araignée y fera ses toiles,\nEt la vipère ses petits ;","id":"p-534"},
+      {"tipo":"verso","texto":"Vous entendrez toute l’année\nSur votre tête condamnée\nLes cris lamentables des loups","id":"p-535"},
+      {"tipo":"verso","texto":"Et des sorcières faméliques,\nLes ébats des vieillards lubriques\nEt les complots des noirs filous.","id":"p-536"}
+    ]},
+    {"numero":"LXXI","titulo":"Une gravure fantastique","bloques":[
+      {"tipo":"verso","texto":"Ce spectre singulier n’a pour toute toilette,\nGrotesquement campé sur son front de squelette,\nQu’un diadème affreux sentant le carnaval.\nSans éperons, sans fouet, il essouffle un cheval,\nFantôme comme lui, rosse apocalyptique,\nQui bave des naseaux comme un épileptique.\nAu travers de l’espace ils s’enfoncent tous deux,\nEt foulent l’infini d’un sabot hasardeux.\nLe cavalier promène un sabre qui flamboie\nSur les foules sans nom que sa monture broie,\nEt parcourt, comme un prince inspectant sa maison,\nLe cimetière immense et froid, sans horizon,\nOù gisent, aux lueurs d’un soleil blanc et terne,\nLes peuples de l’histoire ancienne et moderne.","id":"p-539"}
+    ]},
+    {"numero":"LXXII","titulo":"Le mort joyeux","bloques":[
+      {"tipo":"verso","texto":"Dans une terre grasse et pleine d’escargots\nJe veux creuser moi-même une fosse profonde,\nOù je puisse à loisir étaler mes vieux os\nEt dormir dans l’oubli comme un requin dans l’onde.","id":"p-542"},
+      {"tipo":"verso","texto":"Je hais les testaments et je hais les tombeaux ;\nPlutôt que d’implorer une larme du monde,\nVivant, j’aimerais mieux inviter les corbeaux\nÀ saigner tous les bouts de ma carcasse immonde.","id":"p-543"},
+      {"tipo":"verso","texto":"Ô vers ! noirs compagnons sans oreille et sans yeux,\nVoyez venir à vous un mort libre et joyeux ;\nPhilosophes viveurs, fils de la pourriture,","id":"p-1430"},
+      {"tipo":"verso","texto":"À travers ma ruine allez donc sans remords,\nEt dites-moi s’il est encor quelque torture\nPour ce vieux corps sans âme et mort parmi les morts !","id":"p-1431"}
+    ]},
+    {"numero":"LXXIII","titulo":"Le tonneau de la haine","bloques":[
+      {"tipo":"verso","texto":"La Haine est le tonneau des pâles Danaïdes ;\nLa Vengeance éperdue aux bras rouges et forts\nA beau précipiter dans ses ténèbres vides\nDe grands seaux pleins du sang et des larmes des morts,","id":"p-1432"},
+      {"tipo":"verso","texto":"Le Démon fait des trous secrets à ces abîmes,\nPar où fuiraient mille ans de sueurs et d’efforts,\nQuand même elle saurait ranimer ses victimes,\nEt pour les pressurer ressusciter leurs corps.","id":"p-549"},
+      {"tipo":"verso","texto":"La Haine est un ivrogne au fond d’une taverne,\nQui sent toujours la soif naître de la liqueur\nEt se multiplier comme l’hydre de Lerne.","id":"p-550"},
+      {"tipo":"verso","texto":"— Mais les buveurs heureux connaissent leur vainqueur,\nEt la Haine est vouée à ce sort lamentable\nDe ne pouvoir jamais s’endormir sous la table.","id":"p-1433"}
+    ]},
+    {"numero":"LXXIV","titulo":"La cloche fêlée","bloques":[
+      {"tipo":"verso","texto":"Il est amer et doux, pendant les nuits d’hiver,\nD’écouter, près du feu qui palpite et qui fume,\nLes souvenirs lointains lentement s’élever\nAu bruit des carillons qui chantent dans la brume.","id":"p-554"},
+      {"tipo":"verso","texto":"Bienheureuse la cloche au gosier vigoureux\nQui, malgré sa vieillesse, alerte et bien portante,\nJette fidèlement son cri religieux,\nAinsi qu’un vieux soldat qui veille sous la tente !","id":"p-555"},
+      {"tipo":"verso","texto":"Moi, mon âme est fêlée, et lorsqu’en ses ennuis\nElle veut de ses chants peupler l’air froid des nuits,\nIl arrive souvent que sa voix affaiblie","id":"p-1434"},
+      {"tipo":"verso","texto":"Semble le râle épais d’un blessé qu’on oublie\nAu bord d’un lac de sang, sous un grand tas de morts,\nEt qui meurt, sans bouger, dans d’immenses efforts.","id":"p-1435"}
+    ]},
+    {"numero":"LXXV","titulo":"Spleen","bloques":[
+      {"tipo":"verso","texto":"Pluviôse, irrité contre la ville entière,\nDe son urne à grands flots verse un froid ténébreux\nAux pâles habitants du voisin cimetière\nEt la mortalité sur les faubourgs brumeux.","id":"p-560"},
+      {"tipo":"verso","texto":"Mon chat sur le carreau cherchant une litière\nAgite sans repos son corps maigre et galeux ;\nL’âme d’un vieux poëte erre dans la gouttière\nAvec la triste voix d’un fantôme frileux.","id":"p-561"},
+      {"tipo":"verso","texto":"Le bourdon se lamente, et la bûche enfumée\nAccompagne en fausset la pendule enrhumée,\nCependant qu’en un jeu plein de sales parfums,","id":"p-562"},
+      {"tipo":"verso","texto":"Héritage fatal d’une vieille hydropique,\nLe beau valet de cœur et la dame de pique\nCausent sinistrement de leurs amours défunts.","id":"p-563"}
+    ]},
+    {"numero":"LXXVI","titulo":"Spleen","bloques":[
+      {"tipo":"verso","texto":"J’ai plus de souvenirs que si j’avais mille ans.","id":"p-1436"},
+      {"tipo":"verso","texto":"Un gros meuble à tiroirs encombré de bilans,\nDe vers, de billets doux, de procès, de romances,\nAvec de lourds cheveux roulés dans des quittances,\nCache moins de secrets que mon triste cerveau.\nC’est une pyramide, un immense caveau,\nQui contient plus de morts que la fosse commune.\n— Je suis un cimetière abhorré de la lune,\nOù comme des remords se traînent de longs vers\nQui s’acharnent toujours sur mes morts les plus chers.\nJe suis un vieux boudoir plein de roses fanées,\nOù gît tout un fouillis de modes surannées,\nOù les pastels plaintifs et les pâles Boucher,\nSeuls, respirent l’odeur d’un flacon débouché.","id":"p-1437"},
+      {"tipo":"verso","texto":"Rien n’égale en longueur les boiteuses journées,\nQuand sous les lourds flocons des neigeuses années\nL’ennui, fruit de la morne incuriosité,\nPrend les proportions de l’immortalité.\n— Désormais tu n’es plus, ô matière vivante !\nQu’un granit entouré d’une vague épouvante,\nAssoupi dans le fond d’un Saharah brumeux ;\nUn vieux sphinx ignoré du monde insoucieux,\nOublié sur la carte, et dont l’humeur farouche\nNe chante qu’aux rayons du soleil qui se couche.","id":"p-568"}
+    ]},
+    {"numero":"LXXVII","titulo":"Spleen","bloques":[
+      {"tipo":"verso","texto":"Je suis comme le roi d’un pays pluvieux,\nRiche, mais impuissant, jeune et pourtant très-vieux,\nQui, de ses précepteurs méprisant les courbettes,\nS’ennuie avec ses chiens comme avec d’autres bêtes.\nRien ne peut l’égayer, ni gibier, ni faucon,\nNi son peuple mourant en face du balcon.\nDu bouffon favori la grotesque ballade\nNe distrait plus le front de ce cruel malade ;\nSon lit fleurdelisé se transforme en tombeau,\nEt les dames d’atour, pour qui tout prince est beau,\nNe savent plus trouver d’impudique toilette\nPour tirer un souris de ce jeune squelette.\nLe savant qui lui fait de l’or n’a jamais pu\nDe son être extirper l’élément corrompu,\nEt dans ces bains de sang qui des Romains nous viennent,\nEt dont sur leurs vieux jours les puissants se souviennent,\nIl n’a su réchauffer ce cadavre hébété\nOù coule au lieu de sang l’eau verte du Léthé.","id":"p-1438"}
+    ]},
+    {"numero":"LXXVIII","titulo":"Spleen","bloques":[
+      {"tipo":"verso","texto":"Quand le ciel bas et lourd pèse comme un couvercle\nSur l’esprit gémissant en proie aux longs ennuis,\nEt que de l’horizon embrassant tout le cercle\nIl nous verse un jour noir plus triste que les nuits ;","id":"p-1439"},
+      {"tipo":"verso","texto":"Quand la terre est changée en un cachot humide,\nOù l’Espérance, comme une chauve-souris,\nS’en va battant les murs de son aile timide\nEt se cognant la tête à des plafonds pourris ;","id":"p-575"},
+      {"tipo":"verso","texto":"Quand la pluie étalant ses immenses traînées\nD’une vaste prison imite les barreaux,\nEt qu’un peuple muet d’infâmes araignées\nVient tendre ses filets au fond de nos cerveaux,","id":"p-576"},
+      {"tipo":"verso","texto":"Des cloches tout à coup sautent avec furie\nEt lancent vers le ciel un affreux hurlement,\nAinsi que des esprits errants et sans patrie\nQui se mettent à geindre opiniâtrement.","id":"p-577"},
+      {"tipo":"verso","texto":"— Et de longs corbillards, sans tambours ni musique,\nDéfilent lentement dans mon âme ; l’Espoir,\nVaincu, pleure, et l’Angoisse atroce, despotique,\nSur mon crâne incliné plante son drapeau noir.","id":"p-1440"}
+    ]},
+    {"numero":"LXXIX","titulo":"Obsession","bloques":[
+      {"tipo":"verso","texto":"Grands bois, vous m’effrayez comme des cathédrales ;\nVous hurlez comme l’orgue ; et dans nos cœurs maudits,\nChambres d’éternel deuil où vibrent de vieux râles,\nRépondent les échos de vos _De profundis._","id":"p-1441"},
+      {"tipo":"verso","texto":"Je te hais, Océan ! tes bonds et tes tumultes,\nMon esprit les retrouve en lui ; ce rire amer\nDe l’homme vaincu, plein de sanglots et d’insultes,\nJe l’entends dans le rire énorme de la mer.","id":"p-582"},
+      {"tipo":"verso","texto":"Comme tu me plairais, ô nuit ! sans ces étoiles\nDont la lumière parle un langage connu !\nCar je cherche le vide, et le noir, et le nu !","id":"p-583"},
+      {"tipo":"verso","texto":"Mais les ténèbres sont elles-mêmes des toiles\nOù vivent, jaillissant de mon œil par milliers,\nDes êtres disparus aux regards familiers.","id":"p-584"}
+    ]},
+    {"numero":"LXXX","titulo":"Le goût du néant","bloques":[
+      {"tipo":"verso","texto":"Morne esprit, autrefois amoureux de la lutte,\nL’Espoir, dont l’éperon attisait ton ardeur,\nNe veut plus t’enfourcher ! Couche-toi sans pudeur,\nVieux cheval dont le pied à chaque obstacle butte.","id":"p-587"},
+      {"tipo":"verso","texto":"Résigne-toi, mon cœur ; dors ton sommeil de brute.","id":"p-1442"},
+      {"tipo":"verso","texto":"Esprit vaincu, fourbu ! Pour toi, vieux maraudeur,\nL’amour n’a plus de goût, non plus que la dispute ;\nAdieu donc, chants du cuivre et soupirs de la flûte !\nPlaisirs, ne tentez plus un cœur sombre et boudeur !","id":"p-1443"},
+      {"tipo":"verso","texto":"Le Printemps adorable a perdu son odeur !","id":"p-1444"},
+      {"tipo":"verso","texto":"Et le Temps m’engloutit minute par minute,\nComme la neige immense un corps pris de roideur ;\nJe contemple d’en haut le globe en sa rondeur\nEt je n’y cherche plus l’abri d’une cahute.","id":"p-591"},
+      {"tipo":"verso","texto":"Avalanche, veux-tu m’emporter dans ta chute ?","id":"p-1445"}
+    ]},
+    {"numero":"LXXXI","titulo":"Alchimie de la douleur","bloques":[
+      {"tipo":"verso","texto":"L’un t’éclaire avec son ardeur,\nL’autre en toi met son deuil, Nature !\nCe qui dit à l’un : Sépulture !\nDit à l’autre : Vie et splendeur !","id":"p-595"},
+      {"tipo":"verso","texto":"Hermès inconnu qui m’assistes\nEt qui toujours m’intimidas,\nTu me rends l’égal de Midas,\nLe plus triste des alchimistes ;","id":"p-596"},
+      {"tipo":"verso","texto":"Par toi je change l’or en fer\nEt le paradis en enfer ;\nDans le suaire des nuages","id":"p-597"},
+      {"tipo":"verso","texto":"Je découvre un cadavre cher,\nEt sur les célestes rivages\nJe bâtis de grands sarcophages.","id":"p-598"}
+    ]},
+    {"numero":"LXXXII","titulo":"Horreur sympathique","bloques":[
+      {"tipo":"verso","texto":"De ce ciel bizarre et livide,\nTourmenté comme ton destin,\nQuels pensers dans ton âme vide\nDescendent ? réponds, libertin.","id":"p-601"},
+      {"tipo":"verso","texto":"— Insatiablement avide\nDe l’obscur et de l’incertain,\nJe ne geindrai pas comme Ovide\nChassé du paradis latin.","id":"p-602"},
+      {"tipo":"verso","texto":"Cieux déchirés comme des grèves,\nEn vous se mire mon orgueil ;\nVos vastes nuages en deuil","id":"p-603"},
+      {"tipo":"verso","texto":"Sont les corbillards de mes rêves,\nEt vos lueurs sont le reflet\nDe l’Enfer où mon cœur se plaît.","id":"p-604"}
+    ]},
+    {"numero":"LXXXIII","titulo":"L’héautontimorouménos","bloques":[
+      {"tipo":"dedicatoria","texto":"À J. G. F.","id":"p-1446"},
+      {"tipo":"verso","texto":"Je te frapperai sans colère\nEt sans haine, comme un boucher,\nComme Moïse le rocher !\nEt je ferai de ta paupière,","id":"p-608"},
+      {"tipo":"verso","texto":"Pour abreuver mon Saharah,\nJaillir les eaux de la souffrance.\nMon désir gonflé d’espérance\nSur tes pleurs salés nagera","id":"p-609"},
+      {"tipo":"verso","texto":"Comme un vaisseau qui prend le large,\nEt dans mon cœur qu’ils soûleront\nTes chers sanglots retentiront\nComme un tambour qui bat la charge !","id":"p-610"},
+      {"tipo":"verso","texto":"Ne suis-je pas un faux accord\nDans la divine symphonie,\nGrâce à la vorace Ironie\nQui me secoue et qui me mord ?","id":"p-611"},
+      {"tipo":"verso","texto":"Elle est dans ma voix, la criarde !\nC’est tout mon sang, ce poison noir !\nJe suis le sinistre miroir\nOù la mégère se regarde.","id":"p-612"},
+      {"tipo":"verso","texto":"Je suis la plaie et le couteau !\nJe suis le soufflet et la joue !\nJe suis les membres et la roue,\nEt la victime et le bourreau !","id":"p-613"},
+      {"tipo":"verso","texto":"Je suis de mon cœur le vampire,\n— Un de ces grands abandonnés\nAu rire éternel condamnés,\nEt qui ne peuvent plus sourire !","id":"p-614"}
+    ]},
+    {"numero":"LXXXIV","titulo":"L’irremédiable","bloques":[
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"Une Idée, une Forme, un Être\nParti de l’azur et tombé\nDans un Styx bourbeux et plombé\nOù nul œil du Ciel ne pénètre ;","id":"p-617"},
+      {"tipo":"verso","texto":"Un Ange, imprudent voyageur\nQu’a tenté l’amour du difforme,\nAu fond d’un cauchemar énorme\nSe débattant comme un nageur,","id":"p-618"},
+      {"tipo":"verso","texto":"Et luttant, angoisses funèbres !\nContre un gigantesque remous\nQui va chantant comme les fous\nEt pirouettant dans les ténèbres ;","id":"p-619"},
+      {"tipo":"verso","texto":"Un malheureux ensorcelé\nDans ses tâtonnements futiles,\nPour fuir d’un lieu plein de reptiles,\nCherchant la lumière et la clé ;","id":"p-620"},
+      {"tipo":"verso","texto":"Un damné descendant sans lampe,\nAu bord d’un gouffre dont l’odeur\nTrahit l’humide profondeur,\nD’éternels escaliers sans rampe,","id":"p-621"},
+      {"tipo":"verso","texto":"Où veillent des monstres visqueux\nDont les larges yeux de phosphore\nFont une nuit plus noire encore\nEt ne rendent visible qu’eux ;","id":"p-622"},
+      {"tipo":"verso","texto":"Un navire pris dans le pôle,\nComme en un piége de cristal,\nCherchant par quel détroit fatal\nIl est tombé dans cette geôle ;","id":"p-623"},
+      {"tipo":"verso","texto":"— Emblèmes nets, tableau parfait\nD’une fortune irremédiable,\nQui donne à penser que le Diable\nFait toujours bien tout ce qu’il fait !","id":"p-624"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"Tête-à-tête sombre et limpide\nQu’un cœur devenu son miroir !\nPuits de Vérité, clair et noir,\nOù tremble une étoile livide,","id":"p-625"},
+      {"tipo":"verso","texto":"Un phare ironique, infernal,\nFlambeau des grâces sataniques,\nSoulagement et gloire uniques,\n— La conscience dans le Mal","id":"p-626"}
+    ]},
+    {"numero":"LXXXV","titulo":"L’horloge","bloques":[
+      {"tipo":"verso","texto":"Horloge ! dieu sinistre, effrayant, impassible,\nDont le doigt nous menace et nous dit : « _Souviens-toi !_\nLes vibrantes Douleurs dans ton cœur plein d’effroi\nSe planteront bientôt comme dans une cible ;","id":"p-1447"},
+      {"tipo":"verso","texto":"Le Plaisir vaporeux fuira vers l’horizon\nAinsi qu’une sylphide au fond de la coulisse ;\nChaque instant te dévore un morceau du délice\nÀ chaque homme accordé pour toute sa saison.","id":"p-630"},
+      {"tipo":"verso","texto":"Trois mille six cents fois par heure, la Seconde\nChuchote : _Souviens-toi !_ — Rapide, avec sa voix\nD’insecte, Maintenant dit : Je suis Autrefois,\nEt j’ai pompé ta vie avec ma trompe immonde !","id":"p-631"},
+      {"tipo":"verso","texto":"_Remember ! Souviens-toi_, prodigue ! _Esto memor !_\n(Mon gosier de métal parle toutes les langues.)\nLes minutes, mortel folâtre, sont des gangues\nQu’il ne faut pas lâcher sans en extraire l’or !","id":"p-1448"},
+      {"tipo":"verso","texto":"_Souviens-toi_ que le Temps est un joueur avide\nQui gagne sans tricher, à tout coup ! c’est la loi.\nLe jour décroît ; la nuit augmente ; _souviens-toi !_\nLe gouffre a toujours soif ; la clepsydre se vide.","id":"p-1449"},
+      {"tipo":"verso","texto":"Tantôt sonnera l’heure où le divin Hasard,\nOù l’auguste Vertu, ton épouse encor vierge,\nOù le Repentir même (oh ! la dernière auberge !),\nOù tout te dira : Meurs, vieux lâche ! il est trop tard ! »","id":"p-1450"}
+    ]},
+    {"numero":null,"titulo":"Tableaux parisiens","bloques":[]},
+    {"numero":"LXXXVI","titulo":"Paysage","bloques":[
+      {"tipo":"verso","texto":"Je veux, pour composer chastement mes églogues,\nCoucher auprès du ciel, comme les astrologues,\nEt, voisin des clochers, écouter en rêvant\nLeurs hymnes solennels emportés par le vent.\nLes deux mains au menton, du haut de ma mansarde,\nJe verrai l’atelier qui chante et qui bavarde ;\nLes tuyaux, les clochers, ces mâts de la cité,\nEt les grands ciels qui font rêver d’éternité.\nIl est doux, à travers les brumes, de voir naître\nL’étoile dans l’azur, la lampe à la fenêtre,\nLes fleuves de charbon monter au firmament\nEt la lune verser son pâle enchantement.\nJe verrai les printemps, les étés, les automnes ;\nEt quand viendra l’hiver aux neiges monotones,\nJe fermerai partout portières et volets\nPour bâtir dans la nuit mes féeriques palais.\nAlors je rêverai des horizons bleuâtres,\nDes jardins, des jets d’eau pleurant dans les albâtres,\nDes baisers, des oiseaux chantant soir et matin,\nEt tout ce que l’Idylle a de plus enfantin.\nL’Émeute, tempêtant vainement à ma vitre,\nNe fera pas lever mon front de mon pupitre ;\nCar je serai plongé dans cette volupté\nD’évoquer le Printemps avec ma volonté,\nDe tirer un soleil de mon cœur, et de faire\nDe mes pensers brûlants une tiède atmosphère.","id":"p-1451"}
+    ]},
+    {"numero":"LXXXVII","titulo":"Le soleil","bloques":[
+      {"tipo":"verso","texto":"Le long du vieux faubourg, où pendent aux masures\nLes persiennes, abri des secrètes luxures,\nQuand le soleil cruel frappe à traits redoublés\nSur la ville et les champs, sur les toits et les blés,\nJe vais m’exercer seul à ma fantasque escrime,\nFlairant dans tous les coins les hasards de la rime,\nTrébuchant sur les mots comme sur les pavés,\nHeurtant parfois des vers depuis longtemps rêvés.","id":"p-1452"},
+      {"tipo":"verso","texto":"Ce père nourricier, ennemi des chloroses,\nÉveille dans les champs les vers comme les roses ;\nIl fait s’évaporer les soucis vers le ciel,\nEt remplit les cerveaux et les ruches de miel.\nC’est lui qui rajeunit les porteurs de béquilles\nEt les rend gais et doux comme des jeunes filles,\nEt commande aux moissons de croître et de mûrir\nDans le cœur immortel qui toujours veut fleurir !","id":"p-641"},
+      {"tipo":"verso","texto":"Quand, ainsi qu’un poëte, il descend dans les villes,\nIl ennoblit le sort des choses les plus viles,\nEt s’introduit en roi, sans bruit et sans valets,\nDans tous les hôpitaux et dans tous les palais.","id":"p-1453"}
+    ]},
+    {"numero":"LXXXVIII","titulo":"À une mendiante rousse","bloques":[
+      {"tipo":"verso","texto":"Blanche fille aux cheveux roux,\nDont la robe par ses trous\nLaisse voir la pauvreté\n         Et la beauté,","id":"p-645"},
+      {"tipo":"verso","texto":"Pour moi, poëte chétif,\nTon jeune corps maladif,\nPlein de taches de rousseur,\n         A sa douceur.","id":"p-646"},
+      {"tipo":"verso","texto":"Tu portes plus galamment\nQu’une reine de roman\nSes cothurnes de velours\n         Tes sabots lourds.","id":"p-647"},
+      {"tipo":"verso","texto":"Au lieu d’un haillon trop court,\nQu’un superbe habit de cour\nTraîne à plis bruyants et longs\n         Sur tes talons ;","id":"p-648"},
+      {"tipo":"verso","texto":"En place de bas troués,\nQue pour les yeux des roués\nSur ta jambe un poignard d’or\n         Reluise encor ;","id":"p-649"},
+      {"tipo":"verso","texto":"Que des nœuds mal attachés\nDévoilent pour nos péchés\nTes deux beaux seins, radieux\n         Comme des yeux ;","id":"p-650"},
+      {"tipo":"verso","texto":"Que pour te déshabiller\nTes bras se fassent prier\nEt chassent à coups mutins\n         Les doigts lutins,","id":"p-651"},
+      {"tipo":"verso","texto":"Perles de la plus belle eau,\nSonnets de maître Belleau\nPar tes galants mis aux fers\n         Sans cesse offerts,","id":"p-652"},
+      {"tipo":"verso","texto":"Valetaille de rimeurs\nTe dédiant leurs primeurs\nEt contemplant ton soulier\n         Sous l’escalier,","id":"p-653"},
+      {"tipo":"verso","texto":"Maint page épris du hasard,\nMaint seigneur et maint Ronsard\nÉpieraient pour le déduit\n         Ton frais réduit !","id":"p-654"},
+      {"tipo":"verso","texto":"Tu compterais dans tes lits\nPlus de baisers que de lis\nEt rangerais sous tes lois\n         Plus d’un Valois !","id":"p-655"},
+      {"tipo":"verso","texto":"— Cependant tu vas gueusant\nQuelque vieux débris gisant\nAu seuil de quelque Véfour\n         De carrefour ;","id":"p-656"},
+      {"tipo":"verso","texto":"Tu vas lorgnant en dessous\nDes bijoux de vingt-neuf sous\nDont je ne puis, oh ! pardon !\n         Te faire don.","id":"p-657"},
+      {"tipo":"verso","texto":"Va donc, sans autre ornement,\nParfum, perles, diamant,\nQue ta maigre nudité,\n         Ô ma beauté !","id":"p-658"}
+    ]},
+    {"numero":"LXXXIX","titulo":"Le cygne","bloques":[
+      {"tipo":"dedicatoria","texto":"À Victor Hugo","id":"p-1454"},
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"Andromaque, je pense à vous ! Ce petit fleuve,\nPauvre et triste miroir où jadis resplendit\nL’immense majesté de vos douleurs de veuve,\nCe Simoïs menteur qui par vos pleurs grandit,","id":"p-663"},
+      {"tipo":"verso","texto":"A fécondé soudain ma mémoire fertile,\nComme je traversais le nouveau Carrousel.\nLe vieux Paris n’est plus (la forme d’une ville\nChange plus vite, hélas ! que le cœur d’un mortel) ;","id":"p-1455"},
+      {"tipo":"verso","texto":"Je ne vois qu’en esprit tout ce camp de baraques,\nCes tas de chapiteaux ébauchés et de fûts,\nLes herbes, les gros blocs verdis par l’eau des flaques,\nEt, brillant aux carreaux, le bric-à-brac confus.","id":"p-1456"},
+      {"tipo":"verso","texto":"Là s’étalait jadis une ménagerie ;\nLà je vis, un matin, à l’heure où sous les cieux\nFroids et clairs le Travail s’éveille, où la voirie\nPousse un sombre ouragan dans l’air silencieux,","id":"p-666"},
+      {"tipo":"verso","texto":"Un cygne qui s’était évadé de sa cage,\nEt, de ses pieds palmés frottant le pavé sec,\nSur le sol raboteux traînait son blanc plumage.\nPrès d’un ruisseau sans eau la bête ouvrant le bec","id":"p-667"},
+      {"tipo":"verso","texto":"Baignait nerveusement ses ailes dans la poudre,\nEt disait, le cœur plein de son beau lac natal :\n« Eau, quand donc pleuvras-tu ? quand tonneras-tu, foudre ? »\nJe vois ce malheureux, mythe étrange et fatal,","id":"p-1457"},
+      {"tipo":"verso","texto":"Vers le ciel quelquefois, comme l’homme d’Ovide,\nVers le ciel ironique et cruellement bleu,\nSur son cou convulsif tendant sa tête avide,\nComme s’il adressait des reproches à Dieu !","id":"p-669"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"Paris change ! mais rien dans ma mélancolie\nN’a bougé ! palais neufs, échafaudages, blocs,\nVieux faubourgs, tout pour moi devient allégorie,\nEt mes chers souvenirs sont plus lourds que des rocs.","id":"p-1458"},
+      {"tipo":"verso","texto":"Aussi devant ce Louvre une image m’opprime :\nJe pense à mon grand cygne, avec ses gestes fous,\nComme les exilés, ridicule et sublime,\nEt rongé d’un désir sans trêve ! et puis à vous,","id":"p-671"},
+      {"tipo":"verso","texto":"Andromaque, des bras d’un grand époux tombée,\nVil bétail, sous la main du superbe Pyrrhus,\nAuprès d’un tombeau vide en extase courbée ;\nVeuve d’Hector, hélas ! et femme d’Hélénus !","id":"p-672"},
+      {"tipo":"verso","texto":"Je pense à la négresse, amaigrie et phthisique,\nPiétinant dans la boue, et cherchant, l’œil hagard,\nLes cocotiers absents de la superbe Afrique\nDerrière la muraille immense du brouillard ;","id":"p-673"},
+      {"tipo":"verso","texto":"À quiconque a perdu ce qui ne se retrouve\nJamais, jamais ! à ceux qui s’abreuvent de pleurs\nEt tettent la Douleur comme une bonne louve !\nAux maigres orphelins séchant comme des fleurs !","id":"p-674"},
+      {"tipo":"verso","texto":"Ainsi dans la forêt où mon esprit s’exile\nUn vieux Souvenir sonne à plein souffle du cor !\nJe pense aux matelots oubliés dans une île,\nAux captifs, aux vaincus !… à bien d’autres encor !","id":"p-675"}
+    ]},
+    {"numero":"XC","titulo":"Les sept vieillards","bloques":[
+      {"tipo":"dedicatoria","texto":"À Victor Hugo","id":"p-1459"},
+      {"tipo":"verso","texto":"Fourmillante cité, cité pleine de rêves,\nOù le spectre en plein jour raccroche le passant !\nLes mystères partout coulent comme des sèves\nDans les canaux étroits du colosse puissant.","id":"p-680"},
+      {"tipo":"verso","texto":"Un matin, cependant que dans la triste rue\nLes maisons, dont la brume allongeait la hauteur,\nSimulaient les deux quais d’une rivière accrue,\nEt que, décor semblable à l’âme de l’acteur,","id":"p-681"},
+      {"tipo":"verso","texto":"Un brouillard sale et jaune inondait tout l’espace,\nJe suivais, roidissant mes nerfs comme un héros\nEt discutant avec mon âme déjà lasse,\nLe faubourg secoué par les lourds tombereaux.","id":"p-682"},
+      {"tipo":"verso","texto":"Tout à coup, un vieillard dont les guenilles jaunes\nImitaient la couleur de ce ciel pluvieux,\nEt dont l’aspect aurait fait pleuvoir les aumônes,\nSans la méchanceté qui luisait dans ses yeux,","id":"p-683"},
+      {"tipo":"verso","texto":"M’apparut. On eût dit sa prunelle trempée\nDans le fiel ; son regard aiguisait les frimas,\nEt sa barbe à longs poils, roide comme une épée,\nSe projetait, pareille à celle de Judas.","id":"p-684"},
+      {"tipo":"verso","texto":"Il n’était pas voûté, mais cassé, son échine\nFaisant avec sa jambe un parfait angle droit,\nSi bien que son bâton, parachevant sa mine,\nLui donnait la tournure et le pas maladroit","id":"p-685"},
+      {"tipo":"verso","texto":"D’un quadrupède infirme ou d’un juif à trois pattes.\nDans la neige et la boue il allait s’empêtrant,\nComme s’il écrasait des morts sous ses savates,\nHostile à l’univers plutôt qu’indifférent.","id":"p-1460"},
+      {"tipo":"verso","texto":"Son pareil le suivait : barbe, œil, dos, bâton, loques,\nNul trait ne distinguait, du même enfer venu,\nCe jumeau centenaire, et ces spectres baroques\nMarchaient du même pas vers un but inconnu.","id":"p-1461"},
+      {"tipo":"verso","texto":"À quel complot infâme étais-je donc en butte,\nOu quel méchant hasard ainsi m’humiliait ?\nCar je comptai sept fois, de minute en minute,\nCe sinistre vieillard qui se multipliait !","id":"p-688"},
+      {"tipo":"verso","texto":"Que celui-là qui rit de mon inquiétude,\nEt qui n’est pas saisi d’un frisson fraternel,\nSonge bien que malgré tant de décrépitude\nCes sept monstres hideux avaient l’air éternel !","id":"p-689"},
+      {"tipo":"verso","texto":"Aurais-je, sans mourir, contemplé le huitième,\nSosie inexorable, ironique et fatal,\nDégoûtant Phénix, fils et père de lui-même ?\n— Mais je tournai le dos au cortège infernal.","id":"p-690"},
+      {"tipo":"verso","texto":"Exaspéré comme un ivrogne qui voit double,\nJe rentrai, je fermai ma porte, épouvanté,\nMalade et morfondu, l’esprit fiévreux et trouble,\nBlessé par le mystère et par l’absurdité !","id":"p-691"},
+      {"tipo":"verso","texto":"Vainement ma raison voulait prendre la barre ;\nLa tempête en jouant déroutait ses efforts,\nEt mon âme dansait, dansait, vieille gabarre\nSans mâts, sur une mer monstrueuse et sans bords !","id":"p-692"}
+    ]},
+    {"numero":"XCI","titulo":"Les petites vieilles","bloques":[
+      {"tipo":"dedicatoria","texto":"À Victor Hugo","id":"p-1462"},
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"Dans les plis sinueux des vieilles capitales,\nOù tout, même l’horreur, tourne aux enchantements,\nJe guette, obéissant à mes humeurs fatales,\nDes êtres singuliers, décrépits et charmants.","id":"p-697"},
+      {"tipo":"verso","texto":"Ces monstres disloqués furent jadis des femmes,\nÉponine ou Laïs ! Monstres brisés, bossus\nOu tordus, aimons-les ! ce sont encor des âmes.\nSous des jupons troués et sous de froids tissus","id":"p-698"},
+      {"tipo":"verso","texto":"Ils rampent, flagellés par les bises iniques,\nFrémissant au fracas roulant des omnibus,\nEt serrant sur leur flanc, ainsi que des reliques,\nUn petit sac brodé de fleurs ou de rébus ;","id":"p-699"},
+      {"tipo":"verso","texto":"Ils trottent, tout pareils à des marionnettes ;\nSe traînent, comme font les animaux blessés,\nOu dansent, sans vouloir danser, pauvres sonnettes\nOù se pend un Démon sans pitié ! Tout cassés","id":"p-700"},
+      {"tipo":"verso","texto":"Qu’ils sont, ils ont des yeux perçants comme une vrille,\nLuisants comme ces trous où l’eau dort dans la nuit ;\nIls ont les yeux divins de la petite fille\nQui s’étonne et qui rit à tout ce qui reluit.","id":"p-1463"},
+      {"tipo":"verso","texto":"— Avez-vous observé que maints cercueils de vieilles\nSont presque aussi petits que celui d’un enfant ?\nLa Mort savante met dans ces bières pareilles\nUn symbole d’un goût bizarre et captivant,","id":"p-1464"},
+      {"tipo":"verso","texto":"Et lorsque j’entrevois un fantôme débile\nTraversant de Paris le fourmillant tableau,\nIl me semble toujours que cet être fragile\nS’en va tout doucement vers un nouveau berceau ;","id":"p-703"},
+      {"tipo":"verso","texto":"À moins que, méditant sur la géométrie,\nJe ne cherche, à l’aspect de ces membres discords,\nCombien de fois il faut que l’ouvrier varie\nLa forme de la boîte où l’on met tous ces corps.","id":"p-704"},
+      {"tipo":"verso","texto":"— Ces yeux sont des puits faits d’un million de larmes,\nDes creusets qu’un métal refroidi pailleta…\nCes yeux mystérieux ont d’invincibles charmes\nPour celui que l’austère Infortune allaita !","id":"p-1465"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"De Frascati défunt Vestale enamourée ;\nPrêtresse de Thalie, hélas ! dont le souffleur\nEnterré sait le nom ; célèbre évaporée\nQue Tivoli jadis ombragea dans sa fleur,","id":"p-706"},
+      {"tipo":"verso","texto":"Toutes m’enivrent ! mais parmi ces êtres frêles\nIl en est qui, faisant de la douleur un miel,\nOnt dit au Dévouement qui leur prêtait ses ailes :\nHippogriffe puissant, mène-moi jusqu’au ciel !","id":"p-707"},
+      {"tipo":"verso","texto":"L’une, par sa patrie au malheur exercée,\nL’autre, que son époux surchargea de douleurs,\nL’autre, par son enfant Madone transpercée,\nToutes auraient pu faire un fleuve avec leurs pleurs !","id":"p-1466"},
+      {"tipo":"subtitulo","texto":"III"},
+      {"tipo":"verso","texto":"Ah ! que j’en ai suivi de ces petites vieilles !\nUne, entre autres, à l’heure où le soleil tombant\nEnsanglante le ciel de blessures vermeilles,\nPensive, s’asseyait à l’écart sur un banc,","id":"p-709"},
+      {"tipo":"verso","texto":"Pour entendre un de ces concerts, riches de cuivre,\nDont les soldats parfois inondent nos jardins,\nEt qui, dans ces soirs d’or où l’on se sent revivre,\nVersent quelque héroïsme au cœur des citadins.","id":"p-1467"},
+      {"tipo":"verso","texto":"Celle-là, droite encor, fière et sentant la règle,\nHumait avidement ce chant vif et guerrier ;\nSon œil parfois s’ouvrait comme l’œil d’un vieil aigle ;\nSon front de marbre avait l’air fait pour le laurier !","id":"p-1468"},
+      {"tipo":"subtitulo","texto":"IV"},
+      {"tipo":"verso","texto":"Telles vous cheminez, stoïques et sans plaintes,\nÀ travers le chaos des vivantes cités,\nMères au cœur saignant, courtisanes ou saintes,\nDont autrefois les noms par tous étaient cités.","id":"p-712"},
+      {"tipo":"verso","texto":"Vous qui fûtes la grâce ou qui fûtes la gloire,\nNul ne vous reconnaît ! un ivrogne incivil\nVous insulte en passant d’un amour dérisoire ;\nSur vos talons gambade un enfant lâche et vil.","id":"p-713"},
+      {"tipo":"verso","texto":"Honteuses d’exister, ombres ratatinées,\nPeureuses, le dos bas, vous côtoyez les murs ;\nEt nul ne vous salue, étranges destinées !\nDébris d’humanité pour l’éternité mûrs !","id":"p-714"},
+      {"tipo":"verso","texto":"Mais moi, moi qui de loin tendrement vous surveille,\nL’œil inquiet, fixé sur vos pas incertains,\nTout comme si j’étais votre père, ô merveille !\nJe goûte à votre insu des plaisirs clandestins :","id":"p-1469"},
+      {"tipo":"verso","texto":"Je vois s’épanouir vos passions novices ;\nSombres ou lumineux, je vis vos jours perdus ;\nMon cœur multiplié jouit de tous vos vices !\nMon âme resplendit de toutes vos vertus !","id":"p-716"},
+      {"tipo":"verso","texto":"Ruines ! ma famille ! ô cerveaux congénères !\nJe vous fais chaque soir un solennel adieu !\nOù serez-vous demain, Èves octogénaires,\nSur qui pèse la griffe effroyable de Dieu ?","id":"p-717"}
+    ]},
+    {"numero":"XCII","titulo":"Les aveugles","bloques":[
+      {"tipo":"verso","texto":"Contemple-les, mon âme ; ils sont vraiment affreux !\nPareils aux mannequins ; vaguement ridicules ;\nTerribles, singuliers comme les somnambules ;\nDardant on ne sait où leurs globes ténébreux.","id":"p-1470"},
+      {"tipo":"verso","texto":"Leurs yeux, d’où la divine étincelle est partie,\nComme s’ils regardaient au loin, restent levés\nAu ciel ; on ne les voit jamais vers les pavés\nPencher rêveusement leur tête appesantie.","id":"p-721"},
+      {"tipo":"verso","texto":"Ils traversent ainsi le noir illimité,\nCe frère du silence éternel. Ô cité !\nPendant qu’autour de nous tu chantes, ris et beugles,","id":"p-1471"},
+      {"tipo":"verso","texto":"Éprise du plaisir jusqu’à l’atrocité,\nVois ! je me traîne aussi ! mais, plus qu’eux hébété,\nJe dis : Que cherchent-ils au Ciel, tous ces aveugles ?","id":"p-1472"}
+    ]},
+    {"numero":"XCIII","titulo":"À une passante","bloques":[
+      {"tipo":"verso","texto":"La rue assourdissante autour de moi hurlait.\nLongue, mince, en grand deuil, douleur majestueuse,\nUne femme passa, d’une main fastueuse\nSoulevant, balançant le feston et l’ourlet ;","id":"p-726"},
+      {"tipo":"verso","texto":"Agile et noble, avec sa jambe de statue.\nMoi, je buvais, crispé comme un extravagant,\nDans son œil, ciel livide où germe l’ouragan,\nLa douceur qui fascine et le plaisir qui tue.","id":"p-727"},
+      {"tipo":"verso","texto":"Un éclair… puis la nuit ! — Fugitive beauté\nDont le regard m’a fait soudainement renaître,\nNe te verrai-je plus que dans l’éternité ?","id":"p-728"},
+      {"tipo":"verso","texto":"Ailleurs, bien loin d’ici ! trop tard ! _jamais_ peut-être !\nCar j’ignore où tu fuis, tu ne sais où je vais,\nÔ toi que j’eusse aimée, ô toi qui le savais !","id":"p-1473"}
+    ]},
+    {"numero":"XCIV","titulo":"Le squelette laboureur","bloques":[
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"Dans les planches d’anatomie\nQui traînent sur ces quais poudreux\nOù maint livre cadavéreux\nDort comme une antique momie,","id":"p-732"},
+      {"tipo":"verso","texto":"Dessins auxquels la gravité\nEt le savoir d’un vieil artiste,\nBien que le sujet en soit triste,\nOnt communiqué la Beauté,","id":"p-733"},
+      {"tipo":"verso","texto":"On voit, ce qui rend plus complètes\nCes mystérieuses horreurs,\nBêchant comme des laboureurs,\nDes Écorchés et des Squelettes.","id":"p-734"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"De ce terrain que vous fouillez,\nManants résignés et funèbres,\nDe tout l’effort de vos vertèbres,\nOu de vos muscles dépouillés,","id":"p-735"},
+      {"tipo":"verso","texto":"Dites, quelle moisson étrange,\nForçats arrachés au charnier,\nTirez-vous, et de quel fermier\nAvez-vous à remplir la grange ?","id":"p-736"},
+      {"tipo":"verso","texto":"Voulez-vous (d’un destin trop dur\nÉpouvantable et clair emblème !)\nMontrer que dans la fosse même\nLe sommeil promis n’est pas sûr ;","id":"p-737"},
+      {"tipo":"verso","texto":"Qu’envers nous le Néant est traître ;\nQue tout, même la Mort, nous ment,\nEt que sempiternellement,\nHélas ! il nous faudra peut-être","id":"p-738"},
+      {"tipo":"verso","texto":"Dans quelque pays inconnu\nÉcorcher la terre revêche\nEt pousser une lourde bêche\nSous notre pied sanglant et nu ?","id":"p-739"}
+    ]},
+    {"numero":"XCV","titulo":"Le crépuscule du soir","bloques":[
+      {"tipo":"verso","texto":"Voici le soir charmant, ami du criminel ;\nIl vient comme un complice, à pas de loup ; le ciel\nSe ferme lentement comme une grande alcôve,\nEt l’homme impatient se change en bête fauve.","id":"p-742"},
+      {"tipo":"verso","texto":"Ô soir, aimable soir, désiré par celui\nDont les bras, sans mentir, peuvent dire : Aujourd’hui\nNous avons travaillé ! — C’est le soir qui soulage\nLes esprits que dévore une douleur sauvage,\nLe savant obstiné dont le front s’alourdit,\nEt l’ouvrier courbé qui regagne son lit.\nCependant des démons malsains dans l’atmosphère\nS’éveillent lourdement, comme des gens d’affaire,\nEt cognent en volant les volets et l’auvent.\nÀ travers les lueurs que tourmente le vent\nLa Prostitution s’allume dans les rues ;\nComme une fourmilière elle ouvre ses issues ;\nPartout elle se fraye un occulte chemin,\nAinsi que l’ennemi qui tente un coup de main ;\nElle remue au sein de la cité de fange\nComme un ver qui dérobe à l’Homme ce qu’il mange.\nOn entend çà et là les cuisines siffler,\nLes théâtres glapir, les orchestres ronfler ;\nLes tables d’hôte, dont le jeu fait les délices,\nS’emplissent de catins et d’escrocs, leurs complices,\nEt les voleurs, qui n’ont ni trêve ni merci,\nVont bientôt commencer leur travail, eux aussi,\nEt forcer doucement les portes et les caisses\nPour vivre quelques jours et vêtir leurs maîtresses.","id":"p-1474"},
+      {"tipo":"verso","texto":"Recueille-toi, mon âme, en ce grave moment,\nEt ferme ton oreille à ce rugissement.\nC’est l’heure où les douleurs des malades s’aigrissent !\nLa sombre Nuit les prend à la gorge ; ils finissent\nLeur destinée et vont vers le gouffre commun ;\nL’hôpital se remplit de leurs soupirs. — Plus d’un\nNe viendra plus chercher la soupe parfumée,\nAu coin du feu, le soir, auprès d’une âme aimée.","id":"p-1475"},
+      {"tipo":"verso","texto":"Encore la plupart n’ont-ils jamais connu\nLa douceur du foyer et n’ont jamais vécu !","id":"p-745"}
+    ]},
+    {"numero":"XCVI","titulo":"Le jeu","bloques":[
+      {"tipo":"verso","texto":"Dans des fauteuils fanés des courtisanes vieilles,\nPâles, le sourcil peint, l’œil câlin et fatal,\nMinaudant, et faisant de leurs maigres oreilles\nTomber un cliquetis de pierre et de métal ;","id":"p-748"},
+      {"tipo":"verso","texto":"Autour des verts tapis des visages sans lèvre,\nDes lèvres sans couleur, des mâchoires sans dent,\nEt des doigts convulsés d’une infernale fièvre,\nFouillant la poche vide ou le sein palpitant ;","id":"p-749"},
+      {"tipo":"verso","texto":"Sous de sales plafonds un rang de pâles lustres\nEt d’énormes quinquets projetant leurs lueurs\nSur des fronts ténébreux de poëtes illustres\nQui viennent gaspiller leurs sanglantes sueurs ;","id":"p-750"},
+      {"tipo":"verso","texto":"Voilà le noir tableau qu’en un rêve nocturne\nJe vis se dérouler sous mon œil clairvoyant.\nMoi-même, dans un coin de l’antre taciturne,\nJe me vis accoudé, froid, muet, enviant,","id":"p-751"},
+      {"tipo":"verso","texto":"Enviant de ces gens la passion tenace,\nDe ces vielles putains la funèbre gaieté,\nEt tous gaillardement trafiquant à ma face,\nL’un de son vieil honneur, l’autre de sa beauté !","id":"p-752"},
+      {"tipo":"verso","texto":"Et mon cœur s’effraya d’envier maint pauvre homme\nCourant avec ferveur à l’abîme béant,\nEt qui, soûl de son sang, préférerait en somme\nLa douleur à la mort et l’enfer au néant !","id":"p-753"}
+    ]},
+    {"numero":"XCVII","titulo":"Danse macabre","bloques":[
+      {"tipo":"dedicatoria","texto":"À Ernest Christophe","id":"p-1476"},
+      {"tipo":"verso","texto":"Fière, autant qu’un vivant, de sa noble stature,\nAvec son gros bouquet, son mouchoir et ses gants,\nElle a la nonchalance et la désinvolture\nD’une coquette maigre aux airs extravagants.","id":"p-758"},
+      {"tipo":"verso","texto":"Vit-on jamais au bal une taille plus mince ?\nSa robe exagérée, en sa royale ampleur,\nS’écroule abondamment sur un pied sec que pince\nUn soulier pomponné, joli comme une fleur.","id":"p-759"},
+      {"tipo":"verso","texto":"La ruche qui se joue au bord des clavicules,\nComme un ruisseau lascif qui se frotte au rocher,\nDéfend pudiquement des lazzi ridicules\nLes funèbres appas qu’elle tient à cacher.","id":"p-760"},
+      {"tipo":"verso","texto":"Ses yeux profonds sont faits de vide et de ténèbres,\nEt son crâne, de fleurs artistement coiffé,\nOscille mollement sur ses frêles vertèbres.\nÔ charme d’un néant follement attifé !","id":"p-1477"},
+      {"tipo":"verso","texto":"Aucuns t’appelleront une caricature,\nQui ne comprennent pas, amants ivres de chair,\nL’élégance sans nom de l’humaine armature.\nTu réponds, grand squelette, à mon goût le plus cher !","id":"p-1478"},
+      {"tipo":"verso","texto":"Viens-tu troubler, avec ta puissante grimace,\nLa fête de la Vie ? ou quelque vieux désir,\nÉperonnant encor ta vivante carcasse,\nTe pousse-t-il, crédule, au sabbat du Plaisir ?","id":"p-763"},
+      {"tipo":"verso","texto":"Au chant des violons, aux flammes des bougies,\nEspères-tu chasser ton cauchemar moqueur,\nEt viens-tu demander au torrent des orgies\nDe rafraîchir l’enfer allumé dans ton cœur ?","id":"p-764"},
+      {"tipo":"verso","texto":"Inépuisable puits de sottise et de fautes !\nDe l’antique douleur éternel alambic !\nÀ travers le treillis recourbé de tes côtes\nJe vois, errant encor, l’insatiable aspic.","id":"p-765"},
+      {"tipo":"verso","texto":"Pour dire vrai, je crains que ta coquetterie\nNe trouve pas un prix digne de ses efforts ;\nQui, de ces cœurs mortels, entend la raillerie ?\nLes charmes de l’horreur n’enivrent que les forts !","id":"p-766"},
+      {"tipo":"verso","texto":"Le gouffre de tes yeux, plein d’horribles pensées,\nExhale le vertige, et les danseurs prudents\nNe contempleront pas sans d’amères nausées\nLe sourire éternel de tes trente-deux dents.","id":"p-767"},
+      {"tipo":"verso","texto":"Pourtant, qui n’a serré dans ses bras un squelette,\nEt qui ne s’est nourri des choses du tombeau ?\nQu’importe le parfum, l’habit ou la toilette ?\nQui fait le dégoûté montre qu’il se croit beau.","id":"p-768"},
+      {"tipo":"verso","texto":"Bayadère sans nez, irrésistible gouge,\nDis donc à ces danseurs qui font les offusqués :\n« Fiers mignons, malgré l’art des poudres et du rouge,\nVous sentez tous la mort ! Ô squelettes musqués,","id":"p-1479"},
+      {"tipo":"verso","texto":"Antinoüs flétris, dandys à face glabre,\nCadavres vernissés, lovelaces chenus,\nLe branle universel de la danse macabre\nVous entraîne en des lieux qui ne sont pas connus !","id":"p-770"},
+      {"tipo":"verso","texto":"Des quais froids de la Seine aux bords brûlants du Gange,\nLe troupeau mortel saute et se pâme, sans voir\nDans un trou du plafond la trompette de l’Ange\nSinistrement béante ainsi qu’un tromblon noir.","id":"p-1480"},
+      {"tipo":"verso","texto":"En tout climat, sous tout soleil, la Mort t’admire\nEn tes contorsions, risible Humanité,\nEt souvent, comme toi, se parfumant de myrrhe,\nMêle son ironie à ton insanité ! »","id":"p-772"}
+    ]},
+    {"numero":"XCVIII","titulo":"L’amour du mensonge","bloques":[
+      {"tipo":"verso","texto":"Quand je te vois passer, ô ma chère indolente,\nAu chant des instruments qui se brise au plafond\nSuspendant ton allure harmonieuse et lente,\nEt promenant l’ennui de ton regard profond ;","id":"p-775"},
+      {"tipo":"verso","texto":"Quand je contemple, aux feux du gaz qui le colore,\nTon front pâle, embelli par un morbide attrait,\nOù les torches du soir allument une aurore,\nEt tes yeux attirants comme ceux d’un portrait,","id":"p-776"},
+      {"tipo":"verso","texto":"Je me dis : Qu’elle est belle ! et bizarrement fraîche !\nLe souvenir massif, royale et lourde tour,\nLa couronne, et son cœur, meurtri comme une pêche,\nEst mûr, comme son corps, pour le savant amour.","id":"p-1481"},
+      {"tipo":"verso","texto":"Es-tu le fruit d’automne aux saveurs souveraines ?\nEs-tu vase funèbre attendant quelques pleurs,\nParfum qui fait rêver aux oasis lointaines,\nOreiller caressant, ou corbeille de fleurs ?","id":"p-778"},
+      {"tipo":"verso","texto":"Je sais qu’il est des yeux, des plus mélancoliques,\nQui ne recèlent point de secrets précieux ;\nBeaux écrins sans joyaux, médaillons sans reliques,\nPlus vides, plus profonds que vous-mêmes, ô Cieux !","id":"p-779"},
+      {"tipo":"verso","texto":"Mais ne suffit-il pas que tu sois l’apparence,\nPour réjouir un cœur qui fuit la vérité ?\nQu’importe ta bêtise ou ton indifférence ?\nMasque ou décor, salut ! J’adore ta beauté.","id":"p-780"}
+    ]},
+    {"numero":"XCIX","titulo":null,"primerVerso":"Je n’ai pas oublié, voisine de la ville","bloques":[
+      {"tipo":"verso","texto":"Je n’ai pas oublié, voisine de la ville,\nNotre blanche maison, petite mais tranquille ;\nSa Pomone de plâtre et sa vieille Vénus\nDans un bosquet chétif cachant leurs membres nus,\nEt le soleil, le soir, ruisselant et superbe,\nQui, derrière la vitre où se brisait sa gerbe,\nSemblait, grand œil ouvert dans le ciel curieux,\nContempler nos dîners longs et silencieux,\nRépandant largement ses beaux reflets de cierge\nSur la nappe frugale et les rideaux de serge.","id":"p-782"}
+    ]},
+    {"numero":"C","titulo":null,"primerVerso":"La servante au grand cœur dont vous étiez jalouse","bloques":[
+      {"tipo":"verso","texto":"La servante au grand cœur dont vous étiez jalouse,\nEt qui dort son sommeil sous une humble pelouse,\nNous devrions pourtant lui porter quelques fleurs.\nLes morts, les pauvres morts, ont de grandes douleurs,\nEt quand Octobre souffle, émondeur des vieux arbres,\nSon vent mélancolique à l’entour de leurs marbres,\nCerte, ils doivent trouver les vivants bien ingrats,\nÀ dormir, comme ils font, chaudement dans leurs draps,\nTandis que, dévorés de noires songeries,\nSans compagnon de lit, sans bonnes causeries,\nVieux squelettes gelés travaillés par le ver,\nIls sentent s’égoutter les neiges de l’hiver\nEt le siècle couler, sans qu’amis ni famille\nRemplacent les lambeaux qui pendent à leur grille.","id":"p-1482"},
+      {"tipo":"verso","texto":"Lorsque la bûche siffle et chante, si le soir,\nCalme, dans le fauteuil je la voyais s’asseoir,\nSi, par une nuit bleue et froide de décembre,\nJe la trouvais tapie en un coin de ma chambre,\nGrave, et venant du fond de son lit éternel\nCouver l’enfant grandi de son œil maternel,\nQue pourrais-je répondre à cette âme pieuse,\nVoyant tomber des pleurs de sa paupière creuse ?","id":"p-785"}
+    ]},
+    {"numero":"CI","titulo":"Brumes et pluies","bloques":[
+      {"tipo":"verso","texto":"Ô fins d’automne, hivers, printemps trempés de boue,\nEndormeuses saisons ! je vous aime et vous loue\nD’envelopper ainsi mon cœur et mon cerveau\nD’un linceul vaporeux et d’un vague tombeau.","id":"p-1483"},
+      {"tipo":"verso","texto":"Dans cette grande plaine où l’autan froid se joue,\nOù par les longues nuits la girouette s’enroue,\nMon âme mieux qu’au temps du tiède renouveau\nOuvrira largement ses ailes de corbeau.","id":"p-789"},
+      {"tipo":"verso","texto":"Rien n’est plus doux au cœur plein de choses funèbres,\nEt sur qui dès longtemps descendent les frimas,\nÔ blafardes saisons, reines de nos climats,","id":"p-1484"},
+      {"tipo":"verso","texto":"Que l’aspect permanent de vos pâles ténèbres,\n— Si ce n’est, par un soir sans lune, deux à deux,\nD’endormir la douleur sur un lit hasardeux.","id":"p-791"}
+    ]},
+    {"numero":"CII","titulo":"Rêve parisien","bloques":[
+      {"tipo":"dedicatoria","texto":"À Constantin Guys","id":"p-1485"},
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"De ce terrible paysage,\nTel que jamais mortel n’en vit,\nCe matin encore l’image,\nVague et lointaine, me ravit.","id":"p-796"},
+      {"tipo":"verso","texto":"Le sommeil est plein de miracles !\nPar un caprice singulier,\nJ’avais banni de ces spectacles\nLe végétal irrégulier,","id":"p-797"},
+      {"tipo":"verso","texto":"Et, peintre fier de mon génie,\nJe savourais dans mon tableau\nL’enivrante monotonie\nDu métal, du marbre et de l’eau.","id":"p-798"},
+      {"tipo":"verso","texto":"Babel d’escaliers et d’arcades,\nC’était un palais infini,\nPlein de bassins et de cascades\nTombant dans l’or mat ou bruni ;","id":"p-799"},
+      {"tipo":"verso","texto":"Et des cataractes pesantes,\nComme des rideaux de cristal,\nSe suspendaient, éblouissantes,\nÀ des murailles de métal.","id":"p-800"},
+      {"tipo":"verso","texto":"Non d’arbres, mais de colonnades\nLes étangs dormants s’entouraient,\nOù de gigantesques naïades,\nComme des femmes, se miraient.","id":"p-801"},
+      {"tipo":"verso","texto":"Des nappes d’eau s’épanchaient, bleues,\nEntre des quais roses et verts,\nPendant des millions de lieues,\nVers les confins de l’univers ;","id":"p-802"},
+      {"tipo":"verso","texto":"C’étaient des pierres inouïes\nEt des flots magiques ; c’étaient\nD’immenses glaces éblouies\nPar tout ce qu’elles reflétaient !","id":"p-803"},
+      {"tipo":"verso","texto":"Insouciants et taciturnes,\nDes Ganges, dans le firmament,\nVersaient le trésor de leurs urnes\nDans des gouffres de diamant.","id":"p-804"},
+      {"tipo":"verso","texto":"Architecte de mes féeries,\nJe faisais, à ma volonté,\nSous un tunnel de pierreries\nPasser un océan dompté ;","id":"p-805"},
+      {"tipo":"verso","texto":"Et tout, même la couleur noire,\nSemblait fourbi, clair, irisé ;\nLe liquide enchâssait sa gloire\nDans le rayon cristallisé.","id":"p-806"},
+      {"tipo":"verso","texto":"Nul astre d’ailleurs, nuls vestiges\nDe soleil, même au bas du ciel,\nPour illuminer ces prodiges,\nQui brillaient d’un feu personnel !","id":"p-807"},
+      {"tipo":"verso","texto":"Et sur ces mouvantes merveilles\nPlanait (terrible nouveauté !\nTout pour l’œil, rien pour les oreilles !)\nUn silence d’éternité.","id":"p-808"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"En rouvrant mes yeux pleins de flamme\nJ’ai vu l’horreur de mon taudis,\nEt senti, rentrant dans mon âme,\nLa pointe des soucis maudits ;","id":"p-809"},
+      {"tipo":"verso","texto":"La pendule aux accents funèbres\nSonnait brutalement midi,\nEt le ciel versait des ténèbres\nSur le triste monde engourdi.","id":"p-810"}
+    ]},
+    {"numero":"CIII","titulo":"Le crépuscule du matin","bloques":[
+      {"tipo":"verso","texto":"La diane chantait dans les cours des casernes,\nEt le vent du matin soufflait sur les lanternes.","id":"p-813"},
+      {"tipo":"verso","texto":"C’était l’heure où l’essaim des rêves malfaisants\nTord sur leurs oreillers les bruns adolescents ;\nOù, comme un œil sanglant qui palpite et qui bouge,\nLa lampe sur le jour fait une tache rouge ;\nOù l’âme, sous le poids du corps revêche et lourd,\nImite les combats de la lampe et du jour.\nComme un visage en pleurs que les brises essuient,\nL’air est plein du frisson des choses qui s’enfuient,\nEt l’homme est las d’écrire et la femme d’aimer.","id":"p-1486"},
+      {"tipo":"verso","texto":"Les maisons çà et là commençaient à fumer.\nLes femmes de plaisir, la paupière livide,\nBouche ouverte, dormaient de leur sommeil stupide ;\nLes pauvresses, traînant leurs seins maigres et froids,\nSoufflaient sur leurs tisons et soufflaient sur leurs doigts.\nC’était l’heure où parmi le froid et la lésine\nS’aggravent les douleurs des femmes en gésine ;\nComme un sanglot coupé par un sang écumeux\nLe chant du coq au loin déchirait l’air brumeux ;\nUne mer de brouillards baignait les édifices,\nEt les agonisants dans le fond des hospices\nPoussaient leur dernier râle en hoquets inégaux.\nLes débauchés rentraient, brisés par leurs travaux.","id":"p-1487"},
+      {"tipo":"verso","texto":"L’aurore grelottante en robe rose et verte\nS’avançait lentement sur la Seine déserte,\nEt le sombre Paris, en se frottant les yeux,\nEmpoignait ses outils, vieillard laborieux.","id":"p-816"}
+    ]},
+    {"numero":null,"titulo":"Le vin","bloques":[]},
+    {"numero":"CIV","titulo":"L’âme du vin","bloques":[
+      {"tipo":"verso","texto":"Un soir, l’âme du vin chantait dans les bouteilles :\n« Homme, vers toi je pousse, ô cher déshérité,\nSous ma prison de verre et mes cires vermeilles,\nUn chant plein de lumière et de fraternité !","id":"p-1488"},
+      {"tipo":"verso","texto":"Je sais combien il faut, sur la colline en flamme,\nDe peine, de sueur et de soleil cuisant\nPour engendrer ma vie et pour me donner l’âme ;\nMais je ne serai point ingrat ni malfaisant,","id":"p-820"},
+      {"tipo":"verso","texto":"Car j’éprouve une joie immense quand je tombe\nDans le gosier d’un homme usé par ses travaux,\nEt sa chaude poitrine est une douce tombe\nOù je me plais bien mieux que dans mes froids caveaux.","id":"p-1489"},
+      {"tipo":"verso","texto":"Entends-tu retentir les refrains des dimanches\nEt l’espoir qui gazouille en mon sein palpitant ?\nLes coudes sur la table et retroussant tes manches,\nTu me glorifieras et tu seras content ;","id":"p-822"},
+      {"tipo":"verso","texto":"J’allumerai les yeux de ta femme ravie ;\nÀ ton fils je rendrai sa force et ses couleurs\nEt serai pour ce frêle athlète de la vie\nL’huile qui raffermit les muscles des lutteurs.","id":"p-823"},
+      {"tipo":"verso","texto":"En toi je tomberai, végétale ambroisie,\nGrain précieux jeté par l’éternel Semeur,\nPour que de notre amour naisse la poésie\nQui jaillira vers Dieu comme une rare fleur ! »","id":"p-824"}
+    ]},
+    {"numero":"CV","titulo":"Le vin des chiffonniers","bloques":[
+      {"tipo":"verso","texto":"Souvent, à la clarté rouge d’un réverbère\nDont le vent bat la flamme et tourmente le verre,\nAu cœur d’un vieux faubourg, labyrinthe fangeux\nOù l’humanité grouille en ferments orageux ;","id":"p-827"},
+      {"tipo":"verso","texto":"On voit un chiffonnier qui vient, hochant la tête,\nButtant, et se cognant aux murs comme un poëte,\nEt, sans prendre souci des mouchards, ses sujets,\nÉpanche tout son cœur en glorieux projets.","id":"p-828"},
+      {"tipo":"verso","texto":"Il prête des serments, dicte des lois sublimes,\nTerrasse les méchants, relève les victimes,\nEt sous le firmament comme un dais suspendu\nS’enivre des splendeurs de sa propre vertu.","id":"p-829"},
+      {"tipo":"verso","texto":"Oui, ces gens harcelés de chagrins de ménage,\nMoulus par le travail et tourmentés par l’âge,\nÉreintés et pliant sous un tas de débris,\nVomissement confus de l’énorme Paris,","id":"p-830"},
+      {"tipo":"verso","texto":"Reviennent, parfumés d’une odeur de futailles,\nSuivis de compagnons, blanchis dans les batailles,\nDont la moustache pend comme les vieux drapeaux.\nLes bannières, les fleurs et les arcs triomphaux","id":"p-831"},
+      {"tipo":"verso","texto":"Se dressent devant eux, solennelle magie !\nEt dans l’étourdissante et lumineuse orgie\nDes clairons, du soleil, des cris et du tambour,\nIls apportent la gloire au peuple ivre d’amour !","id":"p-832"},
+      {"tipo":"verso","texto":"C’est ainsi qu’à travers l’Humanité frivole\nLe vin roule de l’or, éblouissant Pactole ;\nPar le gosier de l’homme il chante ses exploits\nEt règne par ses dons ainsi que les vrais rois.","id":"p-833"},
+      {"tipo":"verso","texto":"Pour noyer la rancœur et bercer l’indolence\nDe tous ces vieux maudits qui meurent en silence,\nDieu, touché de remords, avait fait le sommeil ;\nL’Homme ajouta le Vin, fils sacré du Soleil !","id":"p-834"}
+    ]},
+    {"numero":"CVI","titulo":"Le vin de l’assassin","bloques":[
+      {"tipo":"verso","texto":"Ma femme est morte, je suis libre !\nJe puis donc boire tout mon soûl.\nLorsque je rentrais sans un sou,\nSes cris me déchiraient la fibre.","id":"p-837"},
+      {"tipo":"verso","texto":"Autant qu’un roi je suis heureux ;\nL’air est pur, le ciel admirable..\nNous avions un été semblable\nLorsque j’en devins amoureux !","id":"p-838"},
+      {"tipo":"verso","texto":"L’horrible soif qui me déchire\nAurait besoin pour s’assouvir\nD’autant de vin qu’en peut tenir\nSon tombeau ; — ce n’est pas peu dire :","id":"p-839"},
+      {"tipo":"verso","texto":"Je l’ai jetée au fond d’un puits,\nEt j’ai même poussé sur elle\nTous les pavés de la margelle.\n— Je l’oublierai si je le puis !","id":"p-840"},
+      {"tipo":"verso","texto":"Au nom des serments de tendresse,\nDont rien ne peut nous délier,\nEt pour nous réconcilier\nComme au beau temps de notre ivresse,","id":"p-841"},
+      {"tipo":"verso","texto":"J’implorai d’elle un rendez-vous,\nLe soir, sur une route obscure.\nElle y vint ! — folle créature !\nNous sommes tous plus ou moins fous !","id":"p-842"},
+      {"tipo":"verso","texto":"Elle était encore jolie,\nQuoique bien fatiguée ! et moi,\nJe l’aimais trop ! voilà pourquoi\nJe lui dis : Sors de cette vie !","id":"p-843"},
+      {"tipo":"verso","texto":"Nul ne peut me comprendre. Un seul\nParmi ces ivrognes stupides\nSongea-t-il dans ses nuits morbides\nÀ faire du vin un linceul ?","id":"p-844"},
+      {"tipo":"verso","texto":"Cette crapule invulnérable\nComme les machines de fer\nJamais, ni l’été ni l’hiver,\nN’a connu l’amour véritable,","id":"p-845"},
+      {"tipo":"verso","texto":"Avec ses noirs enchantements,\nSon cortége infernal d’alarmes,\nSes fioles de poison, ses larmes,\nSes bruits de chaîne et d’ossements !","id":"p-846"},
+      {"tipo":"verso","texto":"— Me voilà libre et solitaire !\nJe serai ce soir ivre mort ;\nAlors, sans peur et sans remord,\nJe me coucherai sur la terre,","id":"p-847"},
+      {"tipo":"verso","texto":"Et je dormirai comme un chien !\nLe chariot aux lourdes roues\nChargé de pierres et de boues,\nLe wagon enragé peut bien","id":"p-848"},
+      {"tipo":"verso","texto":"Écraser ma tête coupable\nOu me couper par le milieu,\nJe m’en moque comme de Dieu,\nDu Diable ou de la Sainte Table !","id":"p-849"}
+    ]},
+    {"numero":"CVII","titulo":"Le vin du solitaire","bloques":[
+      {"tipo":"verso","texto":"Le regard singulier d’une femme galante\nQui se glisse vers nous comme le rayon blanc\nQue la lune onduleuse envoie au lac tremblant,\nQuand elle y veut baigner sa beauté nonchalante ;","id":"p-852"},
+      {"tipo":"verso","texto":"Le dernier sac d’écus dans les doigts d’un joueur ;\nUn baiser libertin de la maigre Adeline ;\nLes sons d’une musique énervante et câline,\nSemblable au cri lointain de l’humaine douleur,","id":"p-853"},
+      {"tipo":"verso","texto":"Tout cela ne vaut pas, ô bouteille profonde,\nLes baumes pénétrants que ta panse féconde\nGarde au cœur altéré du poëte pieux ;","id":"p-854"},
+      {"tipo":"verso","texto":"Tu lui verses l’espoir, la jeunesse et la vie,\n— Et l’orgueil, ce trésor de toute gueuserie,\nQui nous rend triomphants et semblables aux Dieux !","id":"p-855"}
+    ]},
+    {"numero":"CVIII","titulo":"Le vin des amants","bloques":[
+      {"tipo":"verso","texto":"Aujourd’hui l’espace est splendide !\nSans mors, sans éperons, sans bride,\nPartons à cheval sur le vin\nPour un ciel féerique et divin !","id":"p-858"},
+      {"tipo":"verso","texto":"Comme deux anges que torture\nUne implacable calenture,\nDans le bleu cristal du matin\nSuivons le mirage lointain !","id":"p-859"},
+      {"tipo":"verso","texto":"Mollement balancés sur l’aile\nDu tourbillon intelligent,\nDans un délire parallèle,","id":"p-860"},
+      {"tipo":"verso","texto":"Ma sœur, côte à côte nageant,\nNous fuirons sans repos ni trêves\nVers le paradis de mes rêves !","id":"p-861"}
+    ]},
+    {"numero":null,"titulo":"Fleurs du mal","bloques":[]},
+    {"numero":"CIX","titulo":"La destruction","bloques":[
+      {"tipo":"verso","texto":"Sans cesse à mes côtés s’agite le Démon ;\nIl nage autour de moi comme un air impalpable ;\nJe l’avale et le sens qui brûle mon poumon\nEt l’emplit d’un désir éternel et coupable.","id":"p-864"},
+      {"tipo":"verso","texto":"Parfois il prend, sachant mon grand amour de l’Art,\nLa forme de la plus séduisante des femmes,\nEt, sous de spécieux prétextes de cafard,\nAccoutume ma lèvre à des philtres infâmes.","id":"p-865"},
+      {"tipo":"verso","texto":"Il me conduit ainsi, loin du regard de Dieu,\nHaletant et brisé de fatigue, au milieu\nDes plaines de l’Ennui, profondes et désertes,","id":"p-866"},
+      {"tipo":"verso","texto":"Et jette dans mes yeux pleins de confusion\nDes vêtements souillés, des blessures ouvertes,\nEt l’appareil sanglant de la Destruction !","id":"p-867"}
+    ]},
+    {"numero":"CX","titulo":"Une martyre","bloques":[
+      {"tipo":"dedicatoria","texto":"Dessin d’un maître inconnu","id":"p-1490"},
+      {"tipo":"verso","texto":"Au milieu des flacons, des étoffes lamées\n         Et des meubles voluptueux,\nDes marbres, des tableaux, des robes parfumées\n         Qui traînent à plis somptueux,","id":"p-871"},
+      {"tipo":"verso","texto":"Dans une chambre tiède où, comme en une serre,\n         L’air est dangereux et fatal,\nOù des bouquets mourants dans leurs cercueils de verre\n         Exhalent leur soupir final,","id":"p-1491"},
+      {"tipo":"verso","texto":"Un cadavre sans tête épanche, comme un fleuve,\n         Sur l’oreiller désaltéré\nUn sang rouge et vivant, dont la toile s’abreuve\n         Avec l’avidité d’un pré.","id":"p-873"},
+      {"tipo":"verso","texto":"Semblable aux visions pâles qu’enfante l’ombre\n         Et qui nous enchaînent les yeux,\nLa tête, avec l’amas de sa crinière sombre\n         Et de ses bijoux précieux,","id":"p-874"},
+      {"tipo":"verso","texto":"Sur la table de nuit, comme une renoncule,\n         Repose ; et, vide de pensers,\nUn regard vague et blanc comme le crépuscule\n         S’échappe des yeux révulsés.","id":"p-875"},
+      {"tipo":"verso","texto":"Sur le lit, le tronc nu sans scrupules étale\n         Dans le plus complet abandon\nLa secrète splendeur et la beauté fatale\n         Dont la nature lui fit don ;","id":"p-876"},
+      {"tipo":"verso","texto":"Un bas rosâtre, orné de coins d’or, à la jambe,\n         Comme un souvenir est resté ;\nLa jarretière, ainsi qu’un œil secret qui flambe,\n         Darde un regard diamanté.","id":"p-877"},
+      {"tipo":"verso","texto":"Le singulier aspect de cette solitude\n         Et d’un grand portrait langoureux,\nAux yeux provocateurs comme son attitude,\n         Révèle un amour ténébreux,","id":"p-878"},
+      {"tipo":"verso","texto":"Une coupable joie et des fêtes étranges\n         Pleines de baisers infernaux,\nDont se réjouissait l’essaim des mauvais anges\n         Nageant dans les plis des rideaux ;","id":"p-879"},
+      {"tipo":"verso","texto":"Et cependant, à voir la maigreur élégante\n         De l’épaule au contour heurté,\nLa hanche un peu pointue et la taille fringante\n         Ainsi qu’un reptile irrité,","id":"p-880"},
+      {"tipo":"verso","texto":"Elle est bien jeune encor ! — Son âme exaspérée\n         Et ses sens par l’ennui mordus\nS’étaient-ils entr’ouverts à la meute altérée\n         Des désirs errants et perdus ?","id":"p-881"},
+      {"tipo":"verso","texto":"L’homme vindicatif que tu n’as pu, vivante,\n         Malgré tant d’amour, assouvir,\nCombla-t-il sur ta chair inerte et complaisante\n         L’immensité de son désir ?","id":"p-882"},
+      {"tipo":"verso","texto":"Réponds, cadavre impur ! et par tes tresses roides\n         Te soulevant d’un bras fiévreux,\nDis-moi, tête effrayante, a-t-il sur tes dents froides\n         Collé les suprêmes adieux ?","id":"p-1492"},
+      {"tipo":"verso","texto":"— Loin du monde railleur, loin de la foule impure,\n         Loin des magistrats curieux,\nDors en paix, dors en paix, étrange créature,\n         Dans ton tombeau mystérieux ;","id":"p-884"},
+      {"tipo":"verso","texto":"Ton époux court le monde, et ta forme immortelle\n         Veille près de lui quand il dort ;\nAutant que toi sans doute il te sera fidèle,\n         Et constant jusques à la mort.","id":"p-885"}
+    ]},
+    {"numero":"CXI","titulo":"Femmes damnées","bloques":[
+      {"tipo":"verso","texto":"Comme un bétail pensif sur le sable couchées,\nElles tournent leurs yeux vers l’horizon des mers,\nEt leurs pieds se cherchant et leurs mains rapprochées\nOnt de douces langueurs et des frissons amers.","id":"p-1493"},
+      {"tipo":"verso","texto":"Les unes, cœurs épris des longues confidences,\nDans le fond des bosquets où jasent les ruisseaux,\nVont épelant l’amour des craintives enfances\nEt creusent le bois vert des jeunes arbrisseaux ;","id":"p-889"},
+      {"tipo":"verso","texto":"D’autres, comme des sœurs, marchent lentes et graves\nÀ travers les rochers pleins d’apparitions,\nOù saint Antoine a vu surgir comme des laves\nLes seins nus et pourprés de ses tentations ;","id":"p-1494"},
+      {"tipo":"verso","texto":"Il en est, aux lueurs des résines croulantes,\nQui dans le creux muet des vieux antres païens\nT’appellent au secours de leurs fièvres hurlantes,\nÔ Bacchus, endormeur des remords anciens !","id":"p-891"},
+      {"tipo":"verso","texto":"Et d’autres, dont la gorge aime les scapulaires,\nQui, recélant un fouet sous leurs longs vêtements,\nMêlent, dans le bois sombre et les nuits solitaires,\nL’écume du plaisir aux larmes des tourments.","id":"p-1495"},
+      {"tipo":"verso","texto":"Ô vierges, ô démons, ô monstres, ô martyres,\nDe la réalité grands esprits contempteurs,\nChercheuses d’infini, dévotes et satyres,\nTantôt pleines de cris, tantôt pleines de pleurs,","id":"p-893"},
+      {"tipo":"verso","texto":"Vous que dans votre enfer mon âme a poursuivies,\nPauvres sœurs, je vous aime autant que je vous plains,\nPour vos mornes douleurs, vos soifs inassouvies,\nEt les urnes d’amour dont vos grands cœurs sont pleins !","id":"p-1496"}
+    ]},
+    {"numero":"CXII","titulo":"Les deux bonnes sœurs","bloques":[
+      {"tipo":"verso","texto":"La Débauche et la Mort sont deux aimables filles,\nProdigues de baisers et riches de santé,\nDont le flanc toujours vierge et drapé de guenilles\nSous l’éternel labeur n’a jamais enfanté.","id":"p-897"},
+      {"tipo":"verso","texto":"Au poëte sinistre, ennemi des familles,\nFavori de l’enfer, courtisan mal renté,\nTombeaux et lupanars montrent sous leurs charmilles\nUn lit que le remords n’a jamais fréquenté.","id":"p-898"},
+      {"tipo":"verso","texto":"Et la bière et l’alcôve en blasphèmes fécondes\nNous offrent tour à tour, comme deux bonnes sœurs,\nDe terribles plaisirs et d’affreuses douceurs.","id":"p-899"},
+      {"tipo":"verso","texto":"Quand veux-tu m’enterrer, Débauche aux bras immondes ?\nÔ Mort, quand viendras-tu, sa rivale en attraits,\nSur ses myrtes infects enter tes noirs cyprès ?","id":"p-1497"}
+    ]},
+    {"numero":"CXIII","titulo":"La fontaine de sang","bloques":[
+      {"tipo":"verso","texto":"Il me semble parfois que mon sang coule à flots,\nAinsi qu’une fontaine aux rhythmiques sanglots.\nJe l’entends bien qui coule avec un long murmure,\nMais je me tâte en vain pour trouver la blessure.","id":"p-903"},
+      {"tipo":"verso","texto":"À travers la cité, comme dans un champ clos,\nIl s’en va, transformant les pavés en îlots,\nDésaltérant la soif de chaque créature,\nEt partout colorant en rouge la nature.","id":"p-904"},
+      {"tipo":"verso","texto":"J’ai demandé souvent à des vins captieux\nD’endormir pour un jour la terreur qui me mine ;\nLe vin rend l’œil plus clair et l’oreille plus fine !","id":"p-1498"},
+      {"tipo":"verso","texto":"J’ai cherché dans l’amour un sommeil oublieux ;\nMais l’amour n’est pour moi qu’un matelas d’aiguilles\nFait pour donner à boire à ces cruelles filles !","id":"p-1499"}
+    ]},
+    {"numero":"CXIV","titulo":"Allégorie","bloques":[
+      {"tipo":"verso","texto":"C’est une femme belle et de riche encolure,\nQui laisse dans son vin traîner sa chevelure.\nLes griffes de l’amour, les poisons du tripot,\nTout glisse et tout s’émousse au granit de sa peau.\nElle rit à la Mort et nargue la Débauche,\nCes monstres dont la main, qui toujours gratte et fauche,\nDans ses jeux destructeurs a pourtant respecté\nDe ce corps ferme et droit la rude majesté.\nElle marche en déesse et repose en sultane ;\nElle a dans le plaisir la foi mahométane,\nEt dans ses bras ouverts, que remplissent ses seins,\nElle appelle des yeux la race des humains.\nElle croit, elle sait, cette vierge inféconde\nEt pourtant nécessaire à la marche du monde,\nQue la beauté du corps est un sublime don\nQui de toute infamie arrache le pardon.\nElle ignore l’Enfer comme le Purgatoire,\nEt quand l’heure viendra d’entrer dans la Nuit noire,\nElle regardera la face de la Mort,\nAinsi qu’un nouveau-né, — sans haine et sans remord.","id":"p-1500"}
+    ]},
+    {"numero":"CXV","titulo":"La béatrice","bloques":[
+      {"tipo":"verso","texto":"Dans des terrains cendreux, calcinés, sans verdure,\nComme je me plaignais un jour à la nature,\nEt que de ma pensée, en vaguant au hasard,\nJ’aiguisais lentement sur mon cœur le poignard,\nJe vis en plein midi descendre sur ma tête\nUn nuage funèbre et gros d’une tempête,\nQui portait un troupeau de démons vicieux,\nSemblables à des nains cruels et curieux.\nÀ me considérer froidement ils se mirent,\nEt, comme des passants sur un fou qu’ils admirent,\nJe les entendis rire et chuchoter entre eux,\nEn échangeant maint signe et maint clignement d’yeux :","id":"p-1501"},
+      {"tipo":"verso","texto":"— « Contemplons à loisir cette caricature\nEt cette ombre d’Hamlet imitant sa posture,\nLe regard indécis et les cheveux au vent.\nN’est-ce pas grand’pitié de voir ce bon vivant,\nCe gueux, cet histrion en vacances, ce drôle,\nParce qu’il sait jouer artistement son rôle,\nVouloir intéresser au chant de ses douleurs\nLes aigles, les grillons, les ruisseaux et les fleurs,\nEt même à nous, auteurs de ces vieilles rubriques,\nRéciter en hurlant ses tirades publiques ? »","id":"p-1502"},
+      {"tipo":"verso","texto":"J’aurais pu (mon orgueil aussi haut que les monts\nDomine la nuée et le cri des démons)\nDétourner simplement ma tête souveraine,\nSi je n’eusse pas vu parmi leur troupe obscène,\nCrime qui n’a pas fait chanceler le soleil !\nLa reine de mon cœur au regard nonpareil,\nQui riait avec eux de ma sombre détresse\nEt leur versait parfois quelque sale caresse.","id":"p-914"}
+    ]},
+    {"numero":"CXVI","titulo":"Un voyage à Cythère","bloques":[
+      {"tipo":"verso","texto":"Mon cœur, comme un oiseau, voltigeait tout joyeux\nEt planait librement à l’entour des cordages ;\nLe navire roulait sous un ciel sans nuages,\nComme un ange enivré d’un soleil radieux.","id":"p-917"},
+      {"tipo":"verso","texto":"Quelle est cette île triste et noire ? — C’est Cythère,\nNous dit-on, un pays fameux dans les chansons,\nEldorado banal de tous les vieux garçons.\nRegardez, après tout, c’est une pauvre terre.","id":"p-1503"},
+      {"tipo":"verso","texto":"— Île des doux secrets et des fêtes du cœur !\nDe l’antique Vénus le superbe fantôme\nAu-dessus de tes mers plane comme un arome,\nEt charge les esprits d’amour et de langueur.","id":"p-919"},
+      {"tipo":"verso","texto":"Belle île aux myrtes verts, pleine de fleurs écloses,\nVénérée à jamais par toute nation,\nOù les soupirs des cœurs en adoration\nRoulent comme l’encens sur un jardin de roses","id":"p-1504"},
+      {"tipo":"verso","texto":"Ou le roucoulement éternel d’un ramier !\n— Cythère n’était plus qu’un terrain des plus maigres,\nUn désert rocailleux troublé par des cris aigres.\nJ’entrevoyais pourtant un objet singulier !","id":"p-1505"},
+      {"tipo":"verso","texto":"Ce n’était pas un temple aux ombres bocagères,\nOù la jeune prêtresse, amoureuse des fleurs,\nAllait, le corps brûlé de secrètes chaleurs,\nEntre-bâillant sa robe aux brises passagères ;","id":"p-922"},
+      {"tipo":"verso","texto":"Mais voilà qu’en rasant la côte d’assez près\nPour troubler les oiseaux avec nos voiles blanches,\nNous vîmes que c’était un gibet à trois branches,\nDu ciel se détachant en noir, comme un cyprès.","id":"p-923"},
+      {"tipo":"verso","texto":"De féroces oiseaux perchés sur leur pâture\nDétruisaient avec rage un pendu déjà mûr,\nChacun plantant, comme un outil, son bec impur\nDans tous les coins saignants de cette pourriture ;","id":"p-924"},
+      {"tipo":"verso","texto":"Les yeux étaient deux trous, et du ventre effondré\nLes intestins pesants lui coulaient sur les cuisses,\nEt ses bourreaux, gorgés de hideuses délices,\nL’avaient à coups de bec absolument châtré.","id":"p-1506"},
+      {"tipo":"verso","texto":"Sous les pieds, un troupeau de jaloux quadrupèdes,\nLe museau relevé, tournoyait et rôdait ;\nUne plus grande bête au milieu s’agitait\nComme un exécuteur entouré de ses aides.","id":"p-926"},
+      {"tipo":"verso","texto":"Habitant de Cythère, enfant d’un ciel si beau,\nSilencieusement tu souffrais ces insultes\nEn expiation de tes infâmes cultes\nEt des péchés qui t’ont interdit le tombeau.","id":"p-927"},
+      {"tipo":"verso","texto":"Ridicule pendu, tes douleurs sont les miennes !\nJe sentis, à l’aspect de tes membres flottants,\nComme un vomissement, remonter vers mes dents\nLe long fleuve de fiel des douleurs anciennes ;","id":"p-928"},
+      {"tipo":"verso","texto":"Devant toi, pauvre diable au souvenir si cher,\nJ’ai senti tous les becs et toutes les mâchoires\nDes corbeaux lancinants et des panthères noires\nQui jadis aimaient tant à triturer ma chair.","id":"p-929"},
+      {"tipo":"verso","texto":"— Le ciel était charmant, la mer était unie ;\nPour moi tout était noir et sanglant désormais,\nHélas ! et j’avais, comme en un suaire épais,\nLe cœur enseveli dans cette allégorie.","id":"p-930"},
+      {"tipo":"verso","texto":"Dans ton île, ô Vénus ! je n’ai trouvé debout\nQu’un gibet symbolique où pendait mon image……\n— Ah ! Seigneur ! donnez-moi la force et le courage\nDe contempler mon cœur et mon corps sans dégoût !","id":"p-931"}
+    ]},
+    {"numero":"CXVII","titulo":"L’amour et le crâne","bloques":[
+      {"tipo":"dedicatoria","texto":"Vieux cul-de-lampe","id":"p-1507"},
+      {"tipo":"verso","texto":"L’Amour est assis sur le crâne\n       De l’Humanité,\nEt sur ce trône le profane,\n       Au rire effronté,","id":"p-935"},
+      {"tipo":"verso","texto":"Souffle gaiement des bulles rondes\n       Qui montent dans l’air,\nComme pour rejoindre les mondes\n       Au fond de l’éther.","id":"p-936"},
+      {"tipo":"verso","texto":"Le globe lumineux et frêle\n       Prend un grand essor,\nCrève et crache son âme grêle\n       Comme un songe d’or.","id":"p-937"},
+      {"tipo":"verso","texto":"J’entends le crâne à chaque bulle\n       Prier et gémir :\n— « Ce jeu féroce et ridicule,\n       Quand doit-il finir ?","id":"p-938"},
+      {"tipo":"verso","texto":"Car ce que ta bouche cruelle\n       Éparpille en l’air,\nMonstre assassin, c’est ma cervelle,\n       Mon sang et ma chair ! »","id":"p-939"}
+    ]},
+    {"numero":null,"titulo":"Révolte","bloques":[]},
+    {"numero":"CXVIII","titulo":"Le reniement de saint Pierre","bloques":[
+      {"tipo":"verso","texto":"Qu’est-ce que Dieu fait donc de ce flot d’anathèmes\nQui monte tous les jours vers ses chers Séraphins ?\nComme un tyran gorgé de viande et de vins,\nIl s’endort au doux bruit de nos affreux blasphèmes.","id":"p-1508"},
+      {"tipo":"verso","texto":"Les sanglots des martyrs et des suppliciés\nSont une symphonie enivrante sans doute,\nPuisque, malgré le sang que leur volupté coûte,\nLes cieux ne s’en sont point encore rassasiés !","id":"p-943"},
+      {"tipo":"verso","texto":"— Ah ! Jésus, souviens-toi du Jardin des Olives !\nDans ta simplicité tu priais à genoux\nCelui qui dans son ciel riait au bruit des clous\nQue d’ignobles bourreaux plantaient dans tes chairs vives,","id":"p-1509"},
+      {"tipo":"verso","texto":"Lorsque tu vis cracher sur ta divinité\nLa crapule du corps de garde et des cuisines,\nEt lorsque tu sentis s’enfoncer les épines\nDans ton crâne où vivait l’immense Humanité ;","id":"p-945"},
+      {"tipo":"verso","texto":"Quand de ton corps brisé la pesanteur horrible\nAllongeait tes deux bras distendus, que ton sang\nEt ta sueur coulaient de ton front pâlissant,\nQuand tu fus devant tous posé comme une cible,","id":"p-946"},
+      {"tipo":"verso","texto":"Rêvais-tu de ces jours si brillants et si beaux\nOù tu vins pour remplir l’éternelle promesse,\nOù tu foulais, monté sur une douce ânesse,\nDes chemins tout jonchés de fleurs et de rameaux,","id":"p-947"},
+      {"tipo":"verso","texto":"Où, le cœur tout gonflé d’espoir et de vaillance,\nTu fouettais tous ces vils marchands à tour de bras,\nOù tu fus maître enfin ? Le remords n’a-t-il pas\nPénétré dans ton flanc plus avant que la lance ?","id":"p-1510"},
+      {"tipo":"verso","texto":"— Certes, je sortirai, quant à moi, satisfait\nD’un monde où l’action n’est pas la sœur du rêve ;\nPuissé-je user du glaive et périr par le glaive !\nSaint Pierre a renié Jésus… il a bien fait !","id":"p-949"}
+    ]},
+    {"numero":"CXIX","titulo":"Abel et Caïn","bloques":[
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"Race d’Abel, dors, bois et mange ;\nDieu te sourit complaisamment.","id":"p-952"},
+      {"tipo":"verso","texto":"Race de Caïn, dans la fange\nRampe et meurs misérablement.","id":"p-953"},
+      {"tipo":"verso","texto":"Race d’Abel, ton sacrifice\nFlatte le nez du Séraphin !","id":"p-954"},
+      {"tipo":"verso","texto":"Race de Caïn, ton supplice\nAura-t-il jamais une fin ?","id":"p-955"},
+      {"tipo":"verso","texto":"Race d’Abel, vois tes semailles\nEt ton bétail venir à bien ;","id":"p-956"},
+      {"tipo":"verso","texto":"Race de Caïn, tes entrailles\nHurlent la faim comme un vieux chien.","id":"p-957"},
+      {"tipo":"verso","texto":"Race d’Abel, chauffe ton ventre\nÀ ton foyer patriarcal ;","id":"p-958"},
+      {"tipo":"verso","texto":"Race de Caïn, dans ton antre\nTremble de froid, pauvre chacal !","id":"p-959"},
+      {"tipo":"verso","texto":"Race d’Abel, aime et pullule !\nTon or fait aussi des petits.","id":"p-960"},
+      {"tipo":"verso","texto":"Race de Caïn, cœur qui brûle,\nPrends garde à ces grands appétits.","id":"p-961"},
+      {"tipo":"verso","texto":"Race d’Abel, tu croîs et broutes\nComme les punaises des bois !","id":"p-962"},
+      {"tipo":"verso","texto":"Race de Caïn, sur les routes\nTraîne ta famille aux abois.","id":"p-963"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"Ah ! race d’Abel, ta charogne\nEngraissera le sol fumant !","id":"p-964"},
+      {"tipo":"verso","texto":"Race de Caïn, ta besogne\nN’est pas faite suffisamment ;","id":"p-965"},
+      {"tipo":"verso","texto":"Race d’Abel, voici ta honte :\nLe fer est vaincu par l’épieu !","id":"p-966"},
+      {"tipo":"verso","texto":"Race de Caïn, au ciel monte,\nEt sur la terre jette Dieu !","id":"p-967"}
+    ]},
+    {"numero":"CXX","titulo":"Les litanies de Satan","bloques":[
+      {"tipo":"verso","texto":"Ô toi, le plus savant et le plus beau des Anges,\nDieu trahi par le sort et privé de louanges,","id":"p-970"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1511"},
+      {"tipo":"verso","texto":"Ô Prince de l’exil, à qui l’on a fait tort,\nEt qui, vaincu, toujours te redresses plus fort,","id":"p-972"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1512"},
+      {"tipo":"verso","texto":"Toi qui sais tout, grand roi des choses souterraines,\nGuérisseur familier des angoisses humaines,","id":"p-1513"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1514"},
+      {"tipo":"verso","texto":"Toi qui, même aux lépreux, aux parias maudits,\nEnseignes par l’amour le goût du Paradis,","id":"p-976"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1515"},
+      {"tipo":"verso","texto":"Ô toi qui de la Mort, ta vieille et forte amante,\nEngendras l’Espérance, — une folle charmante !","id":"p-978"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1516"},
+      {"tipo":"verso","texto":"Toi qui fais au proscrit ce regard calme et haut\nQui damne tout un peuple autour d’un échafaud,","id":"p-980"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1517"},
+      {"tipo":"verso","texto":"Toi qui sais en quels coins des terres envieuses\nLe Dieu jaloux cacha les pierres précieuses,","id":"p-982"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1518"},
+      {"tipo":"verso","texto":"Toi dont l’œil clair connaît les profonds arsenaux\nOù dort enseveli le peuple des métaux,","id":"p-984"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1519"},
+      {"tipo":"verso","texto":"Toi dont la large main cache les précipices\nAu somnambule errant au bord des édifices,","id":"p-986"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1520"},
+      {"tipo":"verso","texto":"Toi qui, magiquement, assouplis les vieux os\nDe l’ivrogne attardé foulé par les chevaux,","id":"p-988"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1521"},
+      {"tipo":"verso","texto":"Toi qui, pour consoler l’homme frêle qui souffre,\nNous appris à mêler le salpêtre et le soufre,","id":"p-990"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1522"},
+      {"tipo":"verso","texto":"Toi qui poses ta marque, ô complice subtil,\nSur le front du Crésus impitoyable et vil,","id":"p-992"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1523"},
+      {"tipo":"verso","texto":"Toi qui mets dans les yeux et dans le cœur des filles\nLe culte de la plaie et l’amour des guenilles,","id":"p-1524"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1525"},
+      {"tipo":"verso","texto":"Bâton des exilés, lampe des inventeurs,\nConfesseur des pendus et des conspirateurs,","id":"p-996"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1526"},
+      {"tipo":"verso","texto":"Père adoptif de ceux qu’en sa noire colère\nDu paradis terrestre a chassés Dieu le Père,","id":"p-998"},
+      {"tipo":"verso","texto":"Ô Satan, prends pitié de ma longue misère !","id":"p-1527"},
+      {"tipo":"subtitulo","texto":"Prière"},
+      {"tipo":"verso","texto":"Gloire et louage à toi, Satan, dans les hauteurs\nDu Ciel, où tu régnas, et dans les profondeurs\nDe l’Enfer, où, vaincu, tu rêves en silence !\nFais que mon âme un jour, sous l’Arbre de Science,\nPrès de toi se repose, à l’heure où sur ton front\nComme un Temple nouveau ses rameaux s’épandront !","id":"p-1000"}
+    ]},
+    {"numero":null,"titulo":"La mort","bloques":[]},
+    {"numero":"CXXI","titulo":"La mort des amants","bloques":[
+      {"tipo":"verso","texto":"Nous aurons des lits pleins d’odeurs légères,\nDes divans profonds comme des tombeaux,\nEt d’étranges fleurs sur des étagères,\nÉcloses pour nous sous des cieux plus beaux.","id":"p-1003"},
+      {"tipo":"verso","texto":"Usant à l’envi leurs chaleurs dernières,\nNos deux cœurs seront deux vastes flambeaux,\nQui réfléchiront leurs doubles lumières\nDans nos deux esprits, ces miroirs jumeaux.","id":"p-1004"},
+      {"tipo":"verso","texto":"Un soir fait de rose et de bleu mystique,\nNous échangerons un éclair unique,\nComme un long sanglot, tout chargé d’adieux ;","id":"p-1005"},
+      {"tipo":"verso","texto":"Et plus tard un Ange, entr’ouvrant les portes,\nViendra ranimer, fidèle et joyeux,\nLes miroirs ternis et les flammes mortes.","id":"p-1006"}
+    ]},
+    {"numero":"CXXII","titulo":"La mort des pauvres","bloques":[
+      {"tipo":"verso","texto":"C’est la Mort qui console, hélas ! et qui fait vivre ;\nC’est le but de la vie, et c’est le seul espoir\nQui, comme un élixir, nous monte et nous enivre,\nEt nous donne le cœur de marcher jusqu’au soir ;","id":"p-1528"},
+      {"tipo":"verso","texto":"À travers la tempête, et la neige, et le givre,\nC’est la clarté vibrante à notre horizon noir ;\nC’est l’auberge fameuse inscrite sur le livre,\nOù l’on pourra manger, et dormir, et s’asseoir ;","id":"p-1010"},
+      {"tipo":"verso","texto":"C’est un Ange qui tient dans ses doigts magnétiques\nLe sommeil et le don des rêves extatiques,\nEt qui refait le lit des gens pauvres et nus ;","id":"p-1011"},
+      {"tipo":"verso","texto":"C’est la gloire des Dieux, c’est le grenier mystique,\nC’est la bourse du pauvre et sa patrie antique,\nC’est le portique ouvert sur les Cieux inconnus !","id":"p-1529"}
+    ]},
+    {"numero":"CXXIII","titulo":"La mort des artistes","bloques":[
+      {"tipo":"verso","texto":"Combien faut-il de fois secouer mes grelots\nEt baiser ton front bas, morne caricature ?\nPour piquer dans le but, de mystique nature,\nCombien, ô mon carquois, perdre de javelots ?","id":"p-1015"},
+      {"tipo":"verso","texto":"Nous userons notre âme en de subtils complots,\nEt nous démolirons mainte lourde armature,\nAvant de contempler la grande Créature\nDont l’infernal désir nous remplit de sanglots !","id":"p-1016"},
+      {"tipo":"verso","texto":"Il en est qui jamais n’ont connu leur Idole,\nEt ces sculpteurs damnés et marqués d’un affront,\nQui vont se martelant la poitrine et le front,","id":"p-1017"},
+      {"tipo":"verso","texto":"N’ont qu’un espoir, étrange et sombre Capitole !\nC’est que la Mort, planant comme un soleil nouveau,\nFera s’épanouir les fleurs de leur cerveau !","id":"p-1018"}
+    ]},
+    {"numero":"CXXIV","titulo":"La fin de la journée","bloques":[
+      {"tipo":"verso","texto":"Sous une lumière blafarde\nCourt, danse et se tord sans raison\nLa Vie, impudente et criarde.\nAussi, sitôt qu’à l’horizon","id":"p-1021"},
+      {"tipo":"verso","texto":"La nuit voluptueuse monte,\nApaisant tout, même la faim,\nEffaçant tout, même la honte,\nLe Poëte se dit : « Enfin !","id":"p-1022"},
+      {"tipo":"verso","texto":"Mon esprit, comme mes vertèbres,\nInvoque ardemment le repos ;\nLe cœur plein de songes funèbres,","id":"p-1023"},
+      {"tipo":"verso","texto":"Je vais me coucher sur le dos\nEt me rouler dans vos rideaux,\nÔ rafraîchissantes ténèbres ! »","id":"p-1024"}
+    ]},
+    {"numero":"CXXV","titulo":"Le rêve d’un curieux","bloques":[
+      {"tipo":"dedicatoria","texto":"À F. N.","id":"p-1027"},
+      {"tipo":"verso","texto":"Connais-tu, comme moi, la douleur savoureuse,\nEt de toi fais-tu dire : « Oh ! l’homme singulier ! »\n— J’allais mourir. C’était dans mon âme amoureuse,\nDésir mêlé d’horreur, un mal particulier ;","id":"p-1530"},
+      {"tipo":"verso","texto":"Angoisse et vif espoir, sans humeur factieuse.\nPlus allait se vidant le fatal sablier,\nPlus ma torture était âpre et délicieuse ;\nTout mon cœur s’arrachait au monde familier.","id":"p-1030"},
+      {"tipo":"verso","texto":"J’étais comme l’enfant avide du spectacle,\nHaïssant le rideau comme on hait un obstacle…\nEnfin la vérité froide se révéla :","id":"p-1031"},
+      {"tipo":"verso","texto":"J’étais mort sans surprise, et la terrible aurore\nM’enveloppait. — Eh quoi ! n’est-ce donc que cela ?\nLa toile était levée et j’attendais encore.","id":"p-1032"}
+    ]},
+    {"numero":"CXXVI","titulo":"Le voyage","bloques":[
+      {"tipo":"dedicatoria","texto":"À Maxime Du Camp","id":"p-1531"},
+      {"tipo":"subtitulo","texto":"I"},
+      {"tipo":"verso","texto":"Pour l’enfant, amoureux de cartes et d’estampes,\nL’univers est égal à son vaste appétit.\nAh ! que le monde est grand à la clarté des lampes !\nAux yeux du souvenir que le monde est petit !","id":"p-1532"},
+      {"tipo":"verso","texto":"Un matin nous partons, le cerveau plein de flamme,\nLe cœur gros de rancune et de désirs amers,\nEt nous allons, suivant le rhythme de la lame,\nBerçant notre infini sur le fini des mers :","id":"p-1038"},
+      {"tipo":"verso","texto":"Les uns, joyeux de fuir une patrie infâme ;\nD’autres, l’horreur de leurs berceaux, et quelques-uns,\nAstrologues noyés dans les yeux d’une femme,\nLa Circé tyrannique aux dangereux parfums.","id":"p-1533"},
+      {"tipo":"verso","texto":"Pour n’être pas changés en bêtes, ils s’enivrent\nD’espace et de lumière et de cieux embrasés ;\nLa glace qui les mord, les soleils qui les cuivrent,\nEffacent lentement la marque des baisers.","id":"p-1534"},
+      {"tipo":"verso","texto":"Mais les vrais voyageurs sont ceux-là seuls qui partent\nPour partir ; cœurs légers, semblables aux ballons,\nDe leur fatalité jamais ils ne s’écartent,\nEt, sans savoir pourquoi, disent toujours : Allons !","id":"p-1535"},
+      {"tipo":"verso","texto":"Ceux-là dont les désirs ont la forme des nues,\nEt qui rêvent, ainsi qu’un conscrit le canon,\nDe vastes voluptés, changeantes, inconnues,\nEt dont l’esprit humain n’a jamais su le nom !","id":"p-1042"},
+      {"tipo":"subtitulo","texto":"II"},
+      {"tipo":"verso","texto":"Nous imitons, horreur ! la toupie et la boule\nDans leur valse et leurs bonds ; même dans nos sommeils\nLa Curiosité nous tourmente et nous roule,\nComme un Ange cruel qui fouette des soleils.","id":"p-1536"},
+      {"tipo":"verso","texto":"Singulière fortune où le but se déplace,\nEt, n’étant nulle part, peut être n’importe où !\nOù l’Homme, dont jamais l’espérance n’est lasse,\nPour trouver le repos court toujours comme un fou !","id":"p-1044"},
+      {"tipo":"verso","texto":"Notre âme est un trois-mâts cherchant son Icarie ;\nUne voix retentit sur le pont : « Ouvre l’œil ! »\nUne voix de la hune, ardente et folle, crie :\n« Amour… gloire… bonheur ! » Enfer ! c’est un écueil !","id":"p-1537"},
+      {"tipo":"verso","texto":"Chaque îlot signalé par l’homme de vigie\nEst un Eldorado promis par le Destin ;\nL’Imagination qui dresse son orgie\nNe trouve qu’un récif aux clartés du matin.","id":"p-1046"},
+      {"tipo":"verso","texto":"Ô le pauvre amoureux des pays chimériques !\nFaut-il le mettre aux fers, le jeter à la mer,\nCe matelot ivrogne, inventeur d’Amériques\nDont le mirage rend le gouffre plus amer","id":"p-1047"},
+      {"tipo":"verso","texto":"Tel le vieux vagabond, piétinant dans la boue,\nRêve, le nez en l’air, de brillants paradis ;\nSon œil ensorcelé découvre une Capoue\nPartout où la chandelle illumine un taudis.","id":"p-1048"},
+      {"tipo":"subtitulo","texto":"III"},
+      {"tipo":"verso","texto":"Étonnants voyageurs ! quelles nobles histoires\nNous lisons dans vos yeux profonds comme les mers !\nMontrez-nous les écrins de vos riches mémoires,\nCes bijoux merveilleux, faits d’astres et d’éthers.","id":"p-1049"},
+      {"tipo":"verso","texto":"Nous voulons voyager sans vapeur et sans voile !\nFaites, pour égayer l’ennui de nos prisons,\nPasser sur nos esprits, tendus comme une toile,\nVos souvenirs avec leurs cadres d’horizons.","id":"p-1050"},
+      {"tipo":"verso","texto":"Dites, qu’avez-vous vu ?","id":"p-1538"},
+      {"tipo":"subtitulo","texto":"IV"},
+      {"tipo":"verso","texto":"                          « Nous avons vu des astres\nEt des flots ; nous avons vu des sables aussi ;\nEt, malgré bien des chocs et d’imprévus désastres,\nNous nous sommes souvent ennuyés, comme ici.","id":"p-1539"},
+      {"tipo":"verso","texto":"La gloire du soleil sur la mer violette,\nLa gloire des cités dans le soleil couchant,\nAllumaient dans nos cœurs une ardeur inquiète\nDe plonger dans un ciel au reflet alléchant.","id":"p-1053"},
+      {"tipo":"verso","texto":"Les plus riches cités, les plus grands paysages,\nJamais ne contenaient l’attrait mystérieux\nDe ceux que le hasard fait avec les nuages,\nEt toujours le désir nous rendait soucieux !","id":"p-1054"},
+      {"tipo":"verso","texto":"— La jouissance ajoute au désir de la force.\nDésir, vieil arbre à qui le plaisir sert d’engrais,\nCependant que grossit et durcit ton écorce,\nTes branches veulent voir le soleil de plus près !","id":"p-1055"},
+      {"tipo":"verso","texto":"Grandiras-tu toujours, grand arbre plus vivace\nQue le cyprès ? — Pourtant nous avons, avec soin,\nCueilli quelques croquis pour votre album vorace,\nFrères qui trouvez beau tout ce qui vient de loin !","id":"p-1056"},
+      {"tipo":"verso","texto":"Nous avons salué des idoles à trompe ;\nDes trônes constellés de joyaux lumineux ;\nDes palais ouvragés dont la féerique pompe\nSerait pour vos banquiers un rêve ruineux ;","id":"p-1057"},
+      {"tipo":"verso","texto":"Des costumes qui sont pour les yeux une ivresse ;\nDes femmes dont les dents et les ongles sont teints,\nEt des jongleurs savants que le serpent caresse. »","id":"p-1540"}
+    ]},
+    {"numero":"V","titulo":null,"primerVerso":"Et puis, et puis encore ?","bloques":[
+      {"tipo":"verso","texto":"Et puis, et puis encore ?","id":"p-1541"},
+      {"tipo":"subtitulo","texto":"VI"},
+      {"tipo":"verso","texto":"                           « Ô cerveaux enfantins !","id":"p-1542"},
+      {"tipo":"verso","texto":"Pour ne pas oublier la chose capitale,\nNous avons vu partout, et sans l’avoir cherché,\nDu haut jusques en bas de l’échelle fatale,\nLe spectacle ennuyeux de l’immortel péché :","id":"p-1061"},
+      {"tipo":"verso","texto":"La femme, esclave vile, orgueilleuse et stupide,\nSans rire s’adorant et s’aimant sans dégoût ;\nL’homme, tyran goulu, paillard, dur et cupide,\nEsclave de l’esclave et ruisseau dans l’égout ;","id":"p-1062"},
+      {"tipo":"verso","texto":"Le bourreau qui jouit, le martyr qui sanglote ;\nLa fête qu’assaisonne et parfume le sang ;\nLe poison du pouvoir énervant le despote,\nEt le peuple amoureux du fouet abrutissant ;","id":"p-1063"},
+      {"tipo":"verso","texto":"Plusieurs religions semblables à la nôtre,\nToutes escaladant le ciel ; la Sainteté,\nComme en un lit de plume un délicat se vautre,\nDans les clous et le crin cherchant la volupté ;","id":"p-1064"},
+      {"tipo":"verso","texto":"L’Humanité bavarde, ivre de son génie,\nEt, folle maintenant comme elle était jadis,\nCriant à Dieu, dans sa furibonde agonie :\n« Ô mon semblable, ô mon maître, je te maudis ! »","id":"p-1065"},
+      {"tipo":"verso","texto":"Et les moins sots, hardis amants de la Démence,\nFuyant le grand troupeau parqué par le Destin,\nEt se réfugiant dans l’opium immense !\n— Tel est du globe entier l’éternel bulletin. »","id":"p-1066"},
+      {"tipo":"subtitulo","texto":"VII"},
+      {"tipo":"verso","texto":"Amer savoir, celui qu’on tire du voyage !\nLe monde, monotone et petit, aujourd’hui,\nHier, demain, toujours, nous fait voir notre image :\nUne oasis d’horreur dans un désert d’ennui !","id":"p-1543"},
+      {"tipo":"verso","texto":"Faut-il partir ? rester ? Si tu peux rester, reste ;\nPars, s’il le faut. L’un court, et l’autre se tapit\nPour tromper l’ennemi vigilant et funeste,\nLe Temps ! Il est, hélas ! des coureurs sans répit,","id":"p-1544"},
+      {"tipo":"verso","texto":"Comme le Juif errant et comme les apôtres,\nÀ qui rien ne suffit, ni wagon ni vaisseau,\nPour fuir ce rétiaire infâme ; il en est d’autres\nQui savent le tuer sans quitter leur berceau.","id":"p-1069"},
+      {"tipo":"verso","texto":"Lorsque enfin il mettra le pied sur notre échine,\nNous pourrons espérer et crier : En avant !\nDe même qu’autrefois nous partions pour la Chine,\nLes yeux fixés au large et les cheveux au vent,","id":"p-1070"},
+      {"tipo":"verso","texto":"Nous nous embarquerons sur la mer des Ténèbres\nAvec le cœur joyeux d’un jeune passager.\nEntendez-vous ces voix, charmantes et funèbres,\nQui chantent : « Par ici ! vous qui voulez manger","id":"p-1071"},
+      {"tipo":"verso","texto":"Le Lotus parfumé ! c’est ici qu’on vendange\nLes fruits miraculeux dont votre cœur a faim ;\nVenez vous enivrer de la douceur étrange\nDe cette après-midi qui n’a jamais de fin ? »","id":"p-1072"},
+      {"tipo":"verso","texto":"À l’accent familier nous devinons le spectre ;\nNos Pylades là-bas tendent leurs bras vers nous.\n« Pour rafraîchir ton cœur nage vers ton Électre ! »\nDit celle dont jadis nous baisions les genoux.","id":"p-1545"},
+      {"tipo":"subtitulo","texto":"VIII"},
+      {"tipo":"verso","texto":"Ô Mort, vieux capitaine, il est temps ! levons l’ancre !\nCe pays nous ennuie, ô Mort ! Appareillons !\nSi le ciel et la mer sont noirs comme de l’encre,\nNos cœurs que tu connais sont remplis de rayons !","id":"p-1546"},
+      {"tipo":"verso","texto":"Verse-nous ton poison pour qu’il nous réconforte !\nNous voulons, tant ce feu nous brûle le cerveau,\nPlonger au fond du gouffre, Enfer ou Ciel, qu’importe ?\nAu fond de l’Inconnu pour trouver du _nouveau !_","id":"p-1547"}
+    ]}
+  ],
+  "notas": []
+}

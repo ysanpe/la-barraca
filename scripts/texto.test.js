@@ -82,6 +82,13 @@ test('Teatro en prosa: el nombre va en la misma línea que el texto', () => {
   assert.match(html, /<span class="nombre">D\. DIE\.<\/span> Bien\./);
 });
 
+test('Teatro: el nombre señalado a mano pasa a mayúsculas, pero no su acotación', () => {
+  const { html } = convertir('## Atto I\n\n@: Il padre _(piano)_. | Sì,\nsignore.\n\n(_Enter_ LULU _with bag._)\n\n(MRS. BETT _sits._)', 'teatro');
+  assert.match(html, /<span class="nombre">IL PADRE <em>\(piano\)<\/em>\.<\/span> Sì, signore\./);
+  assert.match(html, /class="acotacion">\(<em>Enter<\/em> LULU <em>with bag\.<\/em>\)/);
+  assert.match(html, /class="acotacion">\(MRS\. BETT <em>sits\.<\/em>\)/);
+});
+
 test('Una cursiva de varios versos se cierra y se abre en cada uno', () => {
   const { html } = convertir('ACTO PRIMERO.\n\nVOZ.\n\n  _Uno\n  dos_ tres', 'teatro');
   assert.match(html, /<em>Uno<\/em>\n<em>dos<\/em> tres/);
@@ -208,7 +215,7 @@ for (const obra of CATALOGO.obras.filter(({ textos }) => !String(textos?.[0]).st
     // Solo puede faltar el título, el autor y los pies de ilustración
     const esperado = new Map();
     const pies = (original.match(/\[Illustration(?!:[ ]*\n\s*\n)[^\]]*\](\[\d+\])?|\[Illustration:/g) ?? []).join(' ');
-    const encabezado = !/^Author of|^\s*by /im.test(original.slice(0, 400)) ? titulosRepetidos(original, obra) : original.replace(/^\[[^\]]*\]/, '').split(/\n\s*\n/).filter((b) => b.trim()).slice(0, 2).join(' ');
+    const encabezado = !/^Author of|^\s*by (?!those )/im.test(original.slice(0, 400)) ? titulosRepetidos(original, obra) : original.replace(/^\[[^\]]*\]/, '').split(/\n\s*\n/).filter((b) => b.trim()).slice(0, 2).join(' ');
     const autorDe = original.match(/^Author of .*$/m)?.[0] ?? '';
     for (const palabra of palabras(`${pies} ${encabezado} ${autorDe}`.replace(/_/g, ''))) {
       esperado.set(palabra, (esperado.get(palabra) ?? 0) + 1);

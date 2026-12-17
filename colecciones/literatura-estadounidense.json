@@ -1,8 +1,19 @@
 {
   "nombre": "Literatura estadounidense",
-  "descripcion": "Novelas y relatos de Estados Unidos, de Hawthorne y Louisa May Alcott a Lovecraft.",
-  "ids": [37106, 160, 11231, 4517, 25344, 1952, 70652, 50133, 68236, 73233, 31469, 68553, 70478],
+  "descripcion": "Novela, relato, poesía y teatro de Estados Unidos, de Poe y Emily Dickinson a Lovecraft.",
+  "ids": [37106, 160, 11231, 4517, 25344, 1952, 70652, 50133, 68236, 73233, 31469, 68553, 70478, 1065, 12242, 900008],
   "ajustes": {
+    "1065": { "titulo": "The Raven", "formato": "poesia" },
+    "12242": { "titulo": "Poems", "formato": "poesia" },
+    "900008": {
+      "titulo": "Miss Lulu Bett", "formato": "teatro", "publicada": 1921,
+      "libro": { "autores": [{ "nombre": "Gale, Zona", "nacimiento": 1874, "muerte": 1938 }], "idiomas": ["en"], "temas": ["American drama", "Single women -- Drama"] },
+      "textos": ["wikisource-900008-en"],
+      "wikisource": { "idioma": "en", "obra": "Miss Lulu Bett (play)", "paginas": [
+        "Miss Lulu Bett (play)", "Miss Lulu Bett (play)/Act 1/Scene {1-2}", "Miss Lulu Bett (play)/Act 2/Scene {1-3}",
+        "Miss Lulu Bett (play)/Act 3/revised", "Miss Lulu Bett (play)/Act 3/Original"
+      ] }
+    },
     "160": { "titulo": "The Awakening" },
     "11231": { "titulo": "Bartleby, the Scrivener" },
     "37106": { "titulo": "Little Women" },
