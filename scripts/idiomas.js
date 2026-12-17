@@ -25,7 +25,7 @@ const es = {
   irAlInicio: 'Volver a los libros',
 
   // Inicio
-  presentacion: 'La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres, para leerlos gratis y sin registrarse.',
+  presentacion: 'La Barraca reúne clásicos de dominio público, en su idioma original y con traducciones libres, para leerlos gratis y sin registrarse.',
   buscar: 'Buscar por título o autor',
   tematica: 'Literatura',
   genero: 'Género',
@@ -150,7 +150,7 @@ const en = {
   textoNoEncontrada: 'Even bookworms lose their place sometimes. This page does not exist or has moved, but the books are right where you left them.',
   irAlInicio: 'Back to the books',
 
-  presentacion: 'La Barraca brings together public domain classics, in their original language and in free translations, to read for free and without signing up.',
+  presentacion: 'La Barraca brings together public domain classics, in their original language and with free translations, to read for free and without signing up.',
   buscar: 'Search by title or author',
   tematica: 'Literature',
   genero: 'Genre',
