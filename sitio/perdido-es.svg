@@ -1,0 +1,24 @@
+<svg class="perdido" viewBox="20 20 360 300" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M44 168C28 132 60 108 84 124C106 140 84 164 68 150C48 130 74 82 112 72" style="stroke:var(--boton)" stroke-dasharray="1 10"/>
+<path d="M304 74C304 56 332 54 332 74C332 88 318 88 318 102M318 116V117" style="stroke:var(--boton)" stroke-width="6"/>
+<!-- El ratón de biblioteca -->
+<g style="stroke:var(--texto)" fill="#f08a3c">
+<circle cx="152" cy="84" r="30"/><circle cx="248" cy="84" r="30"/>
+<path d="M200 76C244 76 262 112 262 146C262 190 236 220 200 220C164 220 138 190 138 146C138 112 156 76 200 76Z"/>
+</g>
+<g fill="#fbf4e2"><circle cx="152" cy="84" r="16"/><circle cx="248" cy="84" r="16"/></g>
+<g stroke="#111111">
+<circle cx="176" cy="130" r="21" fill="#fbf4e2"/><circle cx="224" cy="130" r="21" fill="#fbf4e2"/>
+<path d="M197 127Q200 123 203 127"/>
+<path d="M190 172Q200 180 210 170"/>
+<path d="M160 160L128 154M160 167L130 172M240 160L272 154M240 167L270 172" style="stroke:var(--texto)"/>
+</g>
+<g fill="#111111"><circle cx="181" cy="125" r="6"/><circle cx="229" cy="125" r="6"/><ellipse cx="200" cy="159" rx="8" ry="6"/></g>
+<!-- El libro, delante -->
+<g style="stroke:var(--texto)" fill="#fbf4e2">
+<path d="M200 206C168 184 108 178 48 192V296C108 282 168 288 200 310C232 288 292 282 352 296V192C292 178 232 184 200 206Z"/>
+<path d="M200 206V310" fill="none"/>
+</g>
+<path d="M72 210C92 207 110 206 128 207M72 227C100 223 130 223 158 228M72 244C88 241 102 240 116 240M72 261C98 257 124 257 148 261M328 210C300 206 274 207 248 213M328 227C312 224 298 223 284 223M328 244C304 240 280 240 256 245M328 261C314 258 300 257 288 257" fill="none" stroke="#111111"/>
+<g style="stroke:var(--texto)" fill="#f08a3c"><ellipse cx="146" cy="186" rx="15" ry="11"/><ellipse cx="254" cy="186" rx="15" ry="11"/></g>
+</svg>

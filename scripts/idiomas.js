@@ -18,6 +18,12 @@ const es = {
   pieDerechos: 'Procedencia y derechos',
   modoNoche: 'Modo noche',
 
+  // Página para las direcciones que no existen. El dibujo es un ratón de biblioteca; en inglés, un "bookworm"
+  noEncontrada: 'Página no encontrada',
+  perdido: 'Te has perdido entre versos',
+  textoNoEncontrada: 'Hasta los ratones de biblioteca se despistan alguna vez. Esta página no existe o ha cambiado de sitio, pero los libros siguen donde siempre.',
+  irAlInicio: 'Volver a los libros',
+
   // Inicio
   presentacion: 'La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres, para leerlos gratis y sin registrarse.',
   buscar: 'Buscar por título o autor',
@@ -139,6 +145,10 @@ const en = {
   acercaDeCorto: 'About',
   pieDerechos: 'Sources and rights',
   modoNoche: 'Night mode',
+  noEncontrada: 'Page not found',
+  perdido: 'Lost between the lines',
+  textoNoEncontrada: 'Even bookworms lose their place sometimes. This page does not exist or has moved, but the books are right where you left them.',
+  irAlInicio: 'Back to the books',
 
   presentacion: 'La Barraca brings together public domain classics, in their original language and in free translations, to read for free and without signing up.',
   buscar: 'Search by title or author',

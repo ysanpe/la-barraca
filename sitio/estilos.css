@@ -259,7 +259,7 @@ th { font-weight: 700; }
   .detalles { grid-column: 3; }
 }
 
-/* Contacto */
+/* Contacto y página no encontrada */
 .suelta p { max-width: 36rem; margin: 1.25rem 0 0; font-size: 1.15rem; }
 .suelta .acciones { margin-top: 2rem; }
 /* La foto, como la portada de un libro: el marco y las letras son los de las demás */
@@ -277,6 +277,9 @@ th { font-weight: 700; }
   .contacto > p { grid-column: 2; }
   .contacto .retrato { width: 100%; grid-row: 2 / span 4; align-self: start; }
 }
+.no-encontrada { display: grid; gap: 2rem 4rem; align-items: center; }
+.perdido { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
+@media (min-width: 48rem) { .no-encontrada { grid-template-columns: 1fr 1fr; } }
 
 /* Sobre el proyecto: cada título a la izquierda y su texto a la derecha */
 .acerca h1 { margin-bottom: 2.5rem; }

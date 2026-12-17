@@ -1,0 +1,21 @@
+<svg class="perdido" viewBox="20 20 360 300" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M44 168C28 132 60 108 84 124C106 140 84 164 68 150C48 130 74 82 112 72" style="stroke:var(--boton)" stroke-dasharray="1 10"/>
+<path d="M304 74C304 56 332 54 332 74C332 88 318 88 318 102M318 116V117" style="stroke:var(--boton)" stroke-width="6"/>
+<!-- El gusano de los libros: "bookworm" es el ratón de biblioteca en inglés -->
+<path d="M214 250C250 214 166 190 196 120" style="stroke:var(--texto)" stroke-width="58"/>
+<path d="M214 250C250 214 166 190 196 120" stroke="#f08a3c" stroke-width="52"/>
+<path d="M176 168Q196 180 218 172M184 194Q208 198 232 188" stroke="#111111"/>
+<path d="M180 66Q172 46 160 42M220 66Q228 46 240 42" style="stroke:var(--texto)"/>
+<g style="stroke:var(--texto)" fill="#f08a3c"><circle cx="160" cy="40" r="5"/><circle cx="240" cy="40" r="5"/><circle cx="200" cy="104" r="44"/></g>
+<g stroke="#111111">
+<circle cx="181" cy="98" r="18" fill="#fbf4e2"/><circle cx="219" cy="98" r="18" fill="#fbf4e2"/>
+<path d="M199 96Q200 93 201 96M188 128Q200 137 213 125"/>
+</g>
+<g fill="#111111"><circle cx="186" cy="94" r="5.5"/><circle cx="224" cy="94" r="5.5"/></g>
+<!-- El libro, delante -->
+<g style="stroke:var(--texto)" fill="#fbf4e2">
+<path d="M200 206C168 184 108 178 48 192V296C108 282 168 288 200 310C232 288 292 282 352 296V192C292 178 232 184 200 206Z"/>
+<path d="M200 206V310" fill="none"/>
+</g>
+<path d="M72 210C92 207 110 206 128 207M72 227C100 223 130 223 158 228M72 244C88 241 102 240 116 240M72 261C98 257 124 257 148 261M328 210C300 206 274 207 248 213M328 227C312 224 298 223 284 223M328 244C304 240 280 240 256 245M328 261C314 258 300 257 288 257" fill="none" stroke="#111111"/>
+</svg>

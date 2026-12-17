@@ -458,6 +458,30 @@ function paginaContacto(idioma = 'es') {
   });
 }
 
+/**
+ * Página para las direcciones que no existen. El servidor enseña siempre 404.html, la española:
+ * si la dirección era de la parte inglesa, esta lleva a en/404.html antes de pintarse.
+ * Como puede salir en cualquier carpeta, sus enlaces parten de la raíz de la web.
+ */
+function paginaNoEncontrada(idioma = 'es') {
+  const t = IDIOMAS[idioma];
+  const html = pagina({
+    idioma,
+    ruta: '404.html',
+    titulo: `${t.noEncontrada} — La Barraca`,
+    descripcion: t.textoNoEncontrada,
+    enHead: `<meta name="robots" content="noindex">\n${idioma === 'es' ? "<script>if(location.pathname.startsWith('/en/'))location.replace('/en/404.html')</script>\n" : ''}`,
+    contenido: `<main id="contenido" class="suelta no-encontrada">
+<div>
+<h1>${t.perdido}</h1>
+<p>${t.textoNoEncontrada}</p>
+<p class="acciones"><a class="boton principal" href="index.html">${t.irAlInicio}</a></p>
+</div>
+${fs.readFileSync(path.join(RAIZ, 'sitio', `perdido-${idioma}.svg`), 'utf-8')}</main>`,
+  });
+  return idioma === 'es' ? html.replace(/(href|src)="(?!https?:|#|\/)/g, '$1="/') : html;
+}
+
 // -----------------------------------------------------------------------------
 // Programa principal
 // -----------------------------------------------------------------------------
@@ -506,6 +530,7 @@ function main() {
     escribir(`${carpeta}index.html`, paginaInicio(publicadas.map(({ obra }) => obra), idioma));
     escribir(`${carpeta}acerca.html`, paginaAcerca(idioma));
     escribir(`${carpeta}contacto.html`, paginaContacto(idioma));
+    escribir(`${carpeta}404.html`, paginaNoEncontrada(idioma));
   }
 
   // Archivos comunes a los dos idiomas
@@ -532,4 +557,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto };
+module.exports = { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada };
