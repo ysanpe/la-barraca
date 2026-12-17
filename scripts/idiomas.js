@@ -6,6 +6,7 @@
 // =============================================================================
 
 const REPOSITORIO = 'https://github.com/ysanpe/la-barraca';
+const ENLACES = `<p class="acciones"><a class="boton principal" href="https://www.linkedin.com/in/ysanpe/">LinkedIn</a><a class="boton principal" href="${REPOSITORIO}">GitHub</a></p>`;
 
 const es = {
   nombreIdioma: 'Español',
@@ -88,6 +89,16 @@ const es = {
   derechosTraduccion: (nombre) => `${nombre ? `Traducción de ${nombre}` : 'Traducción anónima'}, de dominio público en la Unión Europea, España y Estados Unidos.`,
   volverALaFicha: 'Volver al resumen',
   volverCorto: 'Resumen', // en el móvil
+
+  // Contacto. "raiz" es el camino hasta la carpeta principal de la web. La foto no entra en la licencia del código
+  contacto: 'Contacto',
+  descripcionContacto: 'Quién hace La Barraca y cómo ponerse en contacto.',
+  textoContacto: (raiz) => `<h1>Contacto</h1>
+<figure class="retrato"><span>Yaisa Sanz</span><img src="${raiz}yaisa.jpg" alt="Foto de Yaisa Sanz" width="1000" height="1000"><span>La Barraca</span></figure>
+<p>La literatura me llevó a estudiar Traducción e Interpretación y durante casi doce años he gestionado proyectos de traducción y localización, codo con codo con lingüistas y en coordinación con distintos departamentos. También me encantan los videojuegos y de ahí viene mi interés por el mundo IT.</p>
+<p>La Barraca es mi proyecto personal. En ella se juntan los libros, los idiomas y el código.</p>
+<p>Si quieres comentarme algo o proponerme una colaboración, escríbeme por LinkedIn. El código está en GitHub, y allí también puedes avisarme si ves un error.</p>
+${ENLACES}`,
 
   // Acerca de. "raiz" es el camino hasta la carpeta principal de la web
   descripcionAcerca: 'De dónde salen los textos de La Barraca y cómo se calculan los derechos.',
@@ -193,6 +204,15 @@ const en = {
   derechosTraduccion: (nombre) => `${nombre ? `Translated by ${nombre}` : 'Anonymous translation'}. This translation is in the public domain in the European Union, Spain and the United States.`,
   volverALaFicha: 'Back to summary',
   volverCorto: 'Summary',
+
+  contacto: 'Contact',
+  descripcionContacto: 'Who makes La Barraca and how to get in touch.',
+  textoContacto: (raiz) => `<h1>Contact</h1>
+<figure class="retrato"><span>Yaisa Sanz</span><img src="${raiz}yaisa.jpg" alt="Photo of Yaisa Sanz" width="1000" height="1000"><span>La Barraca</span></figure>
+<p>Literature led me to study Translation and Interpreting, and for almost twelve years I have managed translation and localisation projects, working side by side with linguists and coordinating with different departments. I also love video games, and that is where my interest in IT comes from.</p>
+<p>La Barraca is my personal project. It brings together books, languages and code.</p>
+<p>If you would like to share a comment or suggest working together, message me on LinkedIn. The code is on GitHub, where you can also let me know if you spot a mistake.</p>
+${ENLACES}`,
 
   descripcionAcerca: 'Where the texts on La Barraca come from and how their copyright status is worked out.',
   acerca: (raiz) => `<h1>About the project</h1>

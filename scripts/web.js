@@ -4,7 +4,7 @@
 // Qué hace:
 //   1. Lee datos/catalogo.json y los libros de datos/libros/
 //   2. Elige las obras que se pueden publicar (ver esPublicable)
-//   3. Crea la página de inicio, una ficha por obra, un lector por cada idioma en que está, y "Sobre el proyecto"
+//   3. Crea la página de inicio, una ficha por obra, un lector por cada idioma en que está, "Sobre el proyecto" y "Contacto"
 //   4. Copia los estilos, el JavaScript, la tipografía y las portadas
 //
 // Cada página se crea en los dos idiomas de la web: en español en web/ y en inglés en web/en/
@@ -198,7 +198,7 @@ ${barra ? '' : noche}${enHead}</head>
 <a class="saltar" href="#contenido">${t.saltar}</a>
 ${barra ? barra(cambiarIdioma) : cabecera}
 ${contenido}
-<footer class="pie"><div><span>La Barraca · ${t.lema}</span><a class="boton" href="${base}acerca.html#textos">${t.pieDerechos}</a></div></footer>
+<footer class="pie"><div><span>La Barraca · ${t.lema}</span><nav><a class="boton" href="${base}contacto.html">${t.contacto}</a><a class="boton" href="${base}acerca.html#textos">${t.pieDerechos}</a></nav></div></footer>
 <script src="${raiz}${conVersion('sitio.js')}"></script>
 </body>
 </html>
@@ -446,6 +446,18 @@ function paginaAcerca(idioma = 'es') {
   });
 }
 
+function paginaContacto(idioma = 'es') {
+  const t = IDIOMAS[idioma];
+  const ruta = 'contacto.html';
+  return pagina({
+    idioma,
+    ruta,
+    titulo: `${t.contacto} — La Barraca`,
+    descripcion: t.descripcionContacto,
+    contenido: `<main id="contenido" class="suelta contacto">\n${t.textoContacto(caminos(ruta, idioma).raiz)}\n</main>`,
+  });
+}
+
 // -----------------------------------------------------------------------------
 // Programa principal
 // -----------------------------------------------------------------------------
@@ -493,13 +505,14 @@ function main() {
     }
     escribir(`${carpeta}index.html`, paginaInicio(publicadas.map(({ obra }) => obra), idioma));
     escribir(`${carpeta}acerca.html`, paginaAcerca(idioma));
+    escribir(`${carpeta}contacto.html`, paginaContacto(idioma));
   }
 
   // Archivos comunes a los dos idiomas
   for (const { obra } of publicadas) {
     if (obra.portada) copiar(obra.portada, `portadas/${obra.id}.svg`);
   }
-  for (const archivo of ['estilos.css', 'sitio.js', 'icono.svg', 'icono.png']) copiar(`sitio/${archivo}`, archivo);
+  for (const archivo of ['estilos.css', 'sitio.js', 'icono.svg', 'icono.png', 'yaisa.jpg']) copiar(`sitio/${archivo}`, archivo);
   for (const familia of ['cinzel', 'atkinson', 'literata', 'source-serif', 'opendyslexic']) {
     for (const archivo of fs.readdirSync(path.join(RAIZ, 'fuentes', familia))) {
       copiar(`fuentes/${familia}/${archivo}`, `fuentes/${archivo === 'OFL.txt' ? `licencia-${familia}.txt` : archivo}`);
@@ -519,4 +532,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca };
+module.exports = { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto };

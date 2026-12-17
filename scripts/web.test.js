@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { calcularDerechos } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
 const { crearLibro, edicionesDe } = require('./libros.js');
-const { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca } = require('./web.js');
+const { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto } = require('./web.js');
 
 const LOVECRAFT = { nombre: 'Lovecraft, H. P.', nacimiento: 1890, muerte: 1937 };
 const BISHOP = { nombre: 'Bishop, Zealia', nacimiento: 1897, muerte: 1968 };
@@ -185,6 +185,7 @@ test('Las páginas en inglés no tienen textos en español y enlazan con su vers
     'obras/1-prueba.html': paginaFicha(obra, calcularDerechos(obra, 2026), 'en'),
     'leer/1-prueba.html': lector(obra, 'One.\n\n    II.\n\nTwo.', 'en'),
     'acerca.html': paginaAcerca('en'),
+    'contacto.html': paginaContacto('en'),
   };
   for (const [ruta, html] of Object.entries(paginas)) {
     assert.match(html, /<html lang="en">/);
