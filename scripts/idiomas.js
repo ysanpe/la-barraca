@@ -47,6 +47,8 @@ const es = {
   tituloFicha: (obra, autor) => `${obra}, de ${autor}`,
   descripcionFicha: (obra, autor) => `Lee gratis ${obra}, de ${autor}.`,
   autorDesconocido: 'Anónimo',
+  // Cuando la obra no está en el idioma de la web
+  disponibleSolo: (idiomas) => `Disponible solo en ${idiomas}.`,
   antesDeCristo: 'a. C.',
   leer: 'Leer',
   seguirLeyendo: 'Seguir leyendo',
@@ -78,7 +80,9 @@ const es = {
   nombresFuentes: { atkinson: 'Atkinson', literata: 'Literata', 'source-serif': 'Source Serif', opendyslexic: 'OpenDyslexic' },
   entreLineas: 'Entre líneas',
   entreLetras: 'Entre letras',
+  nombresLineas: { compacto: 'Compacto', normal: 'Normal', amplio: 'Amplio' },
   nombresEspacios: { compacto: 'Compacto', normal: 'Normal', amplio: 'Amplio' },
+  porcentaje: (numero) => `${numero} %`,
   modoLectura: 'Pasar',
   nombresModos: { paginas: 'Páginas', desplazar: 'Desplazar' },
   tema: 'Tema',
@@ -151,7 +155,7 @@ const en = {
   textoNoEncontrada: 'Even bookworms lose their place sometimes. This page does not exist or has moved, but the books are right where you left them.',
   irAlInicio: 'Back to the books',
 
-  presentacion: 'La Barraca brings together public domain classics, in their original language and with free translations, to read for free and without signing up.',
+  presentacion: 'La Barraca gathers public-domain classics in their original languages, alongside translations, all free to read with no sign-up.',
   buscar: 'Search by title or author',
   tematica: 'Literature',
   genero: 'Genre',
@@ -161,32 +165,33 @@ const en = {
   todosIdiomas: 'All',
   paraEmpezar: 'A good place to start',
   leyendo: 'Continue reading · Page {pagina} of {total}',
-  ningunaObra: 'No works match. Try another search or change the filters.',
-  tematicas: { 'Literatura hispanoamericana': 'Hispanic', 'Literatura en alemán': 'German', 'Literatura en francés': 'French',
+  ningunaObra: 'No books match your search. Try different words or change the filters.',
+  tematicas: { 'Literatura hispanoamericana': 'Spanish & Latin American', 'Literatura en alemán': 'German', 'Literatura en francés': 'French',
     'Literatura estadounidense': 'American', 'Literatura británica': 'British',
     'Literatura italiana': 'Italian', 'Literatura gallega': 'Galician', 'Literatura vasca': 'Basque' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
   descripcionFicha: (obra, autor) => `Read ${obra}, by ${autor}, for free.`,
   autorDesconocido: 'Anonymous',
+  disponibleSolo: (idiomas) => `Available in ${idiomas} only.`,
   antesDeCristo: 'BC',
   leer: 'Read',
   seguirLeyendo: 'Continue reading',
   idiomaLectura: 'Reading language',
   idiomaOriginal: (nombre) => `${nombre} (original)`,
   escuchar: 'Listen',
-  derechos: 'Copyright',
+  derechos: 'Copyright status',
   ue: 'European Union',
   espana: 'Spain',
   eeuu: 'United States',
   libre: 'Public domain',
   libreDesde: (anio) => `Public domain since ${anio}`,
-  otrosPaises: 'Terms may differ in other countries. If you are visiting from outside these territories, check the law where you live.',
-  comoLoCalculamos: 'How this is worked out',
+  otrosPaises: 'Copyright terms vary from country to country. If you are visiting from outside these territories, check the law where you live.',
+  comoLoCalculamos: 'How we determine this',
   datos: 'Details',
   temas: 'Subjects',
   fuente: 'Source',
-  libroDeGutenberg: (id) => `Project Gutenberg, book ${id}`,
+  libroDeGutenberg: (id) => `Project Gutenberg eBook #${id}`,
 
   tituloLector: (obra) => `${obra} — Read on La Barraca`,
   descripcionLector: (obra, autor) => `Full text of ${obra}, by ${autor}.`,
@@ -199,13 +204,15 @@ const en = {
   nombresFuentes: { atkinson: 'Atkinson', literata: 'Literata', 'source-serif': 'Source Serif', opendyslexic: 'OpenDyslexic' },
   entreLineas: 'Line spacing',
   entreLetras: 'Letter spacing',
+  nombresLineas: { compacto: 'Tight', normal: 'Normal', amplio: 'Relaxed' },
   nombresEspacios: { compacto: 'Tight', normal: 'Normal', amplio: 'Wide' },
+  porcentaje: (numero) => `${numero}%`,
   modoLectura: 'Layout',
   nombresModos: { paginas: 'Pages', desplazar: 'Scroll' },
   tema: 'Colours',
   nombresTemas: { crema: 'Cream', blanco: 'White', sepia: 'Sepia', oscuro: 'Dark', negro: 'Black' },
   pagina: 'Page',
-  irAPagina: 'Current page. Type another to go to it',
+  irAPagina: 'Current page. Enter a number to jump to it',
   dePaginas: 'of',
   indice: 'Contents',
   capitulo: (numero) => `Chapter ${numero}`,
@@ -221,32 +228,32 @@ const en = {
   descripcionContacto: 'Who makes La Barraca and how to get in touch.',
   textoContacto: (raiz) => `<h1>Contact</h1>
 <figure class="retrato"><span>Yaisa Sanz</span><img src="${raiz}yaisa.jpg" alt="Photo of Yaisa Sanz" width="1000" height="1000"><span>La Barraca</span></figure>
-<p>Literature led me to study Translation and Interpreting, and for almost twelve years I have managed translation and localisation projects, working side by side with linguists and coordinating with different departments. I also love video games, and that is where my interest in IT comes from.</p>
+<p>Literature led me to study Translation and Interpreting, and I spent almost twelve years managing translation and localisation projects, working side by side with linguists and coordinating with different departments. I also love video games, and that is where my interest in IT comes from.</p>
 <p>La Barraca is my personal project. It brings together books, languages and code.</p>
-<p>If you would like to share a comment or suggest working together, message me on LinkedIn. The code is on GitHub, where you can also let me know if you spot a mistake.</p>
+<p>If you would like to get in touch or discuss working together, message me on LinkedIn. The code is on GitHub, where you can also let me know if you spot a mistake.</p>
 ${ENLACES}`,
 
-  descripcionAcerca: 'Where the texts on La Barraca come from and how their copyright status is worked out.',
+  descripcionAcerca: 'Where the texts on La Barraca come from and how their copyright status is determined.',
   acerca: (raiz) => `<h1>About the project</h1>
 <h2>Why the name</h2>
 <p>The name is a tribute to the Spanish poet and playwright Federico García Lorca and to La Barraca, the student theatre company he directed with Eduardo Ugarte during the Second Spanish Republic. From 1932, its students toured Spain performing Cervantes, Lope de Vega and Calderón in town squares, for people who had little access to theatre.</p>
 <p>This site shares that idea: classics within everyone’s reach.</p>
 <h2>How it came about</h2>
-<p>La Barraca is a personal project. It grew out of my passion for literature and my drive to keep learning about web development and artificial intelligence, the tool I have used for support in building it.</p>
-<p>Some of the works I have chosen thrilled me the first time I read them. Others I have always wanted to read and have not yet had the chance.</p>
+<p>La Barraca is a personal project. It grew out of my passion for literature and my drive to keep learning about web development and artificial intelligence, which I relied on to help build it.</p>
+<p>Some of the works I have chosen thrilled me the first time I read them. Others I have always wanted to read but have not yet had the chance to.</p>
 <h2 id="textos">Where the texts come from</h2>
-<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, and some works and translations from <a href="https://wikisource.org/">Wikisource</a>. Their volunteer communities prepare them. Here they are laid out for comfortable reading, without illustration captions or anything added by other people, such as introductions, prefaces, indexes and editors’ notes. I do not change the words of the author or the translator. Spelling follows the edition they used: some keep the old spelling and others modernise it. In <cite>La Celestina</cite> only, I separate u and v, to make it easier to read. The site is not affiliated with Project Gutenberg or Wikisource.</p>
-<h2 id="derechos">How copyright is worked out</h2>
+<p>The texts come from <a href="https://www.gutenberg.org/">Project Gutenberg</a>, and some works and translations from <a href="https://wikisource.org/">Wikisource</a>. They are prepared by volunteers. Here they are laid out for comfortable reading, without illustration captions or material added by later hands, such as introductions, prefaces, indexes and editors’ notes. I do not change the words of the author or the translator. Spelling follows the source edition: some keep the old spelling and others modernise it. In <cite>La Celestina</cite> alone, I distinguish u and v to make it easier to read. The site is not affiliated with Project Gutenberg or Wikisource.</p>
+<h2 id="derechos">How copyright status is determined</h2>
 <p>Only works that, by my calculations, are in the public domain in all three of these territories are published here:</p>
 <ul>
-<li><strong>European Union:</strong> from 1 January after 70 years have passed since the author’s death.</li>
+<li><strong>European Union:</strong> from 1 January of the year after the 70th anniversary of the author’s death.</li>
 <li><strong>Spain:</strong> the same, unless the author died before 7 December 1987. In that case the term is 80 years.</li>
-<li><strong>United States:</strong> according to Project Gutenberg. For texts from Wikisource, 95 years after publication.</li>
+<li><strong>United States:</strong> as determined by Project Gutenberg. For texts from Wikisource, 95 years after publication.</li>
 </ul>
-<p>When a work has several authors, the term runs from the death of the last one. Translators hold rights too. A translation is only published when the same terms have passed since the translator’s death. If it is not known who wrote or translated a text, or when they died, it is only published if it came out before 1860. The translations are old, made by people, and some may depart from the original.</p>
-<p>Terms may differ in other countries. This information is for guidance only and is not legal advice.</p>
+<p>When a work has several authors, the term runs from the death of the last surviving author. Translators hold rights too. A translation is only published when the same period has elapsed since the translator’s death. If it is not known who wrote or translated a text, or when they died, it is only published if it came out before 1860. These are historical, human-made translations, and some take liberties with the original.</p>
+<p>Copyright terms vary from country to country. This information is for guidance only and is not legal advice.</p>
 <h2>Covers and summaries</h2>
-<p>The covers are original and drawn by code. The summaries are written with the help of artificial intelligence and I review them. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, designed for people with dyslexia.</p>
+<p>The covers are original and generated with code. The summaries are written with AI assistance and reviewed by me. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, a typeface designed for readers with dyslexia.</p>
 <h2>Privacy</h2>
 <p>This site uses no cookies, ads or analytics. Night mode, your language, your reading settings, and the book you are reading and your place in it are stored only in your browser. If you clear your browsing data, they are lost.</p>
 <h2>Page numbers</h2>

@@ -97,7 +97,7 @@ test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idiom
   const ficha = (obra, idioma) => paginaFicha(obra, calcularDerechos(obra, 2026), idioma);
   const marcada = crearObra({ notaPrejuicios: true, traducciones: [{ idioma: 'fr', titulo: 'Essai', traductor: { nombre: 'X' }, textos: [2] }] });
   assert.doesNotMatch(ficha(crearObra(), 'es'), /prejuicios/);
-  assert.match(ficha(marcada, 'es'), /<p class="prejuicios" lang="en">This work reflects prejudices/);
+  assert.match(ficha(marcada, 'es'), /<p class="prejuicios" lang="en">This work reflects the prejudices/);
   assert.match(ficha(marcada, 'es'), /<p class="prejuicios" lang="fr" hidden>Cette œuvre reflète des préjugés/);
   // Ninguna obra marcada se queda sin aviso en alguno de sus idiomas
   for (const obra of require('../datos/catalogo.json').obras.filter(({ notaPrejuicios }) => notaPrejuicios)) {
@@ -243,6 +243,24 @@ test('La página de direcciones que no existen funciona desde cualquier carpeta'
   assert.doesNotMatch(html, /Lost between/);
   assert.match(html, /location\.replace\('\/en\/404\.html'\)/);
   assert.doesNotMatch(paginaNoEncontrada('en'), /location\.replace|entre versos/);
+});
+
+test('La ficha avisa si la obra no está en el idioma de la web', () => {
+  const traduccion = (idioma) => ({ idioma, titulo: idioma, resumen: idioma, traductor: { nombre: 'X' }, textos: [2] });
+  const aviso = (idiomas, idioma) => {
+    const [original, ...otros] = idiomas;
+    const obra = crearObra({ idiomas: [original], traducciones: otros.map(traduccion) });
+    return paginaFicha(obra, calcularDerechos(obra, 2026), idioma).match(/<p class="nota disponible"[^>]*>([^<]*)/)?.[1];
+  };
+  assert.equal(aviso(['de'], 'en'), 'Available in German only.');
+  assert.equal(aviso(['es', 'fr', 'it'], 'en'), 'Available in Spanish, French and Italian only.');
+  assert.equal(aviso(['en', 'fr', 'it'], 'es'), 'Disponible solo en inglés, francés e italiano.');
+  assert.equal(aviso(['es', 'en'], 'en'), undefined);
+});
+
+test('Los resúmenes admiten cursiva y nada más', () => {
+  const obra = crearObra({ resumen: '<i>Moby-Dick</i> <b>no</b>' });
+  assert.match(paginaFicha(obra, calcularDerechos(obra, 2026)), /<i>Moby-Dick<\/i> &lt;b&gt;no/);
 });
 
 test('Solo la primera portada del inicio lleva la etiqueta «Para empezar»', () => {

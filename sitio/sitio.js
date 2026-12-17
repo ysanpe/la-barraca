@@ -351,7 +351,8 @@
   function cambiarEscala(cambio) {
     escala = Math.min(1.8, Math.max(0.8, Math.round((escala + cambio) * 10) / 10));
     sinPerderElPunto(() => raiz.style.setProperty('--escala', escala));
-    $('#tamano').textContent = Math.round(escala * 100) + ' %';
+    // "100 %" en español y "100%" en inglés: cambiamos solo el número
+    $('#tamano').textContent = $('#tamano').textContent.replace(/\d+/, Math.round(escala * 100));
     if (cambio) guardar('escala', escala);
   }
   cambiarEscala(0);
