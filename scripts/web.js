@@ -180,7 +180,7 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
       : `<span role="link" aria-disabled="true" aria-current="true" ${datos}>${codigo.toUpperCase()}</span>`;
   });
   const cambiarIdioma = `<span class="idioma" role="group" aria-label="${t.idiomaWeb}">${GLOBO}${siglas.join('')}</span>`;
-  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html"><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
+  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html"><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto.html">${t.contacto}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
 
   return `<!DOCTYPE html>
 <html lang="${idioma}">

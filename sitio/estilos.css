@@ -138,6 +138,8 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 }
 .cabecera nav { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
 .cabecera .boton:hover, .barra .boton:hover, .pie .boton:hover { color: var(--fondo); }
+/* Donde no cabe, "Contacto" queda solo en el pie */
+@media (max-width: 47.99rem) { .cabecera .contactar { display: none; } }
 @media (max-width: 30rem) {
   .cabecera > div { gap: 0.5rem; }
   .cabecera nav { gap: 0.6rem; }
