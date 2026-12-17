@@ -2,7 +2,7 @@
 
 **Free classics for everyone** · [barracabooks.org](https://barracabooks.org/en/) · [Leer en español](README.md)
 
-An online library of public domain classics, in their original language and with free translations. Free to read, with no sign-up, no cookies and no ads.
+An online library of public-domain classics in their original languages, alongside translations. Free to read, with no sign-up, no cookies and no ads.
 
 ![La Barraca home page](docs/capturas/inicio.png)
 
