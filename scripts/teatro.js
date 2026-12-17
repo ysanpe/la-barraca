@@ -10,15 +10,17 @@
 //   - "(_Vase._)": acotación, es decir, indicación para los actores
 //   - "@ HAMLET." y "@@ HORACIO y MARCELO.": quién habla y quiénes están en escena,
 //     señalados por guiones.js
+//   - "@: Dwight _(riendo)_. | Claro que sí.": nombre y texto seguidos, señalados a mano
 // =============================================================================
 
 const { formatear, unirLineas, sangria, separarBloques, sangriaHabitual, formatearVersos, aMinusculas, esMayusculas } = require('./marcas.js');
 
 const ACTO = /^(ACTO|JORNADA) \p{Lu}+\.$/u;
 const ESCENA = /^ESCENA\.? \p{Lu}+\.$/u;
-const ACOTACION = /^(\(_[^_]*_\)|_\([^_]*\)_|_[^_]*_)\.?$/;
+// Las acotaciones pueden nombrar a alguien: "(_Enter_ LULU _with bag._)" o "(INA _sits._)"
+const ACOTACION = /^(\(_[^_]*_\)|_\([^_]*\)_|_[^_]*_|\(_[^()]*\)|\([\p{Lu}. ]+ _[^()]*\))\.?$/u;
 // Nombre y texto en la misma línea: "RITA. Sí, señor." o "D.ª FCA. (_Aparte._) No."
-const REPARTO = /^(## )?(Personas|Personajes|Personnages|Interlocutores|.*personæ)/i;
+const REPARTO = /^(## )?(Personas|Personajes|(Les )?Personnages|(I )?Personaggi|Characters|Interlocutores|.*personæ)/i;
 const NOMBRE_SEGUIDO = /^(D\.ª? \p{Lu}{2,4}\.|\p{Lu}{3,}\.)(?=[ \n])/u;
 
 /** Títulos anteriores al primer acto: dedicatoria, prólogo y reparto. */
@@ -73,6 +75,11 @@ function leerTeatro(texto) {
       capitulos.push({ numero: null, nombre: bloque.slice(3), partes: [] });
     } else if (bloque.startsWith('@@ ')) {
       partes.push({ tipo: 'presentes', html: formatear(seguido.slice(3)) });
+    } else if (bloque.startsWith('@: ')) {
+      const [, nombre, texto] = seguido.match(/^@: ([^|]+?) *\| *(.*)$/);
+      // El nombre, en mayúsculas; lo que hace al hablar, no
+      const enMayusculas = nombre.replace(/_[^_]*_|[^_]+/g, (trozo) => (trozo.startsWith('_') ? trozo : trozo.toUpperCase()));
+      partes.push({ tipo: 'parrafo', html: `<span class="nombre">${formatear(enMayusculas)}</span> ${formatear(texto)}` });
     } else if (bloque.startsWith('@ ')) {
       partes.push({ tipo: 'personaje', html: formatear(seguido.slice(2)) });
     } else if (ACTO.test(bloque)) {
@@ -101,7 +108,7 @@ function leerTeatro(texto) {
     } else if (NOMBRE_SEGUIDO.test(bloque)) {
       const [nombre] = bloque.match(NOMBRE_SEGUIDO);
       partes.push({ tipo: 'parrafo', html: `<span class="nombre">${formatear(nombre)}</span> ${formatear(seguido.slice(nombre.length).trim())}` });
-    } else if (esMayusculas(bloque) || (/^_\p{L}+\._$/u.test(bloque) && sangria(bloques[i + 1] ?? '') > 0)) {
+    } else if ((esMayusculas(bloque) && !(bloque.startsWith('(') && ACOTACION.test(seguido))) || (/^_\p{L}+\._$/u.test(bloque) && sangria(bloques[i + 1] ?? '') > 0)) {
       // También hablan las "_Voces._" que se oyen desde dentro
       partes.push({ tipo: 'personaje', html: formatear(seguido) });
     } else {

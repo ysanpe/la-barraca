@@ -23,6 +23,13 @@ test('Guarda texto normal, sin HTML, con las cursivas entre guiones bajos', () =
   assert.match(pintarLibro(libro).capitulos[0].html, /^<p id="p-1">Uno <em>dos<\/em> &amp; &lt;tres&gt;\.<\/p>/);
 });
 
+test('En el teatro, las estrofas seguidas se separan y los versos partidos no', () => {
+  const pintar = (...textos) => pintarLibro({ formato: 'teatro', notas: [], capitulos: [{ bloques: textos.map((texto, i) => ({ tipo: 'verso', id: `p-${i}`, texto })) }] }).capitulos[0].html;
+  assert.match(pintar('a\nb\nc', 'd\ne\nf'), /id="p-1" class="verso otra-estrofa"/);
+  assert.doesNotMatch(pintar('a\nb\nc', '          d\ne\nf'), /otra-estrofa/);
+  assert.doesNotMatch(pintar('a\nb\nc', 'd'), /otra-estrofa/);
+});
+
 test('En el teatro, el nombre va aparte y la sangría de un verso partido se conserva', () => {
   const teatro = { ...OBRA, formato: 'teatro' };
   assert.deepEqual(bloquesDe(crearLibro(teatro, 'ACTO PRIMERO.\n\nRITA. Sí.')), [{ tipo: 'parrafo', nombre: 'RITA.', texto: 'Sí.', id: 'p-1' }]);

@@ -23,7 +23,16 @@ test('Distingue títulos, firmas, centrados, separadores y versos', () => {
   assert.match(convertir('<div style="text-align:right;">Ana</div>'), /^ {45}Ana$/);
   assert.match(convertir('<div class="wst-center">Ana</div>'), /^ {8}Ana$/);
   assert.equal(convertir('<hr/><hr/>').split('\n\n').length, 1);
-  assert.equal(convertir('<div class="poem"><p>Uno<br/>\ndos</p><p>Tres</p></div>'), '    Uno\n    dos\n\n    Tres');
+  assert.equal(convertir('<div class="poem"><p>Uno<br/>\ndos</p><p>Tres</p></div>'), '    Uno\n    dos\n\n| Tres');
+  // Un verso suelto, o un poema de versos muy largos, se señala para que no parezca un título ni prosa
+});
+
+test('En los poemas, las estrofas se separan por las líneas en blanco, también entre páginas', () => {
+  const poema = (html) => `<div class="poem"><p>${html}</p></div>`;
+  assert.equal(convertir(poema('Uno<br/>\ndos<br/>\n<br/>\ntres<br/>\ncuatro')), '    Uno\n    dos\n\n    tres\n    cuatro');
+  // La página siguiente continúa la estrofa, salvo que empiece con una línea en blanco
+  assert.equal(convertir(poema('Uno<br/>\ndos') + poema('tres<br/>\ncuatro')), '    Uno\n    dos\n    tres\n    cuatro');
+  assert.equal(convertir(poema('Uno<br/>\ndos') + poema('<br/>\ntres<br/>\ncuatro')), '    Uno\n    dos\n\n    tres\n    cuatro');
 });
 
 test('En euskera, cada hueco empieza un párrafo, y los anchos son versos', () => {
@@ -86,6 +95,7 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
           .replace(/<span class="numeropagina[\s\S]*?modifica<\/a><\/span>\]<\/span><\/span><\/span>/g, '') // en italiano
           .replace(/<div id="toc"[\s\S]*?<\/ul>\s*<\/div>/g, '') // índice de la página
           .replace(/<span class="mw-editsection">[\s\S]*?\]<\/span><\/span>/g, '') // «editar»
+          .replace(/<span[^>]*visibility: ?hidden[^>]*>[^<]*<\/span>/g, '') // texto invisible que solo deja el hueco
           .replace(/<a [^>]*href="#ancrage_[\s\S]*?<\/a>/g, '') // llamadas a notas que no ponemos
           .replace(/<(br|p|div|h\d|li|dd|hr)\b[^>]*>|<\/(p|div|h\d|li|dd)>/g, ' ')
           .replace(/<[^>]+>/g, '')
@@ -101,15 +111,21 @@ test('En los libros de Wikisource no se pierde ni se añade ninguna palabra, sal
       const original = palabras(sinEtiquetas);
       let fin = null;
       for (const { bloques } of leerLibro(obra, idioma).capitulos) {
-        bloques.filter(({ texto }) => texto).forEach(({ nombre = '', texto }, i) => {
-          const parrafo = palabras(`${nombre} ${texto}`.replace(/\[\d+\]/g, ''));
+        bloques.forEach(({ tipo, nombre = '', texto }, i) => {
+          if (!texto) return;
+          const conPaginas = recortes[textos[0]]?.some(({ paginas }) => paginas);
+          // Si cada escena es una página, su título no está en el texto: lo ponemos nosotros
+          const tituloAnadido = (bloque) => conPaginas && bloque?.tipo === 'subtitulo' && /^Scene/.test(bloque.texto);
+          if (tituloAnadido({ tipo, texto })) return;
+          const parrafo = palabras(`${nombre} ${texto}`.replace(/\[\d+\]|(?<=\p{L})_(?=\p{L})/gu, ''));
           if (!parrafo.trim()) return;
           const lugar = original.indexOf(parrafo, fin ?? 0);
           assert.ok(lugar >= 0, `${titulo} (${idioma}): no está en el original "${texto.slice(0, 60)}"`);
           // Entre un capítulo y otro sí hay algo más: el título y las cabeceras
           // Igual que entre dos páginas: el encabezado de una jornada va en la suya, seguido del índice
-          const otraPagina = i === 1 && recortes[textos[0]]?.some(({ paginas }) => paginas);
-          if (i > 0 && !otraPagina) assert.equal(original.slice(fin, lugar).trim(), '', `${titulo} (${idioma}): falta texto antes de "${texto.slice(0, 60)}"`);
+          const otraPagina = conPaginas && (i === 1 || tituloAnadido(bloques[i - 1]));
+          const trasReparto = bloques[i - 1]?.tipo === 'reparto'; // la lista de personajes no se compara
+          if (i > 0 && !otraPagina && !trasReparto) assert.equal(original.slice(fin, lugar).trim(), '', `${titulo} (${idioma}): falta texto antes de "${texto.slice(0, 60)}"`);
           fin = lugar + parrafo.length - 1;
         });
       }

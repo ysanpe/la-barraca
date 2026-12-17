@@ -154,9 +154,14 @@ function leerTexto(nodo, notas, enCursiva = false) {
   }
   const ancho = nodo.hijos.length === 0 && nodo.estilo.match(/inline-size:\s*(\d+)em/)?.[1];
   if (ancho) return Number(ancho) > 3 ? HUECO_VERSO : HUECO_PARRAFO;
-  // Un verso sangrado dentro de un poema
+  // Un verso sangrado dentro de un poema: un hueco de ancho fijo (Wikisource en francés) o un margen
+  const fijo = /inline-block/.test(nodo.estilo) && nodo.hijos.join('') === '\uFEFF' && nodo.estilo.match(/min-width:\s*(\d+)em/)?.[1];
+  if (fijo) return ' '.repeat(2 * fijo);
   const hueco = /mw-poem-indented/.test(nodo.clase) ? ' '.repeat(2 * parseInt(nodo.estilo.match(/margin-inline-start:\s*(\d+)/)?.[1] ?? 1, 10)) : '';
-  const cursiva = !enCursiva && (nodo.etiqueta === 'i' || nodo.etiqueta === 'em' || /\bdidascalie\b/.test(nodo.clase));
+  // Un hueco hecho con letras invisibles: el verso lo empezó el poema anterior
+  if (/visibility:\s*hidden/.test(nodo.estilo)) return ' '.repeat(leerTexto(nodo.hijos[0] ?? '', notas).length);
+  // Las acotaciones también pueden ir en letra pequeña
+  const cursiva = !enCursiva && (nodo.etiqueta === 'i' || nodo.etiqueta === 'em' || /\bdidascalie\b/.test(nodo.clase) || /font-size:\s*83%/.test(nodo.estilo));
   let dentro = nodo.hijos.map((hijo) => leerTexto(hijo, notas, enCursiva || cursiva)).join('');
   // Las versalitas sin ninguna mayúscula se ven como mayúsculas: "basilio, rey" es "BASILIO, rey"
   if (/\b(sc|smallcaps)\b/.test(nodo.clase) && dentro === dentro.toLowerCase()) dentro = dentro.toUpperCase();
@@ -172,7 +177,15 @@ function leerBloques(nodo, notas) {
   let suelto = []; // texto que no está dentro de un párrafo
   // Recorta solo espacios normales: los espacios duros de «…» no están en los extremos
   const lineasDe = (texto) => texto.split('\n').map((linea) => linea.replace(/\s+$/, '')).filter((linea) => linea.trim());
+  const comoVersos = (versos) => versos.map((verso) => (versos.length === 1 || versos.some(({ length }) => length >= 52) ? '| ' : '    ') + verso).join('\n');
+  let poema = null; // versos de la última estrofa, si lo último que hay es un poema
   const agregar = (texto, margen = 0) => {
+    // Una estrofa con algunos versos sangrados: los huecos no separan párrafos
+    const conHueco = lineasDe(texto).filter((linea) => linea.trimStart().startsWith(HUECO_VERSO)).length;
+    if (conHueco > 0 && conHueco < lineasDe(texto).length && !texto.includes(HUECO_PARRAFO)) {
+      bloques.push(lineasDe(texto).map((linea) => `    ${linea.trim().replace(HUECO_VERSO, '    ')}`).join('\n'));
+      return;
+    }
     if (texto.includes(HUECO_PARRAFO) || texto.includes(HUECO_VERSO)) {
       bloques.push(...separarHuecos(texto));
       return;
@@ -209,11 +222,25 @@ function leerBloques(nodo, notas) {
       const crudo = hijo.hijos.map((parte) => (typeof parte === 'string' ? parte : leerTexto(parte, notas))).join('');
       for (const estrofa of crudo.split(/\n\s*\n/)) agregar(estrofa, 4);
     } else if (/\bpoem\b/.test(hijo.clase)) {
-      // Cada párrafo es una estrofa
-      for (const estrofa of hijo.hijos.filter((elemento) => elemento.etiqueta === 'p')) {
-        const versos = lineasDe(leerTexto(estrofa, notas)).map((linea) => linea.replace(/^ (?! )/, ''));
-        if (versos.length > 0) bloques.push(versos.map((verso) => (versos.some(({ length }) => length >= 52) ? '| ' : '    ') + verso).join('\n'));
-      }
+      // Cada párrafo es una estrofa, y una línea en blanco también las separa. Si el poema
+      // sigue en otra página sin dejar una línea en blanco, la estrofa estaba a medias
+      hijo.hijos.filter(({ etiqueta }) => etiqueta === 'p' || etiqueta === 'h4').forEach((parrafo, i) => {
+        if (parrafo.etiqueta === 'h4') {
+          bloques.push(`## ${leerTexto(parrafo, notas).replace(/\s+/g, ' ').trim()}`);
+          return;
+        }
+        const crudo = leerTexto(parrafo, notas);
+        crudo.split(/\n\s*?\n/).forEach((estrofa, j) => {
+          let versos = lineasDe(estrofa).map((linea) => linea.replace(/^ (?! )/, ''));
+          if (versos.length === 0) return;
+          if (i === 0 && j === 0 && poema && poema.bloque === bloques.at(-1) && !/^\s*\n/.test(crudo)) {
+            versos = [...poema.versos, ...versos];
+            bloques.pop();
+          }
+          bloques.push(comoVersos(versos));
+          poema = { versos, bloque: bloques.at(-1) };
+        });
+      });
     } else if (hijo.etiqueta === 'p' && hijo.hijos.some(({ clase }) => /\bpersonnage\b/.test(clase ?? '')) && hijo.hijos.some((parte) => typeof parte === 'string' && /\p{Ll}{2}/u.test(parte))) {
       // Teatro en prosa: "Célestine. Ô cruelle inquiétude !" → "CÉLESTINE. Ô cruelle inquiétude !"
       const partes = hijo.hijos.map((parte) => (/\bpersonnage\b/.test(parte.clase ?? '') ? leerTexto(parte, notas).toUpperCase() : leerTexto(parte, notas)));

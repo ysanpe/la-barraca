@@ -13,7 +13,7 @@
     "enlace": "https://fr.wikisource.org/wiki/Enlev%C3%A9_!_(traduction_Savine)",
     "descargado": "2026-12-15"
   },
-  "ultimoParrafo": 3271,
+  "ultimoParrafo": 3274,
   "capitulos": [
     {"numero":"I","titulo":"Je pars pour me rendre à la maison des Shaws","bloques":[
       {"tipo":"parrafo","texto":"Je commencerai le récit de mes aventures aux premières heures d’une certaine matinée du mois de juin, en l’an de grâce 1751, au moment où je retirai pour la dernière fois de la serrure la clef de la porte paternelle.","id":"p-1"},
@@ -1060,7 +1060,10 @@
       {"tipo":"parrafo","texto":"Alors il se mit à chanter d’une voix retentissante une chanson en langue gaélique.","id":"p-1024"},
       {"tipo":"parrafo","texto":"Je l’ai traduite ici, non pas en vers, ce que je ne sais pas faire, mais au moins en loyal anglais.","id":"p-1025"},
       {"tipo":"parrafo","texto":"Il la chanta souvent par la suite et elle devint populaire ; je l’ai entendu chanter, et je me la suis fait expliquer il y a de cela bien longtemps.","id":"p-1026"},
-      {"tipo":"verso","texto":"Ceci est le chant de l’épée d’Alan ;\n       Le forgeron l’a faite,\n       Le feu l’a achevée.\nMaintenant elle brille dans la main d’Alan Breck.\nLeurs yeux étaient nombreux et luisants.\nL’œil suivait à peine leurs mouvements.\nNombreuses étaient les mains qu’ils dirigeaient.\n       L’épée, elle, était seule.\nLes daims timides se groupent sur la colline.\nIls sont nombreux, la colline est seule.\nLes daims timides disparaissent.\n       La colline, elle, reste.\nVenez à moi, des collines tapissées de bruyères,\n       Venez des îles de la mer,\nÔ aigles, à la vue qui perce au loin.\n       Voici votre repas.","id":"p-1027"},
+      {"tipo":"verso","texto":"Ceci est le chant de l’épée d’Alan ;\n       Le forgeron l’a faite,\n       Le feu l’a achevée.\nMaintenant elle brille dans la main d’Alan Breck.","id":"p-1027"},
+      {"tipo":"verso","texto":"Leurs yeux étaient nombreux et luisants.\nL’œil suivait à peine leurs mouvements.\nNombreuses étaient les mains qu’ils dirigeaient.\n       L’épée, elle, était seule.","id":"p-3272"},
+      {"tipo":"verso","texto":"Les daims timides se groupent sur la colline.\nIls sont nombreux, la colline est seule.\nLes daims timides disparaissent.\n       La colline, elle, reste.","id":"p-3273"},
+      {"tipo":"verso","texto":"Venez à moi, des collines tapissées de bruyères,\n       Venez des îles de la mer,\nÔ aigles, à la vue qui perce au loin.\n       Voici votre repas.","id":"p-3274"},
       {"tipo":"parrafo","texto":"Or, ce chant, qu’il composa, paroles et musique, dans l’heure de notre victoire, ne me rend pas entièrement justice, à moi qui avais été à côté de lui dans la mêlée.","id":"p-1028"},
       {"tipo":"parrafo","texto":"M. Shuan et cinq autres avaient été tués raides ou absolument mis hors de combat, mais sur ce nombre, j’en avais tué deux, les deux qui avaient passé par la lucarne ; quatre autres avaient été blessés, et sur ce nombre, l’un, et non le moins important, avait été atteint de ma main. Si bien que j’avais eu ma bonne part dans les morts et les blessés, et aurais pu prétendre à une place dans les vers d’Alan.","id":"p-1029"},
       {"tipo":"parrafo","texto":"Mais, comme me l’a dit un jour un homme très sage, les poètes sont obligés de songer à leurs rimes, et en bonne prose Alan m’a toujours rendu amplement justice.","id":"p-1030"},

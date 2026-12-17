@@ -335,7 +335,17 @@ function pintarVersos(texto, formato) {
     .join('\n');
 }
 
-function pintarBloque({ tipo, id, nombre, estrofa, texto, personas }, formato) {
+/**
+ * En el teatro, dos estrofas seguidas de un poema o una canción se separan bien. No cuentan
+ * las réplicas cortas ni los versos partidos, donde el diálogo debe seguir junto.
+ */
+function esOtraEstrofa(bloque, anterior, formato) {
+  const esEstrofa = (b) => b?.tipo === 'verso' && b.texto.split('\n').length > 2;
+  return formato === 'teatro' && esEstrofa(anterior) && esEstrofa(bloque) && !/^( {6}|[_([])/.test(bloque.texto);
+}
+
+function pintarBloque(bloque, anterior, formato) {
+  const { tipo, id, nombre, estrofa, texto, personas } = bloque;
   if (tipo === 'separador') return '<hr>';
   if (tipo === 'subtitulo') return `<h3>${pintarTexto(texto)}</h3>`;
   if (tipo === 'esquema') return `<pre tabindex="0">${escaparHtml(texto)}</pre>`;
@@ -343,13 +353,14 @@ function pintarBloque({ tipo, id, nombre, estrofa, texto, personas }, formato) {
   let html = tipo === 'verso' ? pintarVersos(texto, formato) : pintarTexto(texto).replace(/\n/g, '<br>');
   if (nombre) html = `<span class="nombre">${pintarTexto(nombre)}</span> ${html}`;
   if (estrofa) html = `<span class="estrofa">${estrofa}</span>${html}`;
-  return `<p id="${id}"${tipo === 'parrafo' ? '' : ` class="${tipo}"`}>${html}</p>`;
+  const clase = esOtraEstrofa(bloque, anterior, formato) ? `${tipo} otra-estrofa` : tipo;
+  return `<p id="${id}"${tipo === 'parrafo' ? '' : ` class="${clase}"`}>${html}</p>`;
 }
 
 /** HTML de cada capítulo y de las notas. */
 function pintarLibro({ capitulos, notas, formato }) {
   return {
-    capitulos: capitulos.map(({ bloques, ...capitulo }) => ({ ...capitulo, html: bloques.map((bloque) => pintarBloque(bloque, formato)).join('\n') })),
+    capitulos: capitulos.map(({ bloques, ...capitulo }) => ({ ...capitulo, html: bloques.map((bloque, i) => pintarBloque(bloque, bloques[i - 1], formato)).join('\n') })),
     notas: notas.map(pintarTexto),
   };
 }

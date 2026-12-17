@@ -2,7 +2,7 @@
   "colecciones": [
     {
       "nombre": "Literatura británica",
-      "descripcion": "Novelas, relatos y teatro de Inglaterra y Escocia, de Shakespeare a Virginia Woolf."
+      "descripcion": "Novela, relato, teatro y poesía de Inglaterra y Escocia, de Shakespeare a Virginia Woolf."
     },
     {
       "nombre": "Literatura en alemán",
@@ -10,11 +10,11 @@
     },
     {
       "nombre": "Literatura en francés",
-      "descripcion": "Novelas francesas fundamentales, de «La Princesse de Clèves» a Proust."
+      "descripcion": "Novela, poesía y teatro de Francia, de Molière a Proust."
     },
     {
       "nombre": "Literatura estadounidense",
-      "descripcion": "Novelas y relatos de Estados Unidos, de Hawthorne y Louisa May Alcott a Lovecraft."
+      "descripcion": "Novela, relato, poesía y teatro de Estados Unidos, de Poe y Emily Dickinson a Lovecraft."
     },
     {
       "nombre": "Literatura gallega",
@@ -33,7 +33,7 @@
       "descripcion": "Clásicos en euskera, empezando por Domingo Agirre."
     }
   ],
-  "actualizado": "2026-12-16T22:34:17.098Z",
+  "actualizado": "2026-12-17T05:48:09.781Z",
   "obras": [
     {
       "id": 1342,
@@ -842,6 +842,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/1513",
       "copyright": false,
       "fechaImportacion": "2026-12-16T22:33:49.992Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1687
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "es",
@@ -874,22 +889,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1687
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1697
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     },
     {
       "id": 1533,
@@ -927,6 +927,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/1533",
       "copyright": false,
       "fechaImportacion": "2026-12-16T22:33:56.066Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1687
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "es",
@@ -959,22 +974,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1687
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1697
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     },
     {
       "id": 1531,
@@ -1014,6 +1014,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/1531",
       "copyright": false,
       "fechaImportacion": "2026-12-16T22:34:01.563Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1687
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "es",
@@ -1046,22 +1061,7 @@
             }
           }
         }
-      ],
-      "derechos": {
-        "revisarAMano": false,
-        "ue": {
-          "libre": true,
-          "desde": 1687
-        },
-        "espana": {
-          "libre": true,
-          "desde": 1697
-        },
-        "eeuu": {
-          "libre": true,
-          "desde": null
-        }
-      }
+      ]
     },
     {
       "id": 1524,
@@ -1104,6 +1104,21 @@
       "fuente": "https://www.gutenberg.org/ebooks/1524",
       "copyright": false,
       "fechaImportacion": "2026-12-16T22:34:08.010Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1687
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      },
       "traducciones": [
         {
           "idioma": "es",
@@ -1137,7 +1152,41 @@
             }
           }
         }
+      ]
+    },
+    {
+      "id": 1041,
+      "titulo": "Sonnets",
+      "tematicas": [
+        "Literatura británica"
       ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Shakespeare, William",
+          "nacimiento": 1564,
+          "muerte": 1616
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "English poetry",
+        "Sonnets, English"
+      ],
+      "estanterias": [
+        "Category: Poetry",
+        "Category: Classics of Literature",
+        "Category: British Literature"
+      ],
+      "resumen": "These 154 sonnets were printed in 1609, when Shakespeare was already famous for his plays. Most of them speak to a young man of great beauty: they ask him to have children, promise that poetry will keep him alive and complain of his absences and betrayals. The last ones turn to a dark-haired woman the poet desires and does not trust. Nobody knows who these people were, or whether they existed at all. What remains is a voice thinking about time, love and jealousy, fourteen lines at a time.",
+      "portada": "datos/portadas/1041.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/1041",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:46:18.971Z",
       "derechos": {
         "revisarAMano": false,
         "ue": {
@@ -1147,6 +1196,139 @@
         "espana": {
           "libre": true,
           "desde": 1697
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 26,
+      "titulo": "Paradise Lost",
+      "tematicas": [
+        "Literatura británica"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Milton, John",
+          "nacimiento": 1608,
+          "muerte": 1674
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Fall of man -- Poetry",
+        "Adam (Biblical figure) -- Poetry",
+        "Eve (Biblical figure) -- Poetry",
+        "Bible. Genesis -- History of Biblical events -- Poetry"
+      ],
+      "estanterias": [
+        "Category: Poetry",
+        "Category: Classics of Literature",
+        "Category: British Literature",
+        "Category: Religion/Spirituality"
+      ],
+      "resumen": "Satan has lost his war against God and wakes up in Hell with his defeated angels. He will not try to win Heaven back by force. He will take his revenge on a new world, where Adam and Eve live in a garden with only one forbidden tree. John Milton was blind when he composed this poem and had to dictate it to others. It was published in 1667, and the twelve-book version that is read today came out in 1674. Its Satan, proud and eloquent, is one of the great characters of English literature.",
+      "portada": "datos/portadas/26.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/26",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:46:25.468Z",
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "El paraíso perdido",
+          "traductor": {
+            "nombre": "Rosell, Cayetano",
+            "nacimiento": 1816,
+            "muerte": 1883
+          },
+          "resumen": "Satanás ha perdido la guerra contra Dios y despierta en el infierno con sus ángeles derrotados. No intentará recuperar el cielo por la fuerza. Se vengará en un mundo recién creado, donde Adán y Eva viven en un jardín con un solo árbol prohibido. John Milton estaba ciego cuando compuso este poema y tuvo que dictarlo. Se publicó en 1667 y su Satanás, orgulloso y elocuente, es uno de los grandes personajes de la literatura inglesa. Esta traducción de Cayetano Rosell, del siglo XIX, lo pasa a prosa.",
+          "textos": [
+            67092
+          ],
+          "formato": "prosa",
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/67092",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1954
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1964
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1745
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1755
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 16950,
+      "titulo": "Goblin Market and Other Poems",
+      "tematicas": [
+        "Literatura británica"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Rossetti, Christina Georgina",
+          "nacimiento": 1830,
+          "muerte": 1894
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "English poetry"
+      ],
+      "estanterias": [
+        "Category: Poetry",
+        "Category: British Literature"
+      ],
+      "resumen": "Every evening, goblin merchants cry their fruit by the brook. Lizzie covers her ears and runs home, but her sister Laura stays, pays with a lock of her hair and eats until she can eat no more. From then on she no longer hears the goblins and begins to waste away. That is the story of “Goblin Market”, the poem that made Christina Rossetti known in 1862. This volume also includes “The Prince's Progress”, her devotional poems and many short ones about love, loss and the choice to say no.",
+      "portada": "datos/portadas/16950.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/16950",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:46:31.692Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1965
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1975
         },
         "eeuu": {
           "libre": true,
@@ -2398,6 +2580,144 @@
       ]
     },
     {
+      "id": 6099,
+      "titulo": "Les Fleurs du mal",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "poesia",
+      "textos": [
+        "wikisource-6099-fr"
+      ],
+      "publicada": 1861,
+      "autores": [
+        {
+          "nombre": "Baudelaire, Charles",
+          "nacimiento": 1821,
+          "muerte": 1867
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "French poetry -- 19th century"
+      ],
+      "estanterias": [
+        "FR Poésie",
+        "Banned Books from Anne Haight's list",
+        "Category: Poetry",
+        "Category: French Literature"
+      ],
+      "resumen": "Un poète cherche la beauté là où personne ne la voulait : dans les rues de Paris, le vin, l'ennui, le désir et la mort. Charles Baudelaire publia ce livre en 1857, et la justice le condamna aussitôt pour outrage à la morale. Six poèmes durent être retirés. Cette édition est celle de 1861, la dernière qu'il ait préparée lui-même : elle ne contient pas les pièces condamnées, mais elle en ajoute plus de trente nouvelles, comme « L'albatros », « Le cygne » et « Le voyage ».",
+      "portada": "datos/portadas/6099.svg",
+      "audio": null,
+      "notaPrejuicios": true,
+      "fuente": "https://fr.wikisource.org/wiki/Les_Fleurs_du_mal_(1861)",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:46:39.791Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1938
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1948
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 20498,
+      "titulo": "Le Médecin malgré lui",
+      "tematicas": [
+        "Literatura en francés"
+      ],
+      "formato": "teatro",
+      "autores": [
+        {
+          "nombre": "Molière",
+          "nacimiento": 1622,
+          "muerte": 1673
+        }
+      ],
+      "idiomas": [
+        "fr"
+      ],
+      "temas": [
+        "Comedy plays",
+        "Physicians -- Drama",
+        "Impostors and imposture -- Drama",
+        "Arranged marriage -- Drama"
+      ],
+      "estanterias": [
+        "FR Théâtre",
+        "Category: Humour",
+        "Category: Plays/Films/Dramas",
+        "Category: French Literature"
+      ],
+      "resumen": "Sganarelle, un bûcheron qui aime trop la bouteille, bat sa femme Martine. Pour se venger, elle raconte à deux domestiques que son mari est un grand médecin, mais si bizarre qu'il ne l'avoue qu'à coups de bâton. Le voilà donc en robe noire devant Lucinde, une jeune fille qui a perdu la parole depuis qu'on veut la marier contre son gré. Molière créa cette farce en 1666. Il s'y moque des médecins de son temps, de leur latin et de ceux qui les croient.",
+      "portada": "datos/portadas/20498.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/20498",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:46:51.993Z",
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "El médico a palos",
+          "traductor": {
+            "nombre": "Fernández de Moratín, Leandro",
+            "nacimiento": 1760,
+            "muerte": 1828
+          },
+          "resumen": "Martina está harta de las palizas de Bartolo, su marido, un leñador aficionado a la bota de vino. Para vengarse, cuenta a dos criados que es un médico extraordinario, tan raro que solo lo reconoce a palos. Así acaba Bartolo ante doña Paula, una joven que se ha quedado muda desde que su padre quiere casarla con quien ella no quiere. Leandro Fernández de Moratín adaptó la farsa de Molière en 1814. No la traduce al pie de la letra: cambia los nombres, quita personajes y la lleva a España.",
+          "textos": [
+            "60927#medico"
+          ],
+          "incompleta": false,
+          "fuente": "https://www.gutenberg.org/ebooks/60927",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1899
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1909
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1744
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1754
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
       "id": 37106,
       "titulo": "Little Women",
       "tematicas": [
@@ -3110,6 +3430,186 @@
         "espana": {
           "libre": true,
           "desde": 2018
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 1065,
+      "titulo": "The Raven",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Poe, Edgar Allan",
+          "nacimiento": 1809,
+          "muerte": 1849
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "Ravens -- Poetry",
+        "Fantasy poetry, American"
+      ],
+      "estanterias": [
+        "Category: Poetry",
+        "Category: Classics of Literature",
+        "Category: American Literature"
+      ],
+      "resumen": "On a December midnight, a man tries to forget his dead Lenore among his books. Something taps at the window, and a raven steps in and settles on a bust above the door. It knows only one word, “Nevermore”, and the man keeps asking it questions, although he already knows what the answer will be. Edgar Allan Poe published this poem in 1845 and became famous almost overnight. Its rhythm and its refrain make it ideal for reading aloud.",
+      "portada": "datos/portadas/1065.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/1065",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:46:57.849Z",
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "El cuervo",
+          "traductor": {
+            "nombre": "Pérez Bonalde, Juan Antonio",
+            "nacimiento": 1846,
+            "muerte": 1892
+          },
+          "resumen": "Una medianoche de invierno, un hombre intenta olvidar entre libros a Leonora, que ha muerto. Llaman a la ventana, entra un cuervo y se posa en un busto sobre la puerta. Solo sabe decir dos palabras, «nunca más», y el hombre no deja de hacerle preguntas, aunque ya conoce la respuesta. Edgar Allan Poe publicó este poema en 1845 y se hizo famoso casi de un día para otro. Esta versión en verso es del poeta venezolano Juan Antonio Pérez Bonalde, que la publicó en 1887. Gana mucho leída en voz alta.",
+          "textos": [
+            "wikisource-1065-es"
+          ],
+          "publicada": 1887,
+          "incompleta": false,
+          "fuente": "https://es.wikisource.org/wiki/El_cuervo_(P%C3%A9rez_Bonalde_tr.)",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 1963
+            },
+            "espana": {
+              "libre": true,
+              "desde": 1973
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1920
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1930
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 12242,
+      "titulo": "Poems",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Dickinson, Emily",
+          "nacimiento": 1830,
+          "muerte": 1886
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "American poetry"
+      ],
+      "estanterias": [
+        "Bibliomania",
+        "Category: Poetry",
+        "Category: American Literature"
+      ],
+      "resumen": "Emily Dickinson wrote nearly eighteen hundred poems and saw only a handful of them in print. After her death, her sister found the rest in a drawer. This volume brings together the three series published between 1890 and 1896, with some four hundred and fifty poems about life, love, nature and death. They are very short, full of bees, storms and sudden ideas. Her first editors added titles and smoothed the punctuation and some rhymes, so the poems differ in places from the manuscripts.",
+      "portada": "datos/portadas/12242.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/12242",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:47:03.947Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1957
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1967
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 900008,
+      "titulo": "Miss Lulu Bett",
+      "tematicas": [
+        "Literatura estadounidense"
+      ],
+      "formato": "teatro",
+      "textos": [
+        "wikisource-900008-en"
+      ],
+      "publicada": 1921,
+      "autores": [
+        {
+          "nombre": "Gale, Zona",
+          "nacimiento": 1874,
+          "muerte": 1938
+        }
+      ],
+      "idiomas": [
+        "en"
+      ],
+      "temas": [
+        "American drama",
+        "Single women -- Drama"
+      ],
+      "estanterias": [],
+      "resumen": "Lulu Bett cooks, cleans and keeps quiet in the house of her sister Ina and her brother-in-law Dwight, who never lets her forget that she lives on his charity. One evening, Dwight's brother Ninian comes to visit, and a mock wedding played as a joke turns out to be valid. Zona Gale adapted her own novel for the stage in 1920 and the following year became the first woman to win the Pulitzer Prize for drama. Shortly after the opening she wrote a new third act. Both endings are included here.",
+      "portada": "datos/portadas/900008.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://en.wikisource.org/wiki/Miss_Lulu_Bett_(play)",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:47:28.296Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2009
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2019
         },
         "eeuu": {
           "libre": true,
@@ -5723,6 +6223,218 @@
         "espana": {
           "libre": true,
           "desde": 2003
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 55236,
+      "titulo": "Canti",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "poesia",
+      "autores": [
+        {
+          "nombre": "Leopardi, Giacomo",
+          "nacimiento": 1798,
+          "muerte": 1837
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Italian poetry"
+      ],
+      "estanterias": [
+        "IT Poesia",
+        "Category: Poetry"
+      ],
+      "resumen": "Una siepe che nasconde l'orizzonte, la luna sopra un pastore solo, una ragazza che cantava e che è morta giovane. Da immagini così semplici Giacomo Leopardi arriva alle domande più grandi: perché si vive, che cosa resta della giovinezza, se la natura si accorge di noi. Scrisse queste poesie tra i diciotto anni e la morte, avvenuta a Napoli nel 1837. Qui ci sono tutte, dalle canzoni civili a «L'infinito», «A Silvia» e «La ginestra», insieme ai frammenti e alle note dell'autore.",
+      "portada": "datos/portadas/55236.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/55236",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:47:34.303Z",
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "Cantos",
+          "traductor": {
+            "nombre": "Oyuela, Calixto",
+            "nacimiento": 1857,
+            "muerte": 1935
+          },
+          "resumen": "Una colina y un seto que tapa el horizonte, una muchacha que cantaba y murió joven, una noche de fiesta que termina. De imágenes así de sencillas saca Giacomo Leopardi las preguntas más grandes: para qué se vive, qué queda de la juventud, si la naturaleza repara en nosotros. El poeta argentino Calixto Oyuela tradujo en verso diez de sus cantos y los publicó en Buenos Aires en 1883. Entre ellos están «Lo infinito», «A Silvia» y «Amor y muerte». El resto del libro se puede leer en italiano.",
+          "textos": [
+            "wikisource-55236-es"
+          ],
+          "publicada": 1883,
+          "incompleta": true,
+          "fuente": "https://es.wikisource.org/wiki/Cantos_de_Leopardi",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 2006
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2016
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1908
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1918
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 18457,
+      "titulo": "Sei personaggi in cerca d'autore",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "teatro",
+      "autores": [
+        {
+          "nombre": "Pirandello, Luigi",
+          "nacimiento": 1867,
+          "muerte": 1936
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Characters and characteristics in literature -- Drama"
+      ],
+      "estanterias": [
+        "IT Teatro in prosa",
+        "Category: Plays/Films/Dramas",
+        "Nobel Prizes in Literature"
+      ],
+      "resumen": "Una compagnia sta provando una commedia quando sul palcoscenico entrano sei sconosciuti vestiti a lutto. Dicono di essere personaggi: un autore li ha immaginati, poi non ha voluto scrivere la loro storia, e loro cercano qualcuno che la metta in scena. Il capocomico accetta, ma gli attori non riescono a essere come loro. Luigi Pirandello la presentò a Roma nel 1921, tra fischi e proteste. Pochi anni dopo si rappresentava in mezzo mondo. È teatro che si chiede che cosa sia il teatro.",
+      "portada": "datos/portadas/18457.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://www.gutenberg.org/ebooks/18457",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:47:40.132Z",
+      "traducciones": [
+        {
+          "idioma": "es",
+          "titulo": "Seis personajes en busca de autor",
+          "traductor": {
+            "nombre": "Azzati, Félix",
+            "nacimiento": 1874,
+            "muerte": 1929
+          },
+          "resumen": "Una compañía de teatro está ensayando cuando entran en el escenario seis desconocidos vestidos de luto. Dicen que son personajes: un autor los imaginó, después no quiso escribir su historia y ahora buscan a alguien que la represente. El director acepta, pero los actores no consiguen ser como ellos. Luigi Pirandello la estrenó en Roma en 1921 entre silbidos y protestas. Pocos años después se representaba en medio mundo. Esta traducción de Félix Azzati se publicó en Valencia en 1926.",
+          "textos": [
+            "wikisource-18457-es"
+          ],
+          "publicada": 1926,
+          "incompleta": false,
+          "fuente": "https://es.wikisource.org/wiki/Seis_personajes_en_busca_de_autor_(Azzati_tr.)",
+          "copyright": false,
+          "derechos": {
+            "revisarAMano": false,
+            "ue": {
+              "libre": true,
+              "desde": 2007
+            },
+            "espana": {
+              "libre": true,
+              "desde": 2017
+            },
+            "eeuu": {
+              "libre": true,
+              "desde": null
+            }
+          }
+        }
+      ],
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 2007
+        },
+        "espana": {
+          "libre": true,
+          "desde": 2017
+        },
+        "eeuu": {
+          "libre": true,
+          "desde": null
+        }
+      }
+    },
+    {
+      "id": 900009,
+      "titulo": "La locandiera",
+      "tematicas": [
+        "Literatura italiana"
+      ],
+      "formato": "teatro",
+      "textos": [
+        "wikisource-900009-it"
+      ],
+      "publicada": 1910,
+      "autores": [
+        {
+          "nombre": "Goldoni, Carlo",
+          "nacimiento": 1707,
+          "muerte": 1793
+        }
+      ],
+      "idiomas": [
+        "it"
+      ],
+      "temas": [
+        "Italian drama (Comedy)",
+        "Hotelkeepers -- Drama"
+      ],
+      "estanterias": [],
+      "resumen": "Mirandolina gestisce da sola una locanda a Firenze. Un conte ricco e un marchese spiantato si contendono la sua mano, e lei sorride a tutti e due senza concedere niente. Poi arriva il Cavaliere di Ripafratta, che disprezza le donne e se ne vanta. Mirandolina decide di farlo innamorare prima di sera. Carlo Goldoni scrisse questa commedia per il carnevale di Venezia del 1753. La protagonista è una donna che lavora, comanda in casa sua e sceglie da sé il proprio futuro.",
+      "portada": "datos/portadas/900009.svg",
+      "audio": null,
+      "notaPrejuicios": false,
+      "fuente": "https://it.wikisource.org/wiki/La_locandiera",
+      "copyright": false,
+      "fechaImportacion": "2026-12-17T05:48:09.778Z",
+      "derechos": {
+        "revisarAMano": false,
+        "ue": {
+          "libre": true,
+          "desde": 1864
+        },
+        "espana": {
+          "libre": true,
+          "desde": 1874
         },
         "eeuu": {
           "libre": true,

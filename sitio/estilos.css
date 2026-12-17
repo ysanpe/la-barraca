@@ -352,6 +352,7 @@ article .presentes { margin-bottom: 1.5em; }
 article .nombre, article .personaje { font-weight: 700; }
 article .personaje { margin: 1.25em 0 0; font-size: 0.85em; letter-spacing: calc(var(--letras) + 0.03em); break-after: avoid; }
 article.teatro .verso { margin: 0 0 0.5em 1.25em; }
+article.teatro .otra-estrofa { margin-top: 1.5em; }
 article.teatro .acotacion { margin: 0.75em 0; }
 /* Verso que empezó otro personaje: entra a la altura donde aquel lo dejó */
 article .partido { margin-left: min(var(--hueco) * 0.37em, 50%); }

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "obra": 1065,
+  "idioma": "es",
+  "titulo": "El cuervo",
+  "autores": [
+    "Poe, Edgar Allan"
+  ],
+  "traductor": "Pérez Bonalde, Juan Antonio",
+  "formato": "poesia",
+  "fuente": {
+    "nombre": "Wikisource",
+    "enlace": "https://es.wikisource.org/wiki/El_cuervo_(P%C3%A9rez_Bonalde_tr.)",
+    "descargado": "2026-12-17"
+  },
+  "ultimoParrafo": 35,
+  "capitulos": [
+    {"numero":null,"titulo":"El cuervo","bloques":[
+      {"tipo":"verso","texto":"Una fosca media noche, cuando en tristes reflexiones,\nsobre más de un raro infolio de olvidados cronicones\ninclinaba soñoliento la cabeza, de repente\na mi puerta oí llamar:\ncomo si alguien, suavemente, se pusiese con incierta\nmano tímida a tocar:\n«Es—me dije—una visita que llamando está a mi puerta:\neso es todo y nada más!»","id":"p-2"},
+      {"tipo":"verso","texto":"¡Ah! Bien claro lo recuerdo: era el crudo mes del hielo,\ny su espectro cada brasa moribunda enviaba al suelo.\nCuán ansioso el nuevo día deseaba, en la lectura\nprocurando en vano hallar\ntregua a la honda desventura de la muerte de Leonora,\nla radiante, la sin par\nvírgen pura a quien Leonora los querubes llaman, hora\nya sin nombre... ¡nunca más!","id":"p-3"},
+      {"tipo":"verso","texto":"Y el crujido triste, incierto, de las rojas colgaduras\nme aterraba, me llenaba de fantásticas pavuras,\nde tal modo que el latido de mi pecho palpitante\nprocurando dominar,\n«es, sin duda, un visitante—repetía con instancia—\nque a mi alcoba quiere entrar:\nun tardío visitante a las puertas de mi estancia..\neso es todo, y nada más!»","id":"p-4"},
+      {"tipo":"verso","texto":"Paso a paso, fuerza y bríos\nfue mi espíritu cobrando:\n«Caballero—dije—o dama:\nmil perdones os demando;\nmas, el caso es que dormía,\ny con tanta gentileza\nme vinisteis a llamar,\ny con tal delicadeza\ny tan tímida constancia\nos pusísteis a tocar,\nque no oí»—dije—y las puertas\nabrí al punto de mi estancia;\n¡sombras sólo y...\nnada más!","id":"p-5"},
+      {"tipo":"verso","texto":"Mudo, trémulo, en la sombra por mirar haciendo empeños,\nquedé allí, cual antes nadie los soñó, forjando sueños;\nmás profundo era el silencio, y la calma no acusaba\nruido alguno... Resonar\nsólo un nombre se escuchaba que en voz baja a aquella hora\nyo me puse a murmurar,\ny que el eco repetía como un soplo: ¡Leonora...!\nesto apenas, ¡nada más!","id":"p-7"},
+      {"tipo":"verso","texto":"A mi alcoba retornando con el alma en turbulencia,\npronto oí llamar de nuevo,—esta vez con más violencia,\n«De seguro—dije—es algo que se posa en mi persiana;\npues, veamos de encontrar\nla razón abierta y llana de este caso raro y serio,\ny el enigma averiguar.\n¡Corazón! Calma un instante, y aclaremos el misterio...\n—Es el viento—y nada más!»","id":"p-22"},
+      {"tipo":"verso","texto":"La ventana abrí—y con rítmico aleteo y garbo extraño\nentró un cuervo majestuoso de la sacra edad de antaño.\nSin pararse ni un instante ni señales dar de susto,\ncon aspecto señorial,\nfué a posarse sobre un busto de Minerva que ornamenta\nde mi puerta el cabezal;\nsobre el busto que de Palas la figura representa,\nfué y posóse—¡y nada más!","id":"p-23"},
+      {"tipo":"verso","texto":"Trocó entonces el negro pájaro en sonrisas mi tristeza\ncon su grave, torva y seria, decorosa gentileza;\ny le dije: «Aunque la cresta calva llevas, de seguro\nno eres cuervo nocturnal,\nviejo, infausto cuervo obscuro, vagabundo en la tiniebla...\nDíme:—«¿Cuál tu nombre, cuál\nen el reino plutoniano de la noche y de la niebla?...»\nDijo el cuervo: «¡Nunca más!.»","id":"p-24"},
+      {"tipo":"verso","texto":"Asombrado quedé oyendo así hablar al avechucho,\nsi bien su árida respuesta no expresaba poco o mucho;\npues preciso es convengamos en que nunca hubo criatura\nque lograse contemplar\nave alguna en la moldura de su puerta encaramada,\nave o bruto reposar\nsobre efigie en la cornisa de su puerta, cincelada,\ncon tal nombre: «¡Nunca más!».","id":"p-25"},
+      {"tipo":"verso","texto":"Mas el cuervo, fijo, inmóvil, en la grave efigie aquella,\nsólo dijo esa palabra, cual si su alma fuese en ella\nvinculada—ni una pluma sacudía, ni un acento\nse le oía pronunciar...\nDije entonces al momento: «Ya otros antes se han marchado,\ny la aurora al despuntar,\nél también se irá volando cual mis sueños han volado.»\nDijo el cuervo: «¡Nunca más!»","id":"p-26"},
+      {"tipo":"verso","texto":"Por respuesta tan abrupta como justa sorprendido,\n«no hay ya duda alguna—dije—lo que dice es aprendido;\naprendido de algún amo desdichado a quien la suerte\npersiguiera sin cesar,\npersiguiera hasta la muerte, hasta el punto de, en su duelo,\nsus canciones terminar\ny el clamor de su esperanza con el triste ritornelo\nde jamás, ¡y nunca más!»","id":"p-27"},
+      {"tipo":"verso","texto":"Mas el cuervo provocando mi alma triste a la sonrisa,\nmi sillón rodé hasta el frente al ave, al busto, a la cornisa;\nluego, hundiéndome en la seda, fantasía y fantasía\ndime entonces a juntar,\npor saber qué pretendía aquel pájaro ominoso\nde un pasado inmemorial,\naquel hosco, torvo, infausto, cuervo lúgubre y odioso\nal graznar: «¡Nunca jamás!»","id":"p-35"},
+      {"tipo":"verso","texto":"Quedé aquesto investigando frente al cuervo, en honda calma,\ncuyos ojos encendidos me abrasaban pecho y alma.\nEsto y más—sobre cojines reclinado—con anhelo\nme empeñaba en descifrar,\nsobre el rojo terciopelo do imprimía viva huella\nluminosa mi fanal—\nterciopelo cuya púrpura ¡ay! jamás volverá élla\na oprimir—¡Ah! ¡Nunca más!","id":"p-28"},
+      {"tipo":"verso","texto":"Parecióme el aire, entonces,\npor incógnito incensario\nque un querube columpiase\nde mi alcoba en el santuario,\nperfumado—«Miserable sér—me dije—Dios te ha oído,\ny por medio angelical,\ntregua, tregua y el olvido del recuerdo de Leonora\nte ha venido hoy a brindar:\n¡bebe! bebe ese nepente, y así todo olvida ahora.\nDijo el cuervo: «¡Nunca más!»","id":"p-29"},
+      {"tipo":"verso","texto":"«Eh, profeta—dije—o duende,\nmas profeta al fin, ya seas\nave o diablo—ya te envíe\nla tormenta, ya te veas\npor los ábregos barrido a esta playa,\ndesolado\npero intrépido a este hogar\npor los males devastado,\ndime, dime, te lo imploro:\n¿Llegaré jamas a hallar\nalgún bálsamo o consuelo para el mal que triste lloro?»\nDijo el cuervo: «¡Nunca más!»","id":"p-30"},
+      {"tipo":"verso","texto":"«¡Oh, Profeta—dije—o diablo—Por ese ancho combo velo\nde zafir que nos cobija, por el mismo Dios del Cielo\na quien ambos adoramos, dile a esta alma adolorida,\npresa infausta del pesar,\nsí jamás en otra vida la doncella arrobadora\na mi seno he de estrechar,\nla alma virgen a quien llaman los arcángeles Leonora!»\nDijo el cuervo: «¡Nunca más!»","id":"p-31"},
+      {"tipo":"verso","texto":"«Esa voz,\noh cuervo, sea\nla señal\nde la partida.\ngrité alzándome:—¡Retorna,\nvuelve a tu hórrida guarida,\nla plutónica ribera de la noche y de la bruma!...\nde tu horrenda falsedad\nen memoria, ni una pluma dejes, negra, ¡El busto deja!\n¡Deja en paz mi soledad!\n¡Quita el pico de mi pecho! De mi umbral tu forma aleja...»\nDijo el cuervo: «¡Nunca más!»","id":"p-32"},
+      {"tipo":"verso","texto":"Y aún el cuervo inmóvil, fijo, sigue fijo en la escultura,\nsobre el busto que ornamenta de mi puerta la moldura...\ny sus ojos son los ojos de un demonio que, durmiendo,\nlas visiones ve del mal;\ny la luz sobre él cayendo, sobre el suelo arroja trunca\nsu ancha sombra funeral,\ny mi alma de esa sombra que en el suelo flota...¡nunca\nse alzará... nunca jamás!","id":"p-33"}
+    ]}
+  ],
+  "notas": []
+}
