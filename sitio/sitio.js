@@ -83,6 +83,7 @@
       aviso.className = 'por-donde';
       tarjeta.dataset.lector = enlace.getAttribute('href');
       aviso.textContent = listaObras.dataset.leyendo.replace('{pagina}', leyendo.pagina).replace('{total}', leyendo.total);
+      $('.para-empezar')?.remove();
       enlace.prepend(aviso); // encima de la portada, para que se vea al llegar
       tarjeta.dataset.leyendo = leyendo.idioma;
       tarjeta.querySelector('img')?.setAttribute('loading', 'eager');
