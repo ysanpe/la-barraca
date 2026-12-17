@@ -31,6 +31,7 @@
   --texto: #111111;
   --suave: #4a463c;
   --acento: #1d5640;
+  --boton: #f08a3c; /* el naranja del escenario; encima, la letra va en negro */
   --linea: #b9ad8e;
   --titulos: 'Cinzel', Georgia, serif;
   --cuerpo: 'Atkinson', Verdana, system-ui, sans-serif;
@@ -158,6 +159,7 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .noche .sol, [data-tema='oscuro'] .noche .luna { display: none; }
 [data-tema='oscuro'] .noche .sol { display: block; }
 .pie { font-size: 0.95rem; }
+.pie nav { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .pie > div { padding-top: 1.5rem; padding-bottom: 1.5rem; row-gap: 1rem; }
 
 /* Botones y campos */
@@ -168,8 +170,8 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
   background: transparent; color: var(--texto); font: inherit; text-decoration: none; cursor: pointer;
 }
 .boton:hover { background: var(--texto); color: var(--fondo); }
-.boton.principal { min-height: 3.25rem; padding: 0.5rem 2.25rem; border-color: var(--acento); background: var(--acento); color: var(--fondo); font-size: 1.15rem; font-weight: 700; }
-.boton.principal:hover { border-color: var(--texto); background: var(--texto); }
+.boton.principal { min-height: 3.25rem; padding: 0.5rem 2.25rem; border-color: var(--boton); background: var(--boton); color: #111111; font-size: 1.15rem; font-weight: 700; }
+.boton.principal:hover { border-color: var(--texto); background: var(--texto); color: var(--fondo); }
 
 /* Inicio: el cartel. El escenario se apoya en el borde, que hace de suelo */
 .inicio { max-width: none; padding: 0; }
@@ -253,6 +255,25 @@ th { font-weight: 700; }
 @media (min-width: 68rem) {
   .ficha { grid-template-columns: 17rem minmax(0, 1fr) 18rem; }
   .detalles { grid-column: 3; }
+}
+
+/* Contacto */
+.suelta p { max-width: 36rem; margin: 1.25rem 0 0; font-size: 1.15rem; }
+.suelta .acciones { margin-top: 2rem; }
+/* La foto, como la portada de un libro: el marco y las letras son los de las demás */
+.retrato {
+  position: relative; width: min(17rem, 75%); aspect-ratio: 2 / 3; margin: 1.75rem 0 0; padding: 1.5rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+  background: #111111; color: #fbf4e2; font: 600 1.65rem/1.1 var(--titulos); text-align: center; text-transform: uppercase;
+}
+.retrato::before { content: ''; position: absolute; inset: 0.75rem; border: 1px solid var(--boton); }
+.retrato img { display: block; width: 100%; height: auto; }
+.retrato span:last-child { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; }
+@media (min-width: 48rem) {
+  .contacto { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; align-content: start; }
+  .contacto h1 { grid-column: 1 / -1; }
+  .contacto > p { grid-column: 2; }
+  .contacto .retrato { width: 100%; grid-row: 2 / span 4; align-self: start; }
 }
 
 /* Sobre el proyecto: cada título a la izquierda y su texto a la derecha */
