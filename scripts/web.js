@@ -105,17 +105,27 @@ const tarjetaDe = (obra, idioma) => (obra.portada ? obra.id : `inicio-${idioma}`
 /** Aviso de la ficha en las obras con prejuicios, en cada idioma en que se puede leer. */
 const NOTA_PREJUICIOS = {
   es: 'Esta obra refleja prejuicios de su época. Se publica íntegra por su valor histórico y literario.',
-  en: 'This work reflects prejudices of its time. It is published in full for its historical and literary value.',
+  en: 'This work reflects the prejudices of its time. It is published unabridged for its historical and literary value.',
   fr: 'Cette œuvre reflète des préjugés de son époque. Elle est publiée dans son intégralité pour sa valeur historique et littéraire.',
   de: 'Dieses Werk spiegelt Vorurteile seiner Zeit wider. Es wird wegen seines historischen und literarischen Wertes ungekürzt veröffentlicht.',
   it: 'Quest’opera riflette pregiudizi del suo tempo. È pubblicata integralmente per il suo valore storico e letterario.',
 };
+
+/** El aviso de una edición. No dice que esté íntegra si la traducción se salta pasajes. */
+const notaPrejuiciosDe = ({ idiomas: [codigo], incompleta }) =>
+  incompleta ? NOTA_PREJUICIOS[codigo].replace(' unabridged', '') : NOTA_PREJUICIOS[codigo];
 
 /** Nombre de un idioma escrito en otro: ("en", "es") → "Inglés" */
 function nombreIdioma(codigo, idioma) {
   const nombre = idiomaEnFrase(codigo, idioma);
   return nombre[0].toUpperCase() + nombre.slice(1);
 }
+
+/** Une una lista con comas y "y" o "e": "inglés, francés e italiano". En inglés británico, sin coma antes de "and". */
+const enumerar = (nombres, idioma) => new Intl.ListFormat(idioma === 'en' ? 'en-GB' : idioma).format(nombres);
+
+/** Los resúmenes pueden llevar títulos en cursiva, con <i>. Lo demás se escapa. */
+const conCursiva = (texto) => escaparHtml(texto).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
 
 /** Nombre de un idioma dentro de una frase: ("en", "es") → "inglés", pero ("es", "en") → "Spanish" */
 function idiomaEnFrase(codigo, idioma) {
@@ -330,10 +340,13 @@ function paginaFicha(obra, derechos, idioma = 'es') {
     edicionesDe(obra)
       .map((edicion, i) => ({ codigo: edicion.idiomas[0], texto: textoDe(edicion), oculto: i > 0 ? ' hidden' : '' }))
       .filter(({ texto }) => texto)
-      .map(({ codigo, texto, oculto }) => `<${etiqueta} class="${clase}" lang="${escaparHtml(codigo)}"${oculto}>${escaparHtml(texto)}</${etiqueta}>`)
+      .map(({ codigo, texto, oculto }) => `<${etiqueta} class="${clase}" lang="${escaparHtml(codigo)}"${oculto}>${conCursiva(texto)}</${etiqueta}>`)
       .join('\n');
   const resumen = enCadaIdioma('resumen', (edicion) => edicion.resumen);
-  const notaPrejuicios = enCadaIdioma('prejuicios', (edicion) => edicion.notaPrejuicios && NOTA_PREJUICIOS[edicion.idiomas[0]]);
+  const notaPrejuicios = enCadaIdioma('prejuicios', (edicion) => edicion.notaPrejuicios && notaPrejuiciosDe(edicion));
+  // Quien no encuentra el libro en el idioma de la web sabe así en cuáles está
+  const legibles = edicionesDe(obra).map(({ idiomas: [codigo] }) => codigo);
+  const disponible = legibles.includes(idioma) ? '' : `<p class="nota disponible" lang="${idioma}">${t.disponibleSolo(enumerar(legibles.map((codigo) => idiomaEnFrase(codigo, idioma)), idioma))}</p>\n`;
   // Si no hay traducciones que elegir, el título va en el idioma de la web, como en el inicio
   const encabezado = edicionesDe(obra).length > 1
     ? enCadaIdioma('titulo', (edicion) => edicion.titulo, 'h1')
@@ -354,7 +367,7 @@ ${encabezado}
 </header>
 ${portada}
 <div class="presentacion">
-${resumen}
+${disponible}${resumen}
 ${notaPrejuicios}
 <p class="acciones"><a class="boton principal" href="${base}leer/${nombreArchivo(obra)}" data-leer="${obra.id}" data-seguir="${t.seguirLeyendo}">${t.leer}</a>${selectorIdioma(obra, base, idioma)}${escuchar}</p>
 </div>
@@ -442,9 +455,9 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
     barra: (cambiarIdioma) => `<div class="barra">
 <div><a class="boton" href="${ficha}"><span class="largo">${t.volverALaFicha}</span><span class="corto">${t.volverCorto}</span></a><span class="obra" lang="${idiomaObra}">${titulo}</span><span class="derecha">${cambiarIdioma}<button class="boton relleno" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden><span class="largo">${t.ajustes}</span><span class="corto">${t.ajustesCorto}</span></button></span></div>
 <div class="ajustes" id="ajustes" hidden>
-<fieldset><legend>${t.letra}</legend><button class="boton" id="menor" type="button" aria-label="${t.letraMenor}">A−</button><span id="tamano" role="status">100 %</span><button class="boton" id="mayor" type="button" aria-label="${t.letraMayor}">A+</button></fieldset>
+<fieldset><legend>${t.letra}</legend><button class="boton" id="menor" type="button" aria-label="${t.letraMenor}">A−</button><span id="tamano" role="status">${t.porcentaje(100)}</span><button class="boton" id="mayor" type="button" aria-label="${t.letraMayor}">A+</button></fieldset>
 ${lista('fuente', t.fuenteLetra, t.nombresFuentes, 'atkinson')}
-${lista('lineas', t.entreLineas, t.nombresEspacios, 'normal')}
+${lista('lineas', t.entreLineas, t.nombresLineas, 'normal')}
 ${lista('letras', t.entreLetras, t.nombresEspacios, 'normal')}
 ${lista('modo', t.modoLectura, t.nombresModos, 'desplazar')}
 <fieldset><legend>${t.tema}</legend><div class="temas">${temas.join('')}</div></fieldset>
