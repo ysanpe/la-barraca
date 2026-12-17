@@ -115,7 +115,7 @@ test('El inicio presenta el proyecto y ofrece cada temática una sola vez', () =
   const html = paginaInicio(obras);
   assert.match(html, /La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres/);
   const opciones = [...html.split('id="genero"')[0].matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
-  assert.deepEqual(opciones, ['Literatura estadounidense:Literatura estadounidense', 'Teatro:Teatro']);
+  assert.deepEqual(opciones, ['Estadounidense:Estadounidense', 'Teatro:Teatro']);
 });
 
 test('Se puede filtrar por género, y solo se ofrecen los que hay', () => {

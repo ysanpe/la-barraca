@@ -20,7 +20,7 @@ const es = {
   // Inicio
   presentacion: 'La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres, para leerlos gratis y sin registrarse.',
   buscar: 'Buscar por título o autor',
-  tematica: 'Temática',
+  tematica: 'Literatura',
   genero: 'Género',
   generos: { prosa: 'Prosa', poesia: 'Poesía', teatro: 'Teatro' },
   todas: 'Todas',
@@ -30,10 +30,10 @@ const es = {
   // Encima del título del libro que se está leyendo
   leyendo: 'Sigue leyendo · Página {pagina} de {total}',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
-  // Nombre de cada temática. Si falta alguna, se muestra el del catálogo
-  tematicas: { 'Literatura hispanoamericana': 'Literatura hispanoamericana', 'Literatura en alemán': 'Literatura germana', 'Literatura en francés': 'Literatura francesa',
-    'Literatura estadounidense': 'Literatura estadounidense', 'Literatura británica': 'Literatura británica',
-    'Literatura italiana': 'Literatura italiana', 'Literatura gallega': 'Literatura gallega', 'Literatura vasca': 'Literatura vasca' },
+  // Nombre corto de cada temática, que en la web sale tras la palabra «Literatura». Si falta alguna, se muestra el del catálogo
+  tematicas: { 'Literatura hispanoamericana': 'Hispánica', 'Literatura en alemán': 'Germana', 'Literatura en francés': 'Francesa',
+    'Literatura estadounidense': 'Estadounidense', 'Literatura británica': 'Británica',
+    'Literatura italiana': 'Italiana', 'Literatura gallega': 'Gallega', 'Literatura vasca': 'Vasca' },
 
   // Ficha
   tituloFicha: (obra, autor) => `${obra}, de ${autor}`,
@@ -131,7 +131,7 @@ const en = {
 
   presentacion: 'La Barraca brings together public domain classics, in their original language and in free translations, to read for free and without signing up.',
   buscar: 'Search by title or author',
-  tematica: 'Theme',
+  tematica: 'Literature',
   genero: 'Genre',
   generos: { prosa: 'Prose', poesia: 'Poetry', teatro: 'Drama' },
   todas: 'All',
@@ -139,9 +139,9 @@ const en = {
   todosIdiomas: 'All',
   leyendo: 'Continue reading · Page {pagina} of {total}',
   ningunaObra: 'No works match. Try another search or change the filters.',
-  tematicas: { 'Literatura hispanoamericana': 'Hispanic literature', 'Literatura en alemán': 'German literature', 'Literatura en francés': 'French literature',
-    'Literatura estadounidense': 'American literature', 'Literatura británica': 'British literature',
-    'Literatura italiana': 'Italian literature', 'Literatura gallega': 'Galician literature', 'Literatura vasca': 'Basque literature' },
+  tematicas: { 'Literatura hispanoamericana': 'Hispanic', 'Literatura en alemán': 'German', 'Literatura en francés': 'French',
+    'Literatura estadounidense': 'American', 'Literatura británica': 'British',
+    'Literatura italiana': 'Italian', 'Literatura gallega': 'Galician', 'Literatura vasca': 'Basque' },
 
   tituloFicha: (obra, autor) => `${obra}, by ${autor}`,
   descripcionFicha: (obra, autor) => `Read ${obra}, by ${autor}, for free.`,
