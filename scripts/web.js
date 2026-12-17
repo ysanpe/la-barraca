@@ -5,7 +5,7 @@
 //   1. Lee datos/catalogo.json y los libros de datos/libros/
 //   2. Elige las obras que se pueden publicar (ver esPublicable)
 //   3. Crea la página de inicio, una ficha por obra, un lector por cada idioma en que está, "Sobre el proyecto" y "Contacto"
-//   4. Copia los estilos, el JavaScript, la tipografía y las portadas
+//   4. Copia los estilos, el JavaScript, la tipografía, las portadas y las imágenes para compartir
 //
 // Cada página se crea en los dos idiomas de la web: en español en web/ y en inglés en web/en/
 //
@@ -29,6 +29,9 @@ const TITULOS = require('../colecciones/titulos.json');
 
 const RAIZ = path.join(__dirname, '..');
 const CARPETA_WEB = path.join(RAIZ, 'web');
+
+/** Dirección pública. La necesitan las redes sociales y los buscadores, que no usan enlaces relativos. */
+const DIRECCION = 'https://barracabooks.org/';
 
 /**
  * Añade a un archivo de sitio/ una versión que depende de su contenido:
@@ -96,6 +99,9 @@ function imagenPortada(obra, raiz, idioma, extra = '') {
   return `<img src="${raiz}portadas/${obra.id}.svg" ${alt} width="600" height="900"${extra}>`;
 }
 
+/** Imagen para compartir la obra. Si no tiene portada, la general. */
+const tarjetaDe = (obra, idioma) => (obra.portada ? obra.id : `inicio-${idioma}`);
+
 /** Aviso de la ficha en las obras con prejuicios, en cada idioma en que se puede leer. */
 const NOTA_PREJUICIOS = {
   es: 'Esta obra refleja prejuicios de su época. Se publica íntegra por su valor histórico y literario.',
@@ -161,8 +167,9 @@ function caminos(ruta, idioma) {
  * Estructura común de todas las páginas.
  * "ruta" es la de la página dentro de su idioma, como "obras/68283-....html".
  * Todos los enlaces son relativos: así la web funciona también sin servidor.
+ * "tarjeta" es la imagen que sale al compartirla (ver tarjetas.js), y "tipo", si es una web o un libro.
  */
-function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca = true, enHead = '' }) {
+function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca = true, enHead = '', tarjeta = `inicio-${idioma}`, tipo = 'website' }) {
   // Antes de pintar la página, para que no parpadee. El lector tiene su propia lista de temas
   const noche = "<script>try{if(/oscuro|negro/.test(localStorage.getItem('barraca-tema')))document.documentElement.dataset.tema='oscuro'}catch{}</script>\n";
   const t = IDIOMAS[idioma];
@@ -182,6 +189,27 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
   const cambiarIdioma = `<span class="idioma" role="group" aria-label="${t.idiomaWeb}">${GLOBO}${siglas.join('')}</span>`;
   const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html"><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto.html">${t.contacto}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
 
+  const direccionEn = (codigo) => `${DIRECCION}${codigo === 'es' ? '' : `${codigo}/`}${ruta === 'index.html' ? '' : ruta}`;
+  // Para que los buscadores sepan que las dos versiones son la misma página en dos idiomas
+  const versiones = ruta === '404.html' ? [] : [
+    `<link rel="canonical" href="${direccionEn(idioma)}">`,
+    ...Object.keys(IDIOMAS).map((codigo) => `<link rel="alternate" hreflang="${codigo}" href="${direccionEn(codigo)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${direccionEn('es')}">`,
+  ];
+  const compartir = {
+    'og:site_name': 'La Barraca',
+    'og:type': tipo,
+    'og:locale': idioma === 'es' ? 'es_ES' : 'en_GB',
+    'og:url': direccionEn(idioma),
+    'og:title': titulo,
+    'og:description': descripcion,
+    'og:image': `${DIRECCION}tarjetas/${tarjeta}.png`,
+    'og:image:width': 1200,
+    'og:image:height': 630,
+    'og:image:alt': titulo,
+  };
+  const etiquetas = Object.entries(compartir).map(([nombre, valor]) => `<meta property="${nombre}" content="${escaparHtml(String(valor))}">`);
+
   return `<!DOCTYPE html>
 <html lang="${idioma}">
 <head>
@@ -189,6 +217,8 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escaparHtml(titulo)}</title>
 <meta name="description" content="${escaparHtml(descripcion)}">
+${[...versiones, ...etiquetas].join('\n')}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${raiz}${conVersion('icono.png')}" type="image/png" sizes="180x180">
 <link rel="icon" href="${raiz}${conVersion('icono.svg')}" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="${raiz}${conVersion('icono.png')}">
@@ -313,6 +343,8 @@ function paginaFicha(obra, derechos, idioma = 'es') {
     ruta,
     titulo: `${t.tituloFicha(titulo, autores)} — La Barraca`,
     descripcion: t.descripcionFicha(titulo, autores),
+    tarjeta: tarjetaDe(obra, idioma),
+    tipo: 'book',
     contenido: `<main id="contenido" class="ficha">
 <header>
 ${encabezado}
@@ -399,6 +431,8 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
     ruta,
     titulo: t.tituloLector(edicion.titulo),
     descripcion: t.descripcionLector(edicion.titulo, autores),
+    tarjeta: tarjetaDe(obra, idioma),
+    tipo: 'book',
     // Aplicamos los ajustes antes de pintar la página, para que no parpadee
     // Lo normal es pasar páginas en el móvil y en las ventanas donde caben dos; si no, desplazarse
     enHead: "<script>try{for(const a of ['tema','fuente','lineas','letras','modo']){const v=localStorage.getItem('barraca-'+a);if(v)document.documentElement.dataset[a]=v}}catch{}" +
@@ -511,7 +545,7 @@ function main() {
 
   // Empezamos de cero para que no queden páginas de obras retiradas
   fs.rmSync(CARPETA_WEB, { recursive: true, force: true });
-  for (const carpeta of ['obras', 'leer', 'en/obras', 'en/leer', 'portadas', 'fuentes']) {
+  for (const carpeta of ['obras', 'leer', 'en/obras', 'en/leer', 'portadas', 'tarjetas', 'fuentes']) {
     fs.mkdirSync(path.join(CARPETA_WEB, carpeta), { recursive: true });
   }
   const escribir = (ruta, contenido) => fs.writeFileSync(path.join(CARPETA_WEB, ruta), contenido, 'utf-8');
@@ -534,6 +568,11 @@ function main() {
   }
 
   // Archivos comunes a los dos idiomas
+  for (const nombre of [...Object.keys(IDIOMAS).map((idioma) => `inicio-${idioma}`), ...publicadas.filter(({ obra }) => obra.portada).map(({ obra }) => obra.id)]) {
+    const tarjeta = `datos/tarjetas/${nombre}.png`;
+    if (!fs.existsSync(path.join(RAIZ, tarjeta))) throw new Error(`falta ${tarjeta}. Créala con: node scripts/tarjetas.js`);
+    copiar(tarjeta, `tarjetas/${nombre}.png`);
+  }
   for (const { obra } of publicadas) {
     if (obra.portada) copiar(obra.portada, `portadas/${obra.id}.svg`);
   }

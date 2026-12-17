@@ -2,6 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { calcularDerechos } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
 const { crearLibro, edicionesDe } = require('./libros.js');
@@ -113,7 +115,7 @@ test('La ficha dice de dónde viene el texto: Project Gutenberg o Wikisource', (
 test('El inicio presenta el proyecto y ofrece cada temática una sola vez', () => {
   const obras = [crearObra(), crearObra({ id: 2, idiomas: ['es'], tematicas: ['Teatro'] }), crearObra({ id: 3 })];
   const html = paginaInicio(obras);
-  assert.match(html, /La Barraca reúne clásicos de dominio público, en su idioma original y en traducciones libres/);
+  assert.match(html, /La Barraca reúne clásicos de dominio público, en su idioma original y con traducciones libres/);
   const opciones = [...html.split('id="genero"')[0].matchAll(/<option value="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(':'));
   assert.deepEqual(opciones, ['Estadounidense:Estadounidense', 'Teatro:Teatro']);
 });
@@ -195,6 +197,41 @@ test('Las páginas en inglés no tienen textos en español y enlazan con su vers
     // Quitamos los nombres propios españoles, que no se traducen
     const visible = html.replace(/<script>.*?<\/script>/gs, '').replace(/<[^>]+>/g, ' ').replace(/Español|García|Lope de Vega|Calderón/g, '');
     assert.doesNotMatch(visible, /[áéíóúñ¿¡]|\b(de|los|para|obras|Leer|Tema|Idioma)\b/, ruta);
+  }
+});
+
+test('Al compartir una página salen su título y su imagen, con direcciones completas', () => {
+  const etiqueta = (html, nombre) => html.match(new RegExp(`<meta property="og:${nombre}" content="([^"]*)">`))[1];
+  const obra = crearObra({ portada: 'datos/portadas/1.svg' });
+  assert.equal(etiqueta(paginaInicio([obra]), 'url'), 'https://barracabooks.org/');
+  assert.equal(etiqueta(paginaInicio([obra], 'en'), 'url'), 'https://barracabooks.org/en/');
+  assert.equal(etiqueta(paginaInicio([obra], 'en'), 'image'), 'https://barracabooks.org/tarjetas/inicio-en.png');
+  const ficha = paginaFicha(obra, calcularDerechos(obra, 2026), 'en');
+  assert.equal(etiqueta(ficha, 'url'), 'https://barracabooks.org/en/obras/1-prueba.html');
+  assert.equal(etiqueta(ficha, 'image'), 'https://barracabooks.org/tarjetas/1.png');
+  assert.match(etiqueta(ficha, 'title'), /^Prueba, by H\. P\. Lovecraft/);
+  // Sin portada, la imagen general
+  assert.equal(etiqueta(lector(crearObra(), 'Uno.'), 'image'), 'https://barracabooks.org/tarjetas/inicio-es.png');
+});
+
+test('Cada página dice a los buscadores cuál es su dirección y cuál la del otro idioma', () => {
+  const obra = crearObra();
+  for (const idioma of ['es', 'en']) {
+    const html = paginaFicha(obra, calcularDerechos(obra, 2026), idioma);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://barracabooks.org/${idioma === 'en' ? 'en/' : ''}obras/1-prueba.html">`));
+    assert.match(html, /<link rel="alternate" hreflang="es" href="https:\/\/barracabooks\.org\/obras\/1-prueba\.html">/);
+    assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/barracabooks\.org\/en\/obras\/1-prueba\.html">/);
+    assert.match(html, /hreflang="x-default" href="https:\/\/barracabooks\.org\/obras/);
+  }
+  assert.doesNotMatch(paginaNoEncontrada(), /canonical|rel="alternate"/);
+});
+
+test('Todas las imágenes para compartir miden 1200 × 630', () => {
+  const carpeta = path.join(__dirname, '..', 'datos', 'tarjetas');
+  const { obras } = require('../datos/catalogo.json');
+  for (const nombre of ['inicio-es', 'inicio-en', ...obras.filter(({ portada }) => portada).map(({ id }) => id)]) {
+    const png = fs.readFileSync(path.join(carpeta, `${nombre}.png`));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], nombre);
   }
 });
 
