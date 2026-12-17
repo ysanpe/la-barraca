@@ -245,6 +245,12 @@ test('La página de direcciones que no existen funciona desde cualquier carpeta'
   assert.doesNotMatch(paginaNoEncontrada('en'), /location\.replace|entre versos/);
 });
 
+test('Solo la primera portada del inicio lleva la etiqueta «Para empezar»', () => {
+  const html = paginaInicio([crearObra(), crearObra({ id: 2 })]);
+  assert.equal(html.match(/class="por-donde para-empezar">Para empezar</g).length, 1);
+  assert.match(html, /data-obra="1"[^>]*>\n<a [^>]*><span class="por-donde para-empezar">/);
+});
+
 test('El índice solo aparece en obras con varios capítulos', () => {
   assert.doesNotMatch(lector(crearObra(), 'Uno.'), /class="indice"/);
   assert.match(lector(crearObra(), 'Uno.\n\n    II.\n\nDos.'), /href="#capitulo-2">Capítulo II</);

@@ -252,15 +252,17 @@ function paginaInicio(obras, idioma = 'es') {
 
   const opcionesIdioma = idiomas.map((nombre) => `<option value="${escaparHtml(nombre)}" data-codigo="${codigos.get(nombre)}">${escaparHtml(nombre[0].toUpperCase() + nombre.slice(1))}</option>`).join('');
 
-  const tarjetas = obras.map((obra) => {
+  const tarjetas = obras.map((obra, posicion) => {
     const { titulo, lang } = tituloDe(obra, idioma);
     const autores = escaparHtml(autoresDe(obra, idioma));
     const imagen = imagenPortada(obra, raiz, idioma, ' loading="lazy"');
     // Se encuentra por su título en cualquier idioma: el original, los traducidos y el de sus traducciones
     const titulos = escaparHtml([...new Set([...edicionesDe(obra).map((edicion) => edicion.titulo), ...Object.values(TITULOS[obra.id] ?? {})])].join(' '));
     const traducciones = edicionesDe(obra).slice(1).map(({ idiomas: [codigo] }) => codigo).join(' ');
+    // La primera sale en grande: decimos por qué. Si hay un libro a medias, sitio.js lo pone en su lugar
+    const etiqueta = posicion === 0 ? `<span class="por-donde para-empezar">${t.paraEmpezar}</span>` : '';
     return `<li data-obra="${obra.id}" data-traducciones="${escaparHtml(traducciones)}" data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-genero="${generoDe(obra)}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
-<a href="obras/${nombreArchivo(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</span><span class="autor">${autores}</span></a>
+<a href="obras/${nombreArchivo(obra)}">${etiqueta}${imagen}<span class="titulo" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
 

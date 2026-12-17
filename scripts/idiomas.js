@@ -34,7 +34,8 @@ const es = {
   idioma: 'Idioma',
   todosIdiomas: 'Todos',
   // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
-  // Encima del título del libro que se está leyendo
+  // Encima de la primera portada: en la primera visita y con un libro a medias
+  paraEmpezar: 'Para empezar',
   leyendo: 'Sigue leyendo · Página {pagina} de {total}',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
   // Nombre corto de cada temática, que en la web sale tras la palabra «Literatura». Si falta alguna, se muestra el del catálogo
@@ -158,6 +159,7 @@ const en = {
   todas: 'All',
   idioma: 'Language',
   todosIdiomas: 'All',
+  paraEmpezar: 'A good place to start',
   leyendo: 'Continue reading · Page {pagina} of {total}',
   ningunaObra: 'No works match. Try another search or change the filters.',
   tematicas: { 'Literatura hispanoamericana': 'Hispanic', 'Literatura en alemán': 'German', 'Literatura en francés': 'French',
