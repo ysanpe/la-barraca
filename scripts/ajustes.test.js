@@ -48,10 +48,11 @@ test('Cada opción de los ajustes tiene su regla en los estilos, y la normal sal
     for (const [, ajuste, opciones] of html(idioma).matchAll(/<select name="(\w+)"[^>]*>(.*?)<\/select>/g)) {
       for (const [, valor, elegida] of opciones.matchAll(/<option value="([^"]+)"( selected)?>/g)) {
         if (elegida) normales[ajuste] = valor;
-        else assert.ok(CSS.includes(`[data-${ajuste}='${valor}']`), `falta [data-${ajuste}='${valor}']`);
+        // Desplazarse es la página sin más: los estilos solo cambian al pasar páginas
+        else if (!(ajuste === 'modo' && valor === 'desplazar')) assert.ok(CSS.includes(`[data-${ajuste}='${valor}']`), `falta [data-${ajuste}='${valor}']`);
       }
     }
-    assert.deepEqual(normales, { fuente: 'atkinson', lineas: 'normal', letras: 'normal', modo: 'desplazar' });
+    assert.deepEqual(normales, { fuente: 'atkinson', lineas: 'normal', letras: 'normal', modo: 'paginas' });
   }
 });
 
