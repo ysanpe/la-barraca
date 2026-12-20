@@ -108,6 +108,9 @@
   // La pieza elegida se repite hasta que se cambia o se para
   const piezas = JSON.parse(botonMusica?.dataset.piezas || '[]');
   let actual = piezas[0];
+  // Volumen a gusto del lector, de 0,05 a 1, sobre el de cada pieza. Se recuerda en este navegador
+  const volumenGuardado = leer('volumen');
+  let gusto = volumenGuardado === null ? 1 : Number(volumenGuardado) || 1;
   /** Pone una pieza desde el segundo indicado (o desde donde empieza la música) y la hace sonar. */
   function tocar(archivo, segundo = 0) {
     sesion('musica', archivo || null);
@@ -123,7 +126,7 @@
       .play()
       .then(() => {
         pintarMusica(actual.archivo);
-        fundir(actual.volumen, 0.6);
+        fundir(actual.volumen * gusto, 0.6);
       })
       .catch(() => pintarMusica(''));
   }
@@ -161,6 +164,22 @@
     if (selectorMusica) {
       selectorMusica.parentElement.hidden = false;
       selectorMusica.addEventListener('change', () => tocar(selectorMusica.value));
+    }
+    // En el iPhone y el iPad el volumen solo lo cambian los botones del aparato: allí no se ofrece
+    const volumen = $('#volumen-musica');
+    const prueba = new Audio();
+    prueba.volume = 0.5;
+    if (prueba.volume === 0.5) {
+      volumen.parentElement.hidden = false;
+      volumen.value = gusto;
+      volumen.addEventListener('input', () => {
+        gusto = Number(volumen.value);
+        guardar('volumen', gusto);
+        if (!pieza.paused) {
+          clearInterval(fundido);
+          pieza.volume = actual.volumen * gusto;
+        }
+      });
     }
     pintarMusica('');
     // Al irse de la página, se apunta por dónde iba para seguir en la siguiente
@@ -497,12 +516,11 @@
     if (marcasLibro.length) guardar('marcas-' + id, JSON.stringify(marcasLibro));
     else borrar('marcas-' + id);
   }
-  /** La cinta del pie y la de la página, rellenas si lo que se ve tiene marca. */
+  /** La cinta, naranja si lo que se ve tiene marca. */
   function marcarSiHay() {
     if (!botonMarcas) return;
     const hay = marcasAqui().length > 0;
     botonMarcas.classList.toggle('marcada', hay);
-    raiz.classList.toggle('marcada-aqui', hay);
     botonMarcar.textContent = hay ? botonMarcar.dataset.quitar : botonMarcar.dataset.marcar;
   }
   function pintarMarcas() {
@@ -553,6 +571,10 @@
     marcarSiHay();
   }
   if (parrafos.length) {
+    // La cinta cuelga justo bajo la barra, que mide distinto según la pantalla
+    const medirBarra = () => raiz.style.setProperty('--alto-barra', $('.barra').offsetHeight + 'px');
+    medirBarra();
+    window.addEventListener('resize', medirBarra);
     botonMarcas.hidden = false;
     botonMarcas.addEventListener('click', () => abrirMarcas(panelMarcas.hidden));
     botonMarcar.addEventListener('click', () => {

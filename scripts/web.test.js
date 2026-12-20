@@ -339,7 +339,7 @@ test('Cada pieza de música existe y tiene su procedencia anotada', () => {
 
 test('El lector tiene marcapáginas y música, ocultos si no hay JavaScript', () => {
   const html = lector(crearObra(), 'Uno.');
-  assert.match(html, /<button class="icono" id="abrir-marcas" type="button" aria-label="Marcas" aria-expanded="false" aria-controls="panel-marcas" hidden>/);
+  assert.match(html, /<button class="cinta" id="abrir-marcas" type="button" aria-label="Marcas" title="Marcas" aria-expanded="false" aria-controls="panel-marcas" hidden>/);
   assert.match(html, /<div class="panel-marcas" id="panel-marcas" hidden><button class="boton" id="marcar"[^>]*>Marcar esta página</);
   assert.match(html, /<label class="lista" hidden><span>Música<\/span><select id="musica"[^>]*><option value="">Ninguna<\/option><option value="\/musica\/satie-gymnopedie-1\.mp3">Satie, Gymnopédie n\.º 1</);
   assert.match(html, /<button class="icono" id="boton-musica" type="button" aria-expanded="false" aria-controls="menu-musica" aria-label="Música de fondo"[^>]*hidden>/);
@@ -417,11 +417,16 @@ test('El tiempo de lectura se calcula por palabras y se redondea sin precisiones
   assert.equal(Math.round(minutosDeLectura({ ...libro, capitulos: Array(218).fill({ bloques: [{ tipo: 'parrafo', texto: 'palabra' }] }) })), 1);
   const { duracion } = IDIOMAS.es;
   assert.equal(duracion(3), 'unos 10 minutos');
-  assert.equal(duracion(44), 'unos 40 minutos');
-  assert.equal(duracion(60), 'una hora');
-  assert.equal(duracion(100), 'una hora y media');
-  assert.equal(duracion(200), 'unas 3 horas y media');
-  assert.equal(duracion(1130), 'unas 19 horas');
-  assert.equal(IDIOMAS.en.duracion(100), 'about 1½ hours');
+  assert.equal(duracion(44), 'unos 50 minutos');
+  assert.equal(duracion(58), 'una hora');
+  assert.equal(duracion(61), 'unas 2 horas');
+  assert.equal(duracion(200), 'unas 4 horas');
+  assert.equal(IDIOMAS.en.duracion(100), 'about 2 hours');
   assert.equal(IDIOMAS.en.duracion(60), 'about 1 hour');
+});
+
+test('El código de la web se puede leer, sin errores de escritura', () => {
+  const vm = require('node:vm');
+  // Un error así deja todas las páginas sin botones, y las demás pruebas no lo notan
+  assert.doesNotThrow(() => new vm.Script(fs.readFileSync(path.join(__dirname, '..', 'sitio', 'sitio.js'), 'utf-8')));
 });

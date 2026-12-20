@@ -32,14 +32,12 @@ const es = {
   generos: { prosa: 'Prosa', poesia: 'Poesía', teatro: 'Teatro' },
   todas: 'Todas',
   disponibleEn: 'Disponible en',
-  lectura: 'Lectura',
-  // Más o menos: de diez en diez minutos, de media en media hora y, pasadas diez horas, de hora en hora
+  lectura: (duracion) => `${duracion[0].toUpperCase()}${duracion.slice(1)} de lectura`,
+  // Más o menos, siempre redondeado hacia arriba: hasta 50 minutos, de diez en diez; después, en horas enteras
   duracion: (minutos) => {
-    if (minutos < 55) return `unos ${Math.max(10, Math.round(minutos / 10) * 10)} minutos`;
-    const horas = minutos < 570 ? Math.round(minutos / 30) / 2 : Math.round(minutos / 60);
-    const enteras = Math.floor(horas);
-    const y = horas > enteras ? ' y media' : '';
-    return enteras === 1 ? `una hora${y}` : `unas ${enteras} horas${y}`;
+    if (minutos <= 50) return `unos ${Math.max(10, Math.ceil(minutos / 10) * 10)} minutos`;
+    const horas = Math.ceil(minutos / 60);
+    return horas === 1 ? 'una hora' : `unas ${horas} horas`;
   },
   todosIdiomas: 'Todos',
   // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
@@ -118,6 +116,7 @@ const es = {
   nocturnoOp72: 'Chopin, Nocturno op. 72 n.º 1',
   pararMusica: 'Parar la música',
   musicaFondo: 'Música de fondo',
+  volumen: 'Volumen',
   dePaginas: 'de',
   indice: 'Índice',
   capitulo: (numero) => `Capítulo ${numero}`,
@@ -192,13 +191,11 @@ const en = {
   generos: { prosa: 'Prose', poesia: 'Poetry', teatro: 'Drama' },
   todas: 'All',
   disponibleEn: 'Available in',
-  lectura: 'Reading time',
+  lectura: (duracion) => `${duracion[0].toUpperCase()}${duracion.slice(1)} to read`,
   duracion: (minutos) => {
-    if (minutos < 55) return `about ${Math.max(10, Math.round(minutos / 10) * 10)} minutes`;
-    const horas = minutos < 570 ? Math.round(minutos / 30) / 2 : Math.round(minutos / 60);
-    const enteras = Math.floor(horas);
-    const numero = enteras + (horas > enteras ? '½' : '');
-    return `about ${numero} hour${horas > 1 ? 's' : ''}`;
+    if (minutos <= 50) return `about ${Math.max(10, Math.ceil(minutos / 10) * 10)} minutes`;
+    const horas = Math.ceil(minutos / 60);
+    return `about ${horas} hour${horas > 1 ? 's' : ''}`;
   },
   todosIdiomas: 'All',
   paraEmpezar: 'A good place to start',
@@ -271,6 +268,7 @@ const en = {
   nocturnoOp72: 'Chopin, Nocturne Op. 72 No. 1',
   pararMusica: 'Stop the music',
   musicaFondo: 'Background music',
+  volumen: 'Volume',
   dePaginas: 'of',
   indice: 'Contents',
   capitulo: (numero) => `Chapter ${numero}`,

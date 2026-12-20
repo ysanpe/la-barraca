@@ -306,6 +306,9 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .detalles h2:not(:first-child) { margin-top: 2rem; }
 .nota { color: var(--suave); font-size: 0.92rem; }
 .disponible { margin: 0 0 0.75rem; }
+/* Tiempo de lectura, encima del resumen, con un reloj */
+.duracion { display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.75rem; }
+.duracion::before { content: ''; width: 1rem; height: 1rem; flex-shrink: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat; }
 table { border-collapse: collapse; width: 100%; }
 th, td { padding: 0.5rem 0.75rem 0.5rem 0; border-top: 1px solid var(--texto); text-align: left; vertical-align: top; }
 th { font-weight: 700; }
@@ -395,8 +398,6 @@ th { font-weight: 700; }
 .icono { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
 .icono:hover { color: var(--boton); }
 .icono svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-#abrir-marcas { grid-column: 1; justify-self: start; }
-#abrir-marcas.marcada svg { fill: var(--boton); stroke: var(--boton); } /* la página que se ve tiene marca */
 /* Música: en la barra, para que se vea que la hay; naranja mientras suena */
 .barra .icono, .cabecera .icono { width: 2.5rem; height: 2.5rem; margin: 0 -0.4rem; }
 #boton-musica ellipse { fill: currentColor; stroke: none; }
@@ -412,6 +413,9 @@ th { font-weight: 700; }
 .menu-musica button[aria-pressed='true']::before { background: var(--boton); }
 .menu-musica button:hover { background: color-mix(in srgb, var(--texto) 10%, transparent); }
 .menu-musica .parar { border-top: 1px solid var(--linea); margin-top: 0.3rem; }
+.menu-musica .volumen { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1rem 0.5rem 2.1rem; border-top: 1px solid var(--linea); margin-top: 0.3rem; font-size: 0.95rem; }
+.menu-musica .volumen input { flex: 1; min-width: 0; accent-color: var(--boton); cursor: pointer; }
+.menu-musica .volumen + .parar { margin-top: 0; }
 /* En el móvil la negra no está en la esquina: el menú ocupa el ancho bajo la barra */
 @media (max-width: 47.99rem) {
   .musica { position: static; }
@@ -419,7 +423,7 @@ th { font-weight: 700; }
   .menu-musica { top: 100%; left: 0.75rem; right: 0.75rem; min-width: 0; }
 }
 /* Marcas: se abren sobre el pie */
-.panel-marcas { max-height: min(24rem, 60vh); overflow-y: auto; padding: 1rem 1.25rem; border-bottom: 1px solid var(--linea); }
+.panel-marcas { max-height: min(24rem, 60vh); overflow-y: auto; padding: 1rem 1.25rem; }
 .panel-marcas .sin-marcas { margin: 0.75rem 0 0; color: var(--suave); }
 .lista-marcas { margin: 0.75rem 0 0; padding: 0; list-style: none; }
 .lista-marcas li { display: flex; align-items: center; gap: 0.5rem; border-top: 1px solid var(--linea); }
@@ -429,8 +433,15 @@ th { font-weight: 700; }
 .lista-marcas .quitar { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--suave); font-size: 1.4rem; cursor: pointer; }
 .lista-marcas .quitar:hover { color: var(--texto); }
 /* Cinta sobre la página marcada, como la de un libro */
-.cinta-pagina { display: none; position: fixed; top: 0; right: max(1rem, calc(var(--margen, 1.25rem) - 2.25rem)); z-index: 4; width: 1.1rem; height: 3.25rem; background: var(--boton); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); pointer-events: none; }
-.marcada-aqui .cinta-pagina { display: block; }
+/* Marcapáginas: una cinta que cuelga bajo la barra, entre las dos páginas (o a la derecha si
+   se ve una sola). Pálida si la página no tiene marca, naranja si la tiene. Abre la lista de marcas */
+.cinta { position: fixed; top: var(--alto-barra, 3.5rem); right: max(1rem, calc(var(--margen, 1.25rem) - 2.6rem)); z-index: 4; width: 1.6rem; height: 3.6rem; padding: 0; border: 0; background: color-mix(in srgb, var(--boton) 50%, var(--fondo)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); cursor: pointer; transition: height 0.15s, background 0.15s, top 0.2s; }
+.cinta[hidden] { display: none; }
+.cinta:hover, .cinta:focus-visible, .cinta[aria-expanded='true'] { height: 4.2rem; }
+.cinta.marcada { background: var(--boton); }
+.doble .cinta { right: auto; left: 50%; transform: translateX(-50%); }
+.sin-barras .cinta { top: 0; }
+.panel-marcas { position: fixed; top: calc(var(--alto-barra, 3.5rem) + 4.6rem); left: 50%; transform: translateX(-50%); z-index: 6; width: min(26rem, calc(100vw - 1.5rem)); border: 1px solid var(--linea); background: var(--fondo); box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2); }
 .paginas input { width: 4rem; min-height: 2.25rem; padding: 0.25rem; border: 1px solid var(--linea); border-radius: 0; background: var(--superficie); color: var(--texto); font: inherit; text-align: center; }
 .barra > .ajustes { border-top: 1px solid var(--linea); flex-wrap: wrap; justify-content: flex-start; gap: 0.25rem 2rem; max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; }
 .ajustes fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
@@ -588,6 +599,6 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
 }
 
 @media print {
-  .cabecera, .pie, .pie-lector, .barra, .indice, .numero, .ajustes-abajo, .cinta-pagina { display: none; }
+  .cabecera, .pie, .pie-lector, .barra, .indice, .numero, .ajustes-abajo, .cinta, .panel-marcas { display: none; }
   body { background: #fff; color: #000; }
 }
