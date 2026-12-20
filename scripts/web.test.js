@@ -275,7 +275,7 @@ test('La ficha enseña los temas en el idioma de la web', () => {
   assert.match(paginaFicha(obra, calcularDerechos(obra, 2026), 'en'), /<dd lang="en">Love · Marriage · Irony<\/dd>/);
 });
 
-test('La ficha avisa si la obra no está en el idioma de la web', () => {
+test('La ficha avisa si la obra solo se lee en un idioma y no es el de la web', () => {
   const traduccion = (idioma) => ({ idioma, titulo: idioma, resumen: idioma, traductor: { nombre: 'X' }, textos: [2] });
   const aviso = (idiomas, idioma) => {
     const [original, ...otros] = idiomas;
@@ -283,8 +283,10 @@ test('La ficha avisa si la obra no está en el idioma de la web', () => {
     return paginaFicha(obra, calcularDerechos(obra, 2026), idioma).match(/<p class="nota disponible"[^>]*>([^<]*)/)?.[1];
   };
   assert.equal(aviso(['de'], 'en'), 'Available in German only.');
-  assert.equal(aviso(['es', 'fr', 'it'], 'en'), 'Available in Spanish, French and Italian only.');
-  assert.equal(aviso(['en', 'fr', 'it'], 'es'), 'Disponible solo en inglés, francés e italiano.');
+  assert.equal(aviso(['it'], 'es'), 'Disponible solo en italiano.');
+  // Con varios idiomas no hace falta: ya están en el selector «Leer en» y en los datos
+  assert.equal(aviso(['es', 'fr', 'it'], 'en'), undefined);
+  assert.equal(aviso(['en', 'fr', 'it'], 'es'), undefined);
   assert.equal(aviso(['es', 'en'], 'en'), undefined);
 });
 
