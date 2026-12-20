@@ -313,6 +313,101 @@
     }
   }
 
+  // --- Mi cuaderno: los subrayados y las marcas de todos los libros, guardados en este navegador ---
+  const librosCuaderno = $('#libros-cuaderno');
+  if (librosCuaderno) {
+    const textos = librosCuaderno.dataset;
+    const leerLista = (clave) => {
+      try {
+        return JSON.parse(leer(clave) || '[]');
+      } catch {
+        return [];
+      }
+    };
+    const [abre, cierra] = document.documentElement.lang === 'es' ? ['«', '»'] : ['“', '”'];
+    const enOrden = (a, b) => Number(a.p.slice(2)) - Number(b.p.slice(2)) || (a.desde ?? a.parte) - (b.desde ?? b.parte);
+    /** Los libros con algo subrayado o marcado, del último que se tocó al primero. */
+    function librosGuardados() {
+      let claves = [];
+      try {
+        claves = Object.keys(localStorage).filter((clave) => clave.startsWith('barraca-libro-'));
+      } catch {
+        // Sin almacenamiento no hay cuaderno
+      }
+      return claves
+        .map((clave) => {
+          const idLibro = clave.slice('barraca-libro-'.length);
+          const libro = leerLista('libro-' + idLibro);
+          return { ...libro, idLibro, subrayados: leerLista('subrayados-' + idLibro).sort(enOrden), marcas: leerLista('marcas-' + idLibro).sort(enOrden) };
+        })
+        .filter((libro) => libro.enlace && (libro.subrayados.length || libro.marcas.length))
+        .sort((a, b) => (b.cuando || 0) - (a.cuando || 0));
+    }
+    const crear = (etiqueta, propiedades = {}, ...hijos) => {
+      const elemento = Object.assign(document.createElement(etiqueta), propiedades);
+      elemento.append(...hijos);
+      return elemento;
+    };
+    /** Una lista de citas: cada una lleva a su sitio del libro y se puede quitar. */
+    function listaDe(libro, tipo, quitar) {
+      return crear(
+        'ul',
+        { className: 'citas' },
+        ...libro[tipo].map((elemento) => {
+          const cita = tipo === 'subrayados' ? abre + elemento.texto + cierra : elemento.cita || textos.paginaMarcada;
+          const boton = crear('button', { type: 'button', className: 'quitar', textContent: '×', title: quitar });
+          boton.setAttribute('aria-label', quitar);
+          boton.addEventListener('click', () => {
+            const quedan = libro[tipo].filter((otro) => otro !== elemento);
+            if (quedan.length) guardar(`${tipo}-${libro.idLibro}`, JSON.stringify(quedan));
+            else borrar(`${tipo}-${libro.idLibro}`);
+            pintarCuaderno();
+          });
+          return crear('li', {}, crear('a', { href: `${libro.enlace}#${elemento.p}`, lang: libro.idioma, textContent: cita }), boton);
+        })
+      );
+    }
+    function pintarCuaderno() {
+      const libros = librosGuardados();
+      librosCuaderno.replaceChildren(
+        ...libros.map((libro) =>
+          crear(
+            'section',
+            { className: 'libro-cuaderno' },
+            crear('h2', { lang: libro.idioma }, crear('a', { href: libro.enlace, textContent: libro.titulo })),
+            crear('p', { className: 'autor', textContent: libro.autor }),
+            ...(libro.subrayados.length ? [crear('h3', { textContent: textos.subrayados }), listaDe(libro, 'subrayados', textos.quitarSubrayado)] : []),
+            ...(libro.marcas.length ? [crear('h3', { textContent: textos.marcas }), listaDe(libro, 'marcas', textos.quitarMarca)] : [])
+          )
+        )
+      );
+      $('.cuaderno .vacio').hidden = libros.length > 0;
+      $('#copiar-cuaderno').hidden = libros.length === 0;
+    }
+    pintarCuaderno();
+    // Todo en texto, para pegarlo en las notas o enviárselo
+    const copiar = $('#copiar-cuaderno');
+    copiar.addEventListener('click', async () => {
+      const texto = librosGuardados()
+        .map((libro) =>
+          [
+            `${libro.titulo}${libro.autor ? ' — ' + libro.autor : ''}`,
+            ...libro.subrayados.map((subrayado) => abre + subrayado.texto + cierra),
+            ...(libro.marcas.length ? ['', textos.marcas + ':', ...libro.marcas.map((marca) => '· ' + (marca.cita || textos.paginaMarcada))] : []),
+          ].join('\n')
+        )
+        .join('\n\n');
+      try {
+        await navigator.clipboard.writeText(texto);
+        const antes = copiar.textContent;
+        copiar.textContent = copiar.dataset.copiado;
+        setTimeout(() => (copiar.textContent = antes), 2000);
+      } catch {
+        // Sin permiso para copiar, no pasa nada
+      }
+    });
+  }
+
   // --- Lector ---
   const lectura = $('.lectura');
   if (!lectura) return;
@@ -394,6 +489,7 @@
   // y de la letra. Al desplazarse no hay pantallas: cada página son 1500 letras
   const LETRAS_POR_PAGINA = 1500;
   const inicios = []; // letras que hay antes de cada párrafo
+  const posiciones = new Map(parrafos.map((parrafo, i) => [parrafo, i])); // más rápido que buscarlo en la lista
   let letras = 0;
   for (const parrafo of parrafos) {
     inicios.push(letras);
@@ -411,19 +507,22 @@
     if (raiz.scrollHeight - window.innerHeight - window.scrollY < 2) return totalPaginas();
     const parrafo = parrafoActual();
     // Si el párrafo está a medias, contamos solo la parte ya leída
-    const posicion = inicios[parrafos.indexOf(parrafo)] + parteLeida(parrafo) * parrafo.textContent.length;
+    const posicion = inicios[posiciones.get(parrafo)] + parteLeida(parrafo) * parrafo.textContent.length;
     return Math.min(totalPaginas(), Math.floor(posicion / LETRAS_POR_PAGINA) + 1);
   }
-  function textoNumero() {
-    const ultima = Math.min(totalPaginas(), paginaActual() + hojas - 1);
-    return paginaActual() + (enPaginas() && ultima > paginaActual() ? '–' + ultima : '') + ' / ' + totalPaginas();
+  function textoNumero(pagina = paginaActual()) {
+    const ultima = Math.min(totalPaginas(), pagina + hojas - 1);
+    return pagina + (enPaginas() && ultima > pagina ? '–' + ultima : '') + ' / ' + totalPaginas();
   }
+  // Solo se toca el texto si cambia: cada cambio obliga al navegador a volver a medir la página
+  const poner = (elemento, texto) => elemento.textContent !== String(texto) && (elemento.textContent = texto);
   function mostrarPagina() {
     if (!parrafos.length) return;
-    $('#total-paginas').textContent = totalPaginas();
-    numero.textContent = textoNumero();
+    const pagina = paginaActual();
+    poner($('#total-paginas'), totalPaginas());
+    poner(numero, textoNumero(pagina));
     // Mientras se escribe en la casilla, no la cambiamos
-    if (document.activeElement !== casilla) casilla.value = paginaActual();
+    if (document.activeElement !== casilla && casilla.value !== String(pagina)) casilla.value = pagina;
     marcarSiHay();
   }
   function irAPagina(pagina) {
@@ -459,7 +558,8 @@
     const vista = window.visualViewport;
     const subirPie = () => {
       const tapado = document.activeElement === casilla ? window.innerHeight - vista.height - vista.offsetTop : 0;
-      $('.pie-lector').style.transform = tapado > 1 ? 'translateY(-' + tapado + 'px)' : '';
+      const mover = tapado > 1 ? 'translateY(-' + tapado + 'px)' : '';
+      if ($('.pie-lector').style.transform !== mover) $('.pie-lector').style.transform = mover;
     };
     if (vista) {
       vista.addEventListener('resize', subirPie);
@@ -501,7 +601,7 @@
   function paginaDe(marca) {
     const parrafo = document.getElementById(marca.p);
     if (enPaginas()) return lugarDe(marca) * hojas + 1;
-    const posicion = inicios[parrafos.indexOf(parrafo)] + marca.parte * parrafo.textContent.length;
+    const posicion = inicios[posiciones.get(parrafo)] + marca.parte * parrafo.textContent.length;
     return Math.min(totalPaginas(), Math.floor(posicion / LETRAS_POR_PAGINA) + 1);
   }
   /** Las primeras palabras de la página marcada, para reconocerla en la lista. */
@@ -515,6 +615,7 @@
   function guardarMarcas() {
     if (marcasLibro.length) guardar('marcas-' + id, JSON.stringify(marcasLibro));
     else borrar('marcas-' + id);
+    apuntarLibro();
   }
   /** La cinta, naranja si lo que se ve tiene marca. */
   function marcarSiHay() {
@@ -525,7 +626,7 @@
   }
   function pintarMarcas() {
     // En el orden del libro
-    marcasLibro.sort((a, b) => parrafos.indexOf(document.getElementById(a.p)) - parrafos.indexOf(document.getElementById(b.p)) || a.parte - b.parte);
+    marcasLibro.sort((a, b) => posiciones.get(document.getElementById(a.p)) - posiciones.get(document.getElementById(b.p)) || a.parte - b.parte);
     $('.sin-marcas').hidden = marcasLibro.length > 0;
     listaMarcas.replaceChildren(
       ...marcasLibro.map((marca) => {
@@ -571,10 +672,18 @@
     marcarSiHay();
   }
   if (parrafos.length) {
-    // La cinta cuelga justo bajo la barra, que mide distinto según la pantalla
-    const medirBarra = () => raiz.style.setProperty('--alto-barra', $('.barra').offsetHeight + 'px');
+    // La cinta cuelga justo bajo la barra, que mide distinto según la pantalla; la lista sale sobre el pie
+    const medirBarra = () => {
+      raiz.style.setProperty('--alto-barra', $('.barra').offsetHeight + 'px');
+      raiz.style.setProperty('--alto-pie', $('.pie-lector').offsetHeight + 'px');
+    };
     medirBarra();
     window.addEventListener('resize', medirBarra);
+    // En pantallas estrechas arriba taparía el final de los renglones: baja al pie, a la izquierda
+    const estrecha = matchMedia('(max-width: 47.99rem)');
+    const colocarCinta = () => (estrecha.matches ? $('.pie-fila').prepend(botonMarcas) : panelMarcas.before(botonMarcas));
+    colocarCinta();
+    estrecha.addEventListener('change', colocarCinta);
     botonMarcas.hidden = false;
     botonMarcas.addEventListener('click', () => abrirMarcas(panelMarcas.hidden));
     botonMarcar.addEventListener('click', () => {
@@ -582,7 +691,9 @@
       if (aqui.length) marcasLibro = marcasLibro.filter((marca) => !aqui.includes(marca));
       else {
         const parrafo = parrafoActual();
-        marcasLibro.push({ p: parrafo.id, parte: Number(parteLeida(parrafo).toFixed(5)) });
+        const marca = { p: parrafo.id, parte: Number(parteLeida(parrafo).toFixed(5)) };
+        marca.cita = citaDe(marca); // para reconocerla en «Mi cuaderno»
+        marcasLibro.push(marca);
       }
       guardarMarcas();
       pintarMarcas();
@@ -595,6 +706,144 @@
       }
     });
   }
+
+  // --- Subrayados ---
+  // Cada uno es un trozo de un párrafo: { p: id del párrafo, desde, hasta (letras desde su principio),
+  // texto }. Se guardan en este navegador, una lista por edición, y se reúnen en «Mi cuaderno»
+  let subrayados = [];
+  try {
+    subrayados = JSON.parse(leer('subrayados-' + id) || '[]').filter((subrayado) => document.getElementById(subrayado.p));
+  } catch {
+    // Si lo guardado está roto, se empieza sin subrayados
+  }
+  /** Apunta el libro para el cuaderno: título, autor, dirección y cuándo se tocó por última vez. */
+  function apuntarLibro() {
+    const { titulo, autor, enlace } = lectura.dataset;
+    guardar('libro-' + id, JSON.stringify({ titulo, autor, enlace, idioma: $('article').lang, cuando: Date.now() }));
+  }
+  function guardarSubrayados() {
+    if (subrayados.length) guardar('subrayados-' + id, JSON.stringify(subrayados));
+    else borrar('subrayados-' + id);
+    apuntarLibro();
+  }
+  /** Letras desde el principio del párrafo hasta un punto de dentro. */
+  function letrasHasta(parrafo, nodo, desplazamiento) {
+    const rango = document.createRange();
+    rango.setStart(parrafo, 0);
+    rango.setEnd(nodo, desplazamiento);
+    return rango.toString().length;
+  }
+  const claveDe = (subrayado) => `${subrayado.p}:${subrayado.desde}`;
+  /** Envuelve en <mark> las letras de un subrayado, aunque crucen cursivas o llamadas a notas. */
+  function pintarSubrayado(subrayado) {
+    const parrafo = document.getElementById(subrayado.p);
+    const recorrido = document.createTreeWalker(parrafo, NodeFilter.SHOW_TEXT);
+    const trozos = [];
+    let cuenta = 0;
+    for (let nodo; (nodo = recorrido.nextNode()); cuenta += nodo.length) {
+      if (cuenta + nodo.length > subrayado.desde && cuenta < subrayado.hasta) trozos.push([nodo, Math.max(0, subrayado.desde - cuenta), Math.min(nodo.length, subrayado.hasta - cuenta)]);
+    }
+    for (const [nodo, desde, hasta] of trozos) {
+      const rango = document.createRange();
+      rango.setStart(nodo, desde);
+      rango.setEnd(nodo, hasta);
+      const marca = document.createElement('mark');
+      marca.className = 'subrayado';
+      marca.dataset.subrayado = claveDe(subrayado);
+      rango.surroundContents(marca);
+    }
+  }
+  function despintarSubrayado(subrayado) {
+    for (const marca of document.querySelectorAll(`mark[data-subrayado="${claveDe(subrayado)}"]`)) marca.replaceWith(...marca.childNodes);
+    document.getElementById(subrayado.p).normalize();
+  }
+  /** Subraya un trozo; si toca otros subrayados del mismo párrafo, se juntan en uno. */
+  function subrayar({ p, desde, hasta }) {
+    const tocados = subrayados.filter((otro) => otro.p === p && otro.desde <= hasta && otro.hasta >= desde);
+    for (const otro of tocados) despintarSubrayado(otro);
+    desde = Math.min(desde, ...tocados.map((otro) => otro.desde));
+    hasta = Math.max(hasta, ...tocados.map((otro) => otro.hasta));
+    const nuevo = { p, desde, hasta, texto: document.getElementById(p).textContent.slice(desde, hasta).replace(/\s+/g, ' ').trim() };
+    subrayados = subrayados.filter((otro) => !tocados.includes(otro)).concat(nuevo);
+    pintarSubrayado(nuevo);
+    guardarSubrayados();
+  }
+  function quitarSubrayado(subrayado) {
+    despintarSubrayado(subrayado);
+    subrayados = subrayados.filter((otro) => otro !== subrayado);
+    guardarSubrayados();
+  }
+  for (const subrayado of subrayados) pintarSubrayado(subrayado);
+
+  // Un botón que flota junto a lo elegido: «Subrayar» al seleccionar texto, «Quitar el subrayado» al tocar uno
+  const flotante = Object.assign(document.createElement('button'), { type: 'button', className: 'flotante', hidden: true });
+  document.body.append(flotante);
+  let propuesta = null;
+  function mostrarFlotante(caja, accion) {
+    propuesta = accion;
+    flotante.textContent = accion.subrayar ? lectura.dataset.subrayar : lectura.dataset.quitarSubrayado;
+    flotante.hidden = false;
+    // Debajo de lo elegido, donde no estorba el menú del móvil; si no cabe, encima
+    const alto = flotante.offsetHeight;
+    const arriba = caja.bottom + 12 + alto < innerHeight - 8 ? caja.bottom + 12 : Math.max(8, caja.top - alto - 12);
+    const mitad = Math.min(innerWidth - flotante.offsetWidth / 2 - 8, Math.max(flotante.offsetWidth / 2 + 8, caja.left + caja.width / 2));
+    flotante.style.top = arriba + 'px';
+    flotante.style.left = mitad + 'px';
+  }
+  function esconderFlotante() {
+    propuesta = null;
+    flotante.hidden = true;
+  }
+  /** Si hay texto seleccionado en un párrafo del libro, ofrece subrayarlo (solo dentro de ese párrafo). */
+  function revisarSeleccion() {
+    const seleccion = window.getSelection();
+    if (seleccion.isCollapsed || !seleccion.rangeCount) {
+      if (propuesta?.subrayar) esconderFlotante();
+      return;
+    }
+    const rango = seleccion.getRangeAt(0);
+    const inicio = rango.startContainer.nodeType === Node.ELEMENT_NODE ? rango.startContainer : rango.startContainer.parentElement;
+    const parrafo = inicio.closest('[id^="p-"]');
+    if (!parrafo || !texto.contains(parrafo)) return esconderFlotante();
+    const letras = parrafo.textContent;
+    let desde = letrasHasta(parrafo, rango.startContainer, rango.startOffset);
+    let hasta = parrafo.contains(rango.endContainer) ? letrasHasta(parrafo, rango.endContainer, rango.endOffset) : letras.length;
+    while (desde < hasta && /\s/.test(letras[desde])) desde++;
+    while (hasta > desde && /\s/.test(letras[hasta - 1])) hasta--;
+    // Sin palabras cortadas: si la selección empieza o acaba a media palabra, se completa
+    while (desde > 0 && /[\p{L}\p{N}]/u.test(letras[desde - 1]) && /[\p{L}\p{N}]/u.test(letras[desde])) desde--;
+    while (hasta < letras.length && /[\p{L}\p{N}]/u.test(letras[hasta]) && /[\p{L}\p{N}]/u.test(letras[hasta - 1])) hasta++;
+    if (hasta - desde < 2) return esconderFlotante();
+    mostrarFlotante(rango.getBoundingClientRect(), { subrayar: { p: parrafo.id, desde, hasta } });
+  }
+  let esperaSeleccion;
+  document.addEventListener('selectionchange', () => {
+    clearTimeout(esperaSeleccion);
+    esperaSeleccion = setTimeout(revisarSeleccion, 250);
+  });
+  texto.addEventListener('click', (evento) => {
+    const marca = evento.target.closest('mark.subrayado');
+    if (!marca || !window.getSelection().isCollapsed) return;
+    const subrayado = subrayados.find((otro) => claveDe(otro) === marca.dataset.subrayado);
+    if (subrayado) mostrarFlotante(marca.getBoundingClientRect(), { quitar: subrayado });
+  });
+  // Se actúa al apretar, antes de que el navegador quite la selección
+  const usarFlotante = (evento) => {
+    evento.preventDefault();
+    if (!propuesta) return;
+    if (propuesta.subrayar) {
+      subrayar(propuesta.subrayar);
+      window.getSelection().removeAllRanges();
+    } else quitarSubrayado(propuesta.quitar);
+    esconderFlotante();
+  };
+  flotante.addEventListener('pointerdown', usarFlotante);
+  flotante.addEventListener('click', usarFlotante); // con el teclado
+  document.addEventListener('click', (evento) => {
+    if (propuesta?.quitar && !evento.target.closest('mark.subrayado, .flotante')) esconderFlotante();
+  });
+  document.addEventListener('keydown', (evento) => evento.key === 'Escape' && esconderFlotante());
+  window.addEventListener('scroll', () => propuesta?.quitar && esconderFlotante(), { passive: true });
 
   // Hace un cambio que mueve el texto, sin perder el punto de lectura
   function sinPerderElPunto(cambiar) {
@@ -675,10 +924,22 @@
     const avance = total > 0 ? Math.min(1, window.scrollY / total) : 0;
     $('.avance').style.transform = 'scaleX(' + avance + ')';
     mostrarPagina();
+    // El punto se guarda al pararse, no a cada movimiento: guardar es lento en el móvil y daba tirones
+    clearTimeout(guardarAlParar);
+    guardarAlParar = setTimeout(guardarDondeVa, 300);
+  }
+  let guardarAlParar;
+  function guardarDondeVa() {
+    if (enPaginas()) return;
     // En la primera pantalla no hay punto que guardar: quien vuelve al principio, empieza de nuevo
     if (window.scrollY > window.innerHeight) guardarPunto({ parrafo: parrafoActual(), parte: parteLeida(parrafoActual()) });
     else borrarPunto();
   }
+  // Si se cierra justo después de desplazarse, se guarda sin esperar
+  window.addEventListener('pagehide', () => {
+    clearTimeout(guardarAlParar);
+    guardarDondeVa();
+  });
   function borrarPunto() {
     borrar('punto-' + id);
     borrar('parte-' + id);
@@ -932,7 +1193,7 @@
 
   // Tocar a los lados pasa página; en el centro, muestra o esconde las barras
   lectura.addEventListener('click', (evento) => {
-    if (!enPaginas() || evento.target.closest('a, button, summary, input, select')) return;
+    if (!enPaginas() || evento.target.closest('a, button, summary, input, select, mark')) return;
     if (!window.getSelection().isCollapsed) return;
     if (evento.clientX < ancho * 0.25) pasar(-1);
     else if (evento.clientX > ancho * 0.75) pasar(1);

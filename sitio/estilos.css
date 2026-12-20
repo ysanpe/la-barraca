@@ -104,9 +104,11 @@
   --borde-papel: radial-gradient(ellipse at center, transparent 55%, rgb(130 90 40 / 0.22) 100%);
 }
 :is([data-tema='blanco'], [data-tema='oscuro'], [data-tema='negro']) { --papel: none; --borde-papel: none; }
+/* Sin bordes, fuera también la capa que los mezcla: mezclar toda la pantalla a cada movimiento da tirones en el móvil */
+:is([data-tema='blanco'], [data-tema='oscuro'], [data-tema='negro']) body::before { content: none !important; }
 body:has(> .lectura), .giro .cara { background-image: var(--papel); }
 /* En el móvil el texto ocupa casi todo el ancho: sin bordes tostados, para que no oscurezcan los renglones */
-@media (max-width: 47.99rem) { :root { --borde-papel: none; } }
+@media (max-width: 47.99rem) { :root { --borde-papel: none; } body::before { content: none !important; } }
 .giro :is(.derecha, .hoja .cara) { background-position: -50vw 0; } /* la hoja que gira lleva el mismo papel que la página */
 /* Los bordes van por encima del texto y de la hoja que gira, y por debajo de las barras */
 body:has(> .lectura)::before { content: ''; position: fixed; inset: 0; z-index: 4; pointer-events: none; background: var(--borde-papel); mix-blend-mode: multiply; }
@@ -349,6 +351,22 @@ th { font-weight: 700; }
 .perdido { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
 @media (min-width: 48rem) { .no-encontrada { grid-template-columns: 1fr 1fr; } }
 
+/* Mi cuaderno: un apartado por libro, con sus subrayados y sus marcas */
+.cuaderno .acciones:has(> [hidden]:only-child) { display: none; }
+.libro-cuaderno { max-width: 40rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--texto); }
+.libro-cuaderno h2 { margin: 0; font-size: 1.5rem; }
+.libro-cuaderno h2 a { color: var(--texto); text-decoration: none; }
+.libro-cuaderno h2 a:hover { color: var(--boton); }
+.libro-cuaderno .autor { margin: 0.25rem 0 0; font-size: 1rem; color: var(--suave); }
+.libro-cuaderno h3 { margin: 1.5rem 0 0.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
+.citas { margin: 0; padding: 0; list-style: none; }
+.citas li { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.6rem 0; }
+.citas a { flex: 1; padding: 0.15rem 0 0.15rem 0.9rem; border-left: 3px solid var(--boton); color: var(--texto); text-decoration: none; line-height: 1.55; }
+.citas a:hover { color: var(--boton); }
+.citas .quitar { width: 2.75rem; height: 2.75rem; margin-top: -0.6rem; border: 0; background: none; color: var(--suave); font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+.citas .quitar:hover { color: var(--texto); }
+.cuaderno .vacio { color: var(--suave); }
+
 /* Sobre el proyecto: cada título a la izquierda y su texto a la derecha */
 .acerca h1 { margin-bottom: 2.5rem; }
 .acerca h2 { border-top: 1px solid var(--texto); padding-top: 1.25rem; margin-top: 2rem; }
@@ -432,6 +450,11 @@ th { font-weight: 700; }
 .lista-marcas .ir span { color: var(--suave); font-variant-numeric: tabular-nums; margin-right: 0.5rem; }
 .lista-marcas .quitar { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--suave); font-size: 1.4rem; cursor: pointer; }
 .lista-marcas .quitar:hover { color: var(--texto); }
+.panel-marcas .ir-cuaderno { margin: 0.9rem 0 0; font-size: 0.92rem; }
+/* Subrayados: como de rotulador, de arriba abajo de las letras */
+mark.subrayado { color: inherit; background: color-mix(in srgb, var(--boton) 35%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
+.flotante { position: fixed; z-index: 7; transform: translateX(-50%); min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 0; background: var(--texto); color: var(--fondo); font: inherit; font-size: 0.95rem; box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.25); cursor: pointer; }
+.flotante[hidden] { display: none; }
 /* Cinta sobre la página marcada, como la de un libro */
 /* Marcapáginas: una cinta que cuelga bajo la barra, entre las dos páginas (o a la derecha si
    se ve una sola). Pálida si la página no tiene marca, naranja si la tiene. Abre la lista de marcas */
@@ -441,6 +464,10 @@ th { font-weight: 700; }
 .cinta.marcada { background: var(--boton); }
 .doble .cinta { right: auto; left: 50%; transform: translateX(-50%); }
 .sin-barras .cinta { top: 0; }
+.pie-fila .cinta { position: static; grid-column: 1; grid-row: 1; justify-self: start; align-self: start; transform: none; background: color-mix(in srgb, var(--boton) 40%, var(--texto)); width: 1.3rem; height: 2.3rem; margin-left: 0.9rem; }
+.pie-fila .cinta:hover, .pie-fila .cinta:focus-visible, .pie-fila .cinta[aria-expanded='true'] { height: 2.7rem; }
+.pie-fila .cinta.marcada { background: var(--boton); }
+@media (max-width: 47.99rem) { body .panel-marcas { top: auto; bottom: calc(var(--alto-pie, 3rem) + 0.5rem); } }
 .panel-marcas { position: fixed; top: calc(var(--alto-barra, 3.5rem) + 4.6rem); left: 50%; transform: translateX(-50%); z-index: 6; width: min(26rem, calc(100vw - 1.5rem)); border: 1px solid var(--linea); background: var(--fondo); box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2); }
 .paginas input { width: 4rem; min-height: 2.25rem; padding: 0.25rem; border: 1px solid var(--linea); border-radius: 0; background: var(--superficie); color: var(--texto); font: inherit; text-align: center; }
 .barra > .ajustes { border-top: 1px solid var(--linea); flex-wrap: wrap; justify-content: flex-start; gap: 0.25rem 2rem; max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; }
@@ -599,6 +626,7 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
 }
 
 @media print {
-  .cabecera, .pie, .pie-lector, .barra, .indice, .numero, .ajustes-abajo, .cinta, .panel-marcas { display: none; }
+  .cabecera, .pie, .pie-lector, .barra, .indice, .numero, .ajustes-abajo, .cinta, .panel-marcas, .flotante { display: none; }
+  mark.subrayado { background: none; text-decoration: underline; }
   body { background: #fff; color: #000; }
 }

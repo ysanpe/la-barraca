@@ -7,7 +7,7 @@ const path = require('node:path');
 const { calcularDerechos } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
 const { crearLibro, edicionesDe } = require('./libros.js');
-const { esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada } = require('./web.js');
+const { esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaCuaderno, paginaNoEncontrada } = require('./web.js');
 
 const LOVECRAFT = { nombre: 'Lovecraft, H. P.', nacimiento: 1890, muerte: 1937 };
 const BISHOP = { nombre: 'Bishop, Zealia', nacimiento: 1897, muerte: 1968 };
@@ -179,7 +179,7 @@ test('El lector de una traducción dice quién la hizo, de dónde sale y guarda 
   const incompleta = { ...francesa, incompleta: true };
   assert.match(paginaLector(TRADUCIDA, crearLibro(incompleta, 'Un.'), 'es', incompleta), /Traducción de Anne Dupont\. Se salta algunos pasajes/);
   // El original sigue como siempre: los puntos ya guardados valen
-  assert.match(paginaLector(TRADUCIDA, crearLibro(original, 'One.')), /data-obra="1">/);
+  assert.match(paginaLector(TRADUCIDA, crearLibro(original, 'One.')), /data-obra="1" /);
 });
 
 test('En el inicio, una obra traducida sale una vez y se encuentra por todos sus idiomas y títulos', () => {
@@ -205,6 +205,7 @@ test('Las páginas en inglés no tienen textos en español y enlazan con su vers
     'leer/1-prueba.html': lector(obra, 'One.\n\n    II.\n\nTwo.', 'en'),
     'acerca.html': paginaAcerca('en'),
     'contacto.html': paginaContacto('en'),
+    'cuaderno.html': paginaCuaderno('en'),
     '404.html': paginaNoEncontrada('en'),
   };
   for (const [ruta, html] of Object.entries(paginas)) {
@@ -429,4 +430,14 @@ test('El código de la web se puede leer, sin errores de escritura', () => {
   const vm = require('node:vm');
   // Un error así deja todas las páginas sin botones, y las demás pruebas no lo notan
   assert.doesNotThrow(() => new vm.Script(fs.readFileSync(path.join(__dirname, '..', 'sitio', 'sitio.js'), 'utf-8')));
+});
+
+test('Mi cuaderno tiene su página, no sale en los buscadores y se enlaza desde la cabecera', () => {
+  const html = paginaCuaderno();
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(html, /<h1>Mi cuaderno<\/h1>/);
+  assert.match(html, /<div id="libros-cuaderno"[^>]*data-subrayados="Subrayados"/);
+  assert.match(html, /<a class="icono" id="enlace-cuaderno" href="\/cuaderno" aria-label="Mi cuaderno"[^>]*aria-current="page">/);
+  assert.match(paginaInicio([crearObra()]), /id="enlace-cuaderno" href="\/cuaderno"/);
+  assert.match(lector(crearObra(), 'Uno.'), /data-subrayar="Subrayar" data-quitar-subrayado="Quitar el subrayado"/);
 });
