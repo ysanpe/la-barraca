@@ -1,0 +1,29 @@
+Copia de la ficha de Wikimedia Commons de chopin-nocturno-op9-2.mp3, consultada el 20-12-2026.
+Sirve de prueba de la licencia que tenía la grabación ese día.
+
+Página: https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg
+Revisión de la página: 857612169, del 2024-03-04T00:47:10Z
+Archivo original: https://upload.wikimedia.org/wikipedia/commons/0/04/Chopin_Nocturne_No._2_in_E_Flat_Major%2C_Op._9.ogg
+Subido el 2014-08-13T15:11:44Z; 2193822 bytes; SHA-1 2c27d9180690551cb8c4e05a5b69a92026f6fff9
+Intérprete o autor según Commons: Peter Johnston
+Licencia según Commons: CC0 (Creative Commons Zero, Public Domain Dedication)
+
+El MP3 de La Barraca es la versión que genera Commons a partir de ese archivo original.
+La respuesta completa de la API de Commons está en chopin-nocturno-op9-2.json.
+
+--- Texto de la página (wikitexto), tal como estaba ---
+
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|Nocturne No. 2 in E-flat Major, Op. 9}}
+|Source         ={{Musopen|http://musopen.org/music/352/}}
+|Author         = Peter Johnston
+|Date           =
+|Permission     =
+|other_versions =
+}}
+== {{int:license-header}} ==
+{{Cc-zero}}
+
+[[Category:Audio files of Nocturnes, Op. 9 by Frédéric Chopin|2]]
+[[Category:Compositions in E-flat major]]

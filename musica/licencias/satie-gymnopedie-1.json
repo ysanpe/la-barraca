@@ -1,0 +1,118 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "normalized": [
+      {
+        "fromencoded": false,
+        "from": "File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+        "to": "File:Erik Satie - gymnopedies - la 1 ere. lent et douloureux.ogg"
+      }
+    ],
+    "pages": [
+      {
+        "pageid": 3432550,
+        "ns": 6,
+        "title": "File:Erik Satie - gymnopedies - la 1 ere. lent et douloureux.ogg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "timestamp": "2008-01-21T19:04:12Z",
+            "user": "Raul654",
+            "size": 3696351,
+            "width": 0,
+            "height": 0,
+            "duration": 183.58857142857144,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3432550",
+            "sha1": "96b2343c81047abd9723488d8540b5a2af688233",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2008-01-21 19:04:12",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Erik Satie - gymnopedies - la 1 ere. lent et douloureux",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "PD-author|Robin Alciatore|Audio files of classical music for piano|Audio files of music by Erik Satie|Gymnopédie lent et douloureux",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "Gymnopédies - la 1ére. lent et douloureux",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "circa 2008<div style=\"display: none;\">date QS:P,+2008-00-00T00:00:00Z/9,P1480,Q5727902</div>",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://www.musopen.com\">http://www.musopen.com</a>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "Robin Alciatore",
+                "source": "commons-desc-page"
+              },
+              "Permission": {
+                "value": "<p>Public domain music from musopen.com\n</p><p><i>Q: What restrictions are there for the music downloaded from this site, can I edit it? Share it? Use it for a film project? A: The music on this site is given a public domain license, therefore, there are technically no restrictions on what you do with it. We do ask, out of courtesy, two things. One, that you do not directly sell our recordings for profit, as a great amount of work has been donated to this project, and for the benefit of the public, not profit. Two, we ask that any commercial or derived works attribute Musopen somewhere, to give credit to this project. And for all the film students emailing, yes you may use it in your film, you can then sell the film, containing our music. It's in the public domain after all. </i> -- <a rel=\"nofollow\" class=\"external free\" href=\"http://www.musopen.com/faq.html\">http://www.musopen.com/faq.html</a>\n</p>\nMusopen has requested in-line attribution in any article this file is used in.",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseShortName": {
+                "value": "Public domain",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Public domain",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Copyrighted": {
+                "value": "False",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "pd",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ],
+        "revisions": [
+          {
+            "revid": 1232019273,
+            "parentid": 1227003910,
+            "user": "SchlurcherBot",
+            "timestamp": "2026-06-15T21:35:36Z"
+          }
+        ]
+      }
+    ]
+  }
+}

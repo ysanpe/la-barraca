@@ -8,6 +8,7 @@ y que sus grabaciones no se vendan.
 Fuente: https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg
 Archivo: versión MP3 que genera Wikimedia Commons a partir del original en Ogg Vorbis.
 Descargado el 20-12-2026.
+Prueba de la licencia: copia de la ficha de Commons de ese día en musica/licencias/satie-gymnopedie-1.txt
 
 chopin-nocturno-op9-2.mp3
 
@@ -17,6 +18,7 @@ Grabación: Musopen, cedida al dominio público con la licencia CC0 (plantilla c
 Fuente: https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg
 Archivo: versión MP3 que genera Wikimedia Commons a partir del original en Ogg Vorbis.
 Descargado el 20-12-2026.
+Prueba de la licencia: copia de la ficha de Commons de ese día en musica/licencias/chopin-nocturno-op9-2.txt
 
 chopin-nocturno-op72-1.mp3
 
@@ -27,3 +29,4 @@ Grabación: Musopen, proyecto «Set Chopin Free» (h. 2014), cedida al dominio p
 Fuente: https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac
 Archivo: versión MP3 que genera Wikimedia Commons a partir del original en FLAC.
 Descargado el 20-12-2026.
+Prueba de la licencia: copia de la ficha de Commons de ese día en musica/licencias/chopin-nocturno-op72-1.txt
