@@ -32,6 +32,7 @@ const es = {
   generos: { prosa: 'Prosa', poesia: 'Poesía', teatro: 'Teatro' },
   todas: 'Todas',
   idioma: 'Idioma',
+  disponibleEn: 'Disponible en',
   todosIdiomas: 'Todos',
   // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
   // Encima de la primera portada: en la primera visita y con un libro a medias
@@ -168,6 +169,7 @@ const en = {
   generos: { prosa: 'Prose', poesia: 'Poetry', teatro: 'Drama' },
   todas: 'All',
   idioma: 'Language',
+  disponibleEn: 'Available in',
   todosIdiomas: 'All',
   paraEmpezar: 'A good place to start',
   sigueLeyendo: 'Continue reading',

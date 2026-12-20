@@ -351,6 +351,14 @@ ${tarjetas.join('\n')}
  * Para elegir en qué idioma leer, si la obra tiene traducciones. sitio.js lo
  * muestra y cambia el enlace del botón; sin JavaScript quedan los enlaces.
  */
+/** Idiomas en que se puede leer la obra en la web: el original primero y luego las traducciones. */
+function idiomasDisponibles(obra, idioma) {
+  const t = IDIOMAS[idioma];
+  const [original, ...traducciones] = edicionesDe(obra);
+  const otros = traducciones.map(({ idiomas: [codigo] }) => nombreIdioma(codigo, idioma)).sort((a, b) => a.localeCompare(b, idioma));
+  return [t.idiomaOriginal(nombreIdioma(original.idiomas[0], idioma)), ...otros].join(' · ');
+}
+
 function selectorIdioma(obra, base, idioma) {
   const t = IDIOMAS[idioma];
   const [original, ...traducciones] = edicionesDe(obra);
@@ -424,7 +432,7 @@ ${notaPrejuicios}
 <dl class="datos">
 <dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, idioma).join(', '))}</dd>
 <dt>${t.genero}</dt><dd>${t.generos[generoDe(obra)]}</dd>
-<dt>${t.idioma}</dt><dd>${escaparHtml(obra.idiomas.map((codigo) => nombreIdioma(codigo, idioma)).join(', '))}</dd>
+<dt>${t.disponibleEn}</dt><dd>${escaparHtml(idiomasDisponibles(obra, idioma))}</dd>
 ${temas ? `<dt>${t.temas}</dt><dd lang="${idioma === 'es' ? 'es' : 'en'}">${escaparHtml(temas)}</dd>` : ''}
 <dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${nombreFuente(obra.fuente) === 'Wikisource' ? 'Wikisource' : t.libroDeGutenberg(obra.id)}</a></dd>
 </dl>
