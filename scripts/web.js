@@ -58,7 +58,7 @@ const PIEZAS = [
 const botonMusica = (t) =>
   `<span class="musica"><button class="icono" id="boton-musica" type="button" aria-expanded="false" aria-controls="menu-musica" aria-label="${t.musicaFondo}" title="${t.musicaFondo}" data-piezas="${escaparHtml(JSON.stringify(PIEZAS.map(({ nombre, ...pieza }) => pieza)))}" hidden>` +
   '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><ellipse cx="9" cy="17.5" rx="4.2" ry="3.1" transform="rotate(-22 9 17.5)"/><path d="M12.9 16.4V3"/><path class="tachado" d="M3.5 3.5l17 17"/></svg></button>' +
-  `<span class="menu-musica" id="menu-musica" role="group" aria-label="${t.musicaFondo}" hidden>${PIEZAS.map(({ archivo, nombre }) => `<button type="button" aria-pressed="false" data-archivo="${archivo}">${t[nombre]}</button>`).join('')}<button type="button" class="parar" data-archivo="">${t.pararMusica}</button></span></span>`;
+  `<span class="menu-musica" id="menu-musica" role="group" aria-label="${t.musicaFondo}" hidden>${PIEZAS.map(({ archivo, nombre }) => `<button type="button" aria-pressed="false" data-archivo="${archivo}">${t[nombre]}</button>`).join('')}<label class="volumen" hidden><span>${t.volumen}</span><input type="range" id="volumen-musica" min="0.05" max="1" step="0.05" value="1" autocomplete="off"></label><button type="button" class="parar" data-archivo="">${t.pararMusica}</button></span></span>`;
 
 const ESCENARIO = fs.readFileSync(path.join(RAIZ, 'sitio', 'escenario.svg'), 'utf-8').trim();
 
@@ -413,10 +413,10 @@ function lecturaDe(obra) {
 }
 
 function paginaFicha(obra, derechos, idioma = 'es') {
-  // Tiempo de lectura de cada edición: se ve el del idioma que se elige en «Leer en»
+  // Tiempo de lectura de cada edición, encima del resumen: se ve el del idioma que se elige en «Leer en»
   const minutos = Object.entries(lecturaDe(obra));
   const lectura = minutos.length
-    ? `<dt>${IDIOMAS[idioma].lectura}</dt><dd class="duracion">${minutos.map(([codigo, cuantos], i) => `<span data-codigo="${codigo}"${i ? ' hidden' : ''}>${IDIOMAS[idioma].duracion(cuantos)}</span>`).join('')}</dd>\n`
+    ? `<p class="nota duracion">${minutos.map(([codigo, cuantos], i) => `<span data-codigo="${codigo}"${i ? ' hidden' : ''}>${IDIOMAS[idioma].lectura(IDIOMAS[idioma].duracion(cuantos))}</span>`).join('')}</p>\n`
     : '';
   const t = IDIOMAS[idioma];
   const ruta = `obras/${nombreArchivo(obra)}`;
@@ -461,7 +461,7 @@ ${encabezado}
 </header>
 ${portada}
 <div class="presentacion">
-${disponible}${resumen}
+${lectura}${disponible}${resumen}
 ${notaPrejuicios}
 <p class="acciones"><a class="boton principal" href="${base}leer/${nombreObra(obra)}" data-leer="${obra.id}" data-seguir="${t.seguirLeyendo}">${t.leer}</a>${selectorIdioma(obra, base, idioma)}${escuchar}</p>
 </div>
@@ -478,7 +478,7 @@ ${notaPrejuicios}
 <dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, idioma).join(', '))}</dd>
 <dt>${t.genero}</dt><dd>${t.generos[generoDe(obra)]}</dd>
 <dt>${t.disponibleEn}</dt><dd>${escaparHtml(idiomasDisponibles(obra, idioma))}</dd>
-${lectura}${temas ? `<dt>${t.temas}</dt><dd lang="${idioma === 'es' ? 'es' : 'en'}">${escaparHtml(temas)}</dd>` : ''}
+${temas ? `<dt>${t.temas}</dt><dd lang="${idioma === 'es' ? 'es' : 'en'}">${escaparHtml(temas)}</dd>` : ''}
 <dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${nombreFuente(obra.fuente) === 'Wikisource' ? 'Wikisource' : t.libroDeGutenberg(obra.id)}</a></dd>
 </dl>
 </div>
@@ -572,12 +572,12 @@ ${traduccion ? `<p>${t.derechosTraduccion(traductor)}</p>\n` : ''}<p>${t.procede
 </div>
 </main>
 <div class="pie-lector">
-<div class="panel-marcas" id="panel-marcas" hidden><button class="boton" id="marcar" type="button" data-marcar="${t.marcarPagina}" data-quitar="${t.quitarMarcaPagina}">${t.marcarPagina}</button><p class="sin-marcas">${t.sinMarcas}</p><ol class="lista-marcas" data-pagina="${t.paginaCorta}" data-quitar="${t.quitarMarca}"></ol></div>
 <span class="avance" aria-hidden="true"></span>
-<div class="pie-fila"><button class="icono" id="abrir-marcas" type="button" aria-label="${t.marcas}" aria-expanded="false" aria-controls="panel-marcas" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+<div class="pie-fila">
 <form class="paginas" hidden><label for="pagina">${t.pagina}</label><input id="pagina" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-label="${t.irAPagina}"><span>${t.dePaginas} <span id="total-paginas"></span></span></form></div>
 </div>
-<div class="cinta-pagina" aria-hidden="true"></div>`,
+<button class="cinta" id="abrir-marcas" type="button" aria-label="${t.marcas}" title="${t.marcas}" aria-expanded="false" aria-controls="panel-marcas" hidden></button>
+<div class="panel-marcas" id="panel-marcas" hidden><button class="boton" id="marcar" type="button" data-marcar="${t.marcarPagina}" data-quitar="${t.quitarMarcaPagina}">${t.marcarPagina}</button><p class="sin-marcas">${t.sinMarcas}</p><ol class="lista-marcas" data-pagina="${t.paginaCorta}" data-quitar="${t.quitarMarca}"></ol></div>`,
   });
 }
 
