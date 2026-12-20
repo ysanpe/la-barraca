@@ -95,7 +95,7 @@ test('EE. UU.: libre a los 95 años de publicarse, el 1 de enero siguiente', () 
 });
 
 test('EE. UU.: una obra de 1931 a 1963 sin renovar es libre; si Gutenberg dice que está protegida, manda eso', () => {
-  assert.deepEqual(calcularDerechos({ ...obra([LOVECRAFT], false, 1936), eeuu: 'sin-renovar' }, ANIO).eeuu, { libre: true, desde: null, motivo: 'sin-renovar' });
+  assert.deepEqual(calcularDerechos({ ...obra([LOVECRAFT], false, 1936), eeuu: 'sin-renovar' }, ANIO).eeuu, { libre: true, desde: 1965, motivo: 'sin-renovar' });
   assert.equal(calcularDerechos(obra([LOVECRAFT], true, 1900), ANIO).eeuu.libre, false);
 });
 
