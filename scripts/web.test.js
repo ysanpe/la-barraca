@@ -115,6 +115,13 @@ test('La nota sobre prejuicios solo aparece en las obras marcadas, en cada idiom
   }
 });
 
+test('Los datos de la ficha dicen en qué idiomas se puede leer la obra, con el original primero', () => {
+  const ficha = (obra, idioma) => paginaFicha(obra, calcularDerechos(obra, 2026), idioma);
+  assert.match(ficha(TRADUCIDA), /<dt>Disponible en<\/dt><dd>Inglés \(original\) · Español · Francés<\/dd>/);
+  assert.match(ficha(TRADUCIDA, 'en'), /<dt>Available in<\/dt><dd>English \(original\) · French · Spanish<\/dd>/);
+  assert.match(ficha(crearObra()), /<dt>Disponible en<\/dt><dd>[^<·]+ \(original\)<\/dd>/);
+});
+
 test('La ficha dice de dónde viene el texto: Project Gutenberg o Wikisource', () => {
   const fuente = (obra) => paginaFicha(obra, calcularDerechos(obra, 2026), 'es').match(/<dt>Fuente<\/dt><dd>(.*?)<\/dd>/)[1];
   assert.match(fuente(crearObra({ id: 5, fuente: 'https://www.gutenberg.org/ebooks/5' })), />Project Gutenberg, libro 5</);
