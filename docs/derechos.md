@@ -2,7 +2,9 @@
 
 Comprobado el 2026-12-20 con `node scripts/derechos.js`, que escribe este archivo. No lo edites a mano: los datos salen de `datos/catalogo.json` y `colecciones/publicacion.json`.
 
-96 obras y 49 traducciones. Solo se publica lo que es libre a la vez en los tres territorios:
+Se han revisado 96 obras y 49 traducciones. Se publican las 96 obras y 48 de las 49 traducciones. Las filas con «No» en la columna «Se publica» esperan a ser libres.
+
+Solo se publica lo que es libre a la vez en los tres territorios:
 
 - **UE:** 70 años desde la muerte de la última persona autora o traductora, contados desde el 1 de enero siguiente.
 - **España:** igual, pero 80 años si murió antes del 7 de diciembre de 1987.

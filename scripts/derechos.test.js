@@ -141,6 +141,15 @@ test('Cada obra y traducción del catálogo dice cuándo se publicó y en qué s
   assert.deepEqual(faltan, []);
 });
 
+test('El README da el mismo número de obras y traducciones que el registro publica', () => {
+  const texto = fs.readFileSync(RUTA_REGISTRO, 'utf-8');
+  const [, obras, traducciones] = texto.match(/Se publican (?:las )?(\d+)[^.]*? obras y (?:las )?(\d+)/);
+  for (const [archivo, patron] of [['README.md', /\*\*(\d+) obras y (\d+) traducciones\*\*/], ['README.en.md', /\*\*(\d+) works and (\d+) translations\*\*/]]) {
+    const [, enReadme, traduccionesReadme] = fs.readFileSync(require.resolve(`../${archivo}`), 'utf-8').match(patron);
+    assert.deepEqual([enReadme, traduccionesReadme], [obras, traducciones], archivo);
+  }
+});
+
 test('docs/derechos.md está al día con el catálogo', () => {
   const catalogo = JSON.parse(fs.readFileSync(require.resolve('../datos/catalogo.json'), 'utf-8'));
   assert.ok(catalogo.derechosComprobados, 'falta ejecutar node scripts/derechos.js');
