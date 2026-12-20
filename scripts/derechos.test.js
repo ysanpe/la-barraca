@@ -2,7 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calcularDerechos, calcularDerechosTraduccion } = require('./derechos.js');
+const fs = require('node:fs');
+const { calcularDerechos, calcularDerechosTraduccion, registro, PUBLICACION, RUTA_REGISTRO } = require('./derechos.js');
 
 // Fijamos el año para que las pruebas den lo mismo dentro de 20 años
 const ANIO = 2026;
@@ -12,9 +13,9 @@ const BISHOP = { nombre: 'Bishop, Zealia', nacimiento: 1897, muerte: 1968 };
 const PRICE = { nombre: 'Price, E. Hoffmann', nacimiento: 1898, muerte: 1988 };
 const LORCA = { nombre: 'García Lorca, Federico', nacimiento: 1898, muerte: 1936 };
 
-/** Crea una obra mínima con los autores indicados. */
-function obra(autores, copyright = false) {
-  return { autores, copyright };
+/** Crea una obra mínima con los autores indicados, publicada en 1928 salvo que se diga otra cosa. */
+function obra(autores, copyright = false, publicada = 1928) {
+  return { autores, copyright, publicada };
 }
 
 test('Lovecraft (†1937): libre en la UE desde 2008 y en España desde 2018', () => {
@@ -23,7 +24,7 @@ test('Lovecraft (†1937): libre en la UE desde 2008 y en España desde 2018', (
     revisarAMano: false,
     ue: { libre: true, desde: 2008 },
     espana: { libre: true, desde: 2018 },
-    eeuu: { libre: true, desde: null },
+    eeuu: { libre: true, desde: 2024, motivo: 'publicacion' },
   });
 });
 
@@ -87,13 +88,48 @@ test('Una traducción no es libre hasta que lo son la obra y el trabajo de quien
   assert.equal(traducir(antiguo, null).eeuu.libre, null);
 });
 
-test('EE. UU. depende del campo "copyright" de Gutenberg', () => {
-  assert.equal(calcularDerechos(obra([LOVECRAFT], false), ANIO).eeuu.libre, true);
-  assert.equal(calcularDerechos(obra([LOVECRAFT], true), ANIO).eeuu.libre, false);
+test('EE. UU.: libre a los 95 años de publicarse, el 1 de enero siguiente', () => {
+  assert.deepEqual(calcularDerechos(obra([LOVECRAFT], false, 1930), ANIO).eeuu, { libre: true, desde: 2026, motivo: 'publicacion' });
+  assert.deepEqual(calcularDerechos(obra([LOVECRAFT], false, 1931), ANIO).eeuu, { libre: false, desde: 2027, motivo: 'publicacion' });
+  assert.equal(calcularDerechos(obra([LOVECRAFT], false, 1931), 2027).eeuu.libre, true);
+});
 
-  const sinDato = calcularDerechos(obra([LOVECRAFT], null), ANIO);
+test('EE. UU.: una obra de 1931 a 1963 sin renovar es libre; si Gutenberg dice que está protegida, manda eso', () => {
+  assert.deepEqual(calcularDerechos({ ...obra([LOVECRAFT], false, 1936), eeuu: 'sin-renovar' }, ANIO).eeuu, { libre: true, desde: null, motivo: 'sin-renovar' });
+  assert.equal(calcularDerechos(obra([LOVECRAFT], true, 1900), ANIO).eeuu.libre, false);
+});
+
+test('EE. UU.: sin año de publicación no se sabe, y se revisa a mano', () => {
+  const sinDato = calcularDerechos(obra([LOVECRAFT], false, null), ANIO);
   assert.equal(sinDato.eeuu.libre, null);
   assert.equal(sinDato.revisarAMano, true);
+});
+
+test('EE. UU.: una traducción reciente no es libre aunque la obra lo sea', () => {
+  const traductor = { nombre: 'Antiguo', nacimiento: 1850, muerte: 1900 };
+  assert.deepEqual(calcularDerechosTraduccion(obra([LORCA]), { traductor, publicada: 1931 }, ANIO).eeuu, { libre: false, desde: 2027, motivo: 'publicacion' });
+  assert.equal(calcularDerechosTraduccion(obra([LORCA]), { traductor, publicada: 1899 }, ANIO).eeuu.libre, true);
+});
+
+test('Cada obra y traducción del catálogo dice cuándo se publicó y en qué se basa', () => {
+  const catalogo = JSON.parse(fs.readFileSync(require.resolve('../datos/catalogo.json'), 'utf-8'));
+  const faltan = [];
+  for (const unaObra of catalogo.obras) {
+    const datos = PUBLICACION.obras[unaObra.id];
+    if (!Number.isInteger(datos?.publicada) || !datos.prueba) faltan.push(unaObra.titulo);
+    for (const traduccion of unaObra.traducciones ?? []) {
+      const suyos = PUBLICACION.traducciones[`${unaObra.id}-${traduccion.idioma}`];
+      if (!Number.isInteger(suyos?.publicada) || !suyos.prueba) faltan.push(traduccion.titulo);
+    }
+  }
+  assert.deepEqual(faltan, []);
+});
+
+test('docs/derechos.md está al día con el catálogo', () => {
+  const catalogo = JSON.parse(fs.readFileSync(require.resolve('../datos/catalogo.json'), 'utf-8'));
+  assert.ok(catalogo.derechosComprobados, 'falta ejecutar node scripts/derechos.js');
+  // Sin fijarse en los saltos de línea: en Windows, git puede guardarlo con CRLF
+  assert.equal(fs.readFileSync(RUTA_REGISTRO, 'utf-8').replace(/\r\n/g, '\n'), registro(catalogo, catalogo.derechosComprobados), 'ejecuta node scripts/derechos.js');
 });
 
 test('Si no se sabe cuándo murió alguien, solo se acepta lo publicado antes de 1860', () => {

@@ -24,6 +24,7 @@ const crearObra = (cambios = {}) => ({
   audio: null,
   fuente: 'https://www.gutenberg.org/ebooks/1',
   copyright: false,
+  publicada: 1928,
   ...cambios,
 });
 
@@ -38,7 +39,8 @@ test('Solo se publica lo que es libre en los tres territorios y sin dudas', () =
   assert.equal(publicable({ autores: [LOVECRAFT, BISHOP] }, 2040), false);
   assert.equal(publicable({ autores: [LOVECRAFT, BISHOP] }, 2049), true);
   assert.equal(publicable({ copyright: true }), false);
-  assert.equal(publicable({ copyright: null }), false);
+  assert.equal(publicable({ publicada: null }), false); // sin año, EE. UU. no se sabe
+  assert.equal(publicable({ publicada: 1931 }), false); // en 2026, aún protegida en EE. UU.
   assert.equal(publicable({ autores: [] }), false);
 });
 
@@ -318,12 +320,12 @@ test('El teatro usa los nombres de los actos como títulos, sin número', () => 
 });
 
 test('En las obras muy antiguas no se da un año de entrada en el dominio público', () => {
-  const ficha = (muerte) => {
-    const obra = crearObra({ autores: [{ nombre: 'X', nacimiento: null, muerte }] });
+  const ficha = (muerte, publicada = 1928) => {
+    const obra = crearObra({ autores: [{ nombre: 'X', nacimiento: null, muerte }], publicada });
     return paginaFicha(obra, calcularDerechos(obra, 2026));
   };
   assert.match(ficha(1920), /Dominio público desde 1991/);
-  assert.doesNotMatch(ficha(1681), /Dominio público desde/);
+  assert.doesNotMatch(ficha(1681, 1636), /Dominio público desde/);
 });
 
 test('Cada pieza de música existe y tiene su procedencia anotada', () => {

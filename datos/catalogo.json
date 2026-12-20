@@ -88,7 +88,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1909,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -120,7 +121,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2020,
+              "motivo": "publicacion"
             }
           }
         },
@@ -152,7 +154,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1918,
+              "motivo": "publicacion"
             }
           }
         }
@@ -212,7 +215,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1982,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -243,7 +247,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1987,
+              "motivo": "publicacion"
             }
           }
         },
@@ -274,7 +279,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1986,
+              "motivo": "publicacion"
             }
           }
         }
@@ -330,7 +336,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2021,
+          "motivo": "publicacion"
         }
       }
     },
@@ -387,7 +394,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1914,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -420,7 +428,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1917,
+              "motivo": "publicacion"
             }
           }
         }
@@ -481,7 +490,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1943,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -512,7 +522,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1950,
+              "motivo": "publicacion"
             }
           }
         }
@@ -574,7 +585,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1943,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -606,7 +618,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2021,
+              "motivo": "publicacion"
             }
           }
         }
@@ -665,7 +678,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1982,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -697,7 +711,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2001,
+              "motivo": "publicacion"
             }
           }
         }
@@ -751,7 +766,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1957,
+          "motivo": "publicacion"
         }
       }
     },
@@ -799,7 +815,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1977,
+          "motivo": "publicacion"
         }
       }
     },
@@ -854,7 +871,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1693,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -885,7 +903,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1977,
+              "motivo": "publicacion"
             }
           }
         }
@@ -939,7 +958,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1719,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -970,7 +990,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1977,
+              "motivo": "publicacion"
             }
           }
         }
@@ -1026,7 +1047,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1718,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -1057,7 +1079,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1977,
+              "motivo": "publicacion"
             }
           }
         }
@@ -1116,7 +1139,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1699,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -1148,7 +1172,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1894,
+              "motivo": "publicacion"
             }
           }
         }
@@ -1199,7 +1224,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1705,
+          "motivo": "publicacion"
         }
       }
     },
@@ -1268,7 +1294,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1969,
+              "motivo": "publicacion"
             }
           }
         }
@@ -1285,7 +1312,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1763,
+          "motivo": "publicacion"
         }
       }
     },
@@ -1332,7 +1360,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1958,
+          "motivo": "publicacion"
         }
       }
     },
@@ -1381,7 +1410,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2011,
+          "motivo": "publicacion"
         }
       }
     },
@@ -1429,7 +1459,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2021,
+          "motivo": "publicacion"
         }
       }
     },
@@ -1480,7 +1511,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2007,
+          "motivo": "publicacion"
         }
       }
     },
@@ -1528,7 +1560,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1988,
+          "motivo": "publicacion"
         }
       }
     },
@@ -1577,7 +1610,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1938,
+          "motivo": "publicacion"
         }
       }
     },
@@ -1630,7 +1664,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1922,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -1661,7 +1696,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2010,
+              "motivo": "publicacion"
             }
           }
         }
@@ -1715,7 +1751,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1910,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -1747,7 +1784,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1967,
+              "motivo": "publicacion"
             }
           }
         },
@@ -1779,7 +1817,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1923,
+              "motivo": "publicacion"
             }
           }
         }
@@ -1835,7 +1874,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1953,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -1866,7 +1906,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1982,
+              "motivo": "publicacion"
             }
           }
         },
@@ -1897,7 +1938,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2008,
+              "motivo": "publicacion"
             }
           }
         }
@@ -1949,7 +1991,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1925,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -1980,7 +2023,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1995,
+              "motivo": "publicacion"
             }
           }
         }
@@ -2030,7 +2074,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1931,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -2061,7 +2106,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1992,
+              "motivo": "publicacion"
             }
           }
         }
@@ -2120,7 +2166,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1966,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2172,7 +2219,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2009,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2227,7 +2275,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2009,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -2258,7 +2307,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2018,
+              "motivo": "publicacion"
             }
           }
         }
@@ -2312,7 +2362,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1984,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -2343,7 +2394,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1998,
+              "motivo": "publicacion"
             }
           }
         }
@@ -2397,7 +2449,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1945,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2451,7 +2504,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1774,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2510,7 +2564,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1958,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -2542,7 +2597,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1993,
+              "motivo": "publicacion"
             }
           }
         },
@@ -2573,7 +2629,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1983,
+              "motivo": "publicacion"
             }
           }
         }
@@ -2628,7 +2685,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1957,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2696,7 +2754,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1980,
+              "motivo": "publicacion"
             }
           }
         }
@@ -2713,7 +2772,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1763,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2770,7 +2830,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1964,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2824,7 +2885,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1995,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2875,7 +2937,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1949,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2927,7 +2990,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2007,
+          "motivo": "publicacion"
         }
       }
     },
@@ -2986,7 +3050,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1946,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -3017,7 +3082,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1990,
+              "motivo": "publicacion"
             }
           }
         }
@@ -3071,7 +3137,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1988,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3125,7 +3192,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": null,
+          "motivo": "sin-renovar"
         }
       }
     },
@@ -3177,7 +3245,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2025,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3230,7 +3299,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2023,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3282,7 +3352,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": null,
+          "motivo": "sin-renovar"
         }
       }
     },
@@ -3333,7 +3404,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": null,
+          "motivo": "sin-renovar"
         }
       }
     },
@@ -3383,7 +3455,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2021,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3433,7 +3506,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2025,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3499,7 +3573,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1983,
+              "motivo": "publicacion"
             }
           }
         }
@@ -3516,7 +3591,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1941,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3564,7 +3640,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1986,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3613,7 +3690,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2017,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3660,7 +3738,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1959,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3706,7 +3785,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1976,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3752,7 +3832,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2024,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3798,7 +3879,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2017,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3844,7 +3926,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2013,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3890,7 +3973,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1980,
+          "motivo": "publicacion"
         }
       }
     },
@@ -3936,7 +4020,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1974,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -3967,7 +4052,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1979,
+              "motivo": "publicacion"
             }
           }
         }
@@ -4015,7 +4101,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1969,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -4046,7 +4133,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1980,
+              "motivo": "publicacion"
             }
           }
         }
@@ -4096,7 +4184,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1985,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4142,7 +4231,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1998,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4190,7 +4280,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2010,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4238,7 +4329,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2017,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4286,7 +4378,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2022,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4335,7 +4428,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2020,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4381,7 +4475,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1732,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -4412,7 +4507,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1969,
+              "motivo": "publicacion"
             }
           }
         },
@@ -4444,7 +4540,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1987,
+              "motivo": "publicacion"
             }
           }
         }
@@ -4491,7 +4588,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1730,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4537,7 +4635,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1902,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4584,7 +4683,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2013,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4631,7 +4731,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1796,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4682,7 +4783,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1937,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4731,7 +4833,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1984,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4777,7 +4880,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1991,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4823,7 +4927,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1984,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4871,7 +4976,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1968,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4918,7 +5024,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1967,
+          "motivo": "publicacion"
         }
       }
     },
@@ -4965,7 +5072,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2002,
+          "motivo": "publicacion"
         }
       }
     },
@@ -5014,7 +5122,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1968,
+          "motivo": "publicacion"
         }
       }
     },
@@ -5067,7 +5176,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1701,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -5098,7 +5208,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1981,
+              "motivo": "publicacion"
             }
           }
         },
@@ -5130,7 +5241,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1932,
+              "motivo": "publicacion"
             }
           }
         }
@@ -5177,7 +5289,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1650,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -5208,7 +5321,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2004,
+              "motivo": "publicacion"
             }
           }
         },
@@ -5240,7 +5354,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1982,
+              "motivo": "publicacion"
             }
           }
         }
@@ -5289,7 +5404,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1733,
+          "motivo": "publicacion"
         }
       }
     },
@@ -5335,7 +5451,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1709,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -5366,7 +5483,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1977,
+              "motivo": "publicacion"
             }
           }
         }
@@ -5417,7 +5535,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1722,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -5448,7 +5567,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1988,
+              "motivo": "publicacion"
             }
           }
         },
@@ -5480,7 +5600,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2025,
+              "motivo": "publicacion"
             }
           }
         }
@@ -5534,7 +5655,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2009,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -5566,7 +5688,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2009,
+              "motivo": "publicacion"
             }
           }
         }
@@ -5617,7 +5740,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1715,
+          "motivo": "publicacion"
         }
       }
     },
@@ -5665,7 +5789,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1788,
+          "motivo": "publicacion"
         }
       }
     },
@@ -5717,7 +5842,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1568,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -5749,7 +5875,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2017,
+              "motivo": "publicacion"
             }
           }
         },
@@ -5780,7 +5907,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1963,
+              "motivo": "publicacion"
             }
           }
         },
@@ -5813,7 +5941,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1951,
+              "motivo": "publicacion"
             }
           }
         }
@@ -5865,7 +5994,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1923,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -5898,7 +6028,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1954,
+              "motivo": "publicacion"
             }
           }
         },
@@ -5930,7 +6061,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1930,
+              "motivo": "publicacion"
             }
           }
         },
@@ -5962,7 +6094,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1973,
+              "motivo": "publicacion"
             }
           }
         }
@@ -6013,7 +6146,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2023,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -6044,7 +6178,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2023,
+              "motivo": "publicacion"
             }
           }
         }
@@ -6095,7 +6230,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1950,
+          "motivo": "publicacion"
         }
       },
       "traducciones": [
@@ -6126,7 +6262,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1998,
+              "motivo": "publicacion"
             }
           }
         }
@@ -6177,7 +6314,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2015,
+          "motivo": "publicacion"
         }
       }
     },
@@ -6226,7 +6364,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1977,
+          "motivo": "publicacion"
         }
       }
     },
@@ -6290,7 +6429,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 1979,
+              "motivo": "publicacion"
             }
           }
         }
@@ -6307,7 +6447,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 1927,
+          "motivo": "publicacion"
         }
       }
     },
@@ -6372,7 +6513,8 @@
             },
             "eeuu": {
               "libre": true,
-              "desde": null
+              "desde": 2022,
+              "motivo": "publicacion"
             }
           }
         }
@@ -6389,7 +6531,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2017,
+          "motivo": "publicacion"
         }
       }
     },
@@ -6438,7 +6581,8 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2006,
+          "motivo": "publicacion"
         }
       }
     },
@@ -6487,9 +6631,11 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null
+          "desde": 2008,
+          "motivo": "publicacion"
         }
       }
     }
-  ]
+  ],
+  "derechosComprobados": "2026-12-20"
 }
