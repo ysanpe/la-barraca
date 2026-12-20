@@ -496,9 +496,9 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
     tarjeta: tarjetaDe(obra, idioma),
     tipo: 'book',
     // Aplicamos los ajustes antes de pintar la página, para que no parpadee
-    // Lo normal es pasar páginas en el móvil y en las ventanas donde caben dos; si no, desplazarse
+    // Lo normal es pasar páginas, en cualquier pantalla; quien prefiera desplazarse lo elige en los ajustes
     enHead: "<script>try{for(const a of ['tema','fuente','lineas','letras','modo']){const v=localStorage.getItem('barraca-'+a);if(v)document.documentElement.dataset[a]=v}}catch{}" +
-      "document.documentElement.dataset.modo||=matchMedia('(pointer:coarse) and (max-width:56rem),(hover:hover) and (pointer:fine) and (min-width:1100px)').matches?'paginas':'desplazar'</script>\n",
+      "document.documentElement.dataset.modo||='paginas'</script>\n",
     barra: (cambiarIdioma) => `<div class="barra">
 <div><a class="boton" href="${ficha}"><span class="largo">${t.volverALaFicha}</span><span class="corto">${t.volverCorto}</span></a><span class="obra" lang="${idiomaObra}">${titulo}</span><span class="derecha">${cambiarIdioma}<button class="boton relleno" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden><span class="largo">${t.ajustes}</span><span class="corto">${t.ajustesCorto}</span></button></span></div>
 <div class="ajustes" id="ajustes" hidden>
@@ -506,7 +506,7 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
 ${lista('fuente', t.fuenteLetra, t.nombresFuentes, 'atkinson')}
 ${lista('lineas', t.entreLineas, t.nombresLineas, 'normal')}
 ${lista('letras', t.entreLetras, t.nombresEspacios, 'normal')}
-${lista('modo', t.modoLectura, t.nombresModos, 'desplazar')}
+${lista('modo', t.modoLectura, t.nombresModos, 'paginas')}
 <fieldset><legend>${t.tema}</legend><div class="temas">${temas.join('')}</div></fieldset>
 </div>
 </div>`,
