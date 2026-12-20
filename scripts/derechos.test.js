@@ -95,8 +95,24 @@ test('EE. UU.: libre a los 95 años de publicarse, el 1 de enero siguiente', () 
 });
 
 test('EE. UU.: una obra de 1931 a 1963 sin renovar es libre; si Gutenberg dice que está protegida, manda eso', () => {
-  assert.deepEqual(calcularDerechos({ ...obra([LOVECRAFT], false, 1936), eeuu: 'sin-renovar' }, ANIO).eeuu, { libre: true, desde: 1965, motivo: 'sin-renovar' });
+  assert.deepEqual(calcularDerechos({ ...obra([LOVECRAFT], false, 1936), origen: 'EE. UU.', eeuu: 'sin-renovar' }, ANIO).eeuu, { libre: true, desde: 1965, motivo: 'sin-renovar' });
   assert.equal(calcularDerechos(obra([LOVECRAFT], true, 1900), ANIO).eeuu.libre, false);
+});
+
+test('EE. UU. (URAA): a una obra extranjera no le vale no haber renovado los derechos', () => {
+  const extranjera = { ...obra([LORCA], false, 1936), eeuu: 'sin-renovar' };
+  assert.deepEqual(calcularDerechos(extranjera, ANIO).eeuu, { libre: false, desde: 2032, motivo: 'publicacion' });
+  // Y en los datos, toda obra marcada "sin-renovar" tiene que ser estadounidense
+  const marcadas = Object.entries({ ...PUBLICACION.obras, ...PUBLICACION.traducciones }).filter(([, datos]) => datos.eeuu === 'sin-renovar');
+  assert.ok(marcadas.length > 0);
+  for (const [id, datos] of marcadas) assert.equal(datos.origen, 'EE. UU.', `${id} no es estadounidense`);
+});
+
+test('En el registro, una traducción anónima dice el año de muerte que se supone', () => {
+  const catalogo = { obras: [{ ...obra([LORCA]), id: 1, titulo: 'X', fuente: 'f', traducciones: [{ titulo: 'Y', idioma: 'en', traductor: { nombre: null, nacimiento: null, muerte: null }, publicada: 1834, copyright: false, textos: [2] }] }] };
+  const texto = registro(catalogo, '2026-12-20');
+  assert.match(texto, /Trad\.: Traducción anónima \(muerte supuesta como muy tarde en 1914\)/);
+  assert.doesNotMatch(texto, /null/);
 });
 
 test('EE. UU.: sin año de publicación no se sabe, y se revisa a mano', () => {
