@@ -26,6 +26,7 @@ const { nombreParaPortada } = require('./portadas.js');
 const { edicionesDe, leerLibro, nombreFuente, pintarLibro } = require('./libros.js');
 const { escaparHtml } = require('./marcas.js');
 const TITULOS = require('../colecciones/titulos.json');
+const TEMAS = require('../colecciones/temas.json');
 
 const RAIZ = path.join(__dirname, '..');
 const CARPETA_WEB = path.join(RAIZ, 'web');
@@ -99,7 +100,8 @@ function tituloDe(obra, idioma) {
 function imagenPortada(obra, raiz, idioma, extra = '') {
   if (!obra.portada) return '';
   const alt = tituloDe(obra, idioma).titulo === obra.titulo ? 'alt=""' : `alt="${escaparHtml(obra.titulo)}" lang="${escaparHtml(obra.idiomas[0])}"`;
-  return `<img src="${raiz}portadas/${obra.id}.svg" ${alt} width="600" height="900"${extra}>`;
+  // La envoltura le da el aspecto de una tapa dura: sombra, lomo y brillo (ver estilos.css)
+  return `<span class="tapa"><img src="${raiz}portadas/${obra.id}.svg" ${alt} width="600" height="900"${extra}></span>`;
 }
 
 /** Imagen para compartir la obra. Si no tiene portada, la general. */
@@ -136,6 +138,9 @@ function idiomaEnFrase(codigo, idioma) {
 }
 
 /** Temáticas de una obra (los nombres de sus colecciones), para el filtro del inicio. */
+/** Los tres temas de la obra en el idioma de la web, elegidos a mano (colecciones/temas.json). */
+const temasDe = (obra, idioma) => TEMAS[obra.id]?.[idioma] ?? [];
+
 /** El género de una obra es el formato de su texto: prosa, poesía o teatro. */
 const generoDe = (obra) => obra.formato ?? 'prosa';
 
@@ -208,7 +213,7 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
       : `<span role="link" aria-disabled="true" aria-current="true" ${datos}>${codigo.toUpperCase()}</span>`;
   });
   const cambiarIdioma = `<span class="idioma" role="group" aria-label="${t.idiomaWeb}">${GLOBO}${siglas.join('')}</span>`;
-  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca"><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto">${t.contacto}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
+  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca"${ruta === 'acerca.html' ? ' aria-current="page"' : ''}><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto"${ruta === 'contacto.html' ? ' aria-current="page"' : ''}>${t.contacto}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
 
   const direccionEn = (codigo) => `${DIRECCION}${direccion(codigo, ruta).slice(1)}`;
   // Para que los buscadores sepan que las dos versiones son la misma página en dos idiomas
@@ -243,6 +248,7 @@ ${[...versiones, ...etiquetas].join('\n')}
 <link rel="icon" href="${raiz}${conVersion('icono.png')}" type="image/png" sizes="180x180">
 <link rel="icon" href="${raiz}${conVersion('icono.svg')}" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="${raiz}${conVersion('icono.png')}">
+<link rel="preload" href="${raiz}fuentes/Cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${raiz}${conVersion('estilos.css')}">
 ${barra ? '' : noche}${enHead}</head>
 <body>
@@ -309,6 +315,7 @@ ${ESCENARIO}
 <label>${t.idioma}<select id="idioma"><option value="">${t.todosIdiomas}</option>${opcionesIdioma}</select></label>
 </form>
 <p class="aviso-filtros" role="status"></p>
+<p class="quitar-filtros" hidden><button class="boton" type="button">${t.quitarFiltros}</button></p>
 <ul class="obras" data-leyendo="${t.leyendo}">
 ${tarjetas.join('\n')}
 </ul>
@@ -330,9 +337,9 @@ function selectorIdioma(obra, base, idioma) {
     .sort((a, b) => a.nombre.localeCompare(b.nombre, idioma));
   const [codigo] = original.idiomas;
   const todas = [{ codigo, nombre: t.idiomaOriginal(nombreIdioma(codigo, idioma)), enlace: `${base}leer/${nombreObra(obra)}`, libro: obra.id }, ...opciones];
-  return `<select class="elegir-idioma" aria-label="${t.idiomaLectura}" autocomplete="off" hidden>${todas
+  return `<label class="leer-en" hidden><span>${t.leerEn}</span><select class="elegir-idioma" aria-label="${t.idiomaLectura}" autocomplete="off">${todas
     .map((opcion) => `<option value="${opcion.codigo}" data-enlace="${opcion.enlace}" data-libro="${opcion.libro}">${escaparHtml(opcion.nombre)}</option>`)
-    .join('')}</select><noscript>${opciones.map((opcion) => `<a class="boton" href="${opcion.enlace}">${escaparHtml(opcion.nombre)}</a>`).join('')}</noscript>`;
+    .join('')}</select></label><noscript>${opciones.map((opcion) => `<a class="boton" href="${opcion.enlace}">${escaparHtml(opcion.nombre)}</a>`).join('')}</noscript>`;
 }
 
 function paginaFicha(obra, derechos, idioma = 'es') {
@@ -342,7 +349,7 @@ function paginaFicha(obra, derechos, idioma = 'es') {
   const autores = autoresDe(obra, idioma);
   // En las obras muy antiguas el año no dice nada: aún no existían estas leyes
   const estado = ({ desde }) => (desde === null || desde < 1900 ? t.libre : t.libreDesde(desde));
-  const temas = obra.temas.map((tema) => tema.replaceAll(' -- ', ' — ')).join(' · ');
+  const temas = temasDe(obra, idioma).join(' · ');
   const portada = imagenPortada(obra, raiz, idioma);
   const { titulo, lang } = tituloDe(obra, idioma);
   // El título, el resumen y el aviso de prejuicios van en cada idioma en que se puede leer. Se ve el
@@ -395,7 +402,7 @@ ${notaPrejuicios}
 <dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, idioma).join(', '))}</dd>
 <dt>${t.genero}</dt><dd>${t.generos[generoDe(obra)]}</dd>
 <dt>${t.idioma}</dt><dd>${escaparHtml(obra.idiomas.map((codigo) => nombreIdioma(codigo, idioma)).join(', '))}</dd>
-${temas ? `<dt>${t.temas}</dt><dd lang="en">${escaparHtml(temas)}</dd>` : ''}
+${temas ? `<dt>${t.temas}</dt><dd lang="${idioma === 'es' ? 'es' : 'en'}">${escaparHtml(temas)}</dd>` : ''}
 <dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${nombreFuente(obra.fuente) === 'Wikisource' ? 'Wikisource' : t.libroDeGutenberg(obra.id)}</a></dd>
 </dl>
 </div>

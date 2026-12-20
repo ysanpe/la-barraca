@@ -155,6 +155,7 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .idioma > :last-child { margin-right: -0.45rem; }
 .idioma [aria-current] { font-weight: 700; text-decoration: underline 3px var(--acento); text-underline-offset: 0.35em; } /* el idioma en que se está */
 .idioma a:hover { text-decoration: underline; }
+.cabecera .boton[aria-current] { background: var(--texto); color: var(--fondo); } /* la página en que se está, como al pasar el ratón */
 /* Modo noche: se ve la luna de día y el sol de noche */
 .noche { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: 0 -0.6rem; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
 .noche:hover { color: var(--acento); }
@@ -179,13 +180,14 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .inicio { max-width: none; padding: 0; }
 .cartel { margin-top: -1px; } /* evita una línea clara entre la cabecera y el cartel */
 .cartel > div { max-width: 72rem; margin: 0 auto; padding: 1rem 1.25rem 0; display: grid; gap: 2rem; align-items: end; }
-.cartel h1 { font-size: clamp(4rem, 19vw, 7.5rem); line-height: 0.92; margin-left: -0.04em; }
+.cartel h1 { font-size: clamp(3.25rem, 14vw, 7.5rem); line-height: 0.92; margin-left: -0.04em; }
 .cartel h1 span { display: block; }
 .cartel p { max-width: 29rem; margin: 1.5rem 0 0; font-size: 1.2rem; }
-.escenario { display: block; width: 100%; max-width: 34rem; height: auto; margin: 0 auto; }
+.escenario { display: block; width: 100%; max-width: 18rem; height: auto; margin: 0 auto; } /* en el móvil, más pequeño: así se ven antes los libros */
 @media (min-width: 60rem) {
   .cartel > div { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4rem; }
   .cartel > div > div { padding-bottom: 3.5rem; }
+  .escenario { max-width: 34rem; }
 }
 
 /* Inicio: buscador y filtros, en una sola línea como la cabecera de una tabla */
@@ -213,12 +215,27 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
   .filtros label + label { border-left: 1px solid var(--texto); padding-left: 1rem; }
 }
 .aviso-filtros { margin: 2rem 0 0; font-size: 1.1rem; }
+.quitar-filtros { margin: 1rem 0 0; }
+
+/* Portadas como tapas duras: esquinas algo redondeadas fuera del lomo, sombra sobre la mesa,
+   a la izquierda el lomo con su bisagra y, por encima, un brillo suave en diagonal */
+.tapa { position: relative; display: block; border-radius: 2px 8px 8px 2px; box-shadow: 1px 1px 2px rgb(0 0 0 / 0.35), 4px 6px 8px rgb(0 0 0 / 0.25), 10px 16px 30px rgb(0 0 0 / 0.3); }
+.tapa img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.tapa::after, .retrato::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.15) 3.5%, rgb(255 255 255 / 0.35) 5%, rgb(255 255 255 / 0) 7%, rgb(0 0 0 / 0.15) 8.5%, rgb(0 0 0 / 0) 12%, rgb(0 0 0 / 0) 96%, rgb(0 0 0 / 0.18)),
+    linear-gradient(120deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 35%, rgb(0 0 0 / 0) 65%, rgb(0 0 0 / 0.18));
+}
+[data-tema='oscuro'] .tapa { box-shadow: 1px 1px 2px rgb(0 0 0 / 0.6), 4px 6px 8px rgb(0 0 0 / 0.5), 10px 16px 30px rgb(0 0 0 / 0.55); }
 
 /* Inicio: portadas. La primera va al doble de tamaño, salvo al buscar o filtrar */
 .obras { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .obras a { display: block; color: var(--texto); text-decoration: none; }
-.obras img { display: block; width: 100%; height: auto; margin-bottom: 0.6rem; outline: 0 solid var(--boton); outline-offset: 4px; } /* separado, para que se vea también en las portadas naranjas */
-.obras a:hover img { outline-width: 4px; }
+.obras .tapa { box-shadow: 1px 1px 2px rgb(0 0 0 / 0.3), 3px 5px 7px rgb(0 0 0 / 0.2), 6px 10px 18px rgb(0 0 0 / 0.18); } /* en la cuadrícula, más suave: son muchas */
+[data-tema='oscuro'] .obras .tapa { box-shadow: 1px 1px 2px rgb(0 0 0 / 0.55), 3px 5px 7px rgb(0 0 0 / 0.45), 6px 10px 18px rgb(0 0 0 / 0.4); }
+.obras .tapa { margin-bottom: 0.6rem; outline: 0 solid var(--boton); outline-offset: 4px; } /* separado, para que se vea también en las portadas naranjas */
+.obras a:hover .tapa { outline-width: 4px; }
 .obras a:hover .titulo { text-decoration: underline; }
 .obras .titulo { display: block; font-weight: 700; line-height: 1.3; }
 .obras .autor { display: block; color: var(--suave); font-size: 0.92rem; }
@@ -234,10 +251,12 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 .ficha { display: grid; gap: 2rem; }
 .ficha header { border-bottom: 3px solid var(--texto); padding-bottom: 1.25rem; }
 .ficha header p { margin: 0.75rem 0 0; font-size: 1.15rem; }
-.ficha > img { width: min(17rem, 75%); height: auto; }
+.ficha > .tapa { width: min(11rem, 45%); } /* en el móvil, pequeña: así el botón de leer se ve antes */
 .resumen { font-size: 1.2rem; line-height: 1.6; margin: 0; max-width: 36rem; }
 .prejuicios { max-width: 36rem; margin: 1.5rem 0 0; font-style: italic; }
-.acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0; }
+.acciones { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; margin: 2rem 0 0; }
+.leer-en { display: flex; flex-direction: column; gap: 0.25rem; color: var(--suave); font-size: 0.85rem; }
+.leer-en select { font-size: 1rem; }
 .elegir-idioma { min-height: 3.25rem; padding: 0.5rem 1rem; border: 1px solid var(--texto); border-radius: 0; background: transparent; color: var(--texto); font: inherit; cursor: pointer; }
 .elegir-idioma option { background: var(--fondo); }
 .detalles { font-size: 0.98rem; }
@@ -253,7 +272,7 @@ th { font-weight: 700; }
 @media (min-width: 48rem) {
   .ficha { grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem 3rem; align-items: start; }
   .ficha header { grid-column: 1 / -1; }
-  .ficha > img { width: 100%; }
+  .ficha > .tapa { width: 100%; }
   .detalles { grid-column: 2; }
 }
 @media (min-width: 68rem) {
@@ -270,6 +289,7 @@ th { font-weight: 700; }
   display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
   background: #111111; color: #fbf4e2; font: 600 1.65rem/1.1 var(--titulos); text-align: center; text-transform: uppercase;
 }
+.retrato { border-radius: 2px 8px 8px 2px; box-shadow: 1px 1px 2px rgb(0 0 0 / 0.35), 4px 6px 8px rgb(0 0 0 / 0.25), 10px 16px 30px rgb(0 0 0 / 0.3); }
 .retrato::before { content: ''; position: absolute; inset: 0.75rem; border: 1px solid var(--boton); }
 .retrato img { display: block; width: 100%; height: auto; }
 .retrato span:last-child { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; }
