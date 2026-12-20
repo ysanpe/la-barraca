@@ -30,7 +30,7 @@
   --superficie: #f1e7cd;
   --texto: #111111;
   --suave: #4a463c;
-  --acento: #1d5640;
+  --acento: #a14c0c; /* el naranja del escenario, tostado para leerse bien sobre crema */
   --boton: #f08a3c; /* el naranja del escenario; encima, la letra va en negro */
   --linea: #b9ad8e;
   --titulos: 'Cinzel', Georgia, serif;
@@ -52,7 +52,7 @@
   --superficie: #28302d;
   --texto: #e6dfcd;
   --suave: #b0b8ae;
-  --acento: #9acbb1;
+  --acento: #f08a3c; /* el naranja de los botones: de noche se lee bien */
   --linea: #4f5d57;
   color-scheme: dark;
 }
@@ -69,7 +69,7 @@
   --superficie: #1c1c1a;
   --texto: #c9c5bb; /* no es blanco, para que no deslumbre a oscuras */
   --suave: #9c988f;
-  --acento: #9acbb1;
+  --acento: #f08a3c; /* el naranja de los botones: de noche se lee bien */
   --linea: #45443f;
   color-scheme: dark;
 }
@@ -89,7 +89,7 @@
   --superficie: #2b2b28;
   --texto: #fbf4e2;
   --suave: #d6cdb6;
-  --acento: #a8d3bb;
+  --acento: var(--boton); /* sobre negro, el naranja vivo se lee bien */
   --linea: #4b4b45;
   background: var(--fondo);
   color: var(--texto);
@@ -217,7 +217,7 @@ a { color: var(--acento); text-underline-offset: 0.2em; }
 /* Inicio: portadas. La primera va al doble de tamaño, salvo al buscar o filtrar */
 .obras { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .obras a { display: block; color: var(--texto); text-decoration: none; }
-.obras img { display: block; width: 100%; height: auto; margin-bottom: 0.6rem; outline: 0 solid var(--acento); }
+.obras img { display: block; width: 100%; height: auto; margin-bottom: 0.6rem; outline: 0 solid var(--boton); outline-offset: 4px; } /* separado, para que se vea también en las portadas naranjas */
 .obras a:hover img { outline-width: 4px; }
 .obras a:hover .titulo { text-decoration: underline; }
 .obras .titulo { display: block; font-weight: 700; line-height: 1.3; }
