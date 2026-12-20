@@ -453,7 +453,11 @@ th { font-weight: 700; }
 .panel-marcas .ir-cuaderno { margin: 0.9rem 0 0; font-size: 0.92rem; }
 /* Subrayados: como de rotulador, de arriba abajo de las letras */
 mark.subrayado { color: inherit; background: color-mix(in srgb, var(--boton) 35%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
-.flotante { position: fixed; z-index: 7; transform: translateX(-50%); min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 0; background: var(--texto); color: var(--fondo); font: inherit; font-size: 0.95rem; box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.25); cursor: pointer; }
+.flotante { position: fixed; z-index: 7; transform: translateX(-50%); display: flex; max-width: calc(100vw - 1rem); background: var(--texto); box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.25); }
+.flotante button { min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 0; background: none; color: var(--fondo); font: inherit; font-size: 0.95rem; white-space: nowrap; cursor: pointer; }
+.flotante button + button { border-left: 1px solid color-mix(in srgb, var(--fondo) 25%, transparent); }
+.flotante .principal { padding-inline: 1.1rem; background: var(--boton); color: #111; font-weight: 600; }
+.flotante button:only-child { background: none; color: var(--fondo); font-weight: inherit; }
 .flotante[hidden] { display: none; }
 /* Cinta sobre la página marcada, como la de un libro */
 /* Marcapáginas: una cinta que cuelga bajo la barra, entre las dos páginas (o a la derecha si

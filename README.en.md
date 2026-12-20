@@ -16,12 +16,18 @@ An online library of public-domain classics in their original languages, alongsi
 - **Two ways to read:**
   - **In pages.** On a computer you see two pages, like an open book, and the leaf turns as you move on. On a phone you see one, which follows your finger as you swipe.
   - **By scrolling down**, as on any web page.
+- **Bookmarks and highlights.** A ribbon between the two pages marks the page you are on. Select a sentence and a Highlight button appears.
+- **My notebook** gathers the highlighted sentences and bookmarked pages from every book. Each one takes you back to its place in the book, and you can copy them all at once. Everything is kept in your browser only, with no account.
+- **Reading time** on every book page, based on the average reading speed in each language from the IReST study (2012). It helps if long books put you off.
+- **Optional background music:** three piano pieces by Satie and Chopin, in public-domain or CC0 recordings. You choose the piece and the volume.
 - **A site in Spanish and English**, independent of the language you read each book in.
 - **Copyright checked by territory**: only works that are free in the European Union, Spain and the United States at the same time are published.
 
-![Two-page reader](docs/capturas/lector.png)
+![Two-page reader, with a highlighted sentence and the page bookmarked](docs/capturas/lector.jpg)
 
-![Home page, book page and reader on a phone](docs/capturas/movil.png)
+![Home page, book page with the reading time and reader on a phone](docs/capturas/movil.jpg)
+
+![On a phone: the highlight button, My notebook and the music menu](docs/capturas/funciones.jpg)
 
 ## How it works
 
@@ -89,10 +95,11 @@ Code, comments and folder names are in Spanish.
 | `scripts/` | Import, conversion, copyright, site generation and tests |
 | `sitio/` | Styles, browser JavaScript and drawings |
 | `fuentes/` | Free typefaces |
+| `musica/` | The background music recordings and where they come from |
 
 ## Licences
 
-The code is under the [MIT licence](LICENSE). The texts are in the public domain in the three territories above. The typefaces are under the SIL Open Font License. My photo, `sitio/yaisa.jpg`, may not be reused.
+The code is under the [MIT licence](LICENSE). The texts are in the public domain in the three territories above. The typefaces are under the SIL Open Font License. The music recordings are in the public domain or under CC0, and their sources are listed in [`musica/procedencia.txt`](musica/procedencia.txt). My photo, `sitio/yaisa.jpg`, may not be reused.
 
 ## Author
 

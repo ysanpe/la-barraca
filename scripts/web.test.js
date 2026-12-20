@@ -439,5 +439,5 @@ test('Mi cuaderno tiene su página, no sale en los buscadores y se enlaza desde 
   assert.match(html, /<div id="libros-cuaderno"[^>]*data-subrayados="Subrayados"/);
   assert.match(html, /<a class="icono" id="enlace-cuaderno" href="\/cuaderno" aria-label="Mi cuaderno"[^>]*aria-current="page">/);
   assert.match(paginaInicio([crearObra()]), /id="enlace-cuaderno" href="\/cuaderno"/);
-  assert.match(lector(crearObra(), 'Uno.'), /data-subrayar="Subrayar" data-quitar-subrayado="Quitar el subrayado"/);
+  assert.match(lector(crearObra(), 'Uno.'), /data-subrayar="Subrayar" data-quitar-subrayado="Quitar el subrayado" data-palabra="Palabra" data-frase="Frase" data-parrafo="Párrafo"/);
 });

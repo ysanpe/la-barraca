@@ -16,12 +16,18 @@ Una biblioteca web de clásicos de dominio público, en su idioma original y con
 - **Dos formas de leer:**
   - **Por páginas.** En el ordenador se ven dos páginas, como en un libro abierto, y la hoja gira al pasarla. En el móvil se ve una, que sigue al dedo al deslizarla.
   - **Con desplazamiento vertical**, como en cualquier página web.
+- **Marcapáginas y subrayados.** Una cinta entre las dos páginas marca la página en la que estás. Al seleccionar una frase aparece el botón «Subrayar».
+- **Mi cuaderno** reúne las frases subrayadas y las páginas marcadas de todos los libros. Cada una lleva de vuelta a su sitio en el libro y se pueden copiar todas de una vez. Se guarda solo en el navegador, sin cuenta.
+- **Tiempo de lectura** en cada ficha, calculado con la velocidad media de lectura en cada idioma según el estudio IReST (2012). Ayuda a elegir si te agobian los libros largos.
+- **Música de fondo opcional:** tres piezas para piano de Satie y Chopin, en grabaciones de dominio público o con licencia CC0. Eliges la pieza y el volumen.
 - **Web en español e inglés**, independiente del idioma en que se lee cada libro.
 - **Derechos comprobados por territorio**: solo se publica lo que es libre en la Unión Europea, España y Estados Unidos a la vez.
 
-![Lector a dos páginas](docs/capturas/lector.png)
+![Lector a dos páginas, con una frase subrayada y la página marcada](docs/capturas/lector.jpg)
 
-![Inicio, ficha y lector en el móvil](docs/capturas/movil.png)
+![Inicio, ficha con el tiempo de lectura y lector en el móvil](docs/capturas/movil.jpg)
+
+![En el móvil: el botón para subrayar, Mi cuaderno y el menú de la música](docs/capturas/funciones.jpg)
 
 ## Cómo funciona
 
@@ -87,12 +93,13 @@ Comprueban, entre otras cosas, el cálculo de derechos, la conversión de los te
 | `scripts/` | Importación, conversión, derechos, generación de la web y pruebas |
 | `sitio/` | Estilos, JavaScript del navegador y dibujos |
 | `fuentes/` | Tipografías libres |
+| `musica/` | Las grabaciones de la música de fondo y su procedencia |
 
 Para añadir una obra o corregir un libro, sigue los pasos de [datos/LEEME.md](datos/LEEME.md).
 
 ## Licencias
 
-El código tiene [licencia MIT](LICENSE). Los textos son de dominio público en los tres territorios indicados. Las tipografías tienen licencia SIL Open Font. Mi foto, `sitio/yaisa.jpg`, no se puede reutilizar.
+El código tiene [licencia MIT](LICENSE). Los textos son de dominio público en los tres territorios indicados. Las tipografías tienen licencia SIL Open Font. Las grabaciones de la música son de dominio público o tienen licencia CC0, y su procedencia está en [`musica/procedencia.txt`](musica/procedencia.txt). Mi foto, `sitio/yaisa.jpg`, no se puede reutilizar.
 
 ## Autoría
 

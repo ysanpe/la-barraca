@@ -557,7 +557,7 @@ ${lista('modo', t.modoLectura, t.nombresModos, 'paginas')}
 <fieldset><legend>${t.tema}</legend><div class="temas">${temas.join('')}</div></fieldset>
 </div>
 </div>`,
-    contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}${traduccion ? `-${idiomaObra}` : ''}" data-titulo="${titulo}" data-autor="${escaparHtml(autores)}" data-enlace="${base}${ruta.replace(/\.html$/, '')}" data-subrayar="${t.subrayar}" data-quitar-subrayado="${t.quitarSubrayado}">
+    contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}${traduccion ? `-${idiomaObra}` : ''}" data-titulo="${titulo}" data-autor="${escaparHtml(autores)}" data-enlace="${base}${ruta.replace(/\.html$/, '')}" data-subrayar="${t.subrayar}" data-quitar-subrayado="${t.quitarSubrayado}" data-palabra="${t.palabra}" data-frase="${t.frase}" data-parrafo="${t.parrafo}">
 <div class="texto">
 <header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p>${traduccion ? `<p class="traductor">${t.traduccionDe(traductor)}${traduccion.incompleta ? `. ${t.traduccionIncompleta}` : ''}</p>` : ''}</header>
 ${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
