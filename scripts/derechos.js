@@ -215,11 +215,15 @@ function registro(catalogo, fecha) {
   }
   const obras = catalogo.obras.length;
   const traducciones = catalogo.obras.flatMap((obra) => obra.traducciones ?? []).length;
+  const publicadas = filas.filter((fila) => fila[6] === 'Sí');
+  const obrasPublicadas = publicadas.filter((fila) => !fila[0].startsWith('↳')).length;
+  const traduccionesPublicadas = publicadas.length - obrasPublicadas;
+  const cuantas = (total, publicadas, nombre) => (total === publicadas ? `las ${total} ${nombre}` : `${publicadas} de las ${total} ${nombre}`);
   return `# Registro de derechos
 
 Comprobado el ${fecha} con \`node scripts/derechos.js\`, que escribe este archivo. No lo edites a mano: los datos salen de \`datos/catalogo.json\` y \`colecciones/publicacion.json\`.
 
-${obras} obras y ${traducciones} traducciones. Solo se publica lo que es libre a la vez en los tres territorios:
+Se han revisado ${obras} obras y ${traducciones} traducciones. Se publican ${cuantas(obras, obrasPublicadas, 'obras')} y ${cuantas(traducciones, traduccionesPublicadas, 'traducciones')}. Las filas con «No» en la columna «Se publica» esperan a ser libres.\n\nSolo se publica lo que es libre a la vez en los tres territorios:
 
 - **UE:** 70 años desde la muerte de la última persona autora o traductora, contados desde el 1 de enero siguiente.
 - **España:** igual, pero 80 años si murió antes del 7 de diciembre de 1987.
