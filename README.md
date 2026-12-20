@@ -65,9 +65,10 @@ Hace falta una versión reciente de Node.js (probado con la 26). No hay que inst
 git clone https://github.com/ysanpe/la-barraca.git
 cd la-barraca
 node scripts/web.js
+node scripts/servidor.js
 ```
 
-Después, abre `web/index.html`.
+Después, abre http://localhost:8123. Las direcciones no llevan `.html` y, si abres los archivos directamente, los enlaces no funcionan. Por eso hace falta este pequeño servidor. Si el puerto está ocupado, indica otro, por ejemplo `node scripts/servidor.js 8124`.
 
 Para pasar las pruebas:
 

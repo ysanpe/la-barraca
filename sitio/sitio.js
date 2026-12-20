@@ -78,7 +78,8 @@
     if (tarjeta && (!idioma || tarjeta.dataset.traducciones.split(' ').includes(idioma))) {
       const enlace = tarjeta.querySelector('a');
       const punto = leer('punto-' + leyendo.libro);
-      enlace.href = enlace.getAttribute('href').replace('obras/', 'leer/').replace('.html', (idioma ? '-' + idioma : '') + '.html') + (punto ? '#' + punto : '');
+      // De la ficha al lector: "/obras/43-…" → "/leer/43-…", o "/leer/43-…-es" en una traducción
+      enlace.href = enlace.getAttribute('href').replace('obras/', 'leer/') + (idioma ? '-' + idioma : '') + (punto ? '#' + punto : '');
       const aviso = document.createElement('span');
       aviso.className = 'por-donde';
       tarjeta.dataset.lector = enlace.getAttribute('href');

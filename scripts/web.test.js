@@ -7,7 +7,7 @@ const path = require('node:path');
 const { calcularDerechos } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
 const { crearLibro, edicionesDe } = require('./libros.js');
-const { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada } = require('./web.js');
+const { esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada } = require('./web.js');
 
 const LOVECRAFT = { nombre: 'Lovecraft, H. P.', nacimiento: 1890, muerte: 1937 };
 const BISHOP = { nombre: 'Bishop, Zealia', nacimiento: 1897, muerte: 1968 };
@@ -46,6 +46,15 @@ test('El nombre del archivo no lleva tildes ni signos', () => {
   assert.equal(nombreArchivo({ id: 79401, titulo: "Pickman's model" }), '79401-pickmans-model.html');
   assert.equal(nombreArchivo({ id: 2, titulo: 'Canción: ¡Año ñ!' }), '2-cancion-ano-n.html');
   assert.equal(nombreArchivo({ id: 3, titulo: '道德經' }), '3.html');
+  assert.equal(nombreObra({ id: 43, titulo: 'Strange Case' }, 'es'), '43-strange-case-es');
+});
+
+test('Las direcciones no llevan ".html" y parten de la raíz', () => {
+  assert.equal(direccion('es'), '/');
+  assert.equal(direccion('en'), '/en/');
+  assert.equal(direccion('es', 'acerca.html'), '/acerca');
+  assert.equal(direccion('en', 'obras/43-strange-case.html'), '/en/obras/43-strange-case');
+  assert.equal(direccion('en', '404.html'), '/en/404');
 });
 
 test('Las fechas del autor toleran datos que faltan y años antes de Cristo', () => {
@@ -142,9 +151,10 @@ test('La ficha deja elegir idioma solo si hay traducciones, con el original prim
   assert.doesNotMatch(ficha(crearObra()), /elegir-idioma/);
   const opciones = (html) => [...html.matchAll(/<option value="(..)" data-enlace="([^"]+)" data-libro="([^"]+)">([^<]+)</g)].map((m) => m.slice(1).join(' '));
   assert.deepEqual(opciones(ficha(TRADUCIDA)), [
-    'en ../leer/1-prueba.html 1 Inglés (original)', 'es ../leer/1-prueba-es.html 1-es Español', 'fr ../leer/1-prueba-fr.html 1-fr Francés',
+    'en /leer/1-prueba 1 Inglés (original)', 'es /leer/1-prueba-es 1-es Español', 'fr /leer/1-prueba-fr 1-fr Francés',
   ]);
   assert.match(ficha(TRADUCIDA, 'en'), />English \(original\)</);
+  assert.match(ficha(TRADUCIDA, 'en'), /data-enlace="\/en\/leer\/1-prueba-fr"/);
 });
 
 test('El lector de una traducción dice quién la hizo, de dónde sale y guarda su propio punto', () => {
@@ -155,7 +165,7 @@ test('El lector de una traducción dice quién la hizo, de dónde sale y guarda 
   assert.match(html, /<h1 lang="fr">Épreuve<\/h1><p>H\. P\. Lovecraft<\/p><p class="traductor">Traducción de Anne Dupont<\/p>/);
   assert.match(html, /ebooks\/2">Project Gutenberg<\/a>, <a href="[^"]+ebooks\/3">tomo 2</);
   assert.match(html, /Traducción de Anne Dupont, de dominio público/);
-  assert.match(html, /href="\.\.\/en\/leer\/1-prueba-fr\.html" lang="en"/);
+  assert.match(html, /href="\/en\/leer\/1-prueba-fr" lang="en"/);
   assert.doesNotMatch(html, /Se salta/);
   const anonima = { ...francesa, traductor: null };
   assert.match(paginaLector(TRADUCIDA, crearLibro(anonima, 'Un.'), 'es', anonima), /<p class="traductor">Traducción anónima<\/p>/);
@@ -192,8 +202,7 @@ test('Las páginas en inglés no tienen textos en español y enlazan con su vers
   };
   for (const [ruta, html] of Object.entries(paginas)) {
     assert.match(html, /<html lang="en">/);
-    const subir = '../'.repeat(ruta.split('/').length);
-    assert.ok(html.includes(`href="${subir}${ruta}" lang="es"`), `${ruta} no enlaza con la versión en español`);
+    assert.ok(html.includes(`href="${direccion('es', ruta)}" lang="es"`), `${ruta} no enlaza con la versión en español`);
     // Quitamos los nombres propios españoles, que no se traducen
     const visible = html.replace(/<script>.*?<\/script>/gs, '').replace(/<[^>]+>/g, ' ').replace(/Español|García|Lope de Vega|Calderón/g, '');
     assert.doesNotMatch(visible, /[áéíóúñ¿¡]|\b(de|los|para|obras|Leer|Tema|Idioma)\b/, ruta);
@@ -207,7 +216,7 @@ test('Al compartir una página salen su título y su imagen, con direcciones com
   assert.equal(etiqueta(paginaInicio([obra], 'en'), 'url'), 'https://barracabooks.org/en/');
   assert.equal(etiqueta(paginaInicio([obra], 'en'), 'image'), 'https://barracabooks.org/tarjetas/inicio-en.png');
   const ficha = paginaFicha(obra, calcularDerechos(obra, 2026), 'en');
-  assert.equal(etiqueta(ficha, 'url'), 'https://barracabooks.org/en/obras/1-prueba.html');
+  assert.equal(etiqueta(ficha, 'url'), 'https://barracabooks.org/en/obras/1-prueba');
   assert.equal(etiqueta(ficha, 'image'), 'https://barracabooks.org/tarjetas/1.png');
   assert.match(etiqueta(ficha, 'title'), /^Prueba, by H\. P\. Lovecraft/);
   // Sin portada, la imagen general
@@ -218,9 +227,9 @@ test('Cada página dice a los buscadores cuál es su dirección y cuál la del o
   const obra = crearObra();
   for (const idioma of ['es', 'en']) {
     const html = paginaFicha(obra, calcularDerechos(obra, 2026), idioma);
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://barracabooks.org/${idioma === 'en' ? 'en/' : ''}obras/1-prueba.html">`));
-    assert.match(html, /<link rel="alternate" hreflang="es" href="https:\/\/barracabooks\.org\/obras\/1-prueba\.html">/);
-    assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/barracabooks\.org\/en\/obras\/1-prueba\.html">/);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://barracabooks.org/${idioma === 'en' ? 'en/' : ''}obras/1-prueba">`));
+    assert.match(html, /<link rel="alternate" hreflang="es" href="https:\/\/barracabooks\.org\/obras\/1-prueba">/);
+    assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/barracabooks\.org\/en\/obras\/1-prueba">/);
     assert.match(html, /hreflang="x-default" href="https:\/\/barracabooks\.org\/obras/);
   }
   assert.doesNotMatch(paginaNoEncontrada(), /canonical|rel="alternate"/);
@@ -241,7 +250,7 @@ test('La página de direcciones que no existen funciona desde cualquier carpeta'
   // Cada idioma tiene la suya, y la española lleva a la inglesa si hace falta
   assert.match(html, /Te has perdido entre versos/);
   assert.doesNotMatch(html, /Lost between/);
-  assert.match(html, /location\.replace\('\/en\/404\.html'\)/);
+  assert.match(html, /location\.replace\('\/en\/404'\)/);
   assert.doesNotMatch(paginaNoEncontrada('en'), /location\.replace|entre versos/);
 });
 
@@ -297,13 +306,13 @@ test('El lector tiene una casilla para ver la página e ir a otra, oculta si no 
 
 test('La barra del lector lleva al resumen y abre los ajustes de lectura', () => {
   const html = lector(crearObra(), 'Uno.');
-  assert.match(html, /<a class="boton" href="\.\.\/obras\/1-prueba\.html">.*Volver al resumen/);
+  assert.match(html, /<a class="boton" href="\/obras\/1-prueba">.*Volver al resumen/);
   assert.match(html, /id="abrir-ajustes".*Ajustes de lectura/);
 });
 
 test('El inicio tiene modo noche, datos para el libro que se lee y abre el último idioma elegido', () => {
   const obra = { ...crearObra(), id: 43, traducciones: [{ idioma: 'fr', titulo: 'Essai', traductor: { nombre: 'X, Y', nacimiento: 1800, muerte: 1850 }, textos: ['2'], fuente: 'https://ejemplo.test' }] };
-  for (const [idioma, otro, destino] of [['es', 'en', 'en/index.html'], ['en', 'es', '../index.html']]) {
+  for (const [idioma, otro, destino] of [['es', 'en', '/en/'], ['en', 'es', '/']]) {
     const html = paginaInicio([obra], idioma);
     assert.match(html, /<button class="noche" [^>]*aria-pressed="false" [^>]*hidden>/);
     assert.match(html, /<li data-obra="43" data-traducciones="fr"/);
@@ -329,7 +338,7 @@ test('El selector de idioma marca el de la página y enlaza el otro', () => {
   for (const [idioma, otro] of [['es', 'en'], ['en', 'es']]) {
     const html = paginaInicio([crearObra()], idioma);
     assert.match(html, new RegExp(`<span [^>]*aria-current="true" lang="${idioma}"[^>]*>${idioma.toUpperCase()}</span>`));
-    assert.match(html, new RegExp(`<a href="[^"]*index.html" lang="${otro}"`));
+    assert.ok(html.includes(`<a href="${direccion(otro)}" lang="${otro}"`));
   }
 });
 
