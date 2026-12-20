@@ -105,6 +105,8 @@
 }
 :is([data-tema='blanco'], [data-tema='oscuro'], [data-tema='negro']) { --papel: none; --borde-papel: none; }
 body:has(> .lectura), .giro .cara { background-image: var(--papel); }
+/* En el móvil el texto ocupa casi todo el ancho: sin bordes tostados, para que no oscurezcan los renglones */
+@media (max-width: 47.99rem) { :root { --borde-papel: none; } }
 .giro :is(.derecha, .hoja .cara) { background-position: -50vw 0; } /* la hoja que gira lleva el mismo papel que la página */
 /* Los bordes van por encima del texto y de la hoja que gira, y por debajo de las barras */
 body:has(> .lectura)::before { content: ''; position: fixed; inset: 0; z-index: 4; pointer-events: none; background: var(--borde-papel); mix-blend-mode: multiply; }
