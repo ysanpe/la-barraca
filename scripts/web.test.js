@@ -254,6 +254,20 @@ test('La página de direcciones que no existen funciona desde cualquier carpeta'
   assert.doesNotMatch(paginaNoEncontrada('en'), /location\.replace|entre versos/);
 });
 
+
+test('Cada obra del catálogo tiene tres temas en español y en inglés', () => {
+  const temas = require('../colecciones/temas.json');
+  for (const obra of require('../datos/catalogo.json').obras) {
+    for (const idioma of ['es', 'en']) assert.equal(temas[obra.id]?.[idioma]?.length, 3, `${obra.titulo} (${idioma})`);
+  }
+});
+
+test('La ficha enseña los temas en el idioma de la web', () => {
+  const obra = crearObra({ id: 1342 });
+  assert.match(paginaFicha(obra, calcularDerechos(obra, 2026), 'es'), /<dd lang="es">Amor · Matrimonio · Ironía<\/dd>/);
+  assert.match(paginaFicha(obra, calcularDerechos(obra, 2026), 'en'), /<dd lang="en">Love · Marriage · Irony<\/dd>/);
+});
+
 test('La ficha avisa si la obra no está en el idioma de la web', () => {
   const traduccion = (idioma) => ({ idioma, titulo: idioma, resumen: idioma, traductor: { nombre: 'X' }, textos: [2] });
   const aviso = (idiomas, idioma) => {

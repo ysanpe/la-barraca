@@ -129,8 +129,14 @@
       $('.obras').classList.toggle('filtradas', visibles < obras.length);
       // El aviso viene en la página, en el idioma de cada una
       $('.aviso-filtros').textContent = visibles === 0 ? filtros.dataset.ninguna : '';
+      $('.quitar-filtros').hidden = visibles > 0;
     };
     filtros.hidden = false;
+    $('.quitar-filtros button').addEventListener('click', () => {
+      filtros.reset();
+      filtrar();
+      buscador.focus();
+    });
     filtros.addEventListener('input', filtrar);
     filtros.addEventListener('submit', (evento) => evento.preventDefault());
     filtrar();
@@ -161,7 +167,7 @@
       const propuesto = [filtrado, leer(clave), document.documentElement.lang].find((codigo) => [...selector.options].some(({ value }) => value === codigo));
       if (propuesto) selector.value = propuesto;
       otroIdioma.href += location.search; // al cambiar el idioma de la web, sigue el mismo
-      selector.hidden = false;
+      selector.parentElement.hidden = false; // con su etiqueta, «Leer en»
       selector.addEventListener('change', () => {
         guardar(clave, selector.value);
         // Lo elegido a mano manda sobre el filtro, también al volver a esta página
@@ -630,7 +636,7 @@
     raiz.dataset.modo = modo;
     punto = aqui;
     if (modo === 'paginas') return repartir();
-    raiz.classList.remove('sin-barras');
+    raiz.classList.remove('sin-barras', 'doble'); // sin la sombra del lomo de la doble página
     requestAnimationFrame(mostrarPagina); // los números se cuentan de otra manera
     if (!aqui) return window.scrollTo(0, 0);
     desplazarAlPunto(aqui);
