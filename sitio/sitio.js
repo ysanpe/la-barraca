@@ -63,9 +63,9 @@
     });
   }
 
-  // --- Inicio: el libro que se está leyendo va el primero y se abre por su página ---
-  const listaObras = $('.obras');
-  if (listaObras) {
+  // --- Inicio: si hay un libro a medias, el apartado destacado lo propone para seguir ---
+  const destacado = $('.destacado');
+  if (destacado) {
     let leyendo = null;
     try {
       leyendo = JSON.parse(leer('leyendo'));
@@ -73,23 +73,31 @@
       // Dato estropeado: como si no hubiera ninguno
     }
     const [obra, idioma] = String(leyendo?.libro).split('-'); // "43" o "43-es"
-    for (const { dataset, firstElementChild } of listaObras.children) dataset.ficha = firstElementChild.getAttribute('href');
-    const tarjeta = [...listaObras.children].find(({ dataset }) => dataset.obra === obra);
+    const tarjeta = $(`.obras > li[data-obra="${obra}"]`);
     if (tarjeta && (!idioma || tarjeta.dataset.traducciones.split(' ').includes(idioma))) {
-      const enlace = tarjeta.querySelector('a');
+      const ficha = tarjeta.querySelector('a').getAttribute('href');
       const punto = leer('punto-' + leyendo.libro);
       // De la ficha al lector: "/obras/43-…" → "/leer/43-…", o "/leer/43-…-es" en una traducción
-      enlace.href = enlace.getAttribute('href').replace('obras/', 'leer/') + (idioma ? '-' + idioma : '') + (punto ? '#' + punto : '');
-      const aviso = document.createElement('span');
-      aviso.className = 'por-donde';
-      tarjeta.dataset.lector = enlace.getAttribute('href');
-      aviso.textContent = listaObras.dataset.leyendo.replace('{pagina}', leyendo.pagina).replace('{total}', leyendo.total);
-      $('.para-empezar')?.remove();
-      enlace.prepend(aviso); // encima de la portada, para que se vea al llegar
-      tarjeta.dataset.leyendo = leyendo.idioma;
-      tarjeta.querySelector('img')?.setAttribute('loading', 'eager');
-      listaObras.prepend(tarjeta);
+      const lector = ficha.replace('obras/', 'leer/') + (idioma ? '-' + idioma : '') + (punto ? '#' + punto : '');
+      const porcentaje = Math.min(100, Math.max(1, Math.round((leyendo.pagina / leyendo.total) * 100)));
+      const titulo = destacado.querySelector('.titulo a');
+      destacado.querySelector('.etiqueta').textContent = destacado.dataset.seguir;
+      destacado.querySelector('.portada').replaceChildren(tarjeta.querySelector('.tapa').cloneNode(true));
+      destacado.querySelector('.portada img').loading = 'eager';
+      titulo.textContent = tarjeta.querySelector('.titulo').textContent;
+      titulo.lang = tarjeta.querySelector('.titulo').lang;
+      titulo.href = ficha;
+      destacado.querySelector('.autor').textContent = tarjeta.querySelector('.autor').textContent;
+      destacado.querySelector('.resumen-corto').hidden = true;
+      destacado.querySelector('.progreso').hidden = false;
+      destacado.querySelector('.barra-progreso > span').style.width = porcentaje + '%';
+      destacado.querySelector('.texto-progreso').textContent = destacado.dataset.progreso.replace('{porcentaje}', porcentaje);
+      const [principal, secundario] = destacado.querySelectorAll('.acciones a');
+      principal.textContent = destacado.dataset.retomar;
+      principal.href = destacado.querySelector('.portada').href = lector;
+      secundario.href = ficha;
     }
+    destacado.classList.add('listo');
   }
 
   // --- Inicio: buscador y filtros por temática, género e idioma ---
@@ -118,12 +126,9 @@
         obra.hidden = !coincide;
         if (!coincide) continue;
         visibles++;
-        // La ficha se abre en el idioma filtrado. El libro que se está leyendo
-        // sigue por su página, salvo que se filtre por otro idioma
-        const { ficha, lector, leyendo, traducciones } = obra.dataset;
-        const seguir = lector && (!codigo || codigo === leyendo);
-        obra.firstElementChild.href = seguir ? lector : ficha + (codigo && traducciones ? '?idioma=' + codigo : '');
-        if (lector) obra.querySelector('.por-donde').hidden = !seguir;
+        // La ficha se abre en el idioma filtrado
+        const { ficha, traducciones } = obra.dataset;
+        obra.firstElementChild.href = ficha + (codigo && traducciones ? '?idioma=' + codigo : '');
       }
       // Con todas a la vista, la primera sale en grande; al filtrar, todas iguales
       $('.obras').classList.toggle('filtradas', visibles < obras.length);
@@ -131,6 +136,7 @@
       $('.aviso-filtros').textContent = visibles === 0 ? filtros.dataset.ninguna : '';
       $('.quitar-filtros').hidden = visibles > 0;
     };
+    for (const { dataset, firstElementChild } of obras) dataset.ficha = firstElementChild.getAttribute('href');
     filtros.hidden = false;
     $('.quitar-filtros button').addEventListener('click', () => {
       filtros.reset();

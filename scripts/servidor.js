@@ -75,7 +75,13 @@ function atender(peticion, respuesta) {
   const estado = archivo ? 200 : 404;
   const enviado = archivo ?? path.join(CARPETA_WEB, '404.html');
   respuesta.writeHead(estado, { 'Content-Type': TIPOS[path.extname(enviado)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
-  fs.createReadStream(enviado).pipe(respuesta);
+  // Si el archivo desaparece entre tanto (web.js está creando la web otra vez), se avisa sin cerrar el servidor
+  fs.createReadStream(enviado)
+    .on('error', () => {
+      if (!respuesta.headersSent) respuesta.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
+      respuesta.end('La web se está creando. Vuelve a cargar la página en un momento.');
+    })
+    .pipe(respuesta);
 }
 
 if (require.main === module) {

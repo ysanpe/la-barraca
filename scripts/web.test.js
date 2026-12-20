@@ -286,10 +286,13 @@ test('Los resúmenes admiten cursiva y nada más', () => {
   assert.match(paginaFicha(obra, calcularDerechos(obra, 2026)), /<i>Moby-Dick<\/i> &lt;b&gt;no/);
 });
 
-test('Solo la primera portada del inicio lleva la etiqueta «Para empezar»', () => {
-  const html = paginaInicio([crearObra(), crearObra({ id: 2 })]);
-  assert.equal(html.match(/class="por-donde para-empezar">Para empezar</g).length, 1);
-  assert.match(html, /data-obra="1"[^>]*>\n<a [^>]*><span class="por-donde para-empezar">/);
+test('El inicio propone el primer libro en su propio apartado, en el idioma de la web si se puede', () => {
+  const obra = crearObra({ traducciones: [{ idioma: 'es', titulo: 'Prueba', resumen: 'Resumen en español', traductor: { nombre: 'X' }, textos: [2] }] });
+  const html = paginaInicio([obra, crearObra({ id: 2 })]);
+  assert.equal(html.match(/class="destacado"/g).length, 1);
+  assert.match(html, /<h2 id="destacado-titulo" class="etiqueta">Para empezar<\/h2>/);
+  assert.match(html, /class="resumen-corto" lang="es">Resumen en español</);
+  assert.match(html, /<a class="boton principal" href="\/leer\/1-prueba-es">Empezar a leer<\/a>/);
 });
 
 test('El índice solo aparece en obras con varios capítulos', () => {
@@ -330,7 +333,7 @@ test('El inicio tiene modo noche, datos para el libro que se lee y abre el últi
     const html = paginaInicio([obra], idioma);
     assert.match(html, /<button class="noche" [^>]*aria-pressed="false" [^>]*hidden>/);
     assert.match(html, /<li data-obra="43" data-traducciones="fr"/);
-    assert.match(html, /data-leyendo="[^"]*\{pagina\}[^"]*\{total\}"/);
+    assert.match(html, /data-progreso="[^"]*\{porcentaje\}[^"]*"/);
     assert.ok(html.includes(`i==='${otro}'`) && html.includes(`location.replace('${destino}')`));
   }
 });
