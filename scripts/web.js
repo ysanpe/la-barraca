@@ -45,6 +45,21 @@ function conVersion(archivo) {
 }
 
 /** Dibujo del inicio. Va dentro de la página, para que no haya que descargarlo aparte. */
+// Música de fondo: grabaciones en dominio público (ver musica/procedencia.txt y «Sobre el proyecto»).
+// Se elige una en el menú de la negra y se repite hasta que se cambia o se para. «desde» y «hasta»
+// saltan el silencio del principio y del final de cada grabación; «volumen» iguala unas con otras,
+// que vienen grabadas más fuertes o más flojas
+const PIEZAS = [
+  { archivo: '/musica/satie-gymnopedie-1.mp3', nombre: 'gymnopedie', desde: 2.2, hasta: 182.3, volumen: 0.8 },
+  { archivo: '/musica/chopin-nocturno-op9-2.mp3', nombre: 'nocturnoOp9', desde: 0, hasta: 259.2, volumen: 0.16 },
+  { archivo: '/musica/chopin-nocturno-op72-1.mp3', nombre: 'nocturnoOp72', desde: 1.3, hasta: 270.3, volumen: 0.43 },
+];
+/** Botón de la música, en la cabecera y en la barra del lector: una negra, tachada mientras no suena. Abre un menú para elegir la pieza. */
+const botonMusica = (t) =>
+  `<span class="musica"><button class="icono" id="boton-musica" type="button" aria-expanded="false" aria-controls="menu-musica" aria-label="${t.musicaFondo}" title="${t.musicaFondo}" data-piezas="${escaparHtml(JSON.stringify(PIEZAS.map(({ nombre, ...pieza }) => pieza)))}" hidden>` +
+  '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><ellipse cx="9" cy="17.5" rx="4.2" ry="3.1" transform="rotate(-22 9 17.5)"/><path d="M12.9 16.4V3"/><path class="tachado" d="M3.5 3.5l17 17"/></svg></button>' +
+  `<span class="menu-musica" id="menu-musica" role="group" aria-label="${t.musicaFondo}" hidden>${PIEZAS.map(({ archivo, nombre }) => `<button type="button" aria-pressed="false" data-archivo="${archivo}">${t[nombre]}</button>`).join('')}<button type="button" class="parar" data-archivo="">${t.pararMusica}</button></span></span>`;
+
 const ESCENARIO = fs.readFileSync(path.join(RAIZ, 'sitio', 'escenario.svg'), 'utf-8').trim();
 
 /** Globo terráqueo: símbolo para cambiar de idioma */
@@ -210,7 +225,7 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
       : `<span role="link" aria-disabled="true" aria-current="true" ${datos}>${codigo.toUpperCase()}</span>`;
   });
   const cambiarIdioma = `<span class="idioma" role="group" aria-label="${t.idiomaWeb}">${GLOBO}${siglas.join('')}</span>`;
-  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca"${ruta === 'acerca.html' ? ' aria-current="page"' : ''}><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto"${ruta === 'contacto.html' ? ' aria-current="page"' : ''}>${t.contacto}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
+  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca"${ruta === 'acerca.html' ? ' aria-current="page"' : ''}><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto"${ruta === 'contacto.html' ? ' aria-current="page"' : ''}>${t.contacto}</a>${botonMusica(t)}${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
 
   const direccionEn = (codigo) => `${DIRECCION}${direccion(codigo, ruta).slice(1)}`;
   // Para que los buscadores sepan que las dos versiones son la misma página en dos idiomas
@@ -370,7 +385,39 @@ function selectorIdioma(obra, base, idioma) {
     .join('')}</select></label><noscript>${opciones.map((opcion) => `<a class="boton" href="${opcion.enlace}">${escaparHtml(opcion.nombre)}</a>`).join('')}</noscript>`;
 }
 
+// Palabras por minuto en lectura silenciosa, según el idioma (Trauzettel-Klosinski y Dietz,
+// «Standardized assessment of reading performance: the IReST», 2012). El gallego no está en el
+// estudio y se toma como el español; el euskera, con palabras más largas, como el finés y el turco
+const PALABRAS_POR_MINUTO = { es: 218, en: 228, fr: 195, de: 179, it: 188, gl: 218, eu: 165 };
+
+/** Palabras de un libro guardado: las de todos sus textos. */
+function contarPalabras(libro) {
+  let palabras = 0;
+  for (const { bloques } of libro.capitulos) {
+    for (const { texto = '', nombre = '' } of bloques) palabras += `${nombre} ${texto}`.split(/\s+/).filter((trozo) => /\p{L}/u.test(trozo)).length;
+  }
+  return palabras;
+}
+
+/** Minutos que se tarda en leer un libro, más o menos. */
+const minutosDeLectura = (libro) => contarPalabras(libro) / (PALABRAS_POR_MINUTO[libro.idioma] ?? 200);
+
+/** Cuánto se tarda en leer cada edición de una obra, por idioma. Sin libros guardados, nada. */
+function lecturaDe(obra) {
+  const minutos = {};
+  for (const { idiomas: [codigo] } of edicionesDe(obra)) {
+    const libro = leerLibro(obra.id, codigo);
+    if (libro) minutos[codigo] = minutosDeLectura(libro);
+  }
+  return minutos;
+}
+
 function paginaFicha(obra, derechos, idioma = 'es') {
+  // Tiempo de lectura de cada edición: se ve el del idioma que se elige en «Leer en»
+  const minutos = Object.entries(lecturaDe(obra));
+  const lectura = minutos.length
+    ? `<dt>${IDIOMAS[idioma].lectura}</dt><dd class="duracion">${minutos.map(([codigo, cuantos], i) => `<span data-codigo="${codigo}"${i ? ' hidden' : ''}>${IDIOMAS[idioma].duracion(cuantos)}</span>`).join('')}</dd>\n`
+    : '';
   const t = IDIOMAS[idioma];
   const ruta = `obras/${nombreArchivo(obra)}`;
   const { base, raiz } = caminos(idioma);
@@ -431,7 +478,7 @@ ${notaPrejuicios}
 <dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, idioma).join(', '))}</dd>
 <dt>${t.genero}</dt><dd>${t.generos[generoDe(obra)]}</dd>
 <dt>${t.disponibleEn}</dt><dd>${escaparHtml(idiomasDisponibles(obra, idioma))}</dd>
-${temas ? `<dt>${t.temas}</dt><dd lang="${idioma === 'es' ? 'es' : 'en'}">${escaparHtml(temas)}</dd>` : ''}
+${lectura}${temas ? `<dt>${t.temas}</dt><dd lang="${idioma === 'es' ? 'es' : 'en'}">${escaparHtml(temas)}</dd>` : ''}
 <dt>${t.fuente}</dt><dd><a href="${escaparHtml(obra.fuente)}">${nombreFuente(obra.fuente) === 'Wikisource' ? 'Wikisource' : t.libroDeGutenberg(obra.id)}</a></dd>
 </dl>
 </div>
@@ -500,13 +547,14 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
     enHead: "<script>try{for(const a of ['tema','fuente','lineas','letras','modo']){const v=localStorage.getItem('barraca-'+a);if(v)document.documentElement.dataset[a]=v}}catch{}" +
       "document.documentElement.dataset.modo||='paginas'</script>\n",
     barra: (cambiarIdioma) => `<div class="barra">
-<div><a class="boton" href="${ficha}"><span class="largo">${t.volverALaFicha}</span><span class="corto">${t.volverCorto}</span></a><span class="obra" lang="${idiomaObra}">${titulo}</span><span class="derecha">${cambiarIdioma}<button class="boton relleno" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden><span class="largo">${t.ajustes}</span><span class="corto">${t.ajustesCorto}</span></button></span></div>
+<div><a class="boton" href="${ficha}"><span class="largo">${t.volverALaFicha}</span><span class="corto">${t.volverCorto}</span></a><span class="obra" lang="${idiomaObra}">${titulo}</span><span class="derecha">${botonMusica(t)}${cambiarIdioma}<button class="boton relleno" id="abrir-ajustes" type="button" aria-expanded="false" aria-controls="ajustes" hidden><span class="largo">${t.ajustes}</span><span class="corto">${t.ajustesCorto}</span></button></span></div>
 <div class="ajustes" id="ajustes" hidden>
 <fieldset><legend>${t.letra}</legend><button class="boton" id="menor" type="button" aria-label="${t.letraMenor}">A−</button><span id="tamano" role="status">${t.porcentaje(100)}</span><button class="boton" id="mayor" type="button" aria-label="${t.letraMayor}">A+</button></fieldset>
 ${lista('fuente', t.fuenteLetra, t.nombresFuentes, 'atkinson')}
 ${lista('lineas', t.entreLineas, t.nombresLineas, 'normal')}
 ${lista('letras', t.entreLetras, t.nombresEspacios, 'normal')}
 ${lista('modo', t.modoLectura, t.nombresModos, 'paginas')}
+<label class="lista" hidden><span>${t.musica}</span><select id="musica" autocomplete="off"><option value="">${t.sinMusica}</option>${PIEZAS.map(({ archivo, nombre }) => `<option value="${archivo}">${t[nombre]}</option>`).join('')}</select></label>
 <fieldset><legend>${t.tema}</legend><div class="temas">${temas.join('')}</div></fieldset>
 </div>
 </div>`,
@@ -524,9 +572,12 @@ ${traduccion ? `<p>${t.derechosTraduccion(traductor)}</p>\n` : ''}<p>${t.procede
 </div>
 </main>
 <div class="pie-lector">
+<div class="panel-marcas" id="panel-marcas" hidden><button class="boton" id="marcar" type="button" data-marcar="${t.marcarPagina}" data-quitar="${t.quitarMarcaPagina}">${t.marcarPagina}</button><p class="sin-marcas">${t.sinMarcas}</p><ol class="lista-marcas" data-pagina="${t.paginaCorta}" data-quitar="${t.quitarMarca}"></ol></div>
 <span class="avance" aria-hidden="true"></span>
-<form class="paginas" hidden><label for="pagina">${t.pagina}</label><input id="pagina" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-label="${t.irAPagina}"><span>${t.dePaginas} <span id="total-paginas"></span></span></form>
-</div>`,
+<div class="pie-fila"><button class="icono" id="abrir-marcas" type="button" aria-label="${t.marcas}" aria-expanded="false" aria-controls="panel-marcas" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+<form class="paginas" hidden><label for="pagina">${t.pagina}</label><input id="pagina" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-label="${t.irAPagina}"><span>${t.dePaginas} <span id="total-paginas"></span></span></form></div>
+</div>
+<div class="cinta-pagina" aria-hidden="true"></div>`,
   });
 }
 
@@ -638,6 +689,8 @@ function main() {
     if (obra.portada) copiar(obra.portada, `portadas/${obra.id}.svg`);
   }
   for (const archivo of ['estilos.css', 'sitio.js', 'icono.svg', 'icono.png', 'yaisa.jpg']) copiar(`sitio/${archivo}`, archivo);
+  fs.mkdirSync(path.join(CARPETA_WEB, 'musica'));
+  for (const archivo of fs.readdirSync(path.join(RAIZ, 'musica'))) copiar(`musica/${archivo}`, `musica/${archivo}`);
   for (const familia of ['cinzel', 'atkinson', 'literata', 'source-serif', 'opendyslexic']) {
     for (const archivo of fs.readdirSync(path.join(RAIZ, 'fuentes', familia))) {
       copiar(`fuentes/${familia}/${archivo}`, `fuentes/${archivo === 'OFL.txt' ? `licencia-${familia}.txt` : archivo}`);
@@ -657,4 +710,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada };
+module.exports = { contarPalabras, minutosDeLectura, esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada };

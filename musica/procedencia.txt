@@ -1,0 +1,29 @@
+satie-gymnopedie-1.mp3
+
+Obra: Erik Satie (1866-1925), Gymnopédie n.º 1 (1888). Dominio público.
+Intérprete: Robin Alciatore, al piano.
+Grabación: Musopen (https://musopen.org/), cedida al dominio público por su autor
+(plantilla PD-author en Wikimedia Commons). Musopen pide por cortesía que se le mencione
+y que sus grabaciones no se vendan.
+Fuente: https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg
+Archivo: versión MP3 que genera Wikimedia Commons a partir del original en Ogg Vorbis.
+Descargado el 20-12-2026.
+
+chopin-nocturno-op9-2.mp3
+
+Obra: Frédéric Chopin (1810-1849), Nocturno en mi bemol mayor, op. 9 n.º 2 (1832). Dominio público.
+Intérprete: Peter Johnston, al piano.
+Grabación: Musopen, cedida al dominio público con la licencia CC0 (plantilla cc-zero en Wikimedia Commons).
+Fuente: https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg
+Archivo: versión MP3 que genera Wikimedia Commons a partir del original en Ogg Vorbis.
+Descargado el 20-12-2026.
+
+chopin-nocturno-op72-1.mp3
+
+Obra: Frédéric Chopin (1810-1849), Nocturno en mi menor, op. 72 n.º 1 (h. 1827). Dominio público.
+Intérprete: Luke Faulkner, al piano.
+Grabación: Musopen, proyecto «Set Chopin Free» (h. 2014), cedida al dominio público por su autor
+(plantilla PD-author en Wikimedia Commons).
+Fuente: https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac
+Archivo: versión MP3 que genera Wikimedia Commons a partir del original en FLAC.
+Descargado el 20-12-2026.

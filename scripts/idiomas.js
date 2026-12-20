@@ -32,6 +32,15 @@ const es = {
   generos: { prosa: 'Prosa', poesia: 'Poesía', teatro: 'Teatro' },
   todas: 'Todas',
   disponibleEn: 'Disponible en',
+  lectura: 'Lectura',
+  // Más o menos: de diez en diez minutos, de media en media hora y, pasadas diez horas, de hora en hora
+  duracion: (minutos) => {
+    if (minutos < 55) return `unos ${Math.max(10, Math.round(minutos / 10) * 10)} minutos`;
+    const horas = minutos < 570 ? Math.round(minutos / 30) / 2 : Math.round(minutos / 60);
+    const enteras = Math.floor(horas);
+    const y = horas > enteras ? ' y media' : '';
+    return enteras === 1 ? `una hora${y}` : `unas ${enteras} horas${y}`;
+  },
   todosIdiomas: 'Todos',
   // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
   // Encima de la primera portada: en la primera visita y con un libro a medias
@@ -95,6 +104,20 @@ const es = {
   nombresTemas: { crema: 'Crema', blanco: 'Blanco', sepia: 'Sepia', oscuro: 'Oscuro', negro: 'Negro' },
   pagina: 'Página',
   irAPagina: 'Página actual. Escribe otra para ir a ella',
+  // Marcapáginas y música
+  marcas: 'Marcas',
+  marcarPagina: 'Marcar esta página',
+  quitarMarcaPagina: 'Quitar la marca de esta página',
+  sinMarcas: 'Aún no has marcado ninguna página de este libro.',
+  quitarMarca: 'Quitar marca',
+  paginaCorta: 'Pág.',
+  musica: 'Música',
+  sinMusica: 'Ninguna',
+  gymnopedie: 'Satie, Gymnopédie n.º 1',
+  nocturnoOp9: 'Chopin, Nocturno op. 9 n.º 2',
+  nocturnoOp72: 'Chopin, Nocturno op. 72 n.º 1',
+  pararMusica: 'Parar la música',
+  musicaFondo: 'Música de fondo',
   dePaginas: 'de',
   indice: 'Índice',
   capitulo: (numero) => `Capítulo ${numero}`,
@@ -137,8 +160,9 @@ ${ENLACES}`,
 </ul>
 <p>Si una obra tiene varios autores, se cuenta desde la muerte del último. El traductor también tiene derechos. Una traducción solo se publica si han pasado los mismos plazos desde su muerte. Si no se sabe quién escribió o tradujo un texto, o cuándo murió, solo se publica si salió antes de 1860. Las traducciones son antiguas, hechas por personas, y alguna puede apartarse del original.</p>
 <p>En otros países los plazos pueden ser distintos. Esta información es orientativa y no es asesoramiento legal.</p>
-<h2>Portadas y resúmenes</h2>
+<h2>Portadas, resúmenes y música</h2>
 <p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y los reviso yo. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto. Para leer también se pueden elegir <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> y <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, pensada para personas con dislexia.</p>
+<p>En cualquier página puedes poner música de fondo con la nota de arriba y elegir entre la <a href="https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg"><i>Gymnopédie n.º 1</i></a> de Erik Satie, tocada por Robin Alciatore, y dos nocturnos de Chopin, el <a href="https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg">op. 9 n.º 2</a>, tocado por Peter Johnston, y el <a href="https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac">op. 72 n.º 1</a>, tocado por Luke Faulkner. Las grabaciones son de <a href="https://musopen.org/">Musopen</a>, que las cedió al dominio público, y proceden de Wikimedia Commons. Gracias a Musopen por compartirlas.</p>
 <h2>Privacidad</h2>
 <p>La web no usa cookies, anuncios ni estadísticas. El modo noche, el idioma, los ajustes de lectura y el libro y el punto por el que vas se guardan solo en tu navegador. Si borras tus datos de navegación, se pierden.</p>
 <h2>Los números de página</h2>
@@ -168,6 +192,14 @@ const en = {
   generos: { prosa: 'Prose', poesia: 'Poetry', teatro: 'Drama' },
   todas: 'All',
   disponibleEn: 'Available in',
+  lectura: 'Reading time',
+  duracion: (minutos) => {
+    if (minutos < 55) return `about ${Math.max(10, Math.round(minutos / 10) * 10)} minutes`;
+    const horas = minutos < 570 ? Math.round(minutos / 30) / 2 : Math.round(minutos / 60);
+    const enteras = Math.floor(horas);
+    const numero = enteras + (horas > enteras ? '½' : '');
+    return `about ${numero} hour${horas > 1 ? 's' : ''}`;
+  },
   todosIdiomas: 'All',
   paraEmpezar: 'A good place to start',
   sigueLeyendo: 'Continue reading',
@@ -225,6 +257,20 @@ const en = {
   nombresTemas: { crema: 'Cream', blanco: 'White', sepia: 'Sepia', oscuro: 'Dark', negro: 'Black' },
   pagina: 'Page',
   irAPagina: 'Current page. Enter a number to jump to it',
+  // Bookmarks and music
+  marcas: 'Bookmarks',
+  marcarPagina: 'Bookmark this page',
+  quitarMarcaPagina: 'Remove the bookmark from this page',
+  sinMarcas: 'You haven’t bookmarked any pages in this book yet.',
+  quitarMarca: 'Remove bookmark',
+  paginaCorta: 'p.',
+  musica: 'Music',
+  sinMusica: 'None',
+  gymnopedie: 'Satie, Gymnopédie No. 1',
+  nocturnoOp9: 'Chopin, Nocturne Op. 9 No. 2',
+  nocturnoOp72: 'Chopin, Nocturne Op. 72 No. 1',
+  pararMusica: 'Stop the music',
+  musicaFondo: 'Background music',
   dePaginas: 'of',
   indice: 'Contents',
   capitulo: (numero) => `Chapter ${numero}`,
@@ -264,8 +310,9 @@ ${ENLACES}`,
 </ul>
 <p>When a work has several authors, the term runs from the death of the last surviving author. Translators hold rights too. A translation is only published when the same period has elapsed since the translator’s death. If it is not known who wrote or translated a text, or when they died, it is only published if it came out before 1860. These are historical, human-made translations, and some take liberties with the original.</p>
 <p>Copyright terms vary from country to country. This information is for guidance only and is not legal advice.</p>
-<h2>Covers and summaries</h2>
+<h2>Covers, summaries and music</h2>
 <p>The covers are original and generated with code. The summaries are written with AI assistance and reviewed by me. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, a typeface designed for readers with dyslexia.</p>
+<p>On any page you can play background music with the note at the top, choosing between Erik Satie’s <a href="https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg"><i>Gymnopédie No. 1</i></a>, performed by Robin Alciatore, and two Chopin nocturnes, <a href="https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg">Op. 9 No. 2</a>, performed by Peter Johnston, and <a href="https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac">Op. 72 No. 1</a>, performed by Luke Faulkner. The recordings are by <a href="https://musopen.org/">Musopen</a>, which released them into the public domain, and come from Wikimedia Commons. Many thanks to Musopen for sharing them.</p>
 <h2>Privacy</h2>
 <p>This site uses no cookies, ads or analytics. Night mode, your language, your reading settings, and the book you are reading and your place in it are stored only in your browser. If you clear your browsing data, they are lost.</p>
 <h2>Page numbers</h2>

@@ -4,7 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { buscarArchivo, redireccion } = require('./servidor.js');
+const { buscarArchivo, redireccion, atender } = require('./servidor.js');
+const http = require('node:http');
 
 const CARPETA_WEB = path.join(__dirname, '..', 'web');
 const DIRECCION = 'https://barracabooks.org/';
@@ -21,6 +22,19 @@ test('Las direcciones con ".html" redirigen a la misma sin él, como en Vercel',
 test('El servidor no enseña archivos de fuera de la web', () => {
   assert.equal(buscarArchivo('/../package.json'), null);
   assert.equal(buscarArchivo('/../../README.md'), null);
+});
+
+test('El servidor da trozos de un archivo, para poder saltar dentro de la música', { skip: !fs.existsSync(path.join(CARPETA_WEB, 'estilos.css')) && 'falta crear la web' }, async () => {
+  const servidor = http.createServer(atender).listen(0, '127.0.0.1');
+  await new Promise((listo) => servidor.once('listening', listo));
+  try {
+    const respuesta = await fetch(`http://127.0.0.1:${servidor.address().port}/estilos.css`, { headers: { Range: 'bytes=0-9' } });
+    assert.equal(respuesta.status, 206);
+    assert.equal((await respuesta.arrayBuffer()).byteLength, 10);
+    assert.match(respuesta.headers.get('content-range'), /^bytes 0-9\/\d+$/);
+  } finally {
+    servidor.close();
+  }
 });
 
 /** Todas las páginas de la web creada, con su camino dentro de ella. */
