@@ -36,7 +36,11 @@ const es = {
   // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
   // Encima de la primera portada: en la primera visita y con un libro a medias
   paraEmpezar: 'Para empezar',
-  leyendo: 'Sigue leyendo · Página {pagina} de {total}',
+  sigueLeyendo: 'Sigue leyendo',
+  progreso: (porcentaje) => `Llevas el ${porcentaje} %`,
+  empezarALeer: 'Empezar a leer',
+  retomar: 'Seguir leyendo',
+  verFicha: 'Ver ficha',
   ningunaObra: 'No hay obras que coincidan. Prueba con otra búsqueda o cambia los filtros.',
   quitarFiltros: 'Quitar filtros',
   // Nombre corto de cada temática, que en la web sale tras la palabra «Literatura». Si falta alguna, se muestra el del catálogo
@@ -166,7 +170,11 @@ const en = {
   idioma: 'Language',
   todosIdiomas: 'All',
   paraEmpezar: 'A good place to start',
-  leyendo: 'Continue reading · Page {pagina} of {total}',
+  sigueLeyendo: 'Continue reading',
+  progreso: (porcentaje) => `${porcentaje}% read`,
+  empezarALeer: 'Start reading',
+  retomar: 'Keep reading',
+  verFicha: 'Book details',
   ningunaObra: 'No books match your search. Try different words or change the filters.',
   quitarFiltros: 'Clear filters',
   tematicas: { 'Literatura hispanoamericana': 'Spanish & Latin American', 'Literatura en alemán': 'German', 'Literatura en francés': 'French',

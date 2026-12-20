@@ -262,6 +262,30 @@ ${contenido}
 `;
 }
 
+/**
+ * Apartado del inicio que propone un libro: el primero del catálogo, en la edición del idioma de
+ * la web si la hay. Si hay uno a medias, sitio.js lo cambia por ese, con lo que se lleva leído.
+ */
+function destacado(obra, base, raiz, idioma) {
+  const t = IDIOMAS[idioma];
+  const { titulo, lang } = tituloDe(obra, idioma);
+  const edicion = edicionesDe(obra).find(({ idiomas: [codigo] }) => codigo === idioma) ?? edicionesDe(obra)[0];
+  const [codigo] = edicion.idiomas;
+  const lector = `${base}leer/${nombreObra(obra, codigo === obra.idiomas[0] ? null : codigo)}`;
+  const ficha = `${base}obras/${nombreObra(obra)}`;
+  return `<section class="destacado" aria-labelledby="destacado-titulo" data-seguir="${t.sigueLeyendo}" data-retomar="${t.retomar}" data-progreso="${escaparHtml(t.progreso('{porcentaje}'))}">
+<a class="portada" href="${lector}" tabindex="-1" aria-hidden="true">${imagenPortada(obra, raiz, idioma)}</a>
+<div>
+<h2 id="destacado-titulo" class="etiqueta">${t.paraEmpezar}</h2>
+<p class="titulo"><a href="${ficha}" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</a></p>
+<p class="autor">${escaparHtml(autoresDe(obra, idioma))}</p>
+<p class="resumen-corto" lang="${escaparHtml(codigo)}">${conCursiva(edicion.resumen ?? '')}</p>
+<p class="progreso" hidden><span class="barra-progreso" aria-hidden="true"><span></span></span><span class="texto-progreso"></span></p>
+<p class="acciones"><a class="boton principal" href="${lector}">${t.empezarALeer}</a><a class="boton" href="${ficha}">${t.verFicha}</a></p>
+</div>
+</section>`;
+}
+
 function paginaInicio(obras, idioma = 'es') {
   const t = IDIOMAS[idioma];
   const ruta = 'index.html';
@@ -279,17 +303,15 @@ function paginaInicio(obras, idioma = 'es') {
 
   const opcionesIdioma = idiomas.map((nombre) => `<option value="${escaparHtml(nombre)}" data-codigo="${codigos.get(nombre)}">${escaparHtml(nombre[0].toUpperCase() + nombre.slice(1))}</option>`).join('');
 
-  const tarjetas = obras.map((obra, posicion) => {
+  const tarjetas = obras.map((obra) => {
     const { titulo, lang } = tituloDe(obra, idioma);
     const autores = escaparHtml(autoresDe(obra, idioma));
     const imagen = imagenPortada(obra, raiz, idioma, ' loading="lazy"');
     // Se encuentra por su título en cualquier idioma: el original, los traducidos y el de sus traducciones
     const titulos = escaparHtml([...new Set([...edicionesDe(obra).map((edicion) => edicion.titulo), ...Object.values(TITULOS[obra.id] ?? {})])].join(' '));
     const traducciones = edicionesDe(obra).slice(1).map(({ idiomas: [codigo] }) => codigo).join(' ');
-    // La primera sale en grande: decimos por qué. Si hay un libro a medias, sitio.js lo pone en su lugar
-    const etiqueta = posicion === 0 ? `<span class="por-donde para-empezar">${t.paraEmpezar}</span>` : '';
     return `<li data-obra="${obra.id}" data-traducciones="${escaparHtml(traducciones)}" data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-genero="${generoDe(obra)}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
-<a href="${base}obras/${nombreObra(obra)}">${etiqueta}${imagen}<span class="titulo" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</span><span class="autor">${autores}</span></a>
+<a href="${base}obras/${nombreObra(obra)}">${imagen}<span class="titulo" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
 
@@ -300,7 +322,7 @@ function paginaInicio(obras, idioma = 'es') {
     descripcion: t.presentacion,
     conMarca: false, // el nombre ya está en grande en el cartel
     // Al llegar de fuera, abrimos la web en el último idioma elegido. Al moverse por ella, no
-    enHead: `<script>try{const i=localStorage.getItem('barraca-web'),[v]=performance.getEntriesByType('navigation');if(i==='${idioma === 'es' ? 'en' : 'es'}'&&v?.type==='navigate'&&!(document.referrer&&new URL(document.referrer).origin===location.origin))location.replace('${direccion(idioma === 'es' ? 'en' : 'es')}')}catch{}</script>\n`,
+    enHead: `<script>try{if(localStorage.getItem('barraca-leyendo'))document.documentElement.classList.add('con-lectura');const i=localStorage.getItem('barraca-web'),[v]=performance.getEntriesByType('navigation');if(i==='${idioma === 'es' ? 'en' : 'es'}'&&v?.type==='navigate'&&!(document.referrer&&new URL(document.referrer).origin===location.origin))location.replace('${direccion(idioma === 'es' ? 'en' : 'es')}')}catch{}</script>\n`,
     contenido: `<main id="contenido" class="inicio">
 <div class="cartel"><div>
 <div><h1>La <span>Barraca</span></h1>
@@ -308,6 +330,7 @@ function paginaInicio(obras, idioma = 'es') {
 ${ESCENARIO}
 </div></div>
 <div class="catalogo">
+${destacado(obras[0], base, raiz, idioma)}
 <form class="filtros" role="search" data-ninguna="${t.ningunaObra}" hidden>
 <label>${t.buscar}<input type="search" id="buscar" autocomplete="off"></label>
 <label>${t.tematica}<select id="tematica"><option value="">${t.todas}</option>${tematicas}</select></label>
@@ -316,7 +339,7 @@ ${ESCENARIO}
 </form>
 <p class="aviso-filtros" role="status"></p>
 <p class="quitar-filtros" hidden><button class="boton" type="button">${t.quitarFiltros}</button></p>
-<ul class="obras" data-leyendo="${t.leyendo}">
+<ul class="obras">
 ${tarjetas.join('\n')}
 </ul>
 </div>
