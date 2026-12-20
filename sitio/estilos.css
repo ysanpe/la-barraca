@@ -390,6 +390,47 @@ th { font-weight: 700; }
 .pie-lector { position: sticky; bottom: 0; z-index: 5; }
 .avance { display: block; height: 3px; background: var(--acento); transform-origin: left; transform: scaleX(0); }
 .paginas { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.3rem 1.25rem; font-variant-numeric: tabular-nums; }
+.pie-fila { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 0.5rem; }
+.pie-fila .paginas { grid-column: 2; }
+.icono { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--texto); cursor: pointer; }
+.icono:hover { color: var(--boton); }
+.icono svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#abrir-marcas { grid-column: 1; justify-self: start; }
+#abrir-marcas.marcada svg { fill: var(--boton); stroke: var(--boton); } /* la página que se ve tiene marca */
+/* Música: en la barra, para que se vea que la hay; naranja mientras suena */
+.barra .icono, .cabecera .icono { width: 2.5rem; height: 2.5rem; margin: 0 -0.4rem; }
+#boton-musica ellipse { fill: currentColor; stroke: none; }
+#boton-musica.sonando { color: var(--boton); }
+#boton-musica.sonando .tachado { display: none; }
+/* Menú para elegir la pieza, bajo la negra */
+.musica { position: relative; display: flex; }
+.menu-musica { position: absolute; top: calc(100% + 0.6rem); right: -0.5rem; z-index: 6; display: flex; flex-direction: column; min-width: 16rem; padding: 0.4rem 0; border: 1px solid var(--linea); background: var(--fondo); box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25); }
+.menu-musica[hidden] { display: none; }
+.menu-musica button { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 0; background: none; color: var(--texto); font: inherit; font-size: 0.95rem; text-align: left; white-space: nowrap; cursor: pointer; }
+.menu-musica button::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; flex-shrink: 0; }
+.menu-musica button[aria-pressed='true'] { color: var(--boton); }
+.menu-musica button[aria-pressed='true']::before { background: var(--boton); }
+.menu-musica button:hover { background: color-mix(in srgb, var(--texto) 10%, transparent); }
+.menu-musica .parar { border-top: 1px solid var(--linea); margin-top: 0.3rem; }
+/* En el móvil la negra no está en la esquina: el menú ocupa el ancho bajo la barra */
+@media (max-width: 47.99rem) {
+  .musica { position: static; }
+  .cabecera { position: relative; }
+  .menu-musica { top: 100%; left: 0.75rem; right: 0.75rem; min-width: 0; }
+}
+/* Marcas: se abren sobre el pie */
+.panel-marcas { max-height: min(24rem, 60vh); overflow-y: auto; padding: 1rem 1.25rem; border-bottom: 1px solid var(--linea); }
+.panel-marcas .sin-marcas { margin: 0.75rem 0 0; color: var(--suave); }
+.lista-marcas { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.lista-marcas li { display: flex; align-items: center; gap: 0.5rem; border-top: 1px solid var(--linea); }
+.lista-marcas .ir { flex: 1; min-height: 2.75rem; padding: 0.4rem 0; border: 0; background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.lista-marcas .ir:hover { color: var(--boton); }
+.lista-marcas .ir span { color: var(--suave); font-variant-numeric: tabular-nums; margin-right: 0.5rem; }
+.lista-marcas .quitar { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--suave); font-size: 1.4rem; cursor: pointer; }
+.lista-marcas .quitar:hover { color: var(--texto); }
+/* Cinta sobre la página marcada, como la de un libro */
+.cinta-pagina { display: none; position: fixed; top: 0; right: max(1rem, calc(var(--margen, 1.25rem) - 2.25rem)); z-index: 4; width: 1.1rem; height: 3.25rem; background: var(--boton); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); pointer-events: none; }
+.marcada-aqui .cinta-pagina { display: block; }
 .paginas input { width: 4rem; min-height: 2.25rem; padding: 0.25rem; border: 1px solid var(--linea); border-radius: 0; background: var(--superficie); color: var(--texto); font: inherit; text-align: center; }
 .barra > .ajustes { border-top: 1px solid var(--linea); flex-wrap: wrap; justify-content: flex-start; gap: 0.25rem 2rem; max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; }
 .ajustes fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
@@ -547,6 +588,6 @@ article .dedicatoria { color: var(--suave); margin-bottom: 2em; }
 }
 
 @media print {
-  .cabecera, .pie, .pie-lector, .barra, .indice, .numero, .ajustes-abajo { display: none; }
+  .cabecera, .pie, .pie-lector, .barra, .indice, .numero, .ajustes-abajo, .cinta-pagina { display: none; }
   body { background: #fff; color: #000; }
 }

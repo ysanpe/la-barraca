@@ -63,6 +63,112 @@
     });
   }
 
+  // --- Música de fondo, en todas las páginas ---
+  // Se descarga solo si se pide. Sigue sonando al cambiar de página mientras dure la visita
+  // (en esta pestaña); en otra visita no empieza sola. Si el navegador no deja que arranque
+  // sin tocar nada, la negra sale tachada y basta con pulsarla
+  const botonMusica = $('#boton-musica');
+  const selectorMusica = $('#musica'); // en los ajustes del lector
+  const pieza = new Audio();
+  pieza.preload = 'none';
+  let fundido = null;
+  const sesion = (clave, valor) => {
+    try {
+      if (valor === undefined) return sessionStorage.getItem('barraca-' + clave);
+      if (valor === null) sessionStorage.removeItem('barraca-' + clave);
+      else sessionStorage.setItem('barraca-' + clave, valor);
+    } catch {
+      // Sin almacenamiento, la música dura lo que dure la página
+    }
+    return null;
+  };
+  /** Sube o baja el volumen poco a poco; al llegar a cero, se para. */
+  function fundir(hasta, segundos) {
+    clearInterval(fundido);
+    const paso = (hasta - pieza.volume) / (segundos * 20);
+    fundido = setInterval(() => {
+      const volumen = pieza.volume + paso;
+      if ((paso > 0 && volumen >= hasta) || (paso <= 0 && volumen <= hasta)) {
+        clearInterval(fundido);
+        pieza.volume = hasta;
+        if (hasta === 0) pieza.pause();
+      } else pieza.volume = volumen;
+    }, 50);
+  }
+  const menuMusica = $('#menu-musica');
+  /** Marca la pieza que suena (o ninguna) en la negra, en su menú y en los ajustes del lector. */
+  function pintarMusica(archivo) {
+    botonMusica.classList.toggle('sonando', Boolean(archivo));
+    for (const opcion of menuMusica.querySelectorAll('[data-archivo]')) {
+      if (opcion.dataset.archivo) opcion.setAttribute('aria-pressed', String(opcion.dataset.archivo === archivo));
+      else opcion.hidden = !archivo; // «Parar la música», solo si suena algo
+    }
+    if (selectorMusica) selectorMusica.value = archivo;
+  }
+  // La pieza elegida se repite hasta que se cambia o se para
+  const piezas = JSON.parse(botonMusica?.dataset.piezas || '[]');
+  let actual = piezas[0];
+  /** Pone una pieza desde el segundo indicado (o desde donde empieza la música) y la hace sonar. */
+  function tocar(archivo, segundo = 0) {
+    sesion('musica', archivo || null);
+    if (!archivo) {
+      pintarMusica('');
+      return fundir(0, 0.8);
+    }
+    actual = piezas.find((otra) => otra.archivo === archivo) ?? piezas[0];
+    if (!pieza.src.endsWith(actual.archivo)) pieza.src = actual.archivo;
+    pieza.currentTime = Math.max(segundo, actual.desde);
+    pieza.volume = 0;
+    pieza
+      .play()
+      .then(() => {
+        pintarMusica(actual.archivo);
+        fundir(actual.volumen, 0.6);
+      })
+      .catch(() => pintarMusica(''));
+  }
+  const repetir = () => {
+    pieza.currentTime = actual.desde;
+    pieza.play().catch(() => pintarMusica(''));
+  };
+  pieza.addEventListener('timeupdate', () => {
+    if (pieza.currentTime >= actual.hasta && !pieza.paused) repetir();
+  });
+  pieza.addEventListener('ended', repetir);
+  if (botonMusica) {
+    botonMusica.hidden = false;
+    const abrirMenu = (abierto) => {
+      menuMusica.hidden = !abierto;
+      botonMusica.setAttribute('aria-expanded', String(abierto));
+    };
+    botonMusica.addEventListener('click', () => abrirMenu(menuMusica.hidden));
+    menuMusica.addEventListener('click', (evento) => {
+      const opcion = evento.target.closest('[data-archivo]');
+      if (!opcion) return;
+      tocar(opcion.dataset.archivo);
+      abrirMenu(false);
+    });
+    // Se cierra al tocar fuera o con Escape
+    document.addEventListener('click', (evento) => {
+      if (!menuMusica.hidden && !evento.target.closest('.musica')) abrirMenu(false);
+    });
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && !menuMusica.hidden) {
+        abrirMenu(false);
+        botonMusica.focus();
+      }
+    });
+    if (selectorMusica) {
+      selectorMusica.parentElement.hidden = false;
+      selectorMusica.addEventListener('change', () => tocar(selectorMusica.value));
+    }
+    pintarMusica('');
+    // Al irse de la página, se apunta por dónde iba para seguir en la siguiente
+    window.addEventListener('pagehide', () => sesion('musica-segundo', pieza.paused ? null : pieza.currentTime.toFixed(1)));
+    const sonaba = sesion('musica');
+    if (sonaba) tocar(sonaba, Number(sesion('musica-segundo')) || 0);
+  }
+
   // --- Inicio: si hay un libro a medias, el apartado destacado lo propone para seguir ---
   const destacado = $('.destacado');
   if (destacado) {
@@ -167,6 +273,7 @@
         const { libro, enlace } = selector.selectedOptions[0].dataset;
         prepararBoton(libro, enlace);
         for (const texto of document.querySelectorAll('.ficha h1, .resumen, .prejuicios')) texto.hidden = texto.lang !== selector.value;
+        for (const duracion of document.querySelectorAll('.duracion [data-codigo]')) duracion.hidden = duracion.dataset.codigo !== selector.value;
       };
       const clave = 'idioma-' + botonLeer.dataset.leer;
       const filtrado = new URLSearchParams(location.search).get('idioma');
@@ -298,6 +405,7 @@
     numero.textContent = textoNumero();
     // Mientras se escribe en la casilla, no la cambiamos
     if (document.activeElement !== casilla) casilla.value = paginaActual();
+    marcarSiHay();
   }
   function irAPagina(pagina) {
     if (enPaginas()) return irAPantalla(Math.floor((pagina - 1) / hojas));
@@ -341,6 +449,131 @@
     }
   }
 
+  // --- Marcapáginas ---
+  // Cada marca es un punto del libro, como el de lectura: { p: id del párrafo, parte: de 0 a 1 }.
+  // Se guardan en este navegador, una lista por edición
+  const panelMarcas = $('#panel-marcas');
+  const botonMarcas = $('#abrir-marcas');
+  const botonMarcar = $('#marcar');
+  const listaMarcas = $('.lista-marcas');
+  let marcasLibro = [];
+  try {
+    marcasLibro = JSON.parse(leer('marcas-' + id) || '[]').filter((marca) => document.getElementById(marca.p));
+  } catch {
+    // Si lo guardado está roto, se empieza sin marcas
+  }
+  /** Dónde cae una marca: la pantalla en páginas; al desplazarse, la altura en la ventana. */
+  function lugarDe(marca) {
+    const parrafo = document.getElementById(marca.p);
+    if (enPaginas()) return pantallaDe(parrafo, marca.parte);
+    const { top, height } = parrafo.getBoundingClientRect();
+    return top + marca.parte * height;
+  }
+  /** Las marcas que caen en lo que se ve ahora. */
+  function marcasAqui() {
+    if (enPaginas()) return marcasLibro.filter((marca) => lugarDe(marca) === pantalla());
+    const arriba = $('.barra').getBoundingClientRect().bottom;
+    const abajo = $('.pie-lector').getBoundingClientRect().top;
+    return marcasLibro.filter((marca) => {
+      const altura = lugarDe(marca);
+      return altura >= arriba - 2 && altura < abajo;
+    });
+  }
+  function paginaDe(marca) {
+    const parrafo = document.getElementById(marca.p);
+    if (enPaginas()) return lugarDe(marca) * hojas + 1;
+    const posicion = inicios[parrafos.indexOf(parrafo)] + marca.parte * parrafo.textContent.length;
+    return Math.min(totalPaginas(), Math.floor(posicion / LETRAS_POR_PAGINA) + 1);
+  }
+  /** Las primeras palabras de la página marcada, para reconocerla en la lista. */
+  function citaDe(marca) {
+    const frase = document.getElementById(marca.p).textContent.replace(/\s+/g, ' ').trim();
+    let desde = Math.floor(marca.parte * frase.length);
+    if (desde > 0) desde = frase.indexOf(' ', desde) + 1; // sin cortar una palabra
+    const resto = frase.slice(desde);
+    return resto.length > 80 ? resto.slice(0, 80).replace(/\s\S*$/, '') + '…' : resto;
+  }
+  function guardarMarcas() {
+    if (marcasLibro.length) guardar('marcas-' + id, JSON.stringify(marcasLibro));
+    else borrar('marcas-' + id);
+  }
+  /** La cinta del pie y la de la página, rellenas si lo que se ve tiene marca. */
+  function marcarSiHay() {
+    if (!botonMarcas) return;
+    const hay = marcasAqui().length > 0;
+    botonMarcas.classList.toggle('marcada', hay);
+    raiz.classList.toggle('marcada-aqui', hay);
+    botonMarcar.textContent = hay ? botonMarcar.dataset.quitar : botonMarcar.dataset.marcar;
+  }
+  function pintarMarcas() {
+    // En el orden del libro
+    marcasLibro.sort((a, b) => parrafos.indexOf(document.getElementById(a.p)) - parrafos.indexOf(document.getElementById(b.p)) || a.parte - b.parte);
+    $('.sin-marcas').hidden = marcasLibro.length > 0;
+    listaMarcas.replaceChildren(
+      ...marcasLibro.map((marca) => {
+        const fila = document.createElement('li');
+        const ir = document.createElement('button');
+        ir.type = 'button';
+        ir.className = 'ir';
+        const pagina = document.createElement('span');
+        pagina.textContent = listaMarcas.dataset.pagina + ' ' + paginaDe(marca);
+        ir.append(pagina, citaDe(marca));
+        ir.addEventListener('click', () => irAMarca(marca));
+        const quitar = document.createElement('button');
+        quitar.type = 'button';
+        quitar.className = 'quitar';
+        quitar.textContent = '×';
+        quitar.setAttribute('aria-label', listaMarcas.dataset.quitar);
+        quitar.addEventListener('click', () => {
+          marcasLibro = marcasLibro.filter((otra) => otra !== marca);
+          guardarMarcas();
+          pintarMarcas();
+          marcarSiHay();
+          (listaMarcas.querySelector('.ir') || botonMarcar).focus();
+        });
+        fila.append(ir, quitar);
+        return fila;
+      })
+    );
+  }
+  function abrirMarcas(abrir) {
+    panelMarcas.hidden = !abrir;
+    botonMarcas.setAttribute('aria-expanded', String(abrir));
+    if (abrir) pintarMarcas();
+  }
+  function irAMarca(marca) {
+    const parrafo = document.getElementById(marca.p);
+    abrirMarcas(false);
+    if (enPaginas()) {
+      punto = { parrafo, parte: marca.parte };
+      asentada = pantallaDe(parrafo, marca.parte);
+      irAPantalla(asentada);
+      esconderBarras(true);
+    } else desplazarAlPunto({ parrafo, parte: marca.parte });
+    marcarSiHay();
+  }
+  if (parrafos.length) {
+    botonMarcas.hidden = false;
+    botonMarcas.addEventListener('click', () => abrirMarcas(panelMarcas.hidden));
+    botonMarcar.addEventListener('click', () => {
+      const aqui = marcasAqui();
+      if (aqui.length) marcasLibro = marcasLibro.filter((marca) => !aqui.includes(marca));
+      else {
+        const parrafo = parrafoActual();
+        marcasLibro.push({ p: parrafo.id, parte: Number(parteLeida(parrafo).toFixed(5)) });
+      }
+      guardarMarcas();
+      pintarMarcas();
+      marcarSiHay();
+    });
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && !panelMarcas.hidden) {
+        abrirMarcas(false);
+        botonMarcas.focus();
+      }
+    });
+  }
+
   // Hace un cambio que mueve el texto, sin perder el punto de lectura
   function sinPerderElPunto(cambiar) {
     if (enPaginas()) {
@@ -373,7 +606,7 @@
   $('#mayor').addEventListener('click', () => cambiarEscala(0.1));
 
   // Fuente y espacios. Los nombres son los de data-fuente, data-lineas y data-letras
-  for (const lista of document.querySelectorAll('.ajustes select')) {
+  for (const lista of document.querySelectorAll('.ajustes select[name]')) {
     const ajuste = lista.name;
     const guardado = raiz.dataset[ajuste];
     if ([...lista.options].some(({ value }) => value === guardado)) lista.value = guardado;
@@ -572,6 +805,7 @@
   }
   function esconderBarras(si) {
     if (si && !ajustes.hidden) botonAjustes.click();
+    if (si && !panelMarcas.hidden) abrirMarcas(false);
     raiz.classList.toggle('sin-barras', si);
   }
 

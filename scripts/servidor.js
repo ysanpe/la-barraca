@@ -31,6 +31,7 @@ const TIPOS = {
   '.otf': 'font/otf',
   '.ttf': 'font/ttf',
   '.txt': 'text/plain; charset=utf-8',
+  '.mp3': 'audio/mpeg',
 };
 
 /** Si es un archivo dentro de la web (y no fuera de ella), su camino completo. */
@@ -74,9 +75,24 @@ function atender(peticion, respuesta) {
   const archivo = buscarArchivo(ruta);
   const estado = archivo ? 200 : 404;
   const enviado = archivo ?? path.join(CARPETA_WEB, '404.html');
-  respuesta.writeHead(estado, { 'Content-Type': TIPOS[path.extname(enviado)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+  const cabeceras = { 'Content-Type': TIPOS[path.extname(enviado)] ?? 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+  // La música pide trozos del archivo para poder saltar a un punto, como permite Vercel
+  const trozo = archivo && /^bytes=(\d*)-(\d*)$/.exec(peticion.headers.range ?? '');
+  let tramo = {};
+  if (trozo) {
+    const tamano = fs.statSync(archivo).size;
+    const inicio = trozo[1] ? Number(trozo[1]) : Math.max(0, tamano - Number(trozo[2]));
+    const fin = trozo[1] && trozo[2] ? Math.min(Number(trozo[2]), tamano - 1) : tamano - 1;
+    if (inicio > fin || inicio >= tamano) {
+      respuesta.writeHead(416, { 'Content-Range': `bytes */${tamano}` });
+      respuesta.end();
+      return;
+    }
+    tramo = { start: inicio, end: fin };
+    respuesta.writeHead(206, { ...cabeceras, 'Content-Range': `bytes ${inicio}-${fin}/${tamano}`, 'Content-Length': fin - inicio + 1 });
+  } else respuesta.writeHead(estado, cabeceras);
   // Si el archivo desaparece entre tanto (web.js está creando la web otra vez), se avisa sin cerrar el servidor
-  fs.createReadStream(enviado)
+  fs.createReadStream(enviado, tramo)
     .on('error', () => {
       if (!respuesta.headersSent) respuesta.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
       respuesta.end('La web se está creando. Vuelve a cargar la página en un momento.');
@@ -99,4 +115,4 @@ if (require.main === module) {
     .listen(puerto, () => console.log(`✓ La web está en http://localhost:${puerto} (para pararla, Ctrl+C)`));
 }
 
-module.exports = { buscarArchivo, redireccion };
+module.exports = { buscarArchivo, redireccion, atender };

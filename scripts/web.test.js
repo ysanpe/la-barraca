@@ -211,7 +211,7 @@ test('Las páginas en inglés no tienen textos en español y enlazan con su vers
     assert.match(html, /<html lang="en">/);
     assert.ok(html.includes(`href="${direccion('es', ruta)}" lang="es"`), `${ruta} no enlaza con la versión en español`);
     // Quitamos los nombres propios españoles, que no se traducen
-    const visible = html.replace(/<script>.*?<\/script>/gs, '').replace(/<[^>]+>/g, ' ').replace(/Español|García|Lope de Vega|Calderón/g, '');
+    const visible = html.replace(/<script>.*?<\/script>/gs, '').replace(/<[^>]+>/g, ' ').replace(/Español|García|Lope de Vega|Calderón|Gymnopédie/g, '');
     assert.doesNotMatch(visible, /[áéíóúñ¿¡]|\b(de|los|para|obras|Leer|Tema|Idioma)\b/, ruta);
   }
 });
@@ -325,6 +325,35 @@ test('En las obras muy antiguas no se da un año de entrada en el dominio públi
   assert.doesNotMatch(ficha(1681), /Dominio público desde/);
 });
 
+test('Cada pieza de música existe y tiene su procedencia anotada', () => {
+  const procedencia = fs.readFileSync(path.join(__dirname, '..', 'musica', 'procedencia.txt'), 'utf-8');
+  const piezas = JSON.parse(paginaInicio([crearObra()]).match(/data-piezas="([^"]+)"/)[1].replaceAll('&quot;', '"'));
+  assert.equal(piezas.length, 3);
+  for (const { archivo, desde, hasta, volumen } of piezas) {
+    const nombre = archivo.split('/').pop();
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'musica', nombre)), `falta ${nombre}`);
+    assert.ok(procedencia.includes(nombre), `${nombre} no tiene su procedencia`);
+    assert.ok(desde < hasta && volumen > 0 && volumen <= 1);
+  }
+});
+
+test('El lector tiene marcapáginas y música, ocultos si no hay JavaScript', () => {
+  const html = lector(crearObra(), 'Uno.');
+  assert.match(html, /<button class="icono" id="abrir-marcas" type="button" aria-label="Marcas" aria-expanded="false" aria-controls="panel-marcas" hidden>/);
+  assert.match(html, /<div class="panel-marcas" id="panel-marcas" hidden><button class="boton" id="marcar"[^>]*>Marcar esta página</);
+  assert.match(html, /<label class="lista" hidden><span>Música<\/span><select id="musica"[^>]*><option value="">Ninguna<\/option><option value="\/musica\/satie-gymnopedie-1\.mp3">Satie, Gymnopédie n\.º 1</);
+  assert.match(html, /<button class="icono" id="boton-musica" type="button" aria-expanded="false" aria-controls="menu-musica" aria-label="Música de fondo"[^>]*hidden>/);
+  assert.match(html, /<span class="menu-musica" id="menu-musica"[^>]*hidden><button type="button" aria-pressed="false" data-archivo="\/musica\/satie-gymnopedie-1\.mp3">Satie, Gymnopédie n\.º 1<\/button>.*<button type="button" class="parar" data-archivo="">Parar la música<\/button>/);
+  const ingles = lector(crearObra(), 'One.', 'en');
+  assert.match(ingles, /aria-label="Bookmarks"/);
+  assert.match(ingles, />Satie, Gymnopédie No\. 1<\/option>/);
+  assert.match(html, /<option value="\/musica\/chopin-nocturno-op9-2\.mp3">Chopin, Nocturno op\. 9 n\.º 2<\/option><option value="\/musica\/chopin-nocturno-op72-1\.mp3">Chopin, Nocturno op\. 72 n\.º 1</);
+  // La negra de la música está también en la cabecera de las demás páginas
+  for (const pagina of [paginaInicio([crearObra()]), paginaFicha(crearObra(), calcularDerechos(crearObra(), 2026)), paginaAcerca()]) {
+    assert.match(pagina, /<header class="cabecera">.*id="boton-musica"[^>]*data-piezas="\[\{&quot;archivo&quot;:&quot;\/musica\/satie-gymnopedie-1\.mp3&quot;/s);
+  }
+});
+
 test('El lector tiene una casilla para ver la página e ir a otra, oculta si no hay JavaScript', () => {
   assert.match(lector(crearObra(), 'Uno.'), /<form class="paginas" hidden><label for="pagina">Página<\/label><input id="pagina"/);
   assert.match(lector(crearObra(), 'One.', 'en'), />Page<\/label>/);
@@ -378,4 +407,21 @@ test('Los títulos traducidos son de obras del catálogo y solo a otro idioma', 
       assert.ok(['es', 'en'].includes(idioma) && idioma !== obra.idiomas[0] && titulo && titulo !== obra.titulo, titulo);
     }
   }
+});
+
+test('El tiempo de lectura se calcula por palabras y se redondea sin precisiones falsas', () => {
+  const { contarPalabras, minutosDeLectura } = require('./web.js');
+  const IDIOMAS = require('./idiomas.js');
+  const libro = { idioma: 'es', capitulos: [{ bloques: [{ tipo: 'parrafo', texto: 'Era una noche — oscura, muy oscura.' }, { tipo: 'separador' }, { tipo: 'personaje', texto: 'DON JUAN' }] }] };
+  assert.equal(contarPalabras(libro), 8);
+  assert.equal(Math.round(minutosDeLectura({ ...libro, capitulos: Array(218).fill({ bloques: [{ tipo: 'parrafo', texto: 'palabra' }] }) })), 1);
+  const { duracion } = IDIOMAS.es;
+  assert.equal(duracion(3), 'unos 10 minutos');
+  assert.equal(duracion(44), 'unos 40 minutos');
+  assert.equal(duracion(60), 'una hora');
+  assert.equal(duracion(100), 'una hora y media');
+  assert.equal(duracion(200), 'unas 3 horas y media');
+  assert.equal(duracion(1130), 'unas 19 horas');
+  assert.equal(IDIOMAS.en.duracion(100), 'about 1½ hours');
+  assert.equal(IDIOMAS.en.duracion(60), 'about 1 hour');
 });
