@@ -126,9 +126,6 @@ function nombreIdioma(codigo, idioma) {
   return nombre[0].toUpperCase() + nombre.slice(1);
 }
 
-/** Une una lista con comas y "y" o "e": "inglés, francés e italiano". En inglés británico, sin coma antes de "and". */
-const enumerar = (nombres, idioma) => new Intl.ListFormat(idioma === 'en' ? 'en-GB' : idioma).format(nombres);
-
 /** Los resúmenes pueden llevar títulos en cursiva, con <i>. Lo demás se escapa. */
 const conCursiva = (texto) => escaparHtml(texto).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
 
@@ -395,7 +392,8 @@ function paginaFicha(obra, derechos, idioma = 'es') {
   const notaPrejuicios = enCadaIdioma('prejuicios', (edicion) => edicion.notaPrejuicios && notaPrejuiciosDe(edicion));
   // Quien no encuentra el libro en el idioma de la web sabe así en cuáles está
   const legibles = edicionesDe(obra).map(({ idiomas: [codigo] }) => codigo);
-  const disponible = legibles.includes(idioma) ? '' : `<p class="nota disponible" lang="${idioma}">${t.disponibleSolo(enumerar(legibles.map((codigo) => idiomaEnFrase(codigo, idioma)), idioma))}</p>\n`;
+  // Solo si la obra se lee en un único idioma y no es el de la web: con varios ya está el selector «Leer en»
+  const disponible = legibles.length > 1 || legibles.includes(idioma) ? '' : `<p class="nota disponible" lang="${idioma}">${t.disponibleSolo(idiomaEnFrase(legibles[0], idioma))}</p>\n`;
   // Si no hay traducciones que elegir, el título va en el idioma de la web, como en el inicio
   const encabezado = edicionesDe(obra).length > 1
     ? enCadaIdioma('titulo', (edicion) => edicion.titulo, 'h1')
