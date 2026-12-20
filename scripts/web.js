@@ -9,7 +9,7 @@
 //
 // Cada página se crea en los dos idiomas de la web: en español en web/ y en inglés en web/en/
 //
-// Uso:  node scripts/web.js   (después, abre web/index.html)
+// Uso:  node scripts/web.js   (después, para verla: node scripts/servidor.js)
 //
 // La carpeta web/ se borra y se vuelve a crear cada vez: no la edites a mano.
 // El aspecto se cambia en sitio/estilos.css, y los textos, en scripts/idiomas.js.
@@ -69,10 +69,10 @@ function esPublicable(derechos) {
 }
 
 /**
- * Nombre del archivo de la obra: "68283-the-call-of-cthulhu.html".
- * El de una traducción acaba en su idioma: "43-strange-case-of-dr-jekyll-and-mr-hyde-es.html"
+ * Nombre de la obra en su dirección: "68283-the-call-of-cthulhu".
+ * El de una traducción acaba en su idioma: "43-strange-case-of-dr-jekyll-and-mr-hyde-es"
  */
-function nombreArchivo(obra, idiomaTraduccion = null) {
+function nombreObra(obra, idiomaTraduccion = null) {
   const titulo = obra.titulo
     .normalize('NFD')
     .replace(/[̀-ͯ'’]/g, '') // tildes y apóstrofos
@@ -80,8 +80,11 @@ function nombreArchivo(obra, idiomaTraduccion = null) {
     .replace(/[^a-z0-9]+/g, '-')
     .slice(0, 60)
     .replace(/^-|-$/g, '');
-  return `${[obra.id, titulo, idiomaTraduccion].filter(Boolean).join('-')}.html`;
+  return [obra.id, titulo, idiomaTraduccion].filter(Boolean).join('-');
 }
+
+/** Nombre del archivo de la obra: el de su dirección acabado en ".html". */
+const nombreArchivo = (obra, idiomaTraduccion = null) => `${nombreObra(obra, idiomaTraduccion)}.html`;
 
 /**
  * Título con el que se conoce la obra en el idioma de la web, y el idioma en que está.
@@ -167,28 +170,36 @@ function autoresConFechas(obra, idioma = 'es') {
 // Páginas
 // -----------------------------------------------------------------------------
 
-/** Caminos desde una página hasta la portada de su idioma y hasta la raíz de la web. */
-function caminos(ruta, idioma) {
-  const base = '../'.repeat(ruta.split('/').length - 1);
-  return { base, raiz: idioma === 'es' ? base : `${base}../` };
+/**
+ * Dirección de una página, sin ".html" y desde la raíz de la web:
+ * ("en", "obras/1-prueba.html") → "/en/obras/1-prueba", y ("es", "index.html") → "/"
+ */
+function direccion(idioma, ruta = 'index.html') {
+  return `/${idioma === 'es' ? '' : `${idioma}/`}${ruta.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`;
 }
 
 /**
+ * Caminos hasta la portada de cada idioma ("/" o "/en/") y hasta la raíz de la web.
+ * Parten de la raíz para que valgan en cualquier dirección: también en "/en", sin barra al final.
+ */
+const caminos = (idioma) => ({ base: direccion(idioma), raiz: '/' });
+
+/**
  * Estructura común de todas las páginas.
- * "ruta" es la de la página dentro de su idioma, como "obras/68283-....html".
- * Todos los enlaces son relativos: así la web funciona también sin servidor.
+ * "ruta" es la del archivo de la página dentro de su idioma, como "obras/68283-....html".
+ * Los enlaces no llevan ".html" y parten de la raíz: para verla hace falta un servidor (scripts/servidor.js).
  * "tarjeta" es la imagen que sale al compartirla (ver tarjetas.js), y "tipo", si es una web o un libro.
  */
 function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca = true, enHead = '', tarjeta = `inicio-${idioma}`, tipo = 'website' }) {
   // Antes de pintar la página, para que no parpadee. El lector tiene su propia lista de temas
   const noche = "<script>try{if(/oscuro|negro/.test(localStorage.getItem('barraca-tema')))document.documentElement.dataset.tema='oscuro'}catch{}</script>\n";
   const t = IDIOMAS[idioma];
-  const { base, raiz } = caminos(ruta, idioma);
+  const { base, raiz } = caminos(idioma);
 
   // Las siglas de los dos idiomas: el de esta página, subrayado, y el otro, con un enlace a
   // ella. El nombre completo lo leen los lectores de pantalla y sale al pasar el ratón
   const otro = idioma === 'es' ? 'en' : 'es';
-  const rutaOtro = idioma === 'es' ? `${base}en/${ruta}` : `${raiz}${ruta}`;
+  const rutaOtro = direccion(otro, ruta);
   const siglas = ['es', 'en'].map((codigo) => {
     const nombre = IDIOMAS[codigo].nombreIdioma;
     const datos = `lang="${codigo}" title="${nombre}" aria-label="${nombre} (${codigo.toUpperCase()})"`;
@@ -197,9 +208,9 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
       : `<span role="link" aria-disabled="true" aria-current="true" ${datos}>${codigo.toUpperCase()}</span>`;
   });
   const cambiarIdioma = `<span class="idioma" role="group" aria-label="${t.idiomaWeb}">${GLOBO}${siglas.join('')}</span>`;
-  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}index.html">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca.html"><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto.html">${t.contacto}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
+  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca"><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto">${t.contacto}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
 
-  const direccionEn = (codigo) => `${DIRECCION}${codigo === 'es' ? '' : `${codigo}/`}${ruta === 'index.html' ? '' : ruta}`;
+  const direccionEn = (codigo) => `${DIRECCION}${direccion(codigo, ruta).slice(1)}`;
   // Para que los buscadores sepan que las dos versiones son la misma página en dos idiomas
   const versiones = ruta === '404.html' ? [] : [
     `<link rel="canonical" href="${direccionEn(idioma)}">`,
@@ -238,7 +249,7 @@ ${barra ? '' : noche}${enHead}</head>
 <a class="saltar" href="#contenido">${t.saltar}</a>
 ${barra ? barra(cambiarIdioma) : cabecera}
 ${contenido}
-<footer class="pie"><div><span>La Barraca · ${t.lema}</span><nav><a class="boton" href="${base}contacto.html">${t.contacto}</a><a class="boton" href="${base}acerca.html#textos">${t.pieDerechos}</a></nav></div></footer>
+<footer class="pie"><div><span>La Barraca · ${t.lema}</span><nav><a class="boton" href="${base}contacto">${t.contacto}</a><a class="boton" href="${base}acerca#textos">${t.pieDerechos}</a></nav></div></footer>
 <script src="${raiz}${conVersion('sitio.js')}"></script>
 </body>
 </html>
@@ -248,7 +259,7 @@ ${contenido}
 function paginaInicio(obras, idioma = 'es') {
   const t = IDIOMAS[idioma];
   const ruta = 'index.html';
-  const { raiz } = caminos(ruta, idioma);
+  const { base, raiz } = caminos(idioma);
   const tematicas = ordenar(obras.flatMap((obra) => tematicasDe(obra, idioma)), idioma)
     .map((tematica) => `<option value="${escaparHtml(tematica)}">${escaparHtml(tematica)}</option>`)
     .join('');
@@ -272,7 +283,7 @@ function paginaInicio(obras, idioma = 'es') {
     // La primera sale en grande: decimos por qué. Si hay un libro a medias, sitio.js lo pone en su lugar
     const etiqueta = posicion === 0 ? `<span class="por-donde para-empezar">${t.paraEmpezar}</span>` : '';
     return `<li data-obra="${obra.id}" data-traducciones="${escaparHtml(traducciones)}" data-texto="${titulos} ${autores}" data-tematicas="${escaparHtml(tematicasDe(obra, idioma).join('|'))}" data-genero="${generoDe(obra)}" data-idiomas="${escaparHtml(idiomasDe(obra).join('|'))}">
-<a href="obras/${nombreArchivo(obra)}">${etiqueta}${imagen}<span class="titulo" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</span><span class="autor">${autores}</span></a>
+<a href="${base}obras/${nombreObra(obra)}">${etiqueta}${imagen}<span class="titulo" lang="${escaparHtml(lang)}">${escaparHtml(titulo)}</span><span class="autor">${autores}</span></a>
 </li>`;
   });
 
@@ -283,7 +294,7 @@ function paginaInicio(obras, idioma = 'es') {
     descripcion: t.presentacion,
     conMarca: false, // el nombre ya está en grande en el cartel
     // Al llegar de fuera, abrimos la web en el último idioma elegido. Al moverse por ella, no
-    enHead: `<script>try{const i=localStorage.getItem('barraca-web'),[v]=performance.getEntriesByType('navigation');if(i==='${idioma === 'es' ? 'en' : 'es'}'&&v?.type==='navigate'&&!(document.referrer&&new URL(document.referrer).origin===location.origin))location.replace('${idioma === 'es' ? 'en/' : '../'}index.html')}catch{}</script>\n`,
+    enHead: `<script>try{const i=localStorage.getItem('barraca-web'),[v]=performance.getEntriesByType('navigation');if(i==='${idioma === 'es' ? 'en' : 'es'}'&&v?.type==='navigate'&&!(document.referrer&&new URL(document.referrer).origin===location.origin))location.replace('${direccion(idioma === 'es' ? 'en' : 'es')}')}catch{}</script>\n`,
     contenido: `<main id="contenido" class="inicio">
 <div class="cartel"><div>
 <div><h1>La <span>Barraca</span></h1>
@@ -315,10 +326,10 @@ function selectorIdioma(obra, base, idioma) {
   const [original, ...traducciones] = edicionesDe(obra);
   if (traducciones.length === 0) return '';
   const opciones = traducciones
-    .map(({ idiomas: [codigo] }) => ({ codigo, nombre: nombreIdioma(codigo, idioma), enlace: `${base}leer/${nombreArchivo(obra, codigo)}`, libro: `${obra.id}-${codigo}` }))
+    .map(({ idiomas: [codigo] }) => ({ codigo, nombre: nombreIdioma(codigo, idioma), enlace: `${base}leer/${nombreObra(obra, codigo)}`, libro: `${obra.id}-${codigo}` }))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, idioma));
   const [codigo] = original.idiomas;
-  const todas = [{ codigo, nombre: t.idiomaOriginal(nombreIdioma(codigo, idioma)), enlace: `${base}leer/${nombreArchivo(obra)}`, libro: obra.id }, ...opciones];
+  const todas = [{ codigo, nombre: t.idiomaOriginal(nombreIdioma(codigo, idioma)), enlace: `${base}leer/${nombreObra(obra)}`, libro: obra.id }, ...opciones];
   return `<select class="elegir-idioma" aria-label="${t.idiomaLectura}" autocomplete="off" hidden>${todas
     .map((opcion) => `<option value="${opcion.codigo}" data-enlace="${opcion.enlace}" data-libro="${opcion.libro}">${escaparHtml(opcion.nombre)}</option>`)
     .join('')}</select><noscript>${opciones.map((opcion) => `<a class="boton" href="${opcion.enlace}">${escaparHtml(opcion.nombre)}</a>`).join('')}</noscript>`;
@@ -327,7 +338,7 @@ function selectorIdioma(obra, base, idioma) {
 function paginaFicha(obra, derechos, idioma = 'es') {
   const t = IDIOMAS[idioma];
   const ruta = `obras/${nombreArchivo(obra)}`;
-  const { base, raiz } = caminos(ruta, idioma);
+  const { base, raiz } = caminos(idioma);
   const autores = autoresDe(obra, idioma);
   // En las obras muy antiguas el año no dice nada: aún no existían estas leyes
   const estado = ({ desde }) => (desde === null || desde < 1900 ? t.libre : t.libreDesde(desde));
@@ -369,7 +380,7 @@ ${portada}
 <div class="presentacion">
 ${disponible}${resumen}
 ${notaPrejuicios}
-<p class="acciones"><a class="boton principal" href="${base}leer/${nombreArchivo(obra)}" data-leer="${obra.id}" data-seguir="${t.seguirLeyendo}">${t.leer}</a>${selectorIdioma(obra, base, idioma)}${escuchar}</p>
+<p class="acciones"><a class="boton principal" href="${base}leer/${nombreObra(obra)}" data-leer="${obra.id}" data-seguir="${t.seguirLeyendo}">${t.leer}</a>${selectorIdioma(obra, base, idioma)}${escuchar}</p>
 </div>
 <div class="detalles">
 <h2>${t.derechos}</h2>
@@ -378,7 +389,7 @@ ${notaPrejuicios}
 <tr><th scope="row">${t.espana}</th><td>${estado(derechos.espana)}</td></tr>
 <tr><th scope="row">${t.eeuu}</th><td>${estado(derechos.eeuu)}</td></tr>
 </table>
-<p class="nota">${t.otrosPaises} <a href="${base}acerca.html#derechos">${t.comoLoCalculamos}</a></p>
+<p class="nota">${t.otrosPaises} <a href="${base}acerca#derechos">${t.comoLoCalculamos}</a></p>
 <h2>${t.datos}</h2>
 <dl class="datos">
 <dt>${t.tematica}</dt><dd>${escaparHtml(tematicasDe(obra, idioma).join(', '))}</dd>
@@ -397,7 +408,7 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
   const t = IDIOMAS[idioma];
   const edicion = traduccion ?? obra;
   const ruta = `leer/${nombreArchivo(obra, traduccion?.idiomas[0])}`;
-  const { base } = caminos(ruta, idioma);
+  const { base } = caminos(idioma);
   const { capitulos, notas } = pintarLibro(libro);
   const idiomaObra = escaparHtml(edicion.idiomas[0]);
   const titulo = escaparHtml(edicion.titulo);
@@ -406,7 +417,7 @@ function paginaLector(obra, libro, idioma = 'es', traduccion = null) {
   const traductor = traduccion?.traductor ? escaparHtml(nombreParaPortada(traduccion.traductor)) : null;
   // Algunas ediciones vienen en varios tomos, cada uno en su página
   const tomos = (edicion.textos ?? []).slice(1).map((id, i) => `, <a href="https://www.gutenberg.org/ebooks/${id}">${t.tomo(i + 2)}</a>`).join('');
-  const ficha = `${base}obras/${nombreArchivo(obra)}`;
+  const ficha = `${base}obras/${nombreObra(obra)}`;
 
   // Cada capítulo va en su propia sección. Puede tener número, nombre ("Acto
   // primero") o las dos cosas. La primera puede no tener nada, si es una cita
@@ -491,7 +502,7 @@ function paginaAcerca(idioma = 'es') {
     ruta,
     titulo: `${t.acercaDe} — La Barraca`,
     descripcion: t.descripcionAcerca,
-    contenido: `<main id="contenido" class="acerca">\n${t.acerca(caminos(ruta, idioma).raiz)}\n</main>`,
+    contenido: `<main id="contenido" class="acerca">\n${t.acerca(caminos(idioma).raiz)}\n</main>`,
   });
 }
 
@@ -503,32 +514,31 @@ function paginaContacto(idioma = 'es') {
     ruta,
     titulo: `${t.contacto} — La Barraca`,
     descripcion: t.descripcionContacto,
-    contenido: `<main id="contenido" class="suelta contacto">\n${t.textoContacto(caminos(ruta, idioma).raiz)}\n</main>`,
+    contenido: `<main id="contenido" class="suelta contacto">\n${t.textoContacto(caminos(idioma).raiz)}\n</main>`,
   });
 }
 
 /**
  * Página para las direcciones que no existen. El servidor enseña siempre 404.html, la española:
  * si la dirección era de la parte inglesa, esta lleva a en/404.html antes de pintarse.
- * Como puede salir en cualquier carpeta, sus enlaces parten de la raíz de la web.
+ * Puede salir en cualquier carpeta: como todos, sus enlaces parten de la raíz de la web.
  */
 function paginaNoEncontrada(idioma = 'es') {
   const t = IDIOMAS[idioma];
-  const html = pagina({
+  return pagina({
     idioma,
     ruta: '404.html',
     titulo: `${t.noEncontrada} — La Barraca`,
     descripcion: t.textoNoEncontrada,
-    enHead: `<meta name="robots" content="noindex">\n${idioma === 'es' ? "<script>if(location.pathname.startsWith('/en/'))location.replace('/en/404.html')</script>\n" : ''}`,
+    enHead: `<meta name="robots" content="noindex">\n${idioma === 'es' ? "<script>if(location.pathname.startsWith('/en/'))location.replace('/en/404')</script>\n" : ''}`,
     contenido: `<main id="contenido" class="suelta no-encontrada">
 <div>
 <h1>${t.perdido}</h1>
 <p>${t.textoNoEncontrada}</p>
-<p class="acciones"><a class="boton principal" href="index.html">${t.irAlInicio}</a></p>
+<p class="acciones"><a class="boton principal" href="${caminos(idioma).base}">${t.irAlInicio}</a></p>
 </div>
 ${fs.readFileSync(path.join(RAIZ, 'sitio', `perdido-${idioma}.svg`), 'utf-8')}</main>`,
   });
-  return idioma === 'es' ? html.replace(/(href|src)="(?!https?:|#|\/)/g, '$1="/') : html;
 }
 
 // -----------------------------------------------------------------------------
@@ -599,7 +609,7 @@ function main() {
   }
 
   const traducciones = publicadas.flatMap(({ obra }) => obra.traducciones).length;
-  console.log(`✓ Web creada con ${publicadas.length} obras y ${traducciones} traducciones, en español e inglés. Ábrela en web/index.html`);
+  console.log(`✓ Web creada con ${publicadas.length} obras y ${traducciones} traducciones, en español e inglés. Para verla: node scripts/servidor.js`);
 }
 
 if (require.main === module) {
@@ -611,4 +621,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { esPublicable, nombreArchivo, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada };
+module.exports = { esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada };

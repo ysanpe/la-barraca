@@ -65,9 +65,10 @@ You need a recent version of Node.js (tested with 26). There is nothing else to 
 git clone https://github.com/ysanpe/la-barraca.git
 cd la-barraca
 node scripts/web.js
+node scripts/servidor.js
 ```
 
-Then open `web/index.html`.
+Then open http://localhost:8123. Addresses have no `.html`, and links do not work if you open the files directly. That is why you need this small server. If the port is busy, choose another one, for example `node scripts/servidor.js 8124`.
 
 To run the tests:
 
