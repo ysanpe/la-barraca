@@ -775,13 +775,21 @@
   }
   for (const subrayado of subrayados) pintarSubrayado(subrayado);
 
-  // Un botón que flota junto a lo elegido: «Subrayar» al seleccionar texto, «Quitar el subrayado» al tocar uno
-  const flotante = Object.assign(document.createElement('button'), { type: 'button', className: 'flotante', hidden: true });
+  // Unos botones que flotan junto a lo elegido. Al seleccionar texto: ampliar a la palabra,
+  // la frase o el párrafo, y «Subrayar». Al tocar un subrayado: «Quitar el subrayado»
+  const flotante = Object.assign(document.createElement('div'), { className: 'flotante', hidden: true });
+  const botonFlotante = (texto, accion, clase = '') =>
+    Object.assign(document.createElement('button'), { type: 'button', textContent: texto, className: clase, onpointerdown: usar(accion), onclick: (evento) => evento.detail === 0 && usar(accion)(evento) });
   document.body.append(flotante);
   let propuesta = null;
   function mostrarFlotante(caja, accion) {
     propuesta = accion;
-    flotante.textContent = accion.subrayar ? lectura.dataset.subrayar : lectura.dataset.quitarSubrayado;
+    const { subrayar: subrayarTexto, quitarSubrayado: quitarTexto, palabra, frase, parrafo } = lectura.dataset;
+    flotante.replaceChildren(
+      ...(accion.subrayar
+        ? [botonFlotante(palabra, 'palabra'), botonFlotante(frase, 'frase'), botonFlotante(parrafo, 'parrafo'), botonFlotante(subrayarTexto, 'subrayar', 'principal')]
+        : [botonFlotante(quitarTexto, 'quitar', 'principal')])
+    );
     flotante.hidden = false;
     // Debajo de lo elegido, donde no estorba el menú del móvil; si no cabe, encima
     const alto = flotante.offsetHeight;
@@ -793,6 +801,62 @@
   function esconderFlotante() {
     propuesta = null;
     flotante.hidden = true;
+  }
+  const esLetra = (letra) => /[\p{L}\p{N}]/u.test(letra ?? '');
+  /** Desde y hasta, sin espacios en los bordes. */
+  function recortar(letras, desde, hasta) {
+    while (desde < hasta && /\s/.test(letras[desde])) desde++;
+    while (hasta > desde && /\s/.test(letras[hasta - 1])) hasta--;
+    return [desde, hasta];
+  }
+  /** Amplía un trozo del párrafo a la palabra, la frase o el párrafo entero. */
+  function ampliar(parrafo, desde, hasta, hastaDonde) {
+    const letras = parrafo.textContent;
+    if (hastaDonde === 'parrafo') return recortar(letras, 0, letras.length);
+    if (hastaDonde === 'palabra') {
+      // La palabra en la que empieza lo elegido
+      while (desde < letras.length && !esLetra(letras[desde])) desde++;
+      hasta = desde;
+      while (desde > 0 && esLetra(letras[desde - 1])) desde--;
+      while (hasta < letras.length && esLetra(letras[hasta])) hasta++;
+      return [desde, hasta];
+    }
+    // Las frases las corta el navegador, con las reglas de cada idioma («¿…?», «¡…!»). No siempre
+    // sabe que «Sr.», «Dr.» o «Mr.» no cierran la frase, así que esos cortes se deshacen
+    const idioma = parrafo.closest('[lang]')?.lang || 'es';
+    let inicio = 0;
+    let fin = letras.length;
+    if (typeof Intl.Segmenter === 'function') {
+      const cortes = [];
+      for (const { index } of new Intl.Segmenter(idioma, { granularity: 'sentence' }).segment(letras)) {
+        if (index > 0 && /(^|[^\p{L}])(\p{Lu}\p{Ll}{0,2}|\p{Lu})\.\s*$/u.test(letras.slice(Math.max(0, index - 6), index))) continue;
+        cortes.push(index);
+      }
+      cortes.push(letras.length);
+      inicio = cortes.findLast((corte) => corte <= desde) ?? 0;
+      fin = cortes.find((corte) => corte >= hasta && corte > inicio) ?? letras.length;
+    }
+    return recortar(letras, inicio, fin);
+  }
+  /** Pone la selección del navegador sobre unas letras del párrafo. */
+  function seleccionar(parrafo, desde, hasta) {
+    const recorrido = document.createTreeWalker(parrafo, NodeFilter.SHOW_TEXT);
+    const rango = document.createRange();
+    let cuenta = 0;
+    let empezado = false;
+    for (let nodo; (nodo = recorrido.nextNode()); cuenta += nodo.length) {
+      if (!empezado && cuenta + nodo.length >= desde) {
+        rango.setStart(nodo, desde - cuenta);
+        empezado = true;
+      }
+      if (empezado && cuenta + nodo.length >= hasta) {
+        rango.setEnd(nodo, hasta - cuenta);
+        break;
+      }
+    }
+    const seleccion = window.getSelection();
+    seleccion.removeAllRanges();
+    seleccion.addRange(rango);
   }
   /** Si hay texto seleccionado en un párrafo del libro, ofrece subrayarlo (solo dentro de ese párrafo). */
   function revisarSeleccion() {
@@ -806,18 +870,25 @@
     const parrafo = inicio.closest('[id^="p-"]');
     if (!parrafo || !texto.contains(parrafo)) return esconderFlotante();
     const letras = parrafo.textContent;
-    let desde = letrasHasta(parrafo, rango.startContainer, rango.startOffset);
-    let hasta = parrafo.contains(rango.endContainer) ? letrasHasta(parrafo, rango.endContainer, rango.endOffset) : letras.length;
-    while (desde < hasta && /\s/.test(letras[desde])) desde++;
-    while (hasta > desde && /\s/.test(letras[hasta - 1])) hasta--;
+    let [desde, hasta] = recortar(
+      letras,
+      letrasHasta(parrafo, rango.startContainer, rango.startOffset),
+      parrafo.contains(rango.endContainer) ? letrasHasta(parrafo, rango.endContainer, rango.endOffset) : letras.length
+    );
     // Sin palabras cortadas: si la selección empieza o acaba a media palabra, se completa
-    while (desde > 0 && /[\p{L}\p{N}]/u.test(letras[desde - 1]) && /[\p{L}\p{N}]/u.test(letras[desde])) desde--;
-    while (hasta < letras.length && /[\p{L}\p{N}]/u.test(letras[hasta]) && /[\p{L}\p{N}]/u.test(letras[hasta - 1])) hasta++;
+    while (desde > 0 && esLetra(letras[desde - 1]) && esLetra(letras[desde])) desde--;
+    while (hasta < letras.length && esLetra(letras[hasta]) && esLetra(letras[hasta - 1])) hasta++;
     if (hasta - desde < 2) return esconderFlotante();
+    // Lo que eligió la persona, para ampliar siempre desde ahí (y no desde la última ampliación)
+    const puesta = ampliado && ampliado.p === parrafo.id && ampliado.desde === desde && ampliado.hasta === hasta;
+    if (!puesta) semilla = { p: parrafo.id, desde, hasta };
     mostrarFlotante(rango.getBoundingClientRect(), { subrayar: { p: parrafo.id, desde, hasta } });
   }
+  let semilla = null;
+  let ampliado = null;
   let esperaSeleccion;
   document.addEventListener('selectionchange', () => {
+    fijarPagina();
     clearTimeout(esperaSeleccion);
     esperaSeleccion = setTimeout(revisarSeleccion, 250);
   });
@@ -827,18 +898,30 @@
     const subrayado = subrayados.find((otro) => claveDe(otro) === marca.dataset.subrayado);
     if (subrayado) mostrarFlotante(marca.getBoundingClientRect(), { quitar: subrayado });
   });
-  // Se actúa al apretar, antes de que el navegador quite la selección
-  const usarFlotante = (evento) => {
-    evento.preventDefault();
-    if (!propuesta) return;
-    if (propuesta.subrayar) {
-      subrayar(propuesta.subrayar);
-      window.getSelection().removeAllRanges();
-    } else quitarSubrayado(propuesta.quitar);
-    esconderFlotante();
-  };
-  flotante.addEventListener('pointerdown', usarFlotante);
-  flotante.addEventListener('click', usarFlotante); // con el teclado
+  // Se actúa al apretar, antes de que el navegador quite la selección (con el teclado, al pulsar)
+  function usar(accion) {
+    return (evento) => {
+      evento.preventDefault();
+      if (!propuesta) return;
+      if (accion === 'quitar') {
+        quitarSubrayado(propuesta.quitar);
+        return esconderFlotante();
+      }
+      const { p, desde, hasta } = propuesta.subrayar;
+      if (accion === 'subrayar') {
+        subrayar(propuesta.subrayar);
+        window.getSelection().removeAllRanges();
+        return esconderFlotante();
+      }
+      const origen = semilla?.p === p ? semilla : { p, desde, hasta };
+      const parrafo = document.getElementById(p);
+      const [nuevoDesde, nuevoHasta] = ampliar(parrafo, origen.desde, origen.hasta, accion);
+      ampliado = { p, desde: nuevoDesde, hasta: nuevoHasta };
+      seleccionar(parrafo, nuevoDesde, nuevoHasta);
+      clearTimeout(esperaSeleccion);
+      revisarSeleccion();
+    };
+  }
   document.addEventListener('click', (evento) => {
     if (propuesta?.quitar && !evento.target.closest('mark.subrayado, .flotante')) esconderFlotante();
   });
@@ -973,6 +1056,14 @@
   function pantalla() {
     return Math.round(lectura.scrollLeft / paso);
   }
+  // Mientras hay texto elegido, la página no se mueve: al llevar las bolitas de la selección
+  // hacia el borde, el navegador desplazaba el libro él solo y saltaba a otra página
+  let fija = null;
+  function fijarPagina() {
+    const seleccion = window.getSelection();
+    if (!enPaginas() || seleccion.isCollapsed || !seleccion.rangeCount || !texto.contains(seleccion.anchorNode)) fija = null;
+    else if (fija === null) fija = objetivo ?? pantalla();
+  }
   /** Pantalla donde está un elemento; si ocupa varias, la de la parte indicada (de 0 a 1). */
   function pantallaDe(elemento, parte = 0) {
     const trozos = [...elemento.getClientRects()];
@@ -984,6 +1075,7 @@
   function irAPantalla(cual, suave = false) {
     const destino = Math.min(pantallas - 1, Math.max(0, cual));
     objetivo = destino;
+    fija = null;
     lectura.scrollTo({ left: destino * paso, behavior: suave && !sinMovimiento.matches ? 'smooth' : 'instant' });
     if (!suave) alParar();
   }
@@ -1171,6 +1263,10 @@
     'scroll',
     () => {
       if (!enPaginas()) return;
+      if (fija !== null && Math.abs(lectura.scrollLeft - fija * paso) > 1) {
+        lectura.scrollLeft = fija * paso;
+        return;
+      }
       // Aquí, lo mínimo: si durante el gesto cambia algo más que el número, a veces no pasa
       const texto = textoNumero();
       if (numero.textContent !== texto) numero.textContent = texto;
