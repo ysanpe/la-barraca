@@ -712,7 +712,8 @@ function main() {
   }
   for (const archivo of ['estilos.css', 'sitio.js', 'icono.svg', 'icono.png', 'yaisa.jpg']) copiar(`sitio/${archivo}`, archivo);
   fs.mkdirSync(path.join(CARPETA_WEB, 'musica'));
-  for (const archivo of fs.readdirSync(path.join(RAIZ, 'musica'))) copiar(`musica/${archivo}`, `musica/${archivo}`);
+  // Solo los archivos sueltos: las pruebas de las licencias (musica/licencias/) se quedan en GitHub
+  for (const archivo of fs.readdirSync(path.join(RAIZ, 'musica'), { withFileTypes: true })) if (archivo.isFile()) copiar(`musica/${archivo.name}`, `musica/${archivo.name}`);
   for (const familia of ['cinzel', 'atkinson', 'literata', 'source-serif', 'opendyslexic']) {
     for (const archivo of fs.readdirSync(path.join(RAIZ, 'fuentes', familia))) {
       copiar(`fuentes/${familia}/${archivo}`, `fuentes/${archivo === 'OFL.txt' ? `licencia-${familia}.txt` : archivo}`);

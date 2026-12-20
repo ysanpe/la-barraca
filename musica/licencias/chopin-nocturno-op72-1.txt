@@ -1,0 +1,33 @@
+Copia de la ficha de Wikimedia Commons de chopin-nocturno-op72-1.mp3, consultada el 20-12-2026.
+Sirve de prueba de la licencia que tenía la grabación ese día.
+
+Página: https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac
+Revisión de la página: 963507084, del 2024-11-30T02:33:42Z
+Archivo original: https://upload.wikimedia.org/wikipedia/commons/2/2c/Chopin_-_Nocturne_No._19_in_E_minor%2C_Op._72_No._1_%28Luke_Faulkner%29.flac
+Subido el 2024-11-14T13:11:56Z; 12537771 bytes; SHA-1 c429eaecfe1da0eeb742a82621e3a949e6fdeb1e
+Intérprete o autor según Commons: Frédéric Chopin / Luke Faulkner
+Licencia según Commons: Public domain (Public domain)
+
+El MP3 de La Barraca es la versión que genera Commons a partir de ese archivo original.
+La respuesta completa de la API de Commons está en chopin-nocturno-op72-1.json.
+
+--- Texto de la página (wikitexto), tal como estaba ---
+
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Chopin - Nocturne No. 19 in E minor, Op. 72 No. 1 (Luke Faulkner)}}
+|date={{other date|~|2014}}
+|source=https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714
+|author=Composer: {{Creator:Frederic Chopin}}
+Performer: {{Creator|Wikidata=Q106982041}}
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{Copyright information |recording={{PD-author|[https://musopen.org/ Musopen]}} |musical composition={{PD-old-auto-expired|deathyear=1849}} }}
+
+[[Category:Set Chopin Free]]
+[[Category:Audio files of nocturnes by Frédéric Chopin]]
+[[Category:Luke Faulkner]]

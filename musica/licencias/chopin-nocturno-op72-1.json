@@ -1,0 +1,113 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "normalized": [
+      {
+        "fromencoded": false,
+        "from": "File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac",
+        "to": "File:Chopin - Nocturne No. 19 in E minor, Op. 72 No. 1 (Luke Faulkner).flac"
+      }
+    ],
+    "pages": [
+      {
+        "pageid": 155173261,
+        "ns": 6,
+        "title": "File:Chopin - Nocturne No. 19 in E minor, Op. 72 No. 1 (Luke Faulkner).flac",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "timestamp": "2024-11-14T13:11:56Z",
+            "user": "Kcx36",
+            "size": 12537771,
+            "width": 0,
+            "height": 0,
+            "duration": 272.6562358276644,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Chopin_-_Nocturne_No._19_in_E_minor%2C_Op._72_No._1_%28Luke_Faulkner%29.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/155173261",
+            "sha1": "c429eaecfe1da0eeb742a82621e3a949e6fdeb1e",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2024-11-14 13:11:56",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Chopin - Nocturne No. 19 in E minor, Op. 72 No. 1 (Luke Faulkner)",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "PD-author|PD-old-100-expired|CC-PD-Mark|Audio files of nocturnes by Frédéric Chopin|Luke Faulkner|Set Chopin Free",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "Chopin - Nocturne No. 19 in E minor, Op. 72 No. 1 (Luke Faulkner)",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "circa 2014<div style=\"display: none;\">date QS:P,+2014-00-00T00:00:00Z/9,P1480,Q5727902</div>",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714\">https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714</a>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Fr%C3%A9d%C3%A9ric_Chopin\" class=\"extiw\" title=\"w:en:Frédéric Chopin\"><span title=\"Polish composer and pianist (1810–1849)\">Frédéric Chopin</span></a></bdi> / <bdi><a href=\"https://www.wikidata.org/wiki/Q106982041\" class=\"extiw\" title=\"d:Q106982041\"><span title=\"British pianist and composer\">Luke Faulkner</span></a></bdi>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "Public domain",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Public domain",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Copyrighted": {
+                "value": "False",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "pd",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ],
+        "revisions": [
+          {
+            "revid": 963507084,
+            "parentid": 957059663,
+            "user": "SchlurcherBot",
+            "timestamp": "2024-11-30T02:33:42Z"
+          }
+        ]
+      }
+    ]
+  }
+}

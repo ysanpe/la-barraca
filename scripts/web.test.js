@@ -336,6 +336,9 @@ test('Cada pieza de música existe y tiene su procedencia anotada', () => {
     const nombre = archivo.split('/').pop();
     assert.ok(fs.existsSync(path.join(__dirname, '..', 'musica', nombre)), `falta ${nombre}`);
     assert.ok(procedencia.includes(nombre), `${nombre} no tiene su procedencia`);
+    // Y la copia de la ficha de Commons, con la licencia que tenía el día de la descarga
+    const prueba = fs.readFileSync(path.join(__dirname, '..', 'musica', 'licencias', `${nombre.replace(/\.mp3$/, '')}.txt`), 'utf-8');
+    assert.match(prueba, /Licencia según Commons: (Public domain|CC0)/);
     assert.ok(desde < hasta && volumen > 0 && volumen <= 1);
   }
 });
