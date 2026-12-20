@@ -54,6 +54,9 @@ const PIEZAS = [
   { archivo: '/musica/chopin-nocturno-op9-2.mp3', nombre: 'nocturnoOp9', desde: 0, hasta: 259.2, volumen: 0.16 },
   { archivo: '/musica/chopin-nocturno-op72-1.mp3', nombre: 'nocturnoOp72', desde: 1.3, hasta: 270.3, volumen: 0.43 },
 ];
+/** Un cuaderno abierto, para el enlace a «Mi cuaderno». */
+const CUADERNO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 4v16"/><path d="M12 9h4M12 12.5h4"/></svg>';
+
 /** Botón de la música, en la cabecera y en la barra del lector: una negra, tachada mientras no suena. Abre un menú para elegir la pieza. */
 const botonMusica = (t) =>
   `<span class="musica"><button class="icono" id="boton-musica" type="button" aria-expanded="false" aria-controls="menu-musica" aria-label="${t.musicaFondo}" title="${t.musicaFondo}" data-piezas="${escaparHtml(JSON.stringify(PIEZAS.map(({ nombre, ...pieza }) => pieza)))}" hidden>` +
@@ -61,10 +64,6 @@ const botonMusica = (t) =>
   `<span class="menu-musica" id="menu-musica" role="group" aria-label="${t.musicaFondo}" hidden>${PIEZAS.map(({ archivo, nombre }) => `<button type="button" aria-pressed="false" data-archivo="${archivo}">${t[nombre]}</button>`).join('')}<label class="volumen" hidden><span>${t.volumen}</span><input type="range" id="volumen-musica" min="0.05" max="1" step="0.05" value="1" autocomplete="off"></label><button type="button" class="parar" data-archivo="">${t.pararMusica}</button></span></span>`;
 
 const ESCENARIO = fs.readFileSync(path.join(RAIZ, 'sitio', 'escenario.svg'), 'utf-8').trim();
-
-/** Globo terráqueo: símbolo para cambiar de idioma */
-const GLOBO =
-  '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg>';
 
 /** Luna y sol: botón del modo noche */
 const LUNA_Y_SOL =
@@ -224,8 +223,8 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
       ? `<a href="${rutaOtro}" ${datos} hreflang="${codigo}">${codigo.toUpperCase()}</a>`
       : `<span role="link" aria-disabled="true" aria-current="true" ${datos}>${codigo.toUpperCase()}</span>`;
   });
-  const cambiarIdioma = `<span class="idioma" role="group" aria-label="${t.idiomaWeb}">${GLOBO}${siglas.join('')}</span>`;
-  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}">La Barraca</a>` : ''}<nav><a class="boton" href="${base}acerca"${ruta === 'acerca.html' ? ' aria-current="page"' : ''}><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto"${ruta === 'contacto.html' ? ' aria-current="page"' : ''}>${t.contacto}</a>${botonMusica(t)}${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
+  const cambiarIdioma = `<span class="idioma" role="group" aria-label="${t.idiomaWeb}">${siglas.join('')}</span>`;
+  const cabecera = `<header class="cabecera"><div>${conMarca ? `<a class="marca" href="${base}">La Barraca</a>` : ''}<nav><a class="icono" id="enlace-cuaderno" href="${base}cuaderno" aria-label="${t.cuaderno}" title="${t.cuaderno}"${ruta === 'cuaderno.html' ? ' aria-current="page"' : ''}>${CUADERNO}</a>${botonMusica(t)}<a class="boton" href="${base}acerca"${ruta === 'acerca.html' ? ' aria-current="page"' : ''}><span class="largo">${t.acercaDe}</span><span class="corto">${t.acercaDeCorto}</span></a><a class="boton contactar" href="${base}contacto"${ruta === 'contacto.html' ? ' aria-current="page"' : ''}>${t.contacto}</a>${cambiarIdioma}<button class="noche" type="button" aria-pressed="false" aria-label="${t.modoNoche}" title="${t.modoNoche}" hidden>${LUNA_Y_SOL}</button></nav></div></header>`;
 
   const direccionEn = (codigo) => `${DIRECCION}${direccion(codigo, ruta).slice(1)}`;
   // Para que los buscadores sepan que las dos versiones son la misma página en dos idiomas
@@ -558,7 +557,7 @@ ${lista('modo', t.modoLectura, t.nombresModos, 'paginas')}
 <fieldset><legend>${t.tema}</legend><div class="temas">${temas.join('')}</div></fieldset>
 </div>
 </div>`,
-    contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}${traduccion ? `-${idiomaObra}` : ''}">
+    contenido: `<main id="contenido" class="lectura" data-obra="${obra.id}${traduccion ? `-${idiomaObra}` : ''}" data-titulo="${titulo}" data-autor="${escaparHtml(autores)}" data-enlace="${base}${ruta.replace(/\.html$/, '')}" data-subrayar="${t.subrayar}" data-quitar-subrayado="${t.quitarSubrayado}">
 <div class="texto">
 <header><h1 lang="${idiomaObra}">${titulo}</h1><p>${escaparHtml(autores)}</p>${traduccion ? `<p class="traductor">${t.traduccionDe(traductor)}${traduccion.incompleta ? `. ${t.traduccionIncompleta}` : ''}</p>` : ''}</header>
 ${indice.length > 1 ? `<details class="indice"><summary>${t.indice}</summary><ul>\n${indice.join('\n')}\n</ul></details>` : ''}
@@ -577,7 +576,7 @@ ${traduccion ? `<p>${t.derechosTraduccion(traductor)}</p>\n` : ''}<p>${t.procede
 <form class="paginas" hidden><label for="pagina">${t.pagina}</label><input id="pagina" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-label="${t.irAPagina}"><span>${t.dePaginas} <span id="total-paginas"></span></span></form></div>
 </div>
 <button class="cinta" id="abrir-marcas" type="button" aria-label="${t.marcas}" title="${t.marcas}" aria-expanded="false" aria-controls="panel-marcas" hidden></button>
-<div class="panel-marcas" id="panel-marcas" hidden><button class="boton" id="marcar" type="button" data-marcar="${t.marcarPagina}" data-quitar="${t.quitarMarcaPagina}">${t.marcarPagina}</button><p class="sin-marcas">${t.sinMarcas}</p><ol class="lista-marcas" data-pagina="${t.paginaCorta}" data-quitar="${t.quitarMarca}"></ol></div>`,
+<div class="panel-marcas" id="panel-marcas" hidden><button class="boton" id="marcar" type="button" data-marcar="${t.marcarPagina}" data-quitar="${t.quitarMarcaPagina}">${t.marcarPagina}</button><p class="sin-marcas">${t.sinMarcas}</p><ol class="lista-marcas" data-pagina="${t.paginaCorta}" data-quitar="${t.quitarMarca}"></ol><p class="ir-cuaderno"><a href="${base}cuaderno">${t.verCuaderno}</a></p></div>`,
   });
 }
 
@@ -590,6 +589,28 @@ function paginaAcerca(idioma = 'es') {
     titulo: `${t.acercaDe} — La Barraca`,
     descripcion: t.descripcionAcerca,
     contenido: `<main id="contenido" class="acerca">\n${t.acerca(caminos(idioma).raiz)}\n</main>`,
+  });
+}
+
+/** Mi cuaderno: los subrayados y las marcas de este navegador, que pinta sitio.js. */
+function paginaCuaderno(idioma = 'es') {
+  const t = IDIOMAS[idioma];
+  return pagina({
+    idioma,
+    ruta: 'cuaderno.html',
+    titulo: `${t.cuaderno} — La Barraca`,
+    descripcion: t.descripcionCuaderno,
+    // Cada cuaderno es de quien lo lee: no tiene sentido que salga en los buscadores
+    enHead: '<meta name="robots" content="noindex">\n',
+    contenido: `<main id="contenido" class="suelta cuaderno">
+<h1>${t.cuaderno}</h1>
+<p>${t.introCuaderno}</p>
+<p class="nota">${t.privacidadCuaderno}</p>
+<p class="acciones"><button class="boton" id="copiar-cuaderno" type="button" data-copiado="${t.copiado}" hidden>${t.copiarCuaderno}</button></p>
+<div id="libros-cuaderno" data-subrayados="${t.subrayados}" data-marcas="${t.marcas}" data-pagina-marcada="${t.paginaMarcada}" data-quitar-subrayado="${t.quitarSubrayado}" data-quitar-marca="${t.quitarMarca}"></div>
+<p class="vacio" hidden>${t.cuadernoVacio}</p>
+<noscript><p>${t.cuadernoSinJs}</p></noscript>
+</main>`,
   });
 }
 
@@ -676,6 +697,7 @@ function main() {
     escribir(`${carpeta}index.html`, paginaInicio(publicadas.map(({ obra }) => obra), idioma));
     escribir(`${carpeta}acerca.html`, paginaAcerca(idioma));
     escribir(`${carpeta}contacto.html`, paginaContacto(idioma));
+    escribir(`${carpeta}cuaderno.html`, paginaCuaderno(idioma));
     escribir(`${carpeta}404.html`, paginaNoEncontrada(idioma));
   }
 
@@ -710,4 +732,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { contarPalabras, minutosDeLectura, esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaNoEncontrada };
+module.exports = { contarPalabras, minutosDeLectura, esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaCuaderno, paginaNoEncontrada };
