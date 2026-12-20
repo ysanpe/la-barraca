@@ -83,6 +83,9 @@ function anioUltimaMuerte(muertes) {
 // 17 U.S.C. § 304). Las obras estadounidenses de 1931 a 1963 cuyos derechos no se
 // renovaron también son libres: se apuntan a mano como "sin-renovar".
 const PLAZO_EEUU = 95;
+// Sin renovar, los derechos se acababan a los 28 años, el 31 de diciembre: lo publicado en
+// 1936 es libre desde el 1 de enero de 1965
+const PLAZO_SIN_RENOVAR = 28;
 
 /**
  * Derechos en EE. UU. de un texto, con el motivo:
@@ -95,7 +98,7 @@ function derechosEeuu({ publicada, eeuu, copyright }, anioActual) {
   if (Number.isInteger(publicada)) {
     const desde = publicada + PLAZO_EEUU + 1;
     if (anioActual >= desde) return { libre: true, desde, motivo: 'publicacion' };
-    if (eeuu === 'sin-renovar') return { libre: true, desde: null, motivo: 'sin-renovar' };
+    if (eeuu === 'sin-renovar') return { libre: true, desde: publicada + PLAZO_SIN_RENOVAR + 1, motivo: 'sin-renovar' };
     return { libre: false, desde, motivo: 'publicacion' };
   }
   return { libre: null, desde: null, motivo: null };
@@ -105,7 +108,7 @@ function derechosEeuu({ publicada, eeuu, copyright }, anioActual) {
 function juntarEeuu(a, b) {
   if (a.libre === false || b.libre === false) return a.libre === false ? a : b;
   if (a.libre === null || b.libre === null) return { libre: null, desde: null, motivo: null };
-  return b.motivo === 'sin-renovar' || (b.desde ?? 0) > (a.desde ?? 0) ? b : a;
+  return (b.desde ?? 0) > (a.desde ?? 0) ? b : a;
 }
 
 // -----------------------------------------------------------------------------
@@ -175,7 +178,7 @@ const personas = (lista) => lista.map(({ nombre, muerte }) => `${nombre} (${muer
 const celda = (texto) => String(texto ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ');
 
 function describirEeuu(eeuu) {
-  if (eeuu.motivo === 'sin-renovar') return 'libre: derechos no renovados';
+  if (eeuu.motivo === 'sin-renovar') return `${describir(eeuu)}: derechos no renovados`;
   return describir(eeuu);
 }
 
@@ -204,7 +207,7 @@ ${obras} obras y ${traducciones} traducciones. Solo se publica lo que es libre a
 
 - **UE:** 70 años desde la muerte de la última persona autora o traductora, contados desde el 1 de enero siguiente.
 - **España:** igual, pero 80 años si murió antes del 7 de diciembre de 1987.
-- **EE. UU.:** 95 años desde la publicación, hasta el 31 de diciembre ([Copyright Office](https://www.copyright.gov/help/faq/faq-duration.html), [17 U.S.C. § 304](https://www.law.cornell.edu/uscode/text/17/304)). En ${anio} es libre lo publicado antes de ${anio - PLAZO_EEUU}. Las obras estadounidenses de 1931 a 1963 cuyos derechos no se renovaron también lo son.
+- **EE. UU.:** 95 años desde la publicación, hasta el 31 de diciembre ([Copyright Office](https://www.copyright.gov/help/faq/faq-duration.html), [17 U.S.C. § 304](https://www.law.cornell.edu/uscode/text/17/304)). En ${anio} es libre lo publicado antes de ${anio - PLAZO_EEUU}. Las obras estadounidenses de 1931 a 1963 cuyos derechos no se renovaron también lo son, desde el 1 de enero siguiente a los 28 años de publicarse.
 
 En las obras, el año es el de la primera edición; en las traducciones, el de la edición que se reproduce. Si no se sabe quién escribió o tradujo un texto, o cuándo murió, solo se publica si salió antes de 1860.
 

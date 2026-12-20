@@ -3192,7 +3192,7 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null,
+          "desde": 1965,
           "motivo": "sin-renovar"
         }
       }
@@ -3352,7 +3352,7 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null,
+          "desde": 1965,
           "motivo": "sin-renovar"
         }
       }
@@ -3404,7 +3404,7 @@
         },
         "eeuu": {
           "libre": true,
-          "desde": null,
+          "desde": 1966,
           "motivo": "sin-renovar"
         }
       }
