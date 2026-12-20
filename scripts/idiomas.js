@@ -6,6 +6,9 @@
 // =============================================================================
 
 const REPOSITORIO = 'https://github.com/ysanpe/la-barraca';
+// En EE. UU. es libre lo publicado antes de este año: cada 1 de enero avanza uno
+const ANIO_EEUU = new Date().getFullYear() - 95;
+const OFICINA_EEUU = 'https://www.copyright.gov/help/faq/faq-duration.html';
 const ENLACES = `<p class="acciones"><a class="boton principal" href="https://www.linkedin.com/in/ysanpe/">LinkedIn</a><a class="boton principal" href="${REPOSITORIO}">GitHub</a></p>`;
 
 const es = {
@@ -171,9 +174,10 @@ ${ENLACES}`,
 <ul>
 <li><strong>Unión Europea:</strong> desde el 1 de enero siguiente a los 70 años de la muerte del autor.</li>
 <li><strong>España:</strong> igual, salvo que el autor muriera antes del 7 de diciembre de 1987. En ese caso son 80 años.</li>
-<li><strong>Estados Unidos:</strong> según la información de Project Gutenberg. Los textos de Wikisource, a los 95 años de publicarse.</li>
+<li><strong>Estados Unidos:</strong> se cuenta desde la publicación y no desde la muerte del autor. Es libre lo publicado antes de ${ANIO_EEUU}, y cada 1 de enero se suma un año. Algunas obras estadounidenses de 1931 a 1963 también lo son, porque nadie renovó sus derechos. Así lo explica la <a href="${OFICINA_EEUU}">Oficina de Derechos de Autor de EE. UU.</a></li>
 </ul>
 <p>Si una obra tiene varios autores, se cuenta desde la muerte del último. El traductor también tiene derechos. Una traducción solo se publica si han pasado los mismos plazos desde su muerte. Si no se sabe quién escribió o tradujo un texto, o cuándo murió, solo se publica si salió antes de 1860. Las traducciones son antiguas, hechas por personas, y alguna puede apartarse del original.</p>
+<p>En <a href="${REPOSITORIO}/blob/main/docs/derechos.md">el registro de derechos</a> está cada libro y cada traducción, con las fechas que se han usado y de dónde salen.</p>
 <p>En otros países los plazos pueden ser distintos. Esta información es orientativa y no es asesoramiento legal.</p>
 <h2>Portadas, resúmenes y música</h2>
 <p>Las portadas son propias y se dibujan por código. Los resúmenes están redactados con ayuda de inteligencia artificial y los reviso yo. Las tipografías son libres, con licencia SIL Open Font: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> en los títulos y <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, del Braille Institute, en el resto. Para leer también se pueden elegir <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> y <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, pensada para personas con dislexia.</p>
@@ -336,9 +340,10 @@ ${ENLACES}`,
 <ul>
 <li><strong>European Union:</strong> from 1 January of the year after the 70th anniversary of the author’s death.</li>
 <li><strong>Spain:</strong> the same, unless the author died before 7 December 1987. In that case the term is 80 years.</li>
-<li><strong>United States:</strong> as determined by Project Gutenberg. For texts from Wikisource, 95 years after publication.</li>
+<li><strong>United States:</strong> counted from publication rather than from the author’s death. Works published before ${ANIO_EEUU} are free, and another year is added every 1 January. Some American works from 1931 to 1963 are free too, because nobody renewed their copyright. The <a href="${OFICINA_EEUU}">US Copyright Office</a> explains how this works.</li>
 </ul>
 <p>When a work has several authors, the term runs from the death of the last surviving author. Translators hold rights too. A translation is only published when the same period has elapsed since the translator’s death. If it is not known who wrote or translated a text, or when they died, it is only published if it came out before 1860. These are historical, human-made translations, and some take liberties with the original.</p>
+<p>The <a href="${REPOSITORIO}/blob/main/docs/derechos.md">rights register</a> lists every book and translation, with the dates used and where they come from. It is in Spanish.</p>
 <p>Copyright terms vary from country to country. This information is for guidance only and is not legal advice.</p>
 <h2>Covers, summaries and music</h2>
 <p>The covers are original and generated with code. The summaries are written with AI assistance and reviewed by me. The typefaces are free, under the SIL Open Font License: <a href="${raiz}fuentes/licencia-cinzel.txt">Cinzel</a> for headings and <a href="${raiz}fuentes/licencia-atkinson.txt">Atkinson Hyperlegible</a>, by the Braille Institute, for everything else. Books can also be read in <a href="${raiz}fuentes/licencia-literata.txt">Literata</a>, <a href="${raiz}fuentes/licencia-source-serif.txt">Source Serif</a> and <a href="${raiz}fuentes/licencia-opendyslexic.txt">OpenDyslexic</a>, a typeface designed for readers with dyslexia.</p>

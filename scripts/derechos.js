@@ -20,6 +20,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const RUTA_CATALOGO = path.join(__dirname, '..', 'datos', 'catalogo.json');
+const RUTA_PUBLICACION = path.join(__dirname, '..', 'colecciones', 'publicacion.json');
+const RUTA_REGISTRO = path.join(__dirname, '..', 'docs', 'derechos.md');
+
+// Año de publicación de cada obra y traducción, y en qué se basa (ver colecciones/publicacion.json)
+const PUBLICACION = JSON.parse(fs.readFileSync(RUTA_PUBLICACION, 'utf-8'));
+const publicacionObra = (obra) => (obra.id === undefined ? undefined : PUBLICACION.obras[obra.id]);
+const publicacionTraduccion = (obra, traduccion) => (obra.id === undefined ? undefined : PUBLICACION.traducciones[`${obra.id}-${traduccion.idioma}`]);
 
 // -----------------------------------------------------------------------------
 // Reglas
@@ -70,6 +77,37 @@ function anioUltimaMuerte(muertes) {
   return Math.max(...muertes);
 }
 
+// EE. UU. no cuenta desde la muerte, sino desde la publicación: lo publicado hasta 1977
+// queda protegido 95 años, hasta el 31 de diciembre. Así que en 2026 es libre todo lo
+// publicado antes de 1931 (https://www.copyright.gov/help/faq/faq-duration.html,
+// 17 U.S.C. § 304). Las obras estadounidenses de 1931 a 1963 cuyos derechos no se
+// renovaron también son libres: se apuntan a mano como "sin-renovar".
+const PLAZO_EEUU = 95;
+
+/**
+ * Derechos en EE. UU. de un texto, con el motivo:
+ *   - "publicacion": se publicó hace más de 95 años
+ *   - "sin-renovar": obra estadounidense cuyos derechos no se renovaron
+ * "copyright" es lo que dice Project Gutenberg: si dice que está protegida, manda eso.
+ */
+function derechosEeuu({ publicada, eeuu, copyright }, anioActual) {
+  if (copyright === true) return { libre: false, desde: Number.isInteger(publicada) ? publicada + PLAZO_EEUU + 1 : null, motivo: 'gutenberg' };
+  if (Number.isInteger(publicada)) {
+    const desde = publicada + PLAZO_EEUU + 1;
+    if (anioActual >= desde) return { libre: true, desde, motivo: 'publicacion' };
+    if (eeuu === 'sin-renovar') return { libre: true, desde: null, motivo: 'sin-renovar' };
+    return { libre: false, desde, motivo: 'publicacion' };
+  }
+  return { libre: null, desde: null, motivo: null };
+}
+
+/** Lo de EE. UU. de dos textos juntos (obra y traducción): libre solo si lo son los dos. */
+function juntarEeuu(a, b) {
+  if (a.libre === false || b.libre === false) return a.libre === false ? a : b;
+  if (a.libre === null || b.libre === null) return { libre: null, desde: null, motivo: null };
+  return b.motivo === 'sin-renovar' || (b.desde ?? 0) > (a.desde ?? 0) ? b : a;
+}
+
 // -----------------------------------------------------------------------------
 // Cálculo
 // -----------------------------------------------------------------------------
@@ -94,24 +132,25 @@ function calcularDerechos(obra, anioActual = new Date().getFullYear(), otrasMuer
     return { libre: anioActual >= desde, desde };
   };
 
-  // "copyright" viene de Gutenberg: false = dominio público, true = protegida.
-  // Gutenberg no dice desde qué año, así que "desde" es siempre null.
-  const copyrightConocido = typeof obra.copyright === 'boolean';
+  const eeuu = obra.eeuuCalculado ?? derechosEeuu({ ...obra, ...publicacionObra(obra) }, anioActual);
 
   return {
-    revisarAMano: muerte === null || muerte === ANIO_CAMBIO_ESPANA || !copyrightConocido,
+    revisarAMano: muerte === null || muerte === ANIO_CAMBIO_ESPANA || eeuu.libre === null,
     ue: territorio(PLAZO_GENERAL),
     espana: territorio(plazoEspana(muerte)),
-    eeuu: { libre: copyrightConocido ? !obra.copyright : null, desde: null },
+    eeuu,
   };
 }
 
 /** Derechos de una traducción: no es libre hasta que lo son la obra y el trabajo de quien traduce. */
-function calcularDerechosTraduccion(obra, { traductor, copyright, publicada }, anioActual) {
-  // En EE. UU. hace falta que lo sean las dos
-  const protegida = obra.copyright === true || copyright === true;
-  const conocido = typeof obra.copyright === 'boolean' && typeof copyright === 'boolean';
-  return calcularDerechos({ ...obra, copyright: protegida || (conocido ? false : null) }, anioActual, aniosDeMuerte([traductor], publicada));
+function calcularDerechosTraduccion(obra, traduccion, anioActual = new Date().getFullYear()) {
+  const { traductor, publicada } = traduccion;
+  // En EE. UU. hace falta que lo sean las dos: la obra y la traducción
+  const eeuu = juntarEeuu(
+    derechosEeuu({ ...obra, ...publicacionObra(obra) }, anioActual),
+    derechosEeuu({ ...traduccion, ...publicacionTraduccion(obra, traduccion) }, anioActual)
+  );
+  return calcularDerechos({ ...obra, eeuuCalculado: eeuu }, anioActual, aniosDeMuerte([traductor], publicada));
 }
 
 // -----------------------------------------------------------------------------
@@ -123,6 +162,56 @@ function describir({ libre, desde }) {
   if (libre === null) return 'sin datos';
   if (libre) return desde === null ? 'libre' : `libre desde ${desde}`;
   return desde === null ? 'protegida' : `protegida, libre en ${desde}`;
+}
+
+// -----------------------------------------------------------------------------
+// Registro: docs/derechos.md, una fila por obra y por traducción
+// -----------------------------------------------------------------------------
+
+const esLibre = (derechos) => !derechos.revisarAMano && [derechos.ue, derechos.espana, derechos.eeuu].every(({ libre }) => libre === true);
+
+/** "Austen, Jane (†1817)"; varias personas, separadas por punto y coma. */
+const personas = (lista) => lista.map(({ nombre, muerte }) => `${nombre} (${muerte ? `†${muerte}` : 'muerte desconocida'})`).join('; ') || 'Anónimo';
+const celda = (texto) => String(texto ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ');
+
+function describirEeuu(eeuu) {
+  if (eeuu.motivo === 'sin-renovar') return 'libre: derechos no renovados';
+  return describir(eeuu);
+}
+
+/** El registro en Markdown. "fecha" es la de la comprobación, AAAA-MM-DD. */
+function registro(catalogo, fecha) {
+  const anio = Number(fecha.slice(0, 4));
+  const filas = [];
+  for (const obra of [...catalogo.obras].sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'))) {
+    const derechos = calcularDerechos(obra, anio);
+    const publicacion = publicacionObra(obra) ?? {};
+    filas.push([obra.titulo, personas(obra.autores ?? []), publicacion.publicada ?? obra.publicada ?? '?', describir(derechos.ue), describir(derechos.espana), describirEeuu(derechos.eeuu), esLibre(derechos) ? 'Sí' : 'No', publicacion.prueba ?? 'Falta', obra.fuente]);
+    for (const traduccion of obra.traducciones ?? []) {
+      const suyos = calcularDerechosTraduccion(obra, traduccion, anio);
+      const datos = publicacionTraduccion(obra, traduccion) ?? {};
+      const fuente = traduccion.fuente ?? traduccion.textos.map((id) => `https://www.gutenberg.org/ebooks/${String(id).split('#')[0]}`).join(' ');
+      filas.push([`↳ ${traduccion.titulo} (${traduccion.idioma})`, `Trad.: ${personas(traduccion.traductor ? [traduccion.traductor] : [])}`, datos.publicada ?? traduccion.publicada ?? '?', describir(suyos.ue), describir(suyos.espana), describirEeuu(suyos.eeuu), esLibre(suyos) ? 'Sí' : 'No', datos.prueba ?? 'Falta', fuente]);
+    }
+  }
+  const obras = catalogo.obras.length;
+  const traducciones = catalogo.obras.flatMap((obra) => obra.traducciones ?? []).length;
+  return `# Registro de derechos
+
+Comprobado el ${fecha} con \`node scripts/derechos.js\`, que escribe este archivo. No lo edites a mano: los datos salen de \`datos/catalogo.json\` y \`colecciones/publicacion.json\`.
+
+${obras} obras y ${traducciones} traducciones. Solo se publica lo que es libre a la vez en los tres territorios:
+
+- **UE:** 70 años desde la muerte de la última persona autora o traductora, contados desde el 1 de enero siguiente.
+- **España:** igual, pero 80 años si murió antes del 7 de diciembre de 1987.
+- **EE. UU.:** 95 años desde la publicación, hasta el 31 de diciembre ([Copyright Office](https://www.copyright.gov/help/faq/faq-duration.html), [17 U.S.C. § 304](https://www.law.cornell.edu/uscode/text/17/304)). En ${anio} es libre lo publicado antes de ${anio - PLAZO_EEUU}. Las obras estadounidenses de 1931 a 1963 cuyos derechos no se renovaron también lo son.
+
+En las obras, el año es el de la primera edición; en las traducciones, el de la edición que se reproduce. Si no se sabe quién escribió o tradujo un texto, o cuándo murió, solo se publica si salió antes de 1860.
+
+| Obra | Autoría | Publicada | UE | España | EE. UU. | Se publica | En qué se basa la fecha | Fuente del texto |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+${filas.map((fila) => `| ${fila.map(celda).join(' | ')} |`).join('\n')}
+`;
 }
 
 function main() {
@@ -145,7 +234,11 @@ function main() {
     }
   }
 
+  catalogo.derechosComprobados = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(RUTA_CATALOGO, JSON.stringify(catalogo, null, 2) + '\n', 'utf-8');
+  fs.mkdirSync(path.dirname(RUTA_REGISTRO), { recursive: true });
+  fs.writeFileSync(RUTA_REGISTRO, registro(catalogo, catalogo.derechosComprobados), 'utf-8');
+  console.log(`✓ Registro escrito en docs/derechos.md`);
 
   const porRevisar = catalogo.obras.filter((obra) => obra.derechos.revisarAMano).length;
   console.log(`\n✓ ${catalogo.obras.length} obras actualizadas; ${porRevisar} por revisar a mano.`);
@@ -162,4 +255,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { calcularDerechos, calcularDerechosTraduccion };
+module.exports = { calcularDerechos, calcularDerechosTraduccion, derechosEeuu, registro, PUBLICACION, RUTA_REGISTRO };

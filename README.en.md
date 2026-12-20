@@ -45,7 +45,7 @@ flowchart LR
 
 1. **Import.** Texts are downloaded and each original is stored exactly as it arrived, compressed and with its SHA-256 hash.
 2. **Conversion.** Every source marks chapters, verse and speakers in its own way. Everything is turned into [a single format](datos/LEEME.md) (documented in Spanish) shared by prose, poetry and drama.
-3. **Copyright.** It is worked out from the death dates of authors and translators and the rules of each territory. If it is not known who made a text or when they died, it is only published if it came out before 1860.
+3. **Copyright.** It is worked out from the death dates of authors and translators and the rules of each territory. If it is not known who made a text or when they died, it is only published if it came out before 1860. In the United States the publication date is what counts. The result for every book and translation, with its dates and their sources, is kept in [the rights register](docs/derechos.md) (in Spanish).
 4. **Publishing.** The pages, the SVG covers and the sharing images are generated. I review every change before approving it, and it is then published on Vercel.
 
 ## Localisation

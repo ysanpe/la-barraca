@@ -45,7 +45,7 @@ flowchart LR
 
 1. **Importación.** Se descargan los textos y se guarda cada original tal como llegó, comprimido y con su huella SHA-256.
 2. **Conversión.** Cada fuente marca a su manera los capítulos, los versos o quién habla en una escena. Todo pasa a [un formato único](datos/LEEME.md), igual para prosa, poesía y teatro.
-3. **Derechos.** Se calculan con las fechas de muerte de quien escribió y de quien tradujo, y con las reglas de cada territorio. Si no se sabe quién hizo un texto o cuándo murió, solo se publica si salió antes de 1860.
+3. **Derechos.** Se calculan con las fechas de muerte de quien escribió y de quien tradujo, y con las reglas de cada territorio. Si no se sabe quién hizo un texto o cuándo murió, solo se publica si salió antes de 1860. En EE. UU. cuenta la fecha de publicación. El resultado de cada libro y cada traducción, con sus fechas y de dónde salen, queda en [el registro de derechos](docs/derechos.md).
 4. **Publicación.** Se generan las páginas, las portadas en SVG y las imágenes para compartir. Reviso cada cambio antes de aprobarlo y entonces se publica en Vercel.
 
 ## Localización
