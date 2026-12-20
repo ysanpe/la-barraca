@@ -1,5 +1,5 @@
 {
-  "_leeme": "Año en que se publicó cada obra y cada traducción, y en qué se basa. Sirve para los derechos en EE. UU., que se cuentan desde la publicación: es libre lo publicado hace más de 95 años (en 2026, antes de 1931). Las obras estadounidenses publicadas entre 1931 y 1963 también son libres si nadie renovó los derechos: llevan \"eeuu\": \"sin-renovar\". En las obras es el año de la primera edición; en las traducciones, el de la edición que se reproduce, que es la que tiene que ser libre. Las traducciones van por \"obra-idioma\".",
+  "_leeme": "Año en que se publicó cada obra y cada traducción, y en qué se basa. Sirve para los derechos en EE. UU., que se cuentan desde la publicación: es libre lo publicado hace más de 95 años (en 2026, antes de 1931). Las obras estadounidenses publicadas entre 1931 y 1963 también son libres si nadie renovó los derechos: llevan \"origen\": \"EE. UU.\" y \"eeuu\": \"sin-renovar\". A las extranjeras no les vale, porque la URAA de 1996 les devolvió los derechos. En las obras es el año de la primera edición; en las traducciones, el de la edición que se reproduce, que es la que tiene que ser libre. Las traducciones van por \"obra-idioma\".",
   "obras": {
     "1342": { "publicada": 1813, "prueba": "Primera edición: Londres, T. Egerton, 1813" },
     "43": { "publicada": 1886, "prueba": "Primera edición: Londres, Longmans, Green & Co., 1886" },
@@ -42,11 +42,11 @@
     "4517": { "publicada": 1911, "prueba": "Primera edición en libro: Nueva York, Charles Scribner's Sons, 1911" },
     "25344": { "publicada": 1850, "prueba": "Primera edición: Boston, Ticknor, Reed & Fields, 1850" },
     "1952": { "publicada": 1892, "prueba": "Primera edición en The New England Magazine, 1892" },
-    "70652": { "publicada": 1936, "eeuu": "sin-renovar", "prueba": "Primera edición en Astounding Stories, 1936 (ficha de Project Gutenberg). Obra estadounidense cuyos derechos no se renovaron; por eso Project Gutenberg la da por libre en EE. UU." },
+    "70652": { "publicada": 1936, "origen": "EE. UU.", "eeuu": "sin-renovar", "prueba": "Primera edición en Astounding Stories, 1936 (ficha de Project Gutenberg). Obra estadounidense cuyos derechos no se renovaron; por eso Project Gutenberg la da por libre en EE. UU." },
     "50133": { "publicada": 1929, "prueba": "Primera edición en Weird Tales, abril de 1929" },
     "68236": { "publicada": 1927, "prueba": "Primera edición en Amazing Stories, 1927 (ficha de Project Gutenberg)" },
-    "73233": { "publicada": 1936, "eeuu": "sin-renovar", "prueba": "Primera edición en Weird Tales, 1936 (ficha de Project Gutenberg). Obra estadounidense cuyos derechos no se renovaron; por eso Project Gutenberg la da por libre en EE. UU." },
-    "31469": { "publicada": 1937, "eeuu": "sin-renovar", "prueba": "Impresa en 1928 sin llegar a distribuirse; se publicó en Weird Tales, octubre de 1937. Obra estadounidense cuyos derechos no se renovaron; por eso Project Gutenberg la da por libre en EE. UU." },
+    "73233": { "publicada": 1936, "origen": "EE. UU.", "eeuu": "sin-renovar", "prueba": "Primera edición en Weird Tales, 1936 (ficha de Project Gutenberg). Obra estadounidense cuyos derechos no se renovaron; por eso Project Gutenberg la da por libre en EE. UU." },
+    "31469": { "publicada": 1937, "origen": "EE. UU.", "eeuu": "sin-renovar", "prueba": "Impresa en 1928 sin llegar a distribuirse; se publicó en Weird Tales, octubre de 1937. Obra estadounidense cuyos derechos no se renovaron; por eso Project Gutenberg la da por libre en EE. UU." },
     "68553": { "publicada": 1925, "prueba": "Primera edición en Weird Tales, número de enero de 1925 (Project Gutenberg lo fecha en 1924)" },
     "70478": { "publicada": 1929, "prueba": "Primera edición en Weird Tales, número de enero de 1929 (Project Gutenberg lo fecha en 1928)" },
     "1065": { "publicada": 1845, "prueba": "Primera edición en el New York Evening Mirror, 1845" },

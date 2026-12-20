@@ -81,7 +81,10 @@ function anioUltimaMuerte(muertes) {
 // queda protegido 95 años, hasta el 31 de diciembre. Así que en 2026 es libre todo lo
 // publicado antes de 1931 (https://www.copyright.gov/help/faq/faq-duration.html,
 // 17 U.S.C. § 304). Las obras estadounidenses de 1931 a 1963 cuyos derechos no se
-// renovaron también son libres: se apuntan a mano como "sin-renovar".
+// renovaron también son libres: se apuntan a mano como "sin-renovar", con "origen": "EE. UU.".
+// A las extranjeras no les vale: la URAA (1996) les devolvió los 95 años aunque no se
+// hubieran renovado (https://www.copyright.gov/circs/circ38b.pdf). Por eso, si a una obra que
+// no es estadounidense se le pone "sin-renovar", la marca no cuenta.
 const PLAZO_EEUU = 95;
 // Sin renovar, los derechos se acababan a los 28 años, el 31 de diciembre: lo publicado en
 // 1936 es libre desde el 1 de enero de 1965
@@ -93,12 +96,12 @@ const PLAZO_SIN_RENOVAR = 28;
  *   - "sin-renovar": obra estadounidense cuyos derechos no se renovaron
  * "copyright" es lo que dice Project Gutenberg: si dice que está protegida, manda eso.
  */
-function derechosEeuu({ publicada, eeuu, copyright }, anioActual) {
+function derechosEeuu({ publicada, eeuu, origen, copyright }, anioActual) {
   if (copyright === true) return { libre: false, desde: Number.isInteger(publicada) ? publicada + PLAZO_EEUU + 1 : null, motivo: 'gutenberg' };
   if (Number.isInteger(publicada)) {
     const desde = publicada + PLAZO_EEUU + 1;
     if (anioActual >= desde) return { libre: true, desde, motivo: 'publicacion' };
-    if (eeuu === 'sin-renovar') return { libre: true, desde: publicada + PLAZO_SIN_RENOVAR + 1, motivo: 'sin-renovar' };
+    if (eeuu === 'sin-renovar' && origen === 'EE. UU.') return { libre: true, desde: publicada + PLAZO_SIN_RENOVAR + 1, motivo: 'sin-renovar' };
     return { libre: false, desde, motivo: 'publicacion' };
   }
   return { libre: null, desde: null, motivo: null };
@@ -173,8 +176,19 @@ function describir({ libre, desde }) {
 
 const esLibre = (derechos) => !derechos.revisarAMano && [derechos.ue, derechos.espana, derechos.eeuu].every(({ libre }) => libre === true);
 
-/** "Austen, Jane (†1817)"; varias personas, separadas por punto y coma. */
-const personas = (lista) => lista.map(({ nombre, muerte }) => `${nombre} (${muerte ? `†${muerte}` : 'muerte desconocida'})`).join('; ') || 'Anónimo';
+/**
+ * "Austen, Jane (†1817)"; varias personas, separadas por punto y coma. Si no se sabe quién
+ * es o cuándo murió y el texto es de antes de 1860, se da el año de muerte que se supone.
+ */
+function personas(lista, publicada, anonimo = 'Anónimo') {
+  const muerte = (anio) => {
+    if (anio) return `†${anio}`;
+    return publicada < ANIO_ANTIGUO ? `muerte supuesta como muy tarde en ${publicada + VIDA_TRAS_PUBLICAR}` : 'muerte desconocida';
+  };
+  const conNombre = lista.filter(({ nombre }) => nombre);
+  if (conNombre.length === 0) return publicada < ANIO_ANTIGUO ? `${anonimo} (${muerte(null)})` : anonimo;
+  return conNombre.map(({ nombre, muerte: anio }) => `${nombre} (${muerte(anio)})`).join('; ');
+}
 const celda = (texto) => String(texto ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ');
 
 function describirEeuu(eeuu) {
@@ -189,12 +203,14 @@ function registro(catalogo, fecha) {
   for (const obra of [...catalogo.obras].sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'))) {
     const derechos = calcularDerechos(obra, anio);
     const publicacion = publicacionObra(obra) ?? {};
-    filas.push([obra.titulo, personas(obra.autores ?? []), publicacion.publicada ?? obra.publicada ?? '?', describir(derechos.ue), describir(derechos.espana), describirEeuu(derechos.eeuu), esLibre(derechos) ? 'Sí' : 'No', publicacion.prueba ?? 'Falta', obra.fuente]);
+    const publicada = publicacion.publicada ?? obra.publicada;
+    filas.push([obra.titulo, personas(obra.autores ?? [], publicada), publicada ?? '?', describir(derechos.ue), describir(derechos.espana), describirEeuu(derechos.eeuu), esLibre(derechos) ? 'Sí' : 'No', publicacion.prueba ?? 'Falta', obra.fuente]);
     for (const traduccion of obra.traducciones ?? []) {
       const suyos = calcularDerechosTraduccion(obra, traduccion, anio);
       const datos = publicacionTraduccion(obra, traduccion) ?? {};
       const fuente = traduccion.fuente ?? traduccion.textos.map((id) => `https://www.gutenberg.org/ebooks/${String(id).split('#')[0]}`).join(' ');
-      filas.push([`↳ ${traduccion.titulo} (${traduccion.idioma})`, `Trad.: ${personas(traduccion.traductor ? [traduccion.traductor] : [])}`, datos.publicada ?? traduccion.publicada ?? '?', describir(suyos.ue), describir(suyos.espana), describirEeuu(suyos.eeuu), esLibre(suyos) ? 'Sí' : 'No', datos.prueba ?? 'Falta', fuente]);
+      const publicadaTraduccion = datos.publicada ?? traduccion.publicada;
+      filas.push([`↳ ${traduccion.titulo} (${traduccion.idioma})`, `Trad.: ${personas(traduccion.traductor ? [traduccion.traductor] : [], publicadaTraduccion, 'Traducción anónima')}`, publicadaTraduccion ?? '?', describir(suyos.ue), describir(suyos.espana), describirEeuu(suyos.eeuu), esLibre(suyos) ? 'Sí' : 'No', datos.prueba ?? 'Falta', fuente]);
     }
   }
   const obras = catalogo.obras.length;
@@ -209,7 +225,9 @@ ${obras} obras y ${traducciones} traducciones. Solo se publica lo que es libre a
 - **España:** igual, pero 80 años si murió antes del 7 de diciembre de 1987.
 - **EE. UU.:** 95 años desde la publicación, hasta el 31 de diciembre ([Copyright Office](https://www.copyright.gov/help/faq/faq-duration.html), [17 U.S.C. § 304](https://www.law.cornell.edu/uscode/text/17/304)). En ${anio} es libre lo publicado antes de ${anio - PLAZO_EEUU}. Las obras estadounidenses de 1931 a 1963 cuyos derechos no se renovaron también lo son, desde el 1 de enero siguiente a los 28 años de publicarse.
 
-En las obras, el año es el de la primera edición; en las traducciones, el de la edición que se reproduce. Si no se sabe quién escribió o tradujo un texto, o cuándo murió, solo se publica si salió antes de 1860.
+**Obras extranjeras en EE. UU. (URAA).** En 1996, la URAA devolvió los derechos a las obras extranjeras que allí habían quedado libres por no renovarlos o por no llevar el aviso de copyright ([Copyright Office, circular 38B](https://www.copyright.gov/circs/circ38b.pdf)). Recuperaron los mismos 95 años desde la publicación. Por eso a las obras extranjeras se les cuentan siempre los 95 años, y la excepción de «derechos no renovados» solo vale para las estadounidenses. Las únicas obras de este registro publicadas en ${anio - PLAZO_EEUU} o después son estadounidenses; todo lo extranjero, traducciones incluidas, es anterior.
+
+En las obras, el año es el de la primera edición; en las traducciones, el de la edición que se reproduce. Si no se sabe quién escribió o tradujo un texto, o cuándo murió, solo se publica si salió antes de 1860, y se supone que esa persona murió como muy tarde 80 años después de publicarlo.
 
 | Obra | Autoría | Publicada | UE | España | EE. UU. | Se publica | En qué se basa la fecha | Fuente del texto |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
