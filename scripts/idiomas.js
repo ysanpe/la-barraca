@@ -31,7 +31,6 @@ const es = {
   genero: 'Género',
   generos: { prosa: 'Prosa', poesia: 'Poesía', teatro: 'Teatro' },
   todas: 'Todas',
-  idioma: 'Idioma',
   disponibleEn: 'Disponible en',
   todosIdiomas: 'Todos',
   // Encima de las portadas. {idiomas} son los de las obras que se ven: "español e inglés"
@@ -168,7 +167,6 @@ const en = {
   genero: 'Genre',
   generos: { prosa: 'Prose', poesia: 'Poetry', teatro: 'Drama' },
   todas: 'All',
-  idioma: 'Language',
   disponibleEn: 'Available in',
   todosIdiomas: 'All',
   paraEmpezar: 'A good place to start',

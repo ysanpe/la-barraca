@@ -332,7 +332,7 @@ ${destacado(obras[0], base, raiz, idioma)}
 <label>${t.buscar}<input type="search" id="buscar" autocomplete="off"></label>
 <label>${t.tematica}<select id="tematica"><option value="">${t.todas}</option>${tematicas}</select></label>
 <label>${t.genero}<select id="genero"><option value="">${t.todosIdiomas}</option>${generos}</select></label>
-<label>${t.idioma}<select id="idioma"><option value="">${t.todosIdiomas}</option>${opcionesIdioma}</select></label>
+<label>${t.leerEn}<select id="idioma"><option value="">${t.todosIdiomas}</option>${opcionesIdioma}</select></label>
 </form>
 <p class="aviso-filtros" role="status"></p>
 <p class="quitar-filtros" hidden><button class="boton" type="button">${t.quitarFiltros}</button></p>
