@@ -105,4 +105,6 @@ El código tiene [licencia MIT](LICENSE). Los textos son de dominio público en 
 
 Hecho por **Yaisa Sanz**, con inteligencia artificial como herramienta de apoyo · [LinkedIn](https://www.linkedin.com/in/ysanpe/)
 
+Gracias a [Mike Lloyd-Green](https://www.linkedin.com/in/mikelloydgreen/) por revisar la versión en inglés de la web.
+
 El nombre es un homenaje a La Barraca, el grupo de teatro universitario que dirigió Federico García Lorca y que llevó a los clásicos por los pueblos de España.

@@ -6,6 +6,8 @@
 // =============================================================================
 
 const REPOSITORIO = 'https://github.com/ysanpe/la-barraca';
+// Revisó como hablante nativo los textos en inglés de la portada, «Sobre el proyecto» y contacto
+const REVISOR = { nombre: 'Mike Lloyd-Green', enlace: 'https://www.linkedin.com/in/mikelloydgreen/' };
 // En EE. UU. es libre lo publicado antes de este año: cada 1 de enero avanza uno
 const ANIO_EEUU = new Date().getFullYear() - 95;
 const OFICINA_EEUU = 'https://www.copyright.gov/help/faq/faq-duration.html';
@@ -186,6 +188,8 @@ ${ENLACES}`,
 <p>La web no usa cookies, anuncios ni estadísticas. El modo noche, el idioma, los ajustes de lectura y el libro y el punto por el que vas se guardan solo en tu navegador. Si borras tus datos de navegación, se pierden.</p>
 <h2>Los números de página</h2>
 <p>Si lees por páginas, los números cambian según el tamaño de la pantalla y de la letra. Si lees desplazándote, son los mismos en todos los aparatos.</p>
+<h2>Agradecimientos</h2>
+<p>Gracias a <a href="${REVISOR.enlace}">${REVISOR.nombre}</a> por revisar la versión en inglés de esta web.</p>
 <h2>¿Has visto un error?</h2>
 <p>Si encuentras un fallo o crees que una obra no debería estar aquí, <a href="${REPOSITORIO}/issues">avísame en GitHub</a>.</p>`,
 };
@@ -352,6 +356,8 @@ ${ENLACES}`,
 <p>This site uses no cookies, ads or analytics. Night mode, your language, your reading settings, and the book you are reading and your place in it are stored only in your browser. If you clear your browsing data, they are lost.</p>
 <h2>Page numbers</h2>
 <p>If you read in pages, the numbers depend on your screen and text size. If you scroll, they are the same on every device.</p>
+<h2>Acknowledgements</h2>
+<p>Many thanks to <a href="${REVISOR.enlace}">${REVISOR.nombre}</a> for reviewing the English version of this website.</p>
 <h2>Found a mistake?</h2>
 <p>If you spot an error or think a work should not be here, <a href="${REPOSITORIO}/issues">let me know on GitHub</a>.</p>`,
 };

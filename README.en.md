@@ -105,4 +105,6 @@ The code is under the [MIT licence](LICENSE). The texts are in the public domain
 
 Made by **Yaisa Sanz**, using artificial intelligence as a support tool · [LinkedIn](https://www.linkedin.com/in/ysanpe/)
 
+Many thanks to [Mike Lloyd-Green](https://www.linkedin.com/in/mikelloydgreen/) for reviewing the English version of the website.
+
 The name is a tribute to La Barraca, the student theatre company directed by Federico García Lorca, which took the classics to the villages of Spain.
