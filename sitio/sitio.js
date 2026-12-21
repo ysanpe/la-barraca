@@ -111,8 +111,11 @@
   // Volumen a gusto del lector, de 0,05 a 1, sobre el de cada pieza. Se recuerda en este navegador
   const volumenGuardado = leer('volumen');
   let gusto = volumenGuardado === null ? 1 : Number(volumenGuardado) || 1;
-  /** Pone una pieza desde el segundo indicado (o desde donde empieza la música) y la hace sonar. */
-  function tocar(archivo, segundo = 0) {
+  /**
+   * Pone una pieza desde el segundo indicado (o desde donde empieza la música) y la hace sonar,
+   * subiendo el volumen en "entrada" segundos.
+   */
+  function tocar(archivo, segundo = 0, entrada = 0.6) {
     sesion('musica', archivo || null);
     if (!archivo) {
       pintarMusica('');
@@ -126,7 +129,7 @@
       .play()
       .then(() => {
         pintarMusica(actual.archivo);
-        fundir(actual.volumen * gusto, 0.6);
+        fundir(actual.volumen * gusto, entrada);
       })
       .catch(() => pintarMusica(''));
   }
@@ -185,7 +188,8 @@
     // Al irse de la página, se apunta por dónde iba para seguir en la siguiente
     window.addEventListener('pagehide', () => sesion('musica-segundo', pieza.paused ? null : pieza.currentTime.toFixed(1)));
     const sonaba = sesion('musica');
-    if (sonaba) tocar(sonaba, Number(sesion('musica-segundo')) || 0);
+    // Casi sin fundido, para que el corte entre una página y otra se note lo menos posible
+    if (sonaba) tocar(sonaba, Number(sesion('musica-segundo')) || 0, 0.15);
   }
 
   // --- Inicio: si hay un libro a medias, el apartado destacado lo propone para seguir ---
