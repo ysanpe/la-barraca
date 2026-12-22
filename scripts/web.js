@@ -682,7 +682,12 @@ function main() {
   for (const carpeta of ['obras', 'leer', 'en/obras', 'en/leer', 'portadas', 'tarjetas', 'fuentes']) {
     fs.mkdirSync(path.join(CARPETA_WEB, carpeta), { recursive: true });
   }
-  const escribir = (ruta, contenido) => fs.writeFileSync(path.join(CARPETA_WEB, ruta), contenido, 'utf-8');
+  // Las páginas escritas se guardan también para hacer después el mapa del sitio
+  const paginas = [];
+  const escribir = (ruta, contenido) => {
+    if (ruta.endsWith('.html')) paginas.push(contenido);
+    fs.writeFileSync(path.join(CARPETA_WEB, ruta), contenido, 'utf-8');
+  };
   const copiar = (origen, destino) => fs.copyFileSync(path.join(RAIZ, origen), path.join(CARPETA_WEB, destino));
 
   for (const idioma of Object.keys(IDIOMAS)) {
@@ -701,6 +706,9 @@ function main() {
     escribir(`${carpeta}cuaderno.html`, paginaCuaderno(idioma));
     escribir(`${carpeta}404.html`, paginaNoEncontrada(idioma));
   }
+
+  escribir('sitemap.xml', mapaDelSitio(paginas));
+  escribir('robots.txt', ROBOTS);
 
   // Archivos comunes a los dos idiomas
   for (const nombre of [...Object.keys(IDIOMAS).map((idioma) => `inicio-${idioma}`), ...publicadas.filter(({ obra }) => obra.portada).map(({ obra }) => obra.id)]) {
@@ -726,6 +734,31 @@ function main() {
   console.log(`✓ Web creada con ${publicadas.length} obras y ${traducciones} traducciones, en español e inglés. Para verla: node scripts/servidor.js`);
 }
 
+const ROBOTS = 'User-agent: *\nAllow: /\n\nSitemap: https://barracabooks.org/sitemap.xml\n';
+
+/**
+ * Mapa del sitio para los buscadores (sitemap.xml). Se saca de las propias páginas: cada una
+ * entra con su dirección canónica y sus versiones en otros idiomas (hreflang), así que siempre
+ * coincide con lo publicado. Las que piden no indexarse (Mi cuaderno, la 404) se quedan fuera.
+ */
+function mapaDelSitio(paginas) {
+  const entradas = paginas
+    .filter((html) => !/<meta name="robots" content="[^"]*noindex/.test(html))
+    .map((html) => ({
+      canonica: html.match(/<link rel="canonical" href="([^"]+)">/)?.[1],
+      versiones: [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(([, idioma, enlace]) => ({ idioma, enlace })),
+    }))
+    .filter(({ canonica }) => canonica)
+    .sort((a, b) => a.canonica.localeCompare(b.canonica));
+  const urls = entradas.map(({ canonica, versiones }) => [
+    '  <url>',
+    `    <loc>${escaparHtml(canonica)}</loc>`,
+    ...versiones.map(({ idioma, enlace }) => `    <xhtml:link rel="alternate" hreflang="${escaparHtml(idioma)}" href="${escaparHtml(enlace)}"/>`),
+    '  </url>',
+  ].join('\n'));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
 if (require.main === module) {
   try {
     main();
@@ -735,4 +768,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { contarPalabras, minutosDeLectura, esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaCuaderno, paginaNoEncontrada };
+module.exports = { mapaDelSitio, ROBOTS, contarPalabras, minutosDeLectura, esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaCuaderno, paginaNoEncontrada };

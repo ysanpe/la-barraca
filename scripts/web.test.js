@@ -7,7 +7,7 @@ const path = require('node:path');
 const { calcularDerechos } = require('./derechos.js');
 const IDIOMAS = require('./idiomas.js');
 const { crearLibro, edicionesDe } = require('./libros.js');
-const { esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaCuaderno, paginaNoEncontrada } = require('./web.js');
+const { mapaDelSitio, ROBOTS, esPublicable, nombreArchivo, nombreObra, direccion, autoresConFechas, paginaInicio, paginaFicha, paginaLector, paginaAcerca, paginaContacto, paginaCuaderno, paginaNoEncontrada } = require('./web.js');
 
 const LOVECRAFT = { nombre: 'Lovecraft, H. P.', nacimiento: 1890, muerte: 1937 };
 const BISHOP = { nombre: 'Bishop, Zealia', nacimiento: 1897, muerte: 1968 };
@@ -459,4 +459,25 @@ test('Cada página declara iconos que Google acepta y existen en sitio/', () => 
   assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 3]);
   // Tamaños de las tres imágenes del .ico: 16, 32 y 48
   assert.deepEqual([0, 1, 2].map((i) => ico[6 + 16 * i]), [16, 32, 48]);
+});
+
+test('El mapa del sitio lleva cada página con sus idiomas y deja fuera las que no se indexan', () => {
+  const obra = crearObra();
+  const paginas = ['es', 'en'].flatMap((idioma) => [paginaFicha(obra, calcularDerechos(obra), idioma), paginaAcerca(idioma), paginaCuaderno(idioma), paginaNoEncontrada(idioma)]);
+  const mapa = mapaDelSitio(paginas);
+  assert.match(mapa, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml">/);
+  const direcciones = [...mapa.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, enlace]) => enlace);
+  assert.deepEqual(direcciones, [
+    'https://barracabooks.org/acerca',
+    'https://barracabooks.org/en/acerca',
+    'https://barracabooks.org/en/obras/1-prueba',
+    'https://barracabooks.org/obras/1-prueba',
+  ]);
+  assert.match(mapa, /<loc>https:\/\/barracabooks\.org\/obras\/1-prueba<\/loc>\n    <xhtml:link rel="alternate" hreflang="es" href="https:\/\/barracabooks\.org\/obras\/1-prueba"\/>\n    <xhtml:link rel="alternate" hreflang="en" href="https:\/\/barracabooks\.org\/en\/obras\/1-prueba"\/>/);
+  assert.doesNotMatch(mapa, /cuaderno|404/);
+});
+
+test('robots.txt deja pasar a todos y señala el mapa del sitio', () => {
+  assert.match(ROBOTS, /^User-agent: \*\nAllow: \/\n/);
+  assert.match(ROBOTS, /\nSitemap: https:\/\/barracabooks\.org\/sitemap\.xml\n$/);
 });
