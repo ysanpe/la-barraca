@@ -4,7 +4,7 @@
 
 An online library of public-domain classics in their original languages, alongside translations. Free to read, with no sign-up, no cookies and no ads.
 
-![La Barraca home page](docs/capturas/inicio.png)
+![Two-page reader, with a highlighted sentence and the page bookmarked](docs/capturas/lector.jpg)
 
 ## What it offers
 
@@ -23,7 +23,7 @@ An online library of public-domain classics in their original languages, alongsi
 - **A site in Spanish and English**, independent of the language you read each book in.
 - **Copyright checked by territory**: only works that are free in the European Union, Spain and the United States at the same time are published.
 
-![Two-page reader, with a highlighted sentence and the page bookmarked](docs/capturas/lector.jpg)
+![La Barraca home page](docs/capturas/inicio.png)
 
 ![Home page, book page with the reading time and reader on a phone](docs/capturas/movil.jpg)
 
