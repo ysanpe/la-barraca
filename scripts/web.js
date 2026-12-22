@@ -256,7 +256,8 @@ function pagina({ idioma, ruta, titulo, descripcion, contenido, barra, conMarca 
 <meta name="description" content="${escaparHtml(descripcion)}">
 ${[...versiones, ...etiquetas].join('\n')}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${raiz}${conVersion('icono.png')}" type="image/png" sizes="180x180">
+<link rel="icon" href="${raiz}${conVersion('favicon.ico')}" sizes="48x48">
+<link rel="icon" href="${raiz}${conVersion('icono-192.png')}" type="image/png" sizes="192x192">
 <link rel="icon" href="${raiz}${conVersion('icono.svg')}" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="${raiz}${conVersion('icono.png')}">
 <link rel="preload" href="${raiz}fuentes/Cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -710,7 +711,8 @@ function main() {
   for (const { obra } of publicadas) {
     if (obra.portada) copiar(obra.portada, `portadas/${obra.id}.svg`);
   }
-  for (const archivo of ['estilos.css', 'sitio.js', 'icono.svg', 'icono.png', 'yaisa.jpg']) copiar(`sitio/${archivo}`, archivo);
+  // favicon.ico va en la raíz porque muchos buscadores y programas lo piden ahí sin mirar la cabecera
+  for (const archivo of ['estilos.css', 'sitio.js', 'icono.svg', 'icono.png', 'icono-192.png', 'favicon.ico', 'yaisa.jpg']) copiar(`sitio/${archivo}`, archivo);
   fs.mkdirSync(path.join(CARPETA_WEB, 'musica'));
   // Solo los archivos sueltos: las pruebas de las licencias (musica/licencias/) se quedan en GitHub
   for (const archivo of fs.readdirSync(path.join(RAIZ, 'musica'), { withFileTypes: true })) if (archivo.isFile()) copiar(`musica/${archivo.name}`, `musica/${archivo.name}`);

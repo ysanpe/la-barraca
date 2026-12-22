@@ -446,3 +446,17 @@ test('Mi cuaderno tiene su página, no sale en los buscadores y se enlaza desde 
   assert.match(paginaInicio([crearObra()]), /id="enlace-cuaderno" href="\/cuaderno"/);
   assert.match(lector(crearObra(), 'Uno.'), /data-subrayar="Subrayar" data-quitar-subrayado="Quitar el subrayado" data-palabra="Palabra" data-frase="Frase" data-parrafo="Párrafo"/);
 });
+
+// Google solo muestra en los resultados iconos cuadrados de un múltiplo de 48 píxeles
+test('Cada página declara iconos que Google acepta y existen en sitio/', () => {
+  const html = paginaAcerca('es');
+  assert.match(html, /<link rel="icon" href="\/favicon\.ico\?v=[0-9a-f]+" sizes="48x48">/);
+  assert.match(html, /<link rel="icon" href="\/icono-192\.png\?v=[0-9a-f]+" type="image\/png" sizes="192x192">/);
+  assert.match(html, /<link rel="icon" href="\/icono\.svg\?v=[0-9a-f]+" type="image\/svg\+xml" sizes="any">/);
+  const png = fs.readFileSync(path.join(__dirname, '..', 'sitio', 'icono-192.png'));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [192, 192]);
+  const ico = fs.readFileSync(path.join(__dirname, '..', 'sitio', 'favicon.ico'));
+  assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 3]);
+  // Tamaños de las tres imágenes del .ico: 16, 32 y 48
+  assert.deepEqual([0, 1, 2].map((i) => ico[6 + 16 * i]), [16, 32, 48]);
+});
