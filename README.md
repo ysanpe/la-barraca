@@ -4,7 +4,7 @@
 
 Una biblioteca web de clásicos de dominio público, en su idioma original y con traducciones libres. Lectura gratuita, sin registro, sin cookies y sin anuncios.
 
-![Página de inicio de La Barraca](docs/capturas/inicio.png)
+![Lector a dos páginas, con una frase subrayada y la página marcada](docs/capturas/lector.jpg)
 
 ## Qué tiene
 
@@ -23,7 +23,7 @@ Una biblioteca web de clásicos de dominio público, en su idioma original y con
 - **Web en español e inglés**, independiente del idioma en que se lee cada libro.
 - **Derechos comprobados por territorio**: solo se publica lo que es libre en la Unión Europea, España y Estados Unidos a la vez.
 
-![Lector a dos páginas, con una frase subrayada y la página marcada](docs/capturas/lector.jpg)
+![Página de inicio de La Barraca](docs/capturas/inicio.png)
 
 ![Inicio, ficha con el tiempo de lectura y lector en el móvil](docs/capturas/movil.jpg)
 
