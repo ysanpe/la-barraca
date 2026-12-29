@@ -1,18 +1,28 @@
 # Registro de derechos
 
-Comprobado el 2026-12-20 con `node scripts/derechos.js`, que escribe este archivo. No lo edites a mano: los datos salen de `datos/catalogo.json` y `colecciones/publicacion.json`.
+Antes de publicar un libro en La Barraca compruebo que sea libre en España, en el resto de la UE y en Estados Unidos. Si falla en uno de los tres, no lo publico.
 
-Se han revisado 96 obras y 49 traducciones. Se publican las 96 obras y 48 de las 49 traducciones. Las filas con «No» en la columna «Se publica» esperan a ser libres.
+De momento he revisado 96 obras y 49 traducciones. Se publican las 96 obras y 48 de las 49 traducciones. Lo que lleva un «No» en la tabla todavía no es libre en los tres sitios.
 
-Solo se publica lo que es libre a la vez en los tres territorios:
+## Qué miro en cada sitio
 
-- **UE:** 70 años desde la muerte de la última persona autora o traductora, contados desde el 1 de enero siguiente.
-- **España:** igual, pero 80 años si murió antes del 7 de diciembre de 1987.
-- **EE. UU.:** 95 años desde la publicación, hasta el 31 de diciembre ([Copyright Office](https://www.copyright.gov/help/faq/faq-duration.html), [17 U.S.C. § 304](https://www.law.cornell.edu/uscode/text/17/304)). En 2026 es libre lo publicado antes de 1931. Las obras estadounidenses de 1931 a 1963 cuyos derechos no se renovaron también lo son, desde el 1 de enero siguiente a los 28 años de publicarse.
+- **España:** que hayan pasado 80 años desde la muerte del autor o traductor si murió antes del 7 de diciembre de 1987, o 70 si murió después.
+- **Resto de la UE:** 70 años desde la muerte.
+- **Estados Unidos:** [95 años desde la publicación](https://www.copyright.gov/help/faq/faq-duration.html) ([17 U.S.C. § 304](https://www.law.cornell.edu/uscode/text/17/304)). En 2026 es libre lo publicado antes de 1931.
 
-**Obras extranjeras en EE. UU. (URAA).** En 1996, la URAA devolvió los derechos a las obras extranjeras que allí habían quedado libres por no renovarlos o por no llevar el aviso de copyright ([Copyright Office, circular 38B](https://www.copyright.gov/circs/circ38b.pdf)). Recuperaron los mismos 95 años desde la publicación. Por eso a las obras extranjeras se les cuentan siempre los 95 años, y la excepción de «derechos no renovados» solo vale para las estadounidenses. Las únicas obras de este registro publicadas en 1931 o después son estadounidenses; todo lo extranjero, traducciones incluidas, es anterior.
+Los plazos cuentan desde el 1 de enero siguiente. Si hay varios autores o traductores, cuenta el último en morir.
 
-En las obras, el año es el de la primera edición; en las traducciones, el de la edición que se reproduce. Si no se sabe quién escribió o tradujo un texto, o cuándo murió, solo se publica si salió antes de 1860, y se supone que esa persona murió como muy tarde 80 años después de publicarlo.
+## Casos especiales
+
+**Obras estadounidenses de 1931 a 1963.** Si nadie renovó los derechos a los 28 años, ya son libres. Es el caso de todo lo que hay aquí publicado a partir de 1931.
+
+**Obras extranjeras en Estados Unidos.** Esa excepción no se la aplico: una ley, la URAA, devolvió en 1996 los derechos a muchas que los habían perdido ([circular 38B](https://www.copyright.gov/circs/circ38b.pdf)). Siempre espero los 95 años.
+
+**Autores o traductores desconocidos, o sin fecha de muerte.** Solo los publico si el texto salió antes de 1860. Así, aunque hubieran vivido 80 años más, ya serían libres.
+
+## Libro a libro
+
+En las obras, el año es el de la primera edición; en las traducciones, el de la edición que uso.
 
 | Obra | Autoría | Publicada | UE | España | EE. UU. | Se publica | En qué se basa la fecha | Fuente del texto |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -161,3 +171,5 @@ En las obras, el año es el de la primera edición; en las traducciones, el de l
 | Vingt mille lieues sous les mers | Verne, Jules (†1905) | 1870 | libre desde 1976 | libre desde 1986 | libre desde 1966 | Sí | Primera edición en libro: París, Hetzel, 1870 | https://www.gutenberg.org/ebooks/54873 |
 | Wuthering Heights | Brontë, Emily (†1848) | 1847 | libre desde 1919 | libre desde 1929 | libre desde 1943 | Sí | Primera edición: Londres, Thomas Cautley Newby, 1847 | https://www.gutenberg.org/ebooks/768 |
 | ↳ Les Hauts de Hurle-Vent (fr) | Trad.: Delebecque, Frédéric (†1940) | 1925 | libre desde 2011 | libre desde 2021 | libre desde 2021 | Sí | Edición reproducida por Wikisource, 1925 | https://fr.wikisource.org/wiki/Les_Hauts_de_Hurlevent_(trad._Delebecque) |
+
+*Última comprobación: 2026-12-29. Este archivo lo genera `node scripts/derechos.js` con los datos de `datos/catalogo.json` y `colecciones/publicacion.json`; no lo edites a mano.*
