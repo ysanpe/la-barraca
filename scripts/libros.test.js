@@ -81,3 +81,24 @@ for (const obra of obras.flatMap(edicionesDe)) {
 test('Al juntar varios tomos, las notas siguen la cuenta del anterior', () => {
   assert.equal(juntarTomos(['Uno.[1]\n\n[1] Nota.', 'Dos.[1]\n\n[1] Otra.']).match(/\[\d+\]/g).join(''), '[1][1][2][2]');
 });
+
+test('Se conservan los prólogos que escribió el propio autor', () => {
+  const prologos = [
+    [1260, 'en', 'Preface', 'A preface to the first edition'],
+    [6838, 'fr', 'Préface de 1832', 'Il n\'y avait en tête'],
+    [10825, 'es', 'Dedicatoria a Francisco Sosa', 'A Vd., mi querido amigo'],
+    [11131, 'fr', 'Le Roman', 'Je n\'ai point l\'intention'],
+    [16082, 'es', 'Prólogo de la primera edición', 'Allá te va esa novela'],
+    [25344, 'en', 'Preface to the Second Edition', 'Much to the author’s surprise'],
+    [25344, 'es', 'Prefacio del autor á la segunda edición americana', 'Con gran sorpresa del autor'],
+    [34204, 'fr', 'Notice', 'C\'est à la suite'],
+    [37106, 'en', 'Preface', '"_Go then, my little Book'],
+    [41445, 'en', 'Preface', 'The event on which this fiction'],
+    [44358, 'es', 'Prólogo', '(_Que puede saltar el lector de novelas_)'],
+    [75703, 'es', 'Palabras de justificación', 'Ofrezco en este libro'],
+  ];
+  for (const [id, idioma, titulo, comienzo] of prologos) {
+    const capitulo = leerLibro(id, idioma).capitulos.find((uno) => uno.titulo === titulo);
+    assert.ok(capitulo?.bloques.some(({ texto }) => texto?.startsWith(comienzo)), `falta «${titulo}» en ${id}`);
+  }
+});
