@@ -8,7 +8,7 @@ An online library of public-domain classics in their original languages, alongsi
 
 ## What it offers
 
-- **96 works and 48 translations** in seven languages: Spanish, English, French, Italian, German, Galician and Basque.
+- **96 works and 49 translations** in seven languages: Spanish, English, French, Italian, German, Galician and Basque.
 - **A reader built into the site**, for novels, poetry and drama. It remembers your place, and everyone can adjust it to their taste:
   - **Typeface:** four fonts, most notably OpenDyslexic, designed for people with dyslexia. Text size can be changed too.
   - **Spacing:** adjustable between lines and between letters.

@@ -8,7 +8,7 @@ Una biblioteca web de clásicos de dominio público, en su idioma original y con
 
 ## Qué tiene
 
-- **96 obras y 48 traducciones** en siete idiomas: español, inglés, francés, italiano, alemán, gallego y euskera.
+- **96 obras y 49 traducciones** en siete idiomas: español, inglés, francés, italiano, alemán, gallego y euskera.
 - **Lector integrado en la web**, para novela, poesía y teatro. Recuerda por dónde vas y cada persona lo ajusta a su gusto:
   - **Tipografía:** cuatro fuentes, entre las que destaca OpenDyslexic, pensada para personas con dislexia. También se cambia el tamaño de la letra.
   - **Espaciado** adaptable, entre líneas y entre letras.

@@ -13,8 +13,16 @@
     "enlace": "https://www.gutenberg.org/ebooks/10825",
     "descargado": "2026-12-15"
   },
-  "ultimoParrafo": 272,
+  "ultimoParrafo": 278,
   "capitulos": [
+    {"numero":null,"titulo":"Dedicatoria a Francisco Sosa","bloques":[
+      {"tipo":"parrafo","texto":"A Vd., mi querido amigo, a Vd. que hace justamente veinte años, en este mes de Diciembre, casi me secuestró, por espacio de tres días, a fin de que escribiera esta novela, se la dediqué, cuando se publicó por primera vez en México.","id":"p-273"},
+      {"tipo":"parrafo","texto":"Recuerdo bien que deseando Vd. que saliese algo mío en \"_El Álbum_\" de Navidad que se imprimía, merced a los esfuerzos de Vd., en el folletín de \"_La Iberia_\" periódico que dirigía nuestro inolvidable amigo Anselmo de la Portilla, me invitó para que escribiera un cuadro de costumbres mexicanas; prometí hacerlo, y fuerte con semejante promesa, se instaló Vd. en mi estudio, y conociendo por tradición mi decantada pereza, no me dejó descansar, alejó a las visitas que pudieran haberme interrumpido; tomaba las hojas originales a medida que yo las escribía, para enviarlas a la Imprenta, y no me dejó respirar hasta que la novela se concluyó.","id":"p-274"},
+      {"tipo":"parrafo","texto":"Esto poco más o menos decía yo a Vd. en mi dedicatoria que no tengo a la mano, y que Vd. mismo no ha podido conseguir, cuando se la he pedido últimamente para reproducirla.","id":"p-275"},
+      {"tipo":"parrafo","texto":"He tenido, pues, que escribirla de nuevo para la quinta edición que va a hacerse en París y para la sexta que se publicará en francés.","id":"p-276"},
+      {"tipo":"parrafo","texto":"Reciba Vd. con afecto este pequeño libro, puesto que a Vd. debo el haberlo escrito.","id":"p-277"},
+      {"tipo":"firma","texto":"IGNACIO M. ALTAMIRANO\nPARÍS, Diciembre 26 de 1890","id":"p-278"}
+    ]},
     {"numero":"I","titulo":null,"bloques":[
       {"tipo":"parrafo","texto":"El sol se ocultaba ya; las nieblas ascendían del profundo seno de los valles; deteníanse un momento entre los obscuros bosques y las negras gargantas de la cordillera, como un rebaño gigantesco; después avanzaban con rapidez hacia las cumbres; se desprendían majestuosas de las agudas copas de los abetos e iban por último a envolver la soberbia frente de las rocas, titánicos guardianes de la montaña que habían desafiado allí, durante millares de siglos, las tempestades del cielo y las agitaciones de la tierra.","id":"p-1"},
       {"tipo":"parrafo","texto":"Los últimos rayos del sol poniente franjaban de oro y de púrpura estos enormes turbantes formados por la niebla, parecían incendiar las nubes agrupadas en el horizonte, rielaban débiles en las aguas tranquilas del remoto lago, temblaban al retirarse de las llanuras invadidas ya por la sombra, y desaparecían después de iluminar con su última caricia la obscura cresta de aquella oleada de pórfido.","id":"p-2"},

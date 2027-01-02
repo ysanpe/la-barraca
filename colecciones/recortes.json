@@ -31,7 +31,10 @@
     { "verso": "It was far in the night" }
   ],
   "1260": [
-    { "hasta": "_April_ 13_th_, 1848.\n" }
+    { "errata": "TO\nW. M. THACKERAY, ESQ.,\n\nThis Work\nIS RESPECTFULLY INSCRIBED\n\nBY\nTHE AUTHOR\n", "correcta": "| TO\n| W. M. THACKERAY, ESQ.,\n| This Work\n| IS RESPECTFULLY INSCRIBED\n| BY\n| THE AUTHOR\n" },
+    { "errata": "\nPREFACE\n", "correcta": "\n#: | Preface\n" },
+    { "errata": "NOTE TO THE THIRD EDITION\n", "correcta": "#: | Note to the Third Edition\n" },
+    { "hasta": "SERVICE & PATON, _London_\n" }
   ],
   "1342": [
     { "errata": "\nChapter XLVI.\n", "correcta": "\nCHAPTER XLVI.\n" },
@@ -59,7 +62,13 @@
     { "desde": "TABLE DES MATIÈRES\n" }
   ],
   "6838": [
-    { "hasta": "Préface de 1829\n" },
+    { "errata": "Préface de 1832\n", "correcta": "#: | Préface de 1832\n" },
+    { "errata": "UNE COMÉDIE A PROPOS D'UNE TRAGÉDIE\n", "correcta": "#: | Une comédie à propos d'une tragédie\n" },
+    { "errata": "MADAME DE BLINVAL.\nLE CHEVALIER.\nERGASTE.\nUN POÈTE ÉLÉGIAQUE.\nUN PHILOSOPHE.\nUN GROS MONSIEUR.\nUN MONSIEUR MAIGRE.\nDES FEMMES.\nUN LAQUAIS.\n", "correcta": "| MADAME DE BLINVAL.\n| LE CHEVALIER.\n| ERGASTE.\n| UN POÈTE ÉLÉGIAQUE.\n| UN PHILOSOPHE.\n| UN GROS MONSIEUR.\n| UN MONSIEUR MAIGRE.\n| DES FEMMES.\n| UN LAQUAIS.\n" },
+    { "errata": "Préface de 1829\n", "correcta": "#: | Préface de 1829\n" },
+    { "hasta": "LE DERNIER JOUR D'UN CONDAMNÉ\n" },
+    { "patron": "(?<=\\n\\n)((?:MADAME DE BLINVAL|L[AE]S? [A-ZÉÈÏ ]{4,}|UNE? [A-ZÉÈÏ ]{4,}|ERGASTE|QUELQU'UN|TOUT L'AUDITOIRE)(?:, [^\\n]+)?\\.?)(?=\\n\\n)", "por": "          $1" },
+    { "verso": "[...]" },
     { "desde": "Avant-propos de la première édition", "hasta": "LE DERNIER JOUR D'UN CONDAMNÉ\n" },
     { "desde": "NOTES\n\nDERNIER JOUR" },
     { "errata": "XLVII\n\n\nMON HISTOIRE.\n", "correcta": "-XLVII-\n\nMon histoire\n" }
@@ -70,13 +79,18 @@
     { "hasta": "1881\n" }
   ],
   "10825": [
-    { "hasta": "PARÍS, Diciembre 26 de 1890\n" },
+    { "errata": "DEDICATORIA A FRANCISCO SOSA\n", "correcta": "#: | Dedicatoria a Francisco Sosa\n" },
+    { "errata": "IGNACIO M. ALTAMIRANO\n\n\nPARÍS, Diciembre 26 de 1890\n", "correcta": "                                        IGNACIO M. ALTAMIRANO\n                                        PARÍS, Diciembre 26 de 1890\n" },
+    { "hasta": "Chicago, 1904.]\n" },
     { "desde": "LA NAVIDAD EN LAS MONTAÑAS\n", "hasta": "LA NAVIDAD EN LAS MONTAÑAS\n" },
     { "desde": "VOCABULARY\n" },
     { "notas": true }
   ],
   "11131": [
-    { "hasta": "PIERRE ET JEAN\n" }
+    { "errata": "«LE ROMAN»\n", "correcta": "#: | Le Roman\n" },
+    { "errata": "GUY DE MAUPASSANT.\n\nLa Guillette, Étretat, septembre 1887.\n", "correcta": "                                        GUY DE MAUPASSANT.\n                                        La Guillette, Étretat, septembre 1887.\n" },
+    { "hasta": "GUY DE MAUPASSANT\n" },
+    { "desde": "PIERRE ET JEAN\n", "hasta": "PIERRE ET JEAN\n" }
   ],
   "11231": [
     { "hasta": "by Herman Melville\n" }
@@ -118,7 +132,10 @@
   ],
   "16082": [
     { "errata": "XXIV\n\n\nCayóme en gracia el viejecito. Fino, afable, cortés, jovial, sin", "correcta": "XXXIV\n\n\nCayóme en gracia el viejecito. Fino, afable, cortés, jovial, sin" },
-    { "hasta": "Orizaba, a 30 de Julio de 1893.\n" },
+    { "errata": "PRÓLOGO DE LA PRIMERA EDICIÓN\n", "correcta": "#: | Prólogo de la primera edición\n" },
+    { "errata": "\nAL\n\nSr. D. José M. Roa Bárcena\nen prenda de respetuosa amistad,\n\nEL AUTOR\n", "correcta": "\n| AL\n| Sr. D. José M. Roa Bárcena\n| en prenda de respetuosa amistad,\n| EL AUTOR\n" },
+    { "hasta": "ES PROPIEDAD DE ESTA CASA EDITORIAL\n" },
+    { "desde": "RAFAEL DELGADO Y SU NOVELA _ANGELINA_\n", "hasta": "VENTURA GARCÍA CALDERÓN\n" },
     { "ilustraciones": true }
   ],
   "16961": [
@@ -186,7 +203,9 @@
     { "desde": "Druck von M. Lindenbaum" }
   ],
   "25344": [
-    { "hasta": "[Illustration: The Custom-House]" },
+    { "hasta": "October 22, 1874.\n" },
+    { "desde": "                               CONTENTS.\n", "hasta": "[Illustration: The Custom-House]" },
+    { "patron": "^ *PREFACE TO THE SECOND EDITION\\.$", "por": "#: | Preface to the Second Edition" },
     { "desde": "[Illustration: The Prison Door]", "hasta": "THE SCARLET LETTER.\n" },
     { "desde": "Cambridge: Electrotyped and Printed" },
     { "ilustraciones": true }
@@ -195,7 +214,10 @@
     { "desde": "_A posthumous story of immense power", "hasta": "tale presented here: \"The Shunned House.\"" }
   ],
   "34204": [
-    { "hasta": "LA PETITE FADETTE\n" },
+    { "errata": "\nNOTICE\n", "correcta": "\n#: | Notice\n" },
+    { "errata": "GEORGE SAND.\n\nNohant, 21 décembre 1851.\n", "correcta": "                                        GEORGE SAND.\n                                        Nohant, 21 décembre 1851.\n" },
+    { "hasta": "12, rue du Bac-d'Asnières.\n" },
+    { "desde": "LA PETITE FADETTE\n", "hasta": "LA PETITE FADETTE\n" },
     { "desde": "       *       *       *       *       *\n\n\n  Liste des modifications" }
   ],
   "35312": [
@@ -205,7 +227,9 @@
   "37106": [
     { "errata": "                                   I.\n\n                           PLAYING", "correcta": "PART FIRST\n\n                                   I.\n\n                           PLAYING" },
     { "errata": "                                 XXIV.\n", "correcta": "PART SECOND\n\n                                 XXIV.\n" },
-    { "hasta": "[Illustration: Tail-piece to Illustrations]" },
+    { "errata": "                         [Illustration: Preface]\n", "correcta": "#: | Preface\n" },
+    { "hasta": "ALFRED MUDGE & SON INC. PRINTERS\n" },
+    { "desde": "[Illustration: Contents]", "hasta": "[Illustration: Tail-piece to Illustrations]" },
     { "desde": "Louisa M. Alcott's Writings\n" },
     { "ilustraciones": true },
     { "errata": "    ***************************************************************\n    *                                                             *\n    *                     THE PUBLIC BEREAVEMENT.                 *\n    *                                                             *\n    * It is our painful duty to record the sudden and mysterious  *\n    * disappearance of our cherished friend, Mrs. Snowball Pat    *\n    * Paw. This lovely and beloved cat was the pet of a large     *\n    * circle of warm and admiring friends; for her beauty         *\n    * attracted all eyes, her graces and virtues endeared her to  *\n    * all hearts, and her loss is deeply felt by the whole        *\n    * community.                                                  *\n    *                                                             *\n    * When last seen, she was sitting at the gate, watching the   *\n    * butcher's cart; and it is feared that some villain, tempted *\n    * by her charms, basely stole her. Weeks have passed, but no  *\n    * trace of her has been discovered; and we relinquish all     *\n    * hope, tie a black ribbon to her basket, set aside her dish, *\n    * and weep for her as one lost to us forever.                 *\n    *                                                             *\n    ***************************************************************\n", "correcta": "                        THE PUBLIC BEREAVEMENT.\n\n    It is our painful duty to record the sudden and mysterious\n    disappearance of our cherished friend, Mrs. Snowball Pat\n    Paw. This lovely and beloved cat was the pet of a large\n    circle of warm and admiring friends; for her beauty\n    attracted all eyes, her graces and virtues endeared her to\n    all hearts, and her loss is deeply felt by the whole\n    community.\n\n    When last seen, she was sitting at the gate, watching the\n    butcher's cart; and it is feared that some villain, tempted\n    by her charms, basely stole her. Weeks have passed, but no\n    trace of her has been discovered; and we relinquish all\n    hope, tie a black ribbon to her basket, set aside her dish,\n    and weep for her as one lost to us forever.\n" }
@@ -215,14 +239,16 @@
     { "errata": "END OF VOL. I.\n", "correcta": "VOLUME II\n\nEND OF VOL. I.\n" },
     { "errata": "END OF VOL. II.\n", "correcta": "VOLUME III\n\nEND OF VOL. II.\n" },
     { "hasta": "1818.\n\n       *       *       *       *       *\n" },
-    { "desde": "PREFACE.\n", "hasta": "_MODERN PROMETHEUS._\n" },
+    { "errata": "PREFACE.\n", "correcta": "#: | Preface\n" },
+    { "desde": "FRANKENSTEIN;\n\nOR, THE\n", "hasta": "_MODERN PROMETHEUS._\n" },
     { "desde": "FRANKENSTEIN;\n\nOR,\n", "hasta": "THE MODERN PROMETHEUS.\n" },
     { "desde": "END OF VOL. I.", "hasta": "Paradise Lost.\n" },
     { "desde": "END OF VOL. II.", "hasta": "Paradise Lost.\n" }
   ],
   "44358": [
     { "errata": "\n     GERTRUDIS.»\n", "correcta": "\n                                        GERTRUDIS.»\n" },
-    { "hasta": "milésimo novecentésimo y vigésimo._\n" }
+    { "errata": "_PROLOGO_\n\n(_QUE PUEDE SALTAR EL LECTOR DE NOVELAS_)\n", "correcta": "#: | Prólogo\n\n          (_Que puede saltar el lector de novelas_)\n" },
+    { "hasta": "Imprenta de Juan Pueyo. Luna, 29. Teléf. 14-30.--Madrid.\n" }
   ],
   "45798": [
     { "hasta": "Druck der Spamerschen Buchdruckerei in Leipzig" },
@@ -446,6 +472,7 @@
     { "errata": "¿Juráis\n\nacudir a", "correcta": "¿Juráis\nacudir a" }
   ],
   "75703": [
+    { "errata": "                         A MI HERMANO PAQUITO\n\n\n\n\n                       PALABRAS DE JUSTIFICACION\n", "correcta": "## Palabras de justificación\n\nA mi hermano Paquito.\n" },
     { "errata": "VELETA\n\n_Julio de 1920_\n\n(FUENTE VAQUEROS\nGRANADA)\n", "correcta": "## Veleta\n\nJulio de 1920 (Fuente Vaqueros, Granada)\n" },
     { "errata": "LOS ENCUENTROS DE UN CARACOL AVENTURERO\n\n_Diciembre de 1918_\n\n(GRANADA)\n\n\nA RAMÓN P. RODA\n", "correcta": "## Los encuentros de un caracol aventurero\n\nDiciembre de 1918 (Granada)\n\nA Ramón P. Roda.\n" },
     { "errata": "CANCIÓN OTOÑAL\n\n_Noviembre de 1918_\n\n(GRANADA)\n", "correcta": "## Canción otoñal\n\nNoviembre de 1918 (Granada)\n" },
@@ -513,7 +540,7 @@
     { "errata": "NIDO\n\n_1919_\n", "correcta": "## Nido\n\n1919\n" },
     { "errata": "OTRA CANCIÓN\n\n_1919 (Otoño)_\n", "correcta": "## Otra canción\n\n1919 (Otoño)\n" },
     { "errata": "EL MACHO CABRIO\n\n_1919_\n", "correcta": "## El macho cabrío\n\n1919\n" },
-    { "hasta": "una vega sobre un fondo de serranía.\n" },
+    { "hasta": "ES PROPIEDAD\n" },
     { "desde": "ÍNDICE\n" }
   ],
   "78160": [
@@ -534,7 +561,8 @@
     {"titulo": "EXPLICACIÓN COMPLETA DEL CASO EXTRAÑO DEL DR. ENRIQUE JEKYLL.", "como": "Explicación completa del caso extraño del Dr. Enrique Jekyll"}
   ],
   "36990": [
-    {"hasta": "SALEM, _Marzo 30, 1850_."},
+    { "hasta": "F. S.\n\n_Julio de 1894._\n" },
+    { "patron": "^PREFACIO DEL AUTOR Á LA SEGUNDA EDICIÓN AMERICANA$", "por": "#: | Prefacio del autor á la segunda edición americana" },
     {"desde": "\"=La Isla del Tesoro.=", "hasta": "\nNOTAS:\n"},
     {"desde": "End of Project Gutenberg's"},
     {"patron": "^LA LETRA ESCARLATA\\n+LA ADUANA\\n+INTRODUCCIÓN Á LA LETRA ESCARLATA$", "por": "#: | La Aduana"},

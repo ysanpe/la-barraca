@@ -98,6 +98,8 @@ function leerPoesia(texto) {
       const esCabecera = sangria(bloque) === 0 && partes.length < 2 && !partes.some(({ tipo }) => tipo === 'verso') && /^A .+\.$|\d{4}( \(.+\))?$/.test(bloque);
       if (esCabecera) partes.push({ tipo: 'dedicatoria', html: formatear(seguido) });
       else if (sangria(bloque) >= 8 && esMayusculas(bloque)) partes.push({ tipo: 'personaje', html: formatear(bloque.trim()) });
+      // Prosa del autor antes de los poemas: líneas largas sin sangría
+      else if (sangria(bloque) === 0 && bloque.includes('\n') && bloque.split('\n')[0].length > 60) partes.push(...leerProsa(bloque));
       else partes.push({ tipo: 'verso', html: formatearVersos(bloque, base) });
       continue;
     }

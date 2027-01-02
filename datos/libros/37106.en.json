@@ -13,8 +13,12 @@
     "enlace": "https://www.gutenberg.org/ebooks/37106",
     "descargado": "2026-12-15"
   },
-  "ultimoParrafo": 3926,
+  "ultimoParrafo": 3928,
   "capitulos": [
+    {"numero":null,"titulo":"Preface","bloques":[
+      {"tipo":"verso","texto":"\"_Go then, my little Book, and show to all\nThat entertain and bid thee welcome shall,\nWhat thou dost keep close shut up in thy breast;\nAnd wish what thou dost show them may be blest\nTo them for good, may make them choose to be\nPilgrims better, by far, than thee or me.\nTell them of Mercy; she is one\nWho early hath her pilgrimage begun.\nYea, let young damsels learn of her to prize\nThe world which is to come, and so be wise;\nFor little tripping maids may follow God\nAlong the ways which saintly feet have trod._\"","id":"p-3927"},
+      {"tipo":"centrado","texto":"Adapted from JOHN BUNYAN.","id":"p-3928"}
+    ]},
     {"numero":null,"titulo":"Part First","bloques":[]},
     {"numero":"I","titulo":"Playing Pilgrims","bloques":[
       {"tipo":"parrafo","texto":"\"Christmas won't be Christmas without any presents,\" grumbled Jo, lying on the rug.","id":"p-1"},

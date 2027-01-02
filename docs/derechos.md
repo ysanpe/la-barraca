@@ -2,19 +2,19 @@
 
 Antes de publicar un libro en La Barraca compruebo que sea libre en España, en el resto de la UE y en Estados Unidos. Si falla en uno de los tres, no lo publico.
 
-De momento he revisado 96 obras y 49 traducciones. Se publican las 96 obras y 48 de las 49 traducciones. Lo que lleva un «No» en la tabla todavía no es libre en los tres sitios.
+De momento he revisado 96 obras y 49 traducciones. Se publican las 96 obras y las 49 traducciones.
 
 ## Qué miro en cada sitio
 
 - **España:** que hayan pasado 80 años desde la muerte del autor o traductor si murió antes del 7 de diciembre de 1987, o 70 si murió después.
 - **Resto de la UE:** 70 años desde la muerte.
-- **Estados Unidos:** [95 años desde la publicación](https://www.copyright.gov/help/faq/faq-duration.html) ([17 U.S.C. § 304](https://www.law.cornell.edu/uscode/text/17/304)). En 2026 es libre lo publicado antes de 1931.
+- **Estados Unidos:** [95 años desde la publicación](https://www.copyright.gov/help/faq/faq-duration.html) ([17 U.S.C. § 304](https://www.law.cornell.edu/uscode/text/17/304)). En 2027 es libre lo publicado antes de 1932.
 
 Los plazos cuentan desde el 1 de enero siguiente. Si hay varios autores o traductores, cuenta el último en morir.
 
 ## Casos especiales
 
-**Obras estadounidenses de 1931 a 1963.** Si nadie renovó los derechos a los 28 años, ya son libres. Es el caso de todo lo que hay aquí publicado a partir de 1931.
+**Obras estadounidenses de 1931 a 1963.** Si nadie renovó los derechos a los 28 años, ya son libres. Es el caso de todo lo que hay aquí publicado a partir de 1932.
 
 **Obras extranjeras en Estados Unidos.** Esa excepción no se la aplico: una ley, la URAA, devolvió en 1996 los derechos a muchas que los habían perdido ([circular 38B](https://www.copyright.gov/circs/circ38b.pdf)). Siempre espero los 95 años.
 
@@ -103,7 +103,7 @@ En las obras, el año es el de la primera edición; en las traducciones, el de l
 | Le Médecin malgré lui | Molière (†1673) | 1667 | libre desde 1744 | libre desde 1754 | libre desde 1763 | Sí | Primera edición: París, Jean Ribou, 1667 | https://www.gutenberg.org/ebooks/20498 |
 | ↳ El médico a palos (es) | Trad.: Fernández de Moratín, Leandro (†1828) | 1884 | libre desde 1899 | libre desde 1909 | libre desde 1980 | Sí | Barcelona, 1884 (portada del texto de Project Gutenberg) | https://www.gutenberg.org/ebooks/60927 |
 | Le Père Goriot | Balzac, Honoré de (†1850) | 1835 | libre desde 1921 | libre desde 1931 | libre desde 1931 | Sí | Primera edición en libro: París, Werdet, 1835 | https://www.gutenberg.org/ebooks/55860 |
-| ↳ Father Goriot (en) | Trad.: Marriage, Ellen (†1946) | 1896 | libre desde 2017 | protegida, libre en 2027 | libre desde 1992 | No | Londres, J. M. Dent, 1896 | https://www.gutenberg.org/ebooks/1237 |
+| ↳ Father Goriot (en) | Trad.: Marriage, Ellen (†1946) | 1896 | libre desde 2017 | libre desde 2027 | libre desde 1992 | Sí | Londres, J. M. Dent, 1896 | https://www.gutenberg.org/ebooks/1237 |
 | Les Fleurs du mal | Baudelaire, Charles (†1867) | 1861 | libre desde 1938 | libre desde 1948 | libre desde 1957 | Sí | Segunda edición, la que se reproduce: París, Poulet-Malassis et de Broise, 1861 | https://fr.wikisource.org/wiki/Les_Fleurs_du_mal_(1861) |
 | Les Misérables | Hugo, Victor (†1885) | 1862 | libre desde 1956 | libre desde 1966 | libre desde 1958 | Sí | Primera edición: Bruselas, Lacroix, Verboeckhoven et Cie, 1862 | https://www.gutenberg.org/ebooks/17489 |
 | ↳ Los miserables (es) | Trad.: Alonso del Real, Juan (†1888) | 1897 | libre desde 1959 | libre desde 1969 | libre desde 1993 | Sí | Barcelona, Maucci, 1897 (ficha de Project Gutenberg) | https://www.gutenberg.org/ebooks/75739 |
@@ -172,4 +172,4 @@ En las obras, el año es el de la primera edición; en las traducciones, el de l
 | Wuthering Heights | Brontë, Emily (†1848) | 1847 | libre desde 1919 | libre desde 1929 | libre desde 1943 | Sí | Primera edición: Londres, Thomas Cautley Newby, 1847 | https://www.gutenberg.org/ebooks/768 |
 | ↳ Les Hauts de Hurle-Vent (fr) | Trad.: Delebecque, Frédéric (†1940) | 1925 | libre desde 2011 | libre desde 2021 | libre desde 2021 | Sí | Edición reproducida por Wikisource, 1925 | https://fr.wikisource.org/wiki/Les_Hauts_de_Hurlevent_(trad._Delebecque) |
 
-*Última comprobación: 2026-12-29. Este archivo lo genera `node scripts/derechos.js` con los datos de `datos/catalogo.json` y `colecciones/publicacion.json`; no lo edites a mano.*
+*Última comprobación: 2027-01-02. Este archivo lo genera `node scripts/derechos.js` con los datos de `datos/catalogo.json` y `colecciones/publicacion.json`; no lo edites a mano.*
